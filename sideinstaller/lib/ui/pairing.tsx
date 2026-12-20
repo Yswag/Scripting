@@ -1,0 +1,139 @@
+import { Button, HStack, Image, ScrollView, Spacer, Text, VStack, useObservable } from "scripting"
+import { t } from "../i18n"
+import type { PairingExportFormat } from "../rpp"
+import type { Bytes } from "../util"
+import { Caption, Hairline, MARGIN, WideButton, type Palette } from "./design"
+import { engine, useLiveTick } from "./engine"
+
+const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
+
+async function importRecord(clipboard: boolean): Promise<void> {
+  try {
+    const input = clipboard ? await Pasteboard.getString() : null
+    const files = clipboard ? [] : await DocumentPicker.pickFiles({ types: ["public.data", "public.item"], allowsMultipleSelection: false })
+    if (clipboard ? !input : files.length === 0) return
+    const raw: any = clipboard ? null : FileManager.readAsBytesSync(files[0])
+    const bytes: Bytes | string = clipboard
+      ? input!
+      : raw instanceof Uint8Array ? raw : new Uint8Array(raw as ArrayBuffer)
+    if (engine.hasPairingRecord && !await Dialog.confirm({
+      title: t("pairing.replaceTitle"), message: t("pairing.replaceMessage"),
+      confirmLabel: t("pairing.replaceConfirm"),
+    })) return
+    await engine.importPairingRecord(bytes)
+    await Dialog.alert(t("pairing.imported"))
+  } catch (error) {
+    await Dialog.alert(t("pairing.importFailed", { message: error instanceof Error ? error.message : String(error) }))
+  }
+}
+
+async function exportFile(): Promise<void> {
+  const formats: PairingExportFormat[] = ["xml", "binary", "json"]
+  const choice = await Dialog.actionSheet({
+    title: t("pairing.export"),
+    actions: [{ label: "XML plist" }, { label: "Binary plist" }, { label: "JSON" }],
+  })
+  if (choice !== 0 && choice !== 1 && choice !== 2) return
+  const format = formats[choice]
+  const output = engine.pairingExport(format)
+  if (output === null) return
+  try {
+    const data = typeof output === "string" ? Data.fromString(output) : Data.fromUint8Array(output)
+    if (data === null) throw new Error("Could not encode pairing record")
+    await DocumentPicker.exportFiles({ files: [{ data, name: `SideInstaller-pairing.${format === "json" ? "json" : "mobiledevicepairing"}` }] })
+  } catch (error) {
+    await Dialog.alert(t("pairing.exportFailed", { message: error instanceof Error ? error.message : String(error) }))
+  }
+}
+
+async function exportClipboard(): Promise<void> {
+  try {
+    const output = engine.pairingExport("xml")
+    if (typeof output === "string") await Pasteboard.setString(output)
+  } catch (error) {
+    await Dialog.alert(t("pairing.exportFailed", { message: error instanceof Error ? error.message : String(error) }))
+  }
+}
+
+function ActionRow({ systemImage, title, disabled, action }: { systemImage: string, title: string, disabled: boolean, action: () => void }) {
+  return (
+    <Button action={action} buttonStyle="plain" disabled={disabled}>
+      <HStack spacing={14} padding={{ vertical: 16 }} contentShape="rect" opacity={disabled ? 0.35 : 1}>
+        <Image systemName={systemImage} font="body" fontWeight="medium" foregroundStyle="secondaryLabel" frame={{ width: 24 }} />
+        <Text font="body" foregroundStyle="label">{title}</Text>
+        <Spacer />
+      </HStack>
+    </Button>
+  )
+}
+
+export function PairingPage() {
+  useLiveTick()
+  const pressed = useObservable(false)
+  const exists = engine.hasPairingRecord
+  const device = engine.pairedDevice
+  const generating = engine.stateOf("pair") === "running"
+  const cancelled = engine.failureKeyOf("pair") === "step.pair.cancelled"
+  const failed = engine.stateOf("pair") === "failed" && !cancelled
+  const finishedHere = pressed.value === true && !generating
+  const busy = engine.isRunning
+
+  const generate = () => {
+    if (busy) return
+    pressed.setValue(true)
+    void engine.runStep("pair", true)
+  }
+
+  const actions = [
+    { key: "importFile", systemImage: "square.and.arrow.down", title: t("pairing.importFile"), run: () => { void importRecord(false) }, shown: true },
+    { key: "importClipboard", systemImage: "doc.on.clipboard", title: t("pairing.importClipboard"), run: () => { void importRecord(true) }, shown: true },
+    { key: "export", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() }, shown: exists },
+    { key: "exportClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() }, shown: exists },
+  ].filter(action => action.shown)
+
+  return (
+    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
+      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }}>
+        <Caption>{t("tool.pairing")}</Caption>
+        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} padding={{ top: 10 }}>
+          {device?.name ?? t("tool.pairing")}
+        </Text>
+        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={exists ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 24 }}>
+          {generating ? t("pairing.generating") : exists ? t("pairing.fileReady") : t("pairing.fileNone")}
+        </Text>
+        <WideButton
+          title={generating ? t("pairing.generating") : exists ? t("pairing.regenerate") : t("pairing.generate")}
+          palette={NEUTRAL}
+          busy={generating}
+          disabled={busy}
+          action={generate}
+        />
+        {generating
+          ? (
+            <Button action={() => engine.cancelPairing()} buttonStyle="plain">
+              <Text font="body" fontWeight="semibold" foregroundStyle="systemRed" frame={{ maxWidth: "infinity" }} padding={{ vertical: 14 }}>
+                {t("button.cancel")}
+              </Text>
+            </Button>
+          )
+          : null}
+        {finishedHere && failed
+          ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{engine.detailOf("pair")}</Text>
+          : null}
+        {finishedHere && !failed && !cancelled && exists
+          ? <Text font="footnote" foregroundStyle="systemGreen" multilineTextAlignment="leading" padding={{ top: 14 }}>{t("pairing.ready")}</Text>
+          : null}
+        <VStack spacing={0} padding={{ top: 28 }}>
+          <Hairline />
+          {actions.map((action, index) => (
+            <VStack key={action.key} spacing={0}>
+              {index > 0 ? <Hairline /> : null}
+              <ActionRow systemImage={action.systemImage} title={action.title} disabled={busy} action={action.run} />
+            </VStack>
+          ))}
+          <Hairline />
+        </VStack>
+      </VStack>
+    </ScrollView>
+  )
+}

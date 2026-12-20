@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "scripts": [
+    {
+      "slug": "sideinstaller",
+      "path": "sideinstaller",
+      "tags": [
+        "ios",
+        "sidestore"
+      ]
+    },
+    {
+      "slug": "cia-dropper",
+      "path": "cia-dropper",
+      "tags": [
+        "3ds",
+        "nintendo"
+      ]
+    },
+    {
+      "slug": "guyso",
+      "path": "guyso",
+      "tags": [
+        "music",
+        "charts"
+      ]
+    },
+    {
+      "slug": "fairdecrypt",
+      "path": "fairdecrypt",
+      "tags": [
+        "ios",
+        "ipa"
+      ]
+    },
+    {
+      "slug": "rich4",
+      "path": "rich4",
+      "tags": [
+        "game"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "rich4",
+  "icon": "dice.fill",
+  "color": "rgba(11, 59, 64, 1)",
+  "version": "0.1.0",
+  "runInApp": true,
+  "description": "大富翁4 重製版"
+}

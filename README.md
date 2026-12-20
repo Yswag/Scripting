@@ -2,6 +2,10 @@
 
 給 [Scripting](https://scripting.fun)（iOS）使用的腳本集合。
 
+## 腳本庫索引
+
+根目錄的 `scripting-repo.json` 與各腳本資料夾由 GitHub Actions 依 `.github/publish-map.json` 自動從 `dist` 分支產生，供 Scripting App 的腳本探索（GitHub topic `scripting-script`）收錄。請直接修改各腳本源 repo 或 `dist` 產物，勿手動編輯產生的資料夾與 `scripting-repo.json`。
+
 ## 腳本
 
 | 名稱 | 簡介 | 導入連結 |

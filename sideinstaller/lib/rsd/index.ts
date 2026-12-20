@@ -1,0 +1,47 @@
+// RSD services: connect to the device control plane (check-in), transfer files (AFC), and
+// install apps (installation_proxy). Internal framing (length-prefixed plist) is hidden.
+
+// Stream layer
+export { PlistStream, rsdCheckin, SERVICES, type ByteStream } from "./stream"
+
+// Reaching the device: the tunnel and the service table on it
+export {
+  nativeTunnelAvailable, openDeviceLink, REMOTED_PORT, type DeviceLink, type DeviceTransport, type RsdTunnel,
+} from "./device"
+export { probeTcp, type TcpProbe } from "./probe"
+export { RsdClient, requireService, toPlain, type RsdHandshake, type RsdService } from "./rsd"
+
+// RemoteXPC on a service port (CoreDevice services)
+export { RemoteXpcSession } from "./remote-xpc"
+
+// AFC — file transfer
+export { AfcClient, AFC_ERROR, parseFileInfo } from "./afc"
+
+// misagent — the device's provisioning profiles, which a refresh replaces
+export { MisagentClient } from "./misagent"
+
+// house_arrest — another app's container, as an AFC volume
+export { HouseArrestClient, withAppContainer, type ContainerScope, type ServiceOpener } from "./housearrest"
+export { listContainer, readFromDocuments, updateContainerPlist, writeIntoDocuments } from "./container"
+
+// Seeding another app with the pairing file
+export {
+  LOCKDOWN_FILE_NAME,
+  PAIRING_TARGETS,
+  REMOTE_FILE_NAME,
+  documentsPrefix,
+  pairingTargetFor,
+  preferencesPath,
+  seedPairingFile,
+  splitPairingRecords,
+  type PairingTarget,
+  type SeedOutcome,
+  type SideStoreHome,
+  type SplitOutcome,
+  type SplitRecords,
+} from "./pairing"
+
+// Deploy & install
+export { afcUploader, openBundleUploader, openNativeAfcUploader, treeBytes, type BundleUploader, type TreeFile, type UploadTree, type UploadedTree } from "./uploader"
+export { InstallationProxy, installCommand, readInstallStatus, stagingPath, type InstallProgress } from "./installation"
+export { installStaged, removeStaged, stageArchive, stageFolder, type DeliveryStage, type Staged, type StagedParts } from "./delivery"

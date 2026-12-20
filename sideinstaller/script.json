@@ -1,0 +1,46 @@
+{
+  "contributors" : [
+
+  ],
+  "entry" : "index.tsx",
+  "intentInputTypes" : [
+    "texts"
+  ],
+  "author" : {
+    "homepage" : null,
+    "email" : null,
+    "name" : ""
+  },
+  "permissions" : null,
+  "runInApp" : true,
+  "version" : "0.4.6",
+  "localizedDescriptions" : {
+    "de" : "",
+    "fr" : "",
+    "zh" : "",
+    "pt" : "",
+    "ja" : "",
+    "ru" : "",
+    "it" : "",
+    "en" : "",
+    "es" : ""
+  },
+  "name" : "SideInstaller",
+  "iconImage" : null,
+  "icon" : "arrow.down.app.fill",
+  "remoteResource" : null,
+  "remoteDefinitionId" : null,
+  "color" : "#0A84FF",
+  "localizedNames" : {
+    "ru" : "",
+    "en" : "",
+    "de" : "",
+    "zh" : "",
+    "it" : "",
+    "pt" : "",
+    "fr" : "",
+    "ja" : "",
+    "es" : ""
+  },
+  "description" : "Sign in with an Apple ID and install SideStore directly on this iPhone. Inspired by SideInstaller by FrizzleM."
+}

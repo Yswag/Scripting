@@ -1,0 +1,82 @@
+name: Sync Script Library
+
+# dist 上有新產物時，解壓並同步到 main，讓官方 discover.py 能掃到。
+# 觸發來源：
+#   1. dist 分支的 notify-dist.yml 發出 repository_dispatch (dist-updated)
+#   2. schedule 補漏（每 15 分鐘輪詢一次，沒變更就不 commit）
+#   3. 手動 workflow_dispatch（可勾 dry_run 只驗證）
+on:
+  repository_dispatch:
+    types: [dist-updated]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只驗證，不寫入 main"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-library
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          token: ${{ github.token }}
+
+      - name: Fetch dist artifacts
+        id: dist
+        shell: bash
+        env:
+          AUTH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/dist-artifacts"
+          rm -rf "$dest"
+          git clone -q --depth 1 --branch dist --single-branch "$AUTH_URL" "$dest"
+          echo "path=$dest" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git -C "$dest" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Validate and sync
+        shell: bash
+        env:
+          DIST_PATH: ${{ steps.dist.outputs.path }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--map .github/publish-map.json --dist "$DIST_PATH")
+          if [ "${DRY_RUN:-false}" = "true" ]; then
+            echo "dry run: 只驗證，不寫入"
+            python3 .github/scripts/sync_library.py "${args[@]}"
+          else
+            python3 .github/scripts/sync_library.py "${args[@]}" --apply
+          fi
+
+      - name: Commit and push to main
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        shell: bash
+        env:
+          DIST_SHA: ${{ steps.dist.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "腳本庫已是最新，沒有變更"
+            exit 0
+          fi
+          git commit -m "chore: sync script library (dist@${DIST_SHA:0:12})"
+          git push origin HEAD:main

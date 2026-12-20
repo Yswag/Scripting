@@ -1,0 +1,40 @@
+{
+  "localizedDescriptions" : {
+    "zh" : "透過 FBI 的網路安裝功能，把 CIA \/ TIK 檔案從 iPhone 傳到 Nintendo 3DS，不需要電腦。"
+  },
+  "intentInputTypes" : [
+    "FileURLs",
+    "URLs",
+    "Texts"
+  ],
+  "color" : "rgba(214, 48, 49, 1)",
+  "contributors" : [
+    {
+      "name" : "socksprox — SFYGameTransferrer (inspiration)",
+      "email" : null,
+      "homepage" : "https:\/\/github.com\/socksprox\/SFYGameTransferrer"
+    },
+    {
+      "homepage" : "https:\/\/github.com\/smartperson\/3DS-FBI-Link",
+      "email" : null,
+      "name" : "Varun Mehta — 3DS-FBI-Link (protocol reference)"
+    }
+  ],
+  "runInApp" : true,
+  "version" : "1.0.0",
+  "icon" : "arrow.down.circle.fill",
+  "remoteResource" : null,
+  "entry" : "index.tsx",
+  "author" : {
+    "name" : "ykusu",
+    "email" : null,
+    "homepage" : null
+  },
+  "iconImage" : null,
+  "localizedNames" : {
+    "zh" : "CIA Dropper"
+  },
+  "permissions" : null,
+  "description" : "Install CIA \/ TIK files on a Nintendo 3DS over Wi-Fi using FBI's remote install. No computer required.",
+  "name" : "CIA Dropper"
+}

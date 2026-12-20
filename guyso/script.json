@@ -1,0 +1,48 @@
+{
+  "version" : "1.0.0",
+  "icon" : "chart.line.uptrend.xyaxis",
+  "entry" : "index.tsx",
+  "author" : {
+    "homepage" : null,
+    "email" : null,
+    "name" : "ykusu"
+  },
+  "name" : "guyso",
+  "intentInputTypes" : [
+
+  ],
+  "description" : null,
+  "color" : "rgba(240, 120, 10, 1)",
+  "remoteDefinitionId" : null,
+  "runInApp" : false,
+  "permissions" : [
+    "fileSystem"
+  ],
+  "localizedNames" : {
+    "es" : "",
+    "zh" : "가이섬",
+    "it" : "",
+    "ru" : "",
+    "pt" : "",
+    "de" : "",
+    "fr" : "",
+    "en" : "",
+    "ja" : ""
+  },
+  "iconImage" : null,
+  "remoteResource" : null,
+  "contributors" : [
+
+  ],
+  "localizedDescriptions" : {
+    "es" : "",
+    "zh" : "",
+    "it" : "",
+    "ru" : "",
+    "pt" : "",
+    "de" : "",
+    "fr" : "",
+    "en" : "",
+    "ja" : ""
+  }
+}
