@@ -28,6 +28,11 @@
       "slug": "rich4",
       "path": "rich4",
       "tags": ["game"]
+    },
+    "Yobi.zip": {
+      "slug": "yobi",
+      "path": "yobi",
+      "tags": ["video", "youtube", "bilibili", "player"]
     }
   }
 }
