@@ -1,0 +1,20 @@
+name: Notify Dist Update
+
+# dist 分支有新產物時，通知 main 上的 Sync Script Library workflow。
+# 必須放在 dist 分支上：push 事件只會執行被推 ref 上的 workflow。
+on:
+  push:
+    branches: [dist]
+
+permissions:
+  contents: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch sync-library on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api "repos/$REPO/dispatches" -f event_type=dist-updated
