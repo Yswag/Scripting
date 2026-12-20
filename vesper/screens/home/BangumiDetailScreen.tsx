@@ -1,0 +1,463 @@
+import {
+  AbortController,
+  Button,
+  Divider,
+  GeometryReader,
+  HStack,
+  Image,
+  LazyHStack,
+  NavigationLink,
+  ProgressView,
+  ScrollView,
+  Spacer,
+  Text,
+  VStack,
+  ZStack,
+  useEffect,
+  useState,
+} from "scripting"
+
+import { type BangumiSubject } from "../../engine/bangumi"
+import { isAbortError } from "../../engine/http"
+import { log } from "../../engine/log"
+import { matchComicTitleScore } from "../../engine/titleMatch"
+import { type ComicSourceInfo } from "../../app/comic"
+import { comicLibrary } from "../../app/services"
+import { useSubscription } from "../../app/useSubscription"
+import { subscribe as subscribeLocale, t } from "../../i18n"
+import { type SourceSearchResult } from "../../sources/search"
+import { defaultSearchValues, encodeSearchOptions } from "../../sources/searchOptions"
+import { bangumiSourceCardSize, heroCoverSize } from "../shared/comicMetrics"
+import { ComicDetailScreen } from "../shared/ComicDetailScreen"
+import { CoverImage, CoverPlaceholder } from "../../components/CoverImage"
+import { WidthReporter } from "../../components/WidthReporter"
+import { CoverBadge } from "../../design/CoverBadge"
+import { CoverShadow } from "../../design/CoverShadow"
+import { scrollTopBar } from "../../design/glass"
+import { Tag } from "../../design/Tag"
+import { EmptyState } from "../../design/status"
+import { badgePadding, capsule, fill, pageInsets, pageSpacing, radius, rect } from "../../design/tokens"
+import { PageBackground, useTint } from "../../app/theme"
+import { navigateToSearch } from "../../app/navigation"
+
+interface BangumiDetailScreenProps {
+  subject: BangumiSubject
+  zoomTransition?: {
+    sourceID: string | number
+    namespace: NamespaceID
+  }
+}
+
+export function BangumiDetailScreen({ subject, zoomTransition }: BangumiDetailScreenProps) {
+  const library = comicLibrary()
+  const tint = useTint()
+  const [sources, setSources] = useState<ComicSourceInfo[]>([])
+  const [searchResults, setSearchResults] = useState<SourceSearchResult[]>([])
+  const [searching, setSearching] = useState(true)
+  const [searchProgress, setSearchProgress] = useState({ done: 0, total: 0 })
+  const [descExpanded, setDescExpanded] = useState(false)
+  const [showNavTitle, setShowNavTitle] = useState(false)
+  const [heroContainerWidth, setHeroContainerWidth] = useState(0)
+  const [sourceCarouselWidth, setSourceCarouselWidth] = useState(0)
+
+  useSubscription(subscribeLocale)
+
+  const title = subject.name_cn || subject.name
+  const searchKeyword = subject.name_cn || subject.name
+
+  useEffect(() => {
+    const list = library.sources()
+    setSources(list)
+    if (list.length === 0) {
+      setSearching(false)
+      return
+    }
+
+    setSearchProgress({ done: 0, total: list.length })
+    let alive = true
+    const controller = new AbortController()
+
+    void library.search(
+      {
+        keyword: searchKeyword,
+        optionsOf: key => {
+          const info = library.source(key)
+          return info ? encodeSearchOptions(info.searchOptions, defaultSearchValues(info.searchOptions)) : []
+        },
+      },
+      snapshot => {
+        if (!alive) return
+        setSearchResults(snapshot.results)
+        setSearchProgress({ done: snapshot.done, total: snapshot.total })
+      },
+      { signal: controller.signal }
+    ).catch(error => {
+      if (!isAbortError(error)) {
+        log("warning", "search", `Bangumi「${searchKeyword}」搜尋失敗`, error)
+      }
+    }).finally(() => {
+      if (alive) setSearching(false)
+    })
+
+    return () => {
+      alive = false
+      controller.abort()
+    }
+  }, [searchKeyword])
+
+  const candidateList: { source: ComicSourceInfo; comic: any; score: number }[] = []
+  for (const res of searchResults) {
+    if (res.comics.length === 0) continue
+    const source = sources.find(s => s.key === res.key)
+    if (!source) continue
+    for (const comic of res.comics) {
+      const score = matchComicTitleScore(comic.title || "", subject.name_cn || "", subject.name || "")
+      if (score >= 55) {
+        candidateList.push({ source, comic, score })
+      }
+    }
+  }
+
+  candidateList.sort((a, b) => b.score - a.score)
+  const matchedSources = candidateList.map(item => ({ source: item.source, comic: item.comic }))
+
+  const hero = heroCoverSize(heroContainerWidth)
+  const sourceCard = bangumiSourceCardSize(sourceCarouselWidth)
+
+  const cleanSummary = (subject.summary || "").trim()
+  const isLongSummary = cleanSummary.length > 60 || cleanSummary.split("\n").length > 2
+  const ambientUrl = subject.image
+
+  return (
+    <ZStack
+      navigationTransition={
+        zoomTransition
+          ? {
+              type: "zoom",
+              sourceID: zoomTransition.sourceID,
+              namespace: zoomTransition.namespace,
+            }
+          : undefined
+      }
+    >
+      <PageBackground />
+
+      {}
+      {ambientUrl ? (
+        <GeometryReader>
+          {geometry => (
+            <VStack
+              frame={{ width: geometry.size.width, height: 380, alignment: "top" }}
+              offset={{ x: 0, y: -60 }}
+              allowsHitTesting={false}
+            >
+              <Image
+                imageUrl={ambientUrl}
+                resizable={true}
+                scaleToFill={true}
+                frame={{ width: geometry.size.width, height: 380 }}
+                blur={70}
+                opacity={0.35}
+              />
+            </VStack>
+          )}
+        </GeometryReader>
+      ) : null}
+
+      <VStack
+        spacing={0}
+        navigationTitle={showNavTitle ? title : ""}
+        navigationBarTitleDisplayMode="inline"
+      >
+        <ScrollView
+          scrollContentBackground="hidden"
+          frame={{ maxWidth: "infinity" }}
+          {...scrollTopBar(null)}
+          onScrollTargetVisibilityChange={{
+            idType: "string",
+            threshold: 0.1,
+            onChanged: ids => {
+              setShowNavTitle(!(ids as string[]).includes("hero-title"))
+            },
+          }}
+          background={
+            <GeometryReader>
+              {geometry => (
+                <WidthReporter
+                  width={geometry.size.width}
+                  onWidth={width => setHeroContainerWidth(Math.round(width))}
+                />
+              )}
+            </GeometryReader>
+          }
+        >
+          <VStack
+            spacing={pageSpacing}
+            padding={pageInsets}
+            scrollTargetLayout={true}
+            frame={{ maxWidth: "infinity" }}
+          >
+            {}
+            <HStack
+              key="hero-title"
+              spacing={16}
+              alignment="top"
+              frame={{ maxWidth: "infinity" }}
+            >
+              {subject.image ? (
+                <CoverShadow>
+                  <Image
+                    imageUrl={subject.image}
+                    resizable={true}
+                    scaleToFill={true}
+                    frame={{ width: hero.width, height: hero.height }}
+                    clipShape={rect(radius.md)}
+                  />
+                </CoverShadow>
+              ) : (
+                <CoverShadow>
+                  <CoverPlaceholder title={title} width={hero.width} height={hero.height} cornerRadius={radius.md} />
+                </CoverShadow>
+              )}
+
+              <VStack
+                alignment="leading"
+                spacing={8}
+                frame={{ maxWidth: "infinity", alignment: "leading" }}
+                fixedSize={{ horizontal: false, vertical: true }}
+              >
+                <Text
+                  font="title3"
+                  fontWeight="bold"
+                  lineLimit={3}
+                  multilineTextAlignment="leading"
+                  fixedSize={{ horizontal: false, vertical: true }}
+                >
+                  {title}
+                </Text>
+
+                {subject.name && subject.name_cn && subject.name !== subject.name_cn ? (
+                  <Text font="footnote" foregroundStyle="secondaryLabel" lineLimit={2}>
+                    {t("home.bangumi.originalName", { name: subject.name })}
+                  </Text>
+                ) : null}
+
+                {}
+                <HStack spacing={6}>
+                  {subject.score ? (
+                    <Tag icon="star.fill" tone="warning" text={subject.score.toFixed(1)} />
+                  ) : null}
+
+                  {subject.rank && subject.rank > 0 ? (
+                    <HStack
+                      spacing={3}
+                      padding={badgePadding}
+                      background={tint.rank}
+                      clipShape={capsule()}
+                    >
+                      <Image systemName="trophy.fill" font="caption2" foregroundStyle={tint.tint} />
+                      <Text font="caption" fontWeight="semibold" foregroundStyle={tint.tint}>
+                        Top {subject.rank}
+                      </Text>
+                    </HStack>
+                  ) : null}
+                </HStack>
+
+                {subject.author ? (
+                  <Text font="caption" foregroundStyle="secondaryLabel" lineLimit={1}>
+                    {t("home.bangumi.author", { author: subject.author })}
+                  </Text>
+                ) : null}
+
+                {subject.date ? (
+                  <Text font="caption2" foregroundStyle="tertiaryLabel" lineLimit={1}>
+                    {t("home.bangumi.releaseDate", { date: subject.date })}
+                  </Text>
+                ) : null}
+              </VStack>
+            </HStack>
+
+            {}
+            {subject.tags.length > 0 ? (
+              <ScrollView axes="horizontal" scrollIndicator="hidden" frame={{ maxWidth: "infinity" }}>
+                <HStack spacing={8}>
+                  {subject.tags.map((tag, i) => (
+                    <Tag key={`tag:${i}:${tag}`} text={`#${tag}`} />
+                  ))}
+                </HStack>
+              </ScrollView>
+            ) : null}
+
+            {}
+            {cleanSummary ? (
+              <VStack alignment="leading" spacing={8} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+                <HStack>
+                  <Text font="headline" fontWeight="bold">
+                    {t("home.bangumi.summary")}
+                  </Text>
+                  <Spacer />
+                  {isLongSummary ? (
+                    <Button
+                      buttonStyle="plain"
+                      action={() => setDescExpanded(!descExpanded)}
+                    >
+                      <HStack spacing={2} alignment="center">
+                        <Text font="caption2" foregroundStyle={tint.tint} fontWeight="medium">
+                          {descExpanded ? t("home.bangumi.collapse") : t("home.bangumi.expand")}
+                        </Text>
+                        <Image
+                          systemName={descExpanded ? "chevron.up" : "chevron.down"}
+                          font="caption2"
+                          foregroundStyle={tint.tint}
+                        />
+                      </HStack>
+                    </Button>
+                  ) : null}
+                </HStack>
+                <Text
+                  font="footnote"
+                  foregroundStyle={
+                    !isLongSummary || descExpanded
+                      ? "secondaryLabel"
+                      : {
+                          colors: ["secondaryLabel", "secondaryLabel", fill.fade],
+                          startPoint: "top",
+                          endPoint: "bottom",
+                        }
+                  }
+                  lineLimit={!isLongSummary || descExpanded ? undefined : 3}
+                  frame={{ maxWidth: "infinity", alignment: "leading" }}
+                  multilineTextAlignment="leading"
+                  onTapGesture={isLongSummary ? () => setDescExpanded(!descExpanded) : undefined}
+                >
+                  {cleanSummary}
+                </Text>
+              </VStack>
+            ) : null}
+
+            <Divider />
+
+            {}
+            <VStack spacing={14} alignment="leading">
+              <HStack>
+                <Text font="title3" fontWeight="bold">
+                  {t("home.bangumi.sourcesTitle")}
+                </Text>
+                {searching ? (
+                  <HStack spacing={6} padding={{ leading: 8 }}>
+                    <ProgressView />
+                    <Text font="caption" foregroundStyle="tertiaryLabel">
+                      ({searchProgress.done}/{searchProgress.total})
+                    </Text>
+                  </HStack>
+                ) : (
+                  <Text font="caption" foregroundStyle="tertiaryLabel" padding={{ leading: 6 }}>
+                    ({matchedSources.length})
+                  </Text>
+                )}
+                <Spacer />
+                <Button
+                  title={t("home.bangumi.manualSearch")}
+                  font="caption"
+                  action={() => navigateToSearch(searchKeyword)}
+                />
+              </HStack>
+
+              {matchedSources.length > 0 ? (
+                <ScrollView
+                  axes="horizontal"
+                  scrollIndicator="hidden"
+                  background={
+                    <GeometryReader>
+                      {geometry => (
+                        <WidthReporter
+                          width={geometry.size.width}
+                          onWidth={width => setSourceCarouselWidth(Math.round(width))}
+                        />
+                      )}
+                    </GeometryReader>
+                  }
+                >
+                  <LazyHStack spacing={12} padding={{ vertical: 4 }}>
+                    {matchedSources.map(({ source, comic }) => (
+                      <NavigationLink
+                        key={`${source.key}:${comic.id}`}
+                        destination={
+                          <ComicDetailScreen
+                            sourceKey={source.key}
+                            comicId={comic.id}
+                            title={comic.title || title}
+                          />
+                        }
+                      >
+                        <VStack
+                          alignment="leading"
+                          spacing={6}
+                          frame={{ width: sourceCard.width }}
+                        >
+                          {}
+                          <ZStack alignment="bottomTrailing" frame={{ width: sourceCard.width, height: sourceCard.height }}>
+                            <CoverImage
+                              sourceKey={source.key}
+                              url={comic.cover}
+                              width={sourceCard.width}
+                              height={sourceCard.height}
+                              cornerRadius={radius.md}
+                            />
+                            <HStack offset={{ x: -6, y: -6 }}>
+                              <CoverBadge text={source.name} maxWidth={source.name.length > 12 ? sourceCard.width - 12 : undefined} />
+                            </HStack>
+                          </ZStack>
+
+                          {}
+                          <ZStack alignment="topLeading" frame={{ width: sourceCard.width }}>
+                            <Text
+                              font="caption"
+                              lineLimit={2}
+                              opacity={0}
+                              frame={{ width: sourceCard.width, alignment: "topLeading" }}
+                            >
+                              {" \n "}
+                            </Text>
+                            <Text
+                              font="caption"
+                              fontWeight="medium"
+                              foregroundStyle="label"
+                              lineLimit={2}
+                              frame={{ width: sourceCard.width, alignment: "topLeading" }}
+                            >
+                              {comic.title || title}
+                            </Text>
+                          </ZStack>
+
+                          {}
+                          {comic.updateTime ? (
+                            <Text font="caption2" foregroundStyle="tertiaryLabel" lineLimit={1}>
+                              {comic.updateTime}
+                            </Text>
+                          ) : null}
+                        </VStack>
+                      </NavigationLink>
+                    ))}
+                  </LazyHStack>
+                </ScrollView>
+              ) : searching ? (
+                <VStack alignment="center" spacing={8} padding={{ vertical: 30 }} frame={{ maxWidth: "infinity" }}>
+                  <Text font="caption" foregroundStyle="tertiaryLabel">
+                    {t("home.bangumi.matching", { title })}
+                  </Text>
+                </VStack>
+              ) : (
+                <EmptyState
+                  icon="magnifyingglass"
+                  title={t("home.bangumi.notFoundTitle")}
+                  detail={t("home.bangumi.notFoundDetail")}
+                />
+              )}
+            </VStack>
+          </VStack>
+        </ScrollView>
+      </VStack>
+    </ZStack>
+  )
+}

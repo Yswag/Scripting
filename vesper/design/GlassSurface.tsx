@@ -1,0 +1,26 @@
+import { VStack, type Color, type Shape, type VirtualNode } from "scripting"
+
+import { glass } from "./glass"
+import { radius, rect } from "./tokens"
+
+export interface GlassSurfaceProps {
+  children: VirtualNode | VirtualNode[]
+  variant?: "regular" | "clear"
+  shape?: Shape
+  tint?: Color
+  interactive?: boolean
+}
+
+export function GlassSurface({
+  children,
+  variant = "regular",
+  shape = rect(radius.lg),
+  tint,
+  interactive = false,
+}: GlassSurfaceProps) {
+  return (
+    <VStack spacing={0} {...glass({ shape, variant, tint, interactive })}>
+      {children}
+    </VStack>
+  )
+}

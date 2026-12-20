@@ -1,0 +1,47 @@
+{
+  "iconImage" : null,
+  "permissions" : [
+    "fileSystem"
+  ],
+  "version" : "1.5.9",
+  "name" : "Vesper",
+  "localizedNames" : {
+    "ja" : "Vesper",
+    "en" : "Vesper",
+    "it" : "",
+    "zh" : "Vesper",
+    "fr" : "",
+    "es" : "",
+    "ru" : "",
+    "de" : "",
+    "pt" : ""
+  },
+  "localizedDescriptions" : {
+    "fr" : "",
+    "ja" : "Venera と Aidoku のソースに対応した Scripting 漫画リーダー",
+    "it" : "",
+    "es" : "",
+    "en" : "Manga reader for Scripting powered by Venera and Aidoku sources",
+    "de" : "",
+    "pt" : "",
+    "zh" : "支援 Venera 與 Aidoku 漫畫源的 Scripting 漫畫閱讀器",
+    "ru" : ""
+  },
+  "icon" : "book.pages.fill",
+  "entry" : "index.tsx",
+  "description" : "支援 Venera 與 Aidoku 漫畫源的 Scripting 漫畫閱讀器",
+  "intentInputTypes" : [
+
+  ],
+  "author" : {
+    "email" : "91155348+Yswag@users.noreply.github.com",
+    "name" : "Yswag",
+    "homepage" : "https:\/\/github.com\/Yswag\/Vesper"
+  },
+  "remoteResource" : null,
+  "contributors" : [
+
+  ],
+  "color" : "rgba(0, 198, 165,1)",
+  "runInApp" : false
+}
