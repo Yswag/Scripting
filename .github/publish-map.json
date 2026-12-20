@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
-  "excluded": {
-    "Vesper.zip": "解開後約 23.25 MiB，超過官方單一腳本 20 MiB 上限，待 Vesper 端縮減資產後再加入"
-  },
   "scripts": {
+    "Vesper.zip": {
+      "slug": "vesper",
+      "path": "vesper",
+      "tags": ["manga", "reader"]
+    },
     "SideInstaller.zip": {
       "slug": "sideinstaller",
       "path": "sideinstaller",
