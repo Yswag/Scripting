@@ -1,6 +1,6 @@
 # Scripting
 
-給 [Scripting](https://scripting.fun)（iOS）使用的腳本集合。
+給 [Scripting](https://scripting.fun) 使用的腳本集合。
 
 ## 腳本庫索引
 
