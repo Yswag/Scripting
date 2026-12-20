@@ -1,0 +1,20 @@
+{
+  "name": "Yobi",
+  "version": "1.0.0",
+  "entry": "index.tsx",
+  "icon": "play.tv.fill",
+  "color": "rgba(255, 55, 95, 1)",
+  "runInApp": true,
+  "description": "YouTube 與 bilibili 雙來源原生串流播放器：支援 4K、彈幕、SponsorBlock 與子母畫面。",
+  "author": {
+    "name": "ykusu"
+  },
+  "localizedNames": {
+    "zh": "Yobi",
+    "en": "Yobi"
+  },
+  "localizedDescriptions": {
+    "zh": "YouTube 與 bilibili 雙來源原生串流播放器：支援 4K、彈幕、SponsorBlock 與子母畫面。",
+    "en": "Native dual-source streaming player for YouTube and bilibili with 4K, danmaku, SponsorBlock, and PiP."
+  }
+}
