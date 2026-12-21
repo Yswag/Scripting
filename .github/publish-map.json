@@ -35,6 +35,11 @@
       "slug": "yobi",
       "path": "yobi",
       "tags": ["video", "youtube", "bilibili", "player"]
+    },
+    "幫我存.scripting": {
+      "slug": "save-it",
+      "path": "save-it",
+      "tags": ["telegram", "save", "utility"]
     }
   }
 }

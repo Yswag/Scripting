@@ -17,3 +17,4 @@
 | FairDecrypt | 基於 FairPlayed 的 IPA Decrypter。 | [導入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FYswag%2FScripting%2Frefs%2Fheads%2Fdist%2FFairDecrypt.scripting%22%5D) |
 | rich4 | 大富翁4 | [導入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FYswag%2FScripting%2Frefs%2Fheads%2Fdist%2Frich4.scripting%22%5D) |
 | Yobi | YouTube 與 bilibili 雙來源串流播放器，支援彈幕、字幕、子母畫面、SponsorBlock 與 4K 播放。 | [導入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FYswag%2FScripting%2Frefs%2Fheads%2Fdist%2FYobi.zip%22%5D) |
+| 幫我存 | 把 Telegram 訊息連結轉存到收藏或指定的對話。 | [導入](https://www.scripting.fun/import_scripts/?urls=%5B%22https%3A%2F%2Fraw.githubusercontent.com%2FYswag%2FScripting%2Frefs%2Fheads%2Fdist%2F%E5%B9%AB%E6%88%91%E5%AD%98.scripting%22%5D) |
