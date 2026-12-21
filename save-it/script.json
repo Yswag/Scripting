@@ -1,0 +1,46 @@
+{
+  "name" : "幫我存",
+  "remoteResource" : null,
+  "contributors" : [
+
+  ],
+  "runInApp" : false,
+  "permissions" : null,
+  "description" : "把 Telegram 訊息連結轉存到收藏或指定的對話",
+  "author" : {
+    "homepage" : null,
+    "email" : null,
+    "name" : "ykusu"
+  },
+  "entry" : "index.tsx",
+  "localizedNames" : {
+    "zh" : "幫我存",
+    "de" : "",
+    "en" : "Save It",
+    "it" : "",
+    "pt" : "",
+    "ru" : "",
+    "ja" : "",
+    "es" : "",
+    "fr" : ""
+  },
+  "iconImage" : null,
+  "color" : "rgba(238, 92, 98,1)",
+  "localizedDescriptions" : {
+    "zh" : "把 Telegram 訊息連結轉存到收藏或指定的對話",
+    "de" : "",
+    "en" : "Save Telegram message links to Saved Messages or a chat you choose",
+    "it" : "",
+    "pt" : "",
+    "ru" : "",
+    "ja" : "",
+    "es" : "",
+    "fr" : ""
+  },
+  "icon" : "paperplane.fill",
+  "intentInputTypes" : [
+
+  ],
+  "version" : "1.0.0",
+  "remoteDefinitionId" : null
+}
