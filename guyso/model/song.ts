@@ -1,4 +1,4 @@
-// 歌曲純函式：顯示字串、名次變動、Spotify 連結。
+// 歌曲純函式：顯示字串、名次變動、串流平台連結。
 
 import type { ChartEntry, RankChange, Song } from "./types"
 
@@ -26,13 +26,22 @@ export function changeOf(previous: number | null, rank: number): RankChange {
   return { type: "same" }
 }
 
-export function decodeSpotifyHex(hex?: string): string | undefined {
+/** 網站的 `group.spotify`／`group.youtube` 是 hex 編碼的 ASCII。 */
+function decodeHex(hex: string | undefined, length: number): string | undefined {
   if (!hex || hex.length % 2 !== 0) return undefined
   let out = ""
   for (let i = 0; i < hex.length; i += 2) {
     out += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16))
   }
-  return out.length === 22 ? out : undefined
+  return out.length === length ? out : undefined
+}
+
+export function decodeSpotifyHex(hex?: string): string | undefined {
+  return decodeHex(hex, 22)
+}
+
+export function decodeYoutubeHex(hex?: string): string | undefined {
+  return decodeHex(hex, 11)
 }
 
 export function formatCount(value: number): string {
@@ -63,6 +72,14 @@ export function searchQuery(song: Song): string {
   return `${song.name} ${artistLine(song)}`
 }
 
+/** 括號段（韓文別名、Narr.、feat.）會讓平台搜尋查不到，去掉後只留歌名與第一位歌手。 */
+export function shortQuery(song: Song): string {
+  const strip = (text: string): string => text.replace(/\s*[([{][^)\]}]*[)\]}]/g, "").trim()
+  const name = strip(song.name) || song.name
+  const artist = song.artists[0] ? strip(song.artists[0].name) || song.artists[0].name : ""
+  return `${name} ${artist}`.trim()
+}
+
 export async function openInSpotify(song: Song): Promise<void> {
   if (song.spotifyTrackId) {
     await Safari.openURL(`https://open.spotify.com/track/${song.spotifyTrackId}`)
@@ -76,6 +93,30 @@ export async function searchInSpotify(song: Song): Promise<void> {
   const opened = await Safari.openURL(`spotify:search:${query}`)
   if (!opened) {
     await Safari.openURL(`https://open.spotify.com/search/${query}`)
+  }
+}
+
+export async function openInYouTube(song: Song): Promise<void> {
+  if (song.youtubeVideoId) {
+    await Safari.openURL(`https://www.youtube.com/watch?v=${song.youtubeVideoId}`)
+    return
+  }
+  await searchInYouTube(song)
+}
+
+export async function searchInYouTube(song: Song): Promise<void> {
+  const query = encodeURIComponent(shortQuery(song))
+  const opened = await Safari.openURL(`youtube://results?search_query=${query}`)
+  if (!opened) {
+    await Safari.openURL(`https://www.youtube.com/results?search_query=${query}`)
+  }
+}
+
+export async function searchInAppleMusic(song: Song): Promise<void> {
+  const query = encodeURIComponent(shortQuery(song))
+  const opened = await Safari.openURL(`music://music.apple.com/search?term=${query}`)
+  if (!opened) {
+    await Safari.openURL(`https://music.apple.com/search?term=${query}`)
   }
 }
 

@@ -1,7 +1,7 @@
 // 榜單頁解析：__NEXT_DATA__ → Chart。欄位依 columnType 取主數值。
 
 import type { Chart, ChartDef, ChartEntry, ChartWeek, Period, Song } from "../model/types"
-import { changeOf, decodeSpotifyHex } from "../model/song"
+import { changeOf, decodeSpotifyHex, decodeYoutubeHex } from "../model/song"
 import { pageProps } from "./http"
 
 type RawArtist = { id: string; name: string; image?: string | null }
@@ -15,7 +15,7 @@ type RawSong = {
   isTitle?: boolean
   album?: { id: string; name: string; image: string }
   artists?: RawArtist[]
-  group?: { id?: number; spotify?: string }
+  group?: { id?: number; spotify?: string; youtube?: string }
 }
 type RawRow = {
   ranking: number
@@ -164,5 +164,10 @@ function songOf(raw: RawSong, platform: ChartDef["platform"]): Song {
     ...(raw.group?.id != null ? { groupId: raw.group.id } : {}),
   }
   const spotifyTrackId = decodeSpotifyHex(raw.group?.spotify)
-  return spotifyTrackId ? { ...song, spotifyTrackId } : song
+  const youtubeVideoId = decodeYoutubeHex(raw.group?.youtube)
+  return {
+    ...song,
+    ...(spotifyTrackId ? { spotifyTrackId } : {}),
+    ...(youtubeVideoId ? { youtubeVideoId } : {}),
+  }
 }

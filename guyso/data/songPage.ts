@@ -13,7 +13,7 @@ import type {
   SongDetail,
 } from "../model/types"
 import { isPlatformId } from "../model/platforms"
-import { decodeSpotifyHex } from "../model/song"
+import { decodeSpotifyHex, decodeYoutubeHex } from "../model/song"
 import { chartCodeOf, defaultChartOf } from "./catalog"
 import { pageProps } from "./http"
 
@@ -156,6 +156,9 @@ export function songFromRaw(raw: RawSong, platform: PlatformId): Song {
   const spotifyTrackId = decodeSpotifyHex(
     typeof raw.group?.spotify === "string" ? raw.group.spotify : undefined
   )
+  const youtubeVideoId = decodeYoutubeHex(
+    typeof raw.group?.youtube === "string" ? raw.group.youtube : undefined
+  )
   return {
     platform,
     id: raw.id,
@@ -169,6 +172,7 @@ export function songFromRaw(raw: RawSong, platform: PlatformId): Song {
     ...(raw.trackNo != null ? { trackNo: raw.trackNo } : {}),
     ...(typeof raw.group?.id === "number" ? { groupId: raw.group.id } : {}),
     ...(spotifyTrackId ? { spotifyTrackId } : {}),
+    ...(youtubeVideoId ? { youtubeVideoId } : {}),
   }
 }
 

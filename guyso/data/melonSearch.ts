@@ -4,7 +4,6 @@
 import type { AlbumRef, Artist, SearchSuggestions, Song } from "../model/types"
 import { MELON_HOST } from "./http"
 
-const CDN = "https://cdn.guyso.me/image"
 
 export function melonKeywordUrl(query: string): string {
   return `${MELON_HOST}/search/keyword/index.json?jscallback=cb&query=${encodeURIComponent(query)}`
@@ -60,11 +59,10 @@ export function decodeEntities(value: string): string {
     .replace(/&amp;/g, "&")
 }
 
-/** 優先用 Melon 的圖（去掉尾巴的 query 與 resize，尺寸由 coverAt 補）；沒有才用 guyso CDN。 */
 function cover(kind: "song" | "album" | "artist", id: string, melonImage?: unknown): string {
   const url = text(melonImage)
   const base = url.match(/^https:\/\/cdnimg\.melon\.co\.kr\/[^?]+?\.(jpg|jpeg|png)/i)?.[0]
-  return base ?? `${CDN}/${kind}/melon/${id}.jpg`
+  return base ?? ""
 }
 
 function name(value: unknown): string {

@@ -1,4 +1,4 @@
-// 今日：Hero、急升、新進榜、最新加入。先用快取畫一幀，7 個榜與首頁全部 settle 後才換內容。
+// 今日：Hero、急升、新進榜、最新加入。先用快取畫一幀，7 個榜與首頁全部 settle、內容有變且 Hero 備好才換。
 
 import {
   Button,
@@ -26,14 +26,14 @@ import type { Guyso } from "../data/guyso"
 import { accentOf, cachedAccent, deepAccent, type Accent } from "../ui/accent"
 import { coverAt, space } from "../ui/theme"
 import { Cover } from "../ui/Cover"
-import { ImageFill } from "../ui/imageStore"
+import { ImageFill, loadImage } from "../ui/imageStore"
 import { PlatformLogo } from "../ui/PlatformLogo"
 import { CompactSongRow } from "../ui/CompactSongRow"
 import { Attribution } from "../ui/Attribution"
 import { CloseButton } from "../ui/CloseButton"
 import { PushRow } from "../ui/router"
 import { useZoomNamespace } from "../ui/zoom"
-import { SpotifyMenuItems } from "../ui/spotify"
+import { StreamingMenuItems } from "../ui/streaming"
 import { AlbumCard } from "../ui/AlbumCard"
 import { ShimmerBox } from "../ui/Shimmer"
 import { Rise, useEntering } from "../ui/Rise"
@@ -49,6 +49,29 @@ const fallbackAccent: Accent = { base: "#222222", light: "#222222", dark: "#dddd
 
 type State = { data: Today | null; failed: boolean }
 
+/** 畫面上看得到的內容；一樣就不重畫。 */
+function todayKey(data: Today): string {
+  const hero = data.hero
+  return [
+    data.time,
+    hero ? `${hero.entry.song.fullId}:${hero.platforms.join(",")}` : "",
+    data.rising.map(item => `${item.platform}-${item.entry.song.fullId}`).join(","),
+    data.newcomers.map(item => `${item.platform}-${item.entry.song.fullId}`).join(","),
+    data.latest.albums.map(album => `${album.platform}-${album.id}`).join(","),
+    data.latest.songs.map(song => song.fullId).join(","),
+    data.latest.artists.map(person => `${person.platform}-${person.id}`).join(","),
+  ].join("|")
+}
+
+/** 大圖載好、顏色算好，Hero 才能一次換到位。 */
+async function prepareHero(image: string): Promise<Accent> {
+  const [, accent] = await Promise.all([
+    loadImage(coverAt(image, 800)).catch(() => null),
+    accentOf(image).catch(() => fallbackAccent),
+  ])
+  return accent
+}
+
 export function TodayScreen({ source = guyso }: { source?: Guyso }) {
   const [state, setState] = useState<State>(() => ({ data: source.peekToday(), failed: false }))
   const heroImage = state.data?.hero?.entry.song.image
@@ -56,6 +79,8 @@ export function TodayScreen({ source = guyso }: { source?: Guyso }) {
     heroImage ? cachedAccent(heroImage) ?? fallbackAccent : fallbackAccent
   )
   const alive = useRef(true)
+  const stateRef = useRef<State>(state)
+  stateRef.current = state
   const showing = useRef(state.data != null)
   showing.current = state.data != null
 
@@ -84,8 +109,19 @@ export function TodayScreen({ source = guyso }: { source?: Guyso }) {
     try {
       const next = await source.getToday(force ? { force: true } : {})
       if (!alive.current) return
+      const current = stateRef.current.data
+      if (current && todayKey(current) === todayKey(next)) {
+        if (current.stale !== next.stale) setState({ data: next, failed: false })
+        return
+      }
+      const image = next.hero?.entry.song.image
+      const nextAccent = image ? await prepareHero(image) : null
+      if (!alive.current) return
       showing.current = true
-      withAnimation(() => setState({ data: next, failed: false }))
+      withAnimation(() => {
+        if (nextAccent) setAccent(nextAccent)
+        setState({ data: next, failed: false })
+      })
     } catch {
       // 已經有內容就照舊顯示；完全沒有資料才換成重試。
       if (!alive.current || showing.current) return
@@ -146,8 +182,11 @@ export function TodayScreen({ source = guyso }: { source?: Guyso }) {
 function TodayContent({ data, accent, entering }: { data: Today; accent: Accent; entering: boolean }) {
   const hero = data.hero
 
+  // 內容有變就整塊淡入淡出，不讓各區各自跳。
   return (
     <VStack
+      key={todayKey(data)}
+      transition={Transition.opacity()}
       spacing={0}
       listRowInsets={0}
       listRowSeparator="hidden"
@@ -400,7 +439,7 @@ function HeroCard({
       shadow={{ color: "rgba(0,0,0,0.25)", radius: 24, y: 12 }}
       contentShape="rect"
       contextMenu={{
-        menuItems: <SpotifyMenuItems song={hero.song} />,
+        menuItems: <StreamingMenuItems song={hero.song} />,
       }}
       {...(namespace ? { matchedTransitionSource: { id: zoomId, namespace } } : {})}
     >
@@ -417,8 +456,13 @@ function HeroCard({
       />
 
       <VStack frame={{ width, height, alignment: "bottomLeading" }}>
-        <VStack alignment="leading" spacing={10} padding={20}>
-          <HStack spacing={6}>
+        <VStack
+          alignment="leading"
+          spacing={10}
+          padding={20}
+          frame={{ maxWidth: "infinity", alignment: "leading" }}
+        >
+          <HStack spacing={6} frame={{ maxWidth: "infinity", alignment: "leading" }}>
             {winners.map(platform => (
               <PlatformLogo key={platform} id={platform} size={22} ringed />
             ))}
@@ -461,7 +505,7 @@ export function RisingCard({ item }: { item: TodayEntry }) {
         frame={{ width: cardWidth, height: risingHeight, alignment: "topLeading" }}
         contentShape="rect"
         contextMenu={{
-          menuItems: <SpotifyMenuItems song={song} />,
+          menuItems: <StreamingMenuItems song={song} />,
         }}
       >
         <Cover

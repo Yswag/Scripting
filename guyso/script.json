@@ -1,5 +1,5 @@
 {
-  "version" : "1.0.0",
+  "version" : "1.0.1",
   "icon" : "chart.line.uptrend.xyaxis",
   "entry" : "index.tsx",
   "author" : {
@@ -11,7 +11,7 @@
   "intentInputTypes" : [
 
   ],
-  "description" : null,
+  "description" : "韓國音源排行：今日榜單、七大平台排行與歌曲搜尋。",
   "color" : "rgba(240, 120, 10, 1)",
   "remoteDefinitionId" : null,
   "runInApp" : false,
@@ -36,13 +36,13 @@
   ],
   "localizedDescriptions" : {
     "es" : "",
-    "zh" : "",
+    "zh" : "韓國音源排行：今日榜單、七大平台排行與歌曲搜尋。",
     "it" : "",
     "ru" : "",
     "pt" : "",
     "de" : "",
     "fr" : "",
-    "en" : "",
+    "en" : "Korean music charts: today's highlights, seven platforms, and song search.",
     "ja" : ""
   }
 }

@@ -61,6 +61,8 @@ export function logoUrl(id: PlatformId, size: number): string {
 /** 封面 URL 不帶 size，UI 依顯示尺寸補上。 */
 export function coverAt(image: string, px: 80 | 400 | 800): string {
   if (image.startsWith("https://cdnimg.melon.co.kr/")) return `${image}/melon/resize/${px}`
+  const cdn = image.match(/^(https:\/\/cdn\.guyso\.me\/.+)\/(?:80|400|800)\.webp(\?.*)?$/)
+  if (cdn) return `${cdn[1]}/${px === 800 ? 400 : px}.webp${cdn[2] ?? ""}`
   const separator = image.includes("?") ? "&" : "?"
   return `${image}${separator}size=${px}`
 }

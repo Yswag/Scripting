@@ -57,6 +57,7 @@ export type Song = {
   trackNo?: number
   groupId?: number
   spotifyTrackId?: string
+  youtubeVideoId?: string
 }
 
 export type RankChange =

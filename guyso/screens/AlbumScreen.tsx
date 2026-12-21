@@ -35,7 +35,7 @@ import { useZoomNamespace } from "../ui/zoom"
 import { PushRow } from "../ui/router"
 import { NavLink } from "../ui/nav"
 import { NotIndexed } from "../ui/NotIndexed"
-import { SpotifyMenuItems } from "../ui/spotify"
+import { StreamingMenuItems } from "../ui/streaming"
 import { SongScreen } from "./SongScreen"
 import { ArtistScreen } from "./ArtistScreen"
 
@@ -269,7 +269,7 @@ function TrackRow({
       spacing={0}
       frame={{ width }}
       contentShape="rect"
-      contextMenu={{ menuItems: <SpotifyMenuItems song={song} /> }}
+      contextMenu={{ menuItems: <StreamingMenuItems song={song} /> }}
     >
       <HStack spacing={space.row} frame={{ width, height: 56 }}>
         <Text

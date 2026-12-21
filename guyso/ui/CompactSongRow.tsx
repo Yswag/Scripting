@@ -17,7 +17,7 @@ import { Cover } from "../ui/Cover"
 import { PlatformLogo } from "../ui/PlatformLogo"
 import { RankChangeView } from "../ui/RankChange"
 import { useZoomNamespace } from "../ui/zoom"
-import { SpotifyMenuItems } from "../ui/spotify"
+import { StreamingMenuItems } from "../ui/streaming"
 import { PushRow } from "../ui/router"
 import { SongScreen } from "../screens/SongScreen"
 
@@ -57,7 +57,7 @@ export function CompactSongRow({
       frame={{ maxWidth: "infinity" }}
       contentShape="rect"
       contextMenu={{
-        menuItems: <SpotifyMenuItems song={entry.song} />,
+        menuItems: <StreamingMenuItems song={entry.song} />,
       }}
     >
       <HStack

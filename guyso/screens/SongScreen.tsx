@@ -31,7 +31,6 @@ import {
   accentOf,
   cachedAccent,
   neutralAccent,
-  textOnAccent,
   type Accent,
 } from "../ui/accent"
 import { coverAt, platforms, space, type Hex } from "../ui/theme"
@@ -43,7 +42,7 @@ import { AxisLabels } from "../ui/AxisLabels"
 import { useZoomNamespace } from "../ui/zoom"
 import { NavLink } from "../ui/nav"
 import { NotIndexed } from "../ui/NotIndexed"
-import { openSongInSpotify } from "../ui/spotify"
+import { ServiceButtons } from "../ui/streaming"
 import { creatorRoleOf } from "../model/creator"
 import { ArtistScreen } from "./ArtistScreen"
 import { AlbumScreen } from "./AlbumScreen"
@@ -128,7 +127,6 @@ export function SongScreen({
   const tint: Hex = scheme === "dark" ? accent.dark : accent.light
   const zoom = namespace ? { type: "zoom" as const, namespace, sourceID: transitionId } : undefined
   const zoomSource = namespace ? { id: transitionId, namespace } : undefined
-  const spotifyTrackId = detail?.song.spotifyTrackId ?? song.spotifyTrackId
   const albumRef = detail?.song.album ?? song.album
   const phase: Phase = failed ? "error" : missing ? "missing" : detail ? "ready" : "loading"
 
@@ -232,24 +230,12 @@ export function SongScreen({
                 </VStack>
 
                 {phase === "missing" ? null : (
-                  <Button
-                    disabled={spotifyTrackId == null}
-                    action={() => {
-                      void openSongInSpotify(spotifyTrackId ? { ...song, spotifyTrackId } : song, source)
-                    }}
-                  >
-                    <HStack
-                      spacing={8}
-                      frame={{ width: contentWidth, height: 50 }}
-                      background={tint}
-                      clipShape="capsule"
-                    >
-                      <Image systemName="play.fill" foregroundStyle={textOnAccent(tint)} />
-                      <Text font="headline" foregroundStyle={textOnAccent(tint)}>
-                        在 Spotify 開啟
-                      </Text>
-                    </HStack>
-                  </Button>
+                  <ServiceButtons
+                    song={detail ? { ...song, ...detail.song } : song}
+                    tint={tint}
+                    width={contentWidth}
+                    source={source}
+                  />
                 )}
               </VStack>
 

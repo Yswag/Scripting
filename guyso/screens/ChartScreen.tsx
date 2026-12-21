@@ -97,6 +97,17 @@ export function ChartScreen({
   const sheetKind = useObservable<"charts" | "time">("charts")
   const [timeSheet, setTimeSheet] = useState<TimeSheet | null>(null)
 
+  /** 拿到的就是畫面上那份快取就不重畫；只有斷網圖示要跟著變。 */
+  function show(key: string, next: Loaded<ChartModel>): void {
+    const current = viewRef.current.key === key ? viewRef.current.chart : null
+    const view: View = { key, chart: next, failed: false }
+    if (current && current.fetchedAt === next.fetchedAt) {
+      if (current.stale !== next.stale) setView(view)
+      return
+    }
+    withAnimation(() => setView(view))
+  }
+
   function remember(chart: ChartModel, isLatest: boolean): void {
     if (chart.availableWeeks?.length) weeksRef.current = chart.availableWeeks
     if (isLatest) latestRef.current[`${chart.def.platform}/${chart.def.slug}`] = chart.period
@@ -107,16 +118,16 @@ export function ChartScreen({
     const requested = periodRef.current
     const cached = source.peekChart(platform, slug, requested ?? undefined)
     if (cached) remember(cached.value, requested == null)
-    setView({ key: viewKey, chart: cached, failed: false })
+    const first: View = { key: viewKey, chart: cached, failed: false }
+    viewRef.current = first
+    setView(first)
 
     source
       .getChart(platform, slug, requested ?? undefined)
       .then(next => {
         if (cancelled) return
         remember(next.value, requested == null)
-        withAnimation(() => {
-          setView({ key: viewKey, chart: next, failed: false })
-        })
+        show(viewKey, next)
       })
       .catch(() => {
         if (cancelled || cached) return
@@ -151,9 +162,7 @@ export function ChartScreen({
     try {
       const next = await source.getChart(platform, slug, undefined, { force: true })
       remember(next.value, true)
-      withAnimation(() => {
-        setView({ key: viewKey, chart: next, failed: false })
-      })
+      show(viewKey, next)
     } catch {
       if (!viewRef.current.chart) setView({ key: viewKey, chart: null, failed: true })
     }
@@ -191,6 +200,8 @@ export function ChartScreen({
   const loading = shown == null && !failed
   const history = period != null
   const contentKey = viewKey
+  // 換期時整份淡入淡出，不讓 100 列各自滑到新名次。
+  const dataKey = shown ? `${viewKey}/${periodKey(shown.value.period)}` : viewKey
   const valueLabel = shown ? valueLabelOf(shown.value) : undefined
   // 只有第一次從骨架換成內容才進場；切平台／期別沿用淡入淡出。
   const shownOnce = useRef(false)
@@ -218,7 +229,7 @@ export function ChartScreen({
     rows.push(
       <Row key={TOP_ROW_ID}>
         <VStack
-          key={contentKey}
+          key={dataKey}
           spacing={0}
           frame={{ maxWidth: "infinity" }}
           transition={Transition.opacity()}
@@ -259,11 +270,11 @@ export function ChartScreen({
       </Row>
     )
   } else if (shown!.value.def.kind === "graph") {
-    rows.push(...graphRows(shown!.value, contentKey, entering))
+    rows.push(...graphRows(shown!.value, dataKey, entering))
   } else if (shown!.value.def.kind === "cumulative") {
-    rows.push(...cumulativeRows(shown!.value, entering))
+    rows.push(...cumulativeRows(shown!.value, dataKey, entering))
   } else {
-    rows.push(...rankingRows(shown!.value, entering))
+    rows.push(...rankingRows(shown!.value, dataKey, entering))
   }
 
   rows.push(
@@ -514,18 +525,18 @@ function CapsuleStrip({
 }
 
 /** 一般榜：每筆一列，只畫前 100 名（資料層保留整份）。 */
-function rankingRows(chart: ChartModel, entering: boolean): VirtualNode[] {
+function rankingRows(chart: ChartModel, dataKey: string, entering: boolean): VirtualNode[] {
   const valued = showsValues(chart)
   const entries = chart.entries.slice(0, BOARD_LIMIT)
   return entries.map((entry, index) =>
     index < 3 ? (
-      <Row key={entry.song.fullId}>
+      <Row key={`${dataKey}-${entry.song.fullId}`}>
         <Rise order={0} active={entering}>
           <Top3Row entry={entry} zoomId={`top3-${entry.song.fullId}`} showValue={valued} />
         </Rise>
       </Row>
     ) : (
-      <Row key={entry.song.fullId}>
+      <Row key={`${dataKey}-${entry.song.fullId}`}>
         <Rise order={1} active={entering && index < ENTER_ROWS}>
           <CompactSongRow
             entry={entry}
@@ -584,10 +595,10 @@ function graphRows(chart: ChartModel, contentKey: string, entering: boolean): Vi
 }
 
 /** 累計榜：每筆一列，只畫前 100 名（資料層保留整份）。 */
-function cumulativeRows(chart: ChartModel, entering: boolean): VirtualNode[] {
+function cumulativeRows(chart: ChartModel, dataKey: string, entering: boolean): VirtualNode[] {
   const entries = chart.entries.slice(0, BOARD_LIMIT)
   return entries.map((entry, index) => (
-    <Row key={entry.song.fullId}>
+    <Row key={`${dataKey}-${entry.song.fullId}`}>
       <Rise order={index < 3 ? 0 : 1} active={entering && index < ENTER_ROWS}>
         <CumulativeRow
           entry={entry}

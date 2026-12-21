@@ -319,7 +319,10 @@ export function createGuyso(deps: GuysoDeps = {}): Guyso {
       charts[platform] = peekChart(platform, defaultChartOf(platform).slug)
     }
     if (!hasCharts(charts)) return null
-    return aggregateToday({ charts, home: peekHome(), at: now() })
+    // 第一幀只求版面完整：過期的首頁快取也拿來畫，背景再換新的。
+    const home = cache.read<Home>(homeUrl())
+    const loaded = home ? { value: home.value, fetchedAt: home.fetchedAt, stale: false } : null
+    return aggregateToday({ charts, home: loaded, at: now() })
   }
 
   /** 7 個榜與首頁一起抓；全部有結果才聚合，中途不更新畫面。 */
