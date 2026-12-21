@@ -16,7 +16,7 @@
       "path": "cia-dropper",
       "tags": ["3ds", "nintendo"]
     },
-    "guyso.zip": {
+    "guyso.scripting": {
       "slug": "guyso",
       "path": "guyso",
       "tags": ["music", "charts"]
