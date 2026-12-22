@@ -91,7 +91,7 @@ export interface StreamManifest {
   rawId: string
   delivery: "hls" | "sabr" | "dash" | "progressive"
   primaryUrl: string
-  backend: "auto" | "native" | "system" | "remux"
+  backend: PlaybackBackend
   headers?: Record<string, string>
   qualities: VideoQualityTrack[]
   audioTracks: AudioStreamTrack[]
@@ -104,7 +104,7 @@ export interface StreamManifest {
   warnings?: string[]
   resolveQuality?: (qualityId: string) => Promise<{
     url: string
-    backend: "auto" | "native" | "system" | "remux"
+    backend: PlaybackBackend
     headers?: Record<string, string>
   }>
   dispose?: () => void
@@ -225,11 +225,10 @@ export interface CustomPlaylist {
   items: UnifiedVideoItem[]
 }
 
-export type PlaybackBackend = "auto" | "native" | "system" | "remux"
+export type PlaybackBackend = "native" | "system"
 
 export interface PlayerSettings {
   youtubeStreamMode: YoutubeStreamPreference
-  videoBackend: PlaybackBackend
   preferredQualityHeight: number // e.g. 1080, 720, 2160
   defaultPlaybackRate: number
   sponsorBlockEnabled: boolean

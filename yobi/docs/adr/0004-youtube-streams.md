@@ -20,7 +20,7 @@
 
 ### 串流
 
-- 預設走 SABR。`sabr.ts` 自己解 UMP 封包與 protobuf，並產生本機 HLS／DASH manifest。
+- 「自動」先走 SABR，失敗才退回 HLS；只有選「HLS 優先」才反過來。`sabr.ts` 自己解 UMP 封包與 protobuf，並產生本機 HLS／DASH manifest。
 - SABR 的 init 一定要跟伺服器拿。直連網址可能指向另一個編碼；part 42（`FormatInitializationMetadata`）的 `lastModified` 才是「伺服器實際在送的那份」，它帶 init 與 index 的位置。直連 URL 只用來讀檔頭的 init／index（那兩段不需要 PO token）。
 - 播放清單的段數與時長取自 sidx，取不到才會被 5 秒格點帶去錯的段。產生 init 時要拿掉 sidx：播放器的 ffmpeg 5.0.1 讀到太大的 sidx 會解析錯位並以 `AVERROR_PATCHWELCOME` 拒開，HLS 的分段時間軸本來就看本地清單。
 - ABR 請求要跟官方播放器一致：`enabledTrackTypesBitfield`（0 = 影音、1 = 只有音、2 = 只有影）、播放能力、已持有 init 的格式，以及與目標同一個 adaptation set（容器與編碼家族要一致，否則伺服器會換掉 avc1→av01 或 mp4a→opus）。
@@ -29,7 +29,8 @@
 - 4K 的 AVC 要 13 Mbps 以上，native 解不動，選流時排除。
 - SABR 沒有真正的分段時間軸就不播，估算的時間軸會讓字幕與拖動都對不上。
 - 單一畫質各自一個 session id，切畫質直接換 master URL；每個 itag 一個預抓器（session 有狀態：context、backoff、token）。
-- 交付的是本地 HLS；native 才能進子母畫面，先試能不能直接吃。
+- SABR 交付的本機 HLS 用 system 後端（見 ADR-0002）。主清單要依編碼字串宣告 `VIDEO-RANGE`，HDR 沒標會被 CoreMedia 判 -12927。
+- VISIONOS HLS 留在 native：1440p 以上只有 VP9，system 打不開。
 
 ### PO Token 與登入頁
 
@@ -43,7 +44,7 @@
 
 - 直播沒有時間軸，也不吃 VISIONOS／SABR：只有 app client 會回 `hlsManifestUrl`（實測 ANDROID 有，IOS 只有 adaptiveFormats，WEB／TVHTML5／VISIONOS 被風控擋）。依序問幾個 client，取第一個「master、媒體清單、第一段」都真的抓得到的。
 - 清單與片段直接給播放器，不經本機轉手：轉手會把媒體清單快取起來，直播的滑動窗格不會更新，播完一輪就停。
-- 後端用 native，才有子母畫面。現行直播清單每段 5 秒、窗格約 30 秒，native 正常；早期 1 秒片段、3 秒窗格的清單 native 會一直轉圈，若再出現要改回 system。
+- 後端用 native。現行直播清單每段 5 秒、窗格約 30 秒，native 正常；早期 1 秒片段、3 秒窗格的清單 native 會一直轉圈，若再出現要改回 system。
 - 直播開片給最接近偏好畫質的 variant 媒體清單，不給 master：native 拿到 master 會固定挑最低畫質、不會自己切換。換畫質從選單換。
 - 直播聊天室：起點游標在 `next` 的 `conversationBar.liveChatRenderer`，之後照 invalidation／timed continuation 追。伺服器常自己 long-poll 十幾秒，所以不照 `timeoutMs` 等：有訊息立刻接下一輪，沒訊息才短歇。前端只留最新幾則，游標照樣推進。
 

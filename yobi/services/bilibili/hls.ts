@@ -42,26 +42,6 @@ function toMediaTrack(track: PreparedTrack, itag: number): MediaTrack {
   }
 }
 
-function audioPlaylist(sessionId: string, track: MediaTrack): string {
-  const total: number = track.entries.reduce(
-    (sum: number, entry): number => sum + entry.durationUs,
-    0,
-  ) / 1_000_000
-  return [
-    "#EXTM3U",
-    "#EXT-X-VERSION:7",
-    `#EXT-X-TARGETDURATION:${Math.max(1, Math.ceil(total))}`,
-    "#EXT-X-MEDIA-SEQUENCE:1",
-    "#EXT-X-PLAYLIST-TYPE:VOD",
-    "#EXT-X-INDEPENDENT-SEGMENTS",
-    `#EXT-X-MAP:URI="${mediaPaths(sessionId, track.itag, 1).init}"`,
-    `#EXTINF:${total.toFixed(3)},`,
-    mediaPaths(sessionId, track.itag, 1).audio,
-    "#EXT-X-ENDLIST",
-    "",
-  ].join("\n")
-}
-
 function mediaPlaylist(sessionId: string, track: MediaTrack): string {
   const durations: number[] = track.entries.map(
     (entry): number => entry.durationUs / 1_000_000,
@@ -169,7 +149,7 @@ export async function writeBiliHlsSession(
 
   const media: Map<number, string> = new Map()
   media.set(video.itag, mediaPlaylist(sessionId, video))
-  if (audio) media.set(audio.itag, audioPlaylist(sessionId, audio))
+  if (audio) media.set(audio.itag, mediaPlaylist(sessionId, audio))
 
   const session: MediaSession = {
     master: masterPlaylist(sessionId, selected, prepared.audio),

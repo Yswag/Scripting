@@ -1,5 +1,6 @@
 import type {
   AudioStreamTrack,
+  PlaybackBackend,
   StreamManifest,
   SubtitleTrackInfo,
   VideoQualityTrack,
@@ -198,6 +199,13 @@ async function buildBiliPlayable(
   }
 }
 
+function playbackOptionsOf(delivery: "hls" | "dash"): {
+  backend: PlaybackBackend
+  headers?: Record<string, string>
+} {
+  return delivery === "hls" ? { backend: "system" } : { backend: "native", headers: { ...BILI_HEADERS } }
+}
+
 export async function resolveBiliStream(
   bvid: string,
   cid?: number,
@@ -268,8 +276,7 @@ export async function resolveBiliStream(
       rawId: resolvedBvid,
       delivery: primary.delivery,
       primaryUrl: primary.url,
-      backend: "native",
-      headers: { ...BILI_HEADERS },
+      ...playbackOptionsOf(primary.delivery),
       qualities,
       audioTracks,
       subtitles,
@@ -289,11 +296,7 @@ export async function resolveBiliStream(
             : defaultQn
         const next = await buildBiliPlayable(resolvedBvid, streamCid, dash, qn)
         if (next.sessionId) sessionIds.add(next.sessionId)
-        return {
-          url: next.url,
-          backend: "native",
-          headers: { ...BILI_HEADERS },
-        }
+        return { url: next.url, ...playbackOptionsOf(next.delivery) }
       },
       dispose: (): void => {
         for (const id of sessionIds) unregisterMediaSession(id)

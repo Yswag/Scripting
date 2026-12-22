@@ -138,7 +138,7 @@ async function openPage(seedVideoId: string): Promise<MintPage> {
       if (token) {
         tokens.set(seedVideoId, token)
         const config: YoutubeWebConfig = await readConfig(web)
-        if (getSettings().youtubeStreamMode === "sabr") warmDecoderLazy(config.jsUrl)
+        if (getSettings().youtubeStreamMode !== "hls") warmDecoderLazy(config.jsUrl)
         return { web, config, tokens }
       }
       await sleep(POLL_MS)

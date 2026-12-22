@@ -24,7 +24,13 @@
 - 重開串流（切畫質、換分 P、換引擎、重試）後 `open()` 會清掉控制器自己的字幕與彈幕設定，必須用 `restoreControllerSettings()` 再套一次，否則 store 顯示「已開啟」但實際沒有。
 - 新 manifest 沒有某條字幕時要收掉開關，不留一個開不了的選項。換分 P 不沿用上一 P 的片段、跳過紀錄與字幕。
 - 迷你播放器只是監視窗：收合時關掉字幕與彈幕，展開再依原本的選擇還原。
-- 子母畫面只有 native（自訂解碼）後端支援；system（HLS）一律 `possible=false`。播放中退到背景才自動接 PiP，暫停、收掉或後端不支援就不搶；鎖屏時系統不給開，失敗靜默。
+- 播放後端由片源的 manifest 決定，沒有使用者設定。native 播本機 fMP4 HLS 時 seek 會卡死，所以 bilibili HLS 與 SABR 用 system；DASH、單檔、YouTube HLS 與直播用 native。
+- system 打不開、開播 10 秒沒前進，或原位重開一次後仍報錯，就改用 native 接回原位置（`state/player/openStream.ts`）。同一支片之後都用 native，換片或換分 P 再試 system。子母畫面的問題不影響後端。system 拒收自訂標頭，開流時一律不帶。
+- 子母畫面收在 `state/player/pip/`，呼叫端不分後端。native 用內建 API；system 的內建 API 恆為 `possible=false`，改借畫面上的 `AVPlayerLayer` 建 `AVPictureInPictureController`，所有 Objective-C 呼叫只在 `layerPip.ts`。
+- system 的 PiP 控制器跟著圖層走，不跟著片走：換片、換畫質後圖層不變，重綁反而有約 1 秒開不了。圖層離開視窗、後端改變或收掉播放器才釋放。沒有 `objcRuntime` 權限或找不到圖層時影片照播，只停用按鈕。
+- 退到背景時，system 由系統自己接 PiP，native 由我們呼叫；暫停或收掉就不接。鎖屏時系統不給開，失敗靜默。
+- system 拿不到「還原」回呼。App 還在背景時 PiP 就關掉，視為使用者按 ✕，主動暫停；其他情況維持離開前的展開或迷你狀態。
+- system 沒接上 PiP 就進背景（例如通知中心停久）會停在 buffering，回前景時接著播；使用者自己暫停的不接。
 - 進過背景後，播放器的串流連線可能已失效；回來後第一次播放錯誤不顯示錯誤畫面，改走 `retryPlayback()` 在原位置重開，出現 playing 即解除。
 - 播完後這顆按鈕的行為是重播，圖示要跟著說。
 - 重試要重開使用者選的那個畫質，不能默默換回預設。

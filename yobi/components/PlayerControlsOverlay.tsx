@@ -51,6 +51,8 @@ export function PlayerControlsOverlay(props: PlayerControlsOverlayProps): Virtua
     errorText: s.errorText,
     isFullscreen: s.isFullscreen,
     isPortraitFullscreen: s.isPortraitFullscreen,
+    isPiPActive: s.isPiPActive,
+    pipAvailable: s.pipAvailable,
     danmakuEnabled: s.danmakuEnabled,
     selectedSubtitleId: s.selectedSubtitleId,
     playbackRate: s.playbackRate,

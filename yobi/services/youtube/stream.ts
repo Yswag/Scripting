@@ -1,5 +1,6 @@
 import type {
   AudioStreamTrack,
+  PlaybackBackend,
   StreamManifest,
   VideoQualityTrack,
   YoutubeStreamPreference,
@@ -176,9 +177,13 @@ async function resolveHlsRoute(videoId: string): Promise<ResolvedRoute> {
 }
 
 async function resolveSabrRoute(videoId: string): Promise<ResolvedRoute> {
-  const web: SabrPlayerInfo | null = await loadWebSabrPlayer(videoId, "MWEB").catch(() => null)
+  let webError: unknown = null
+  const web: SabrPlayerInfo | null = await loadWebSabrPlayer(videoId, "MWEB").catch((error: unknown): null => {
+    webError = error
+    return null
+  })
   const info: SabrPlayerInfo | null = web ?? (await loadSabrPlayer(videoId))
-  if (!info) throw new Error("YouTube 沒有 SABR 串流")
+  if (!info) throw webError instanceof Error ? webError : new Error("YouTube 沒有 SABR 串流")
   const sabrMod = await import("./sabr")
   const audio: SabrFormat | undefined = sabrMod.pickBestAudioFormat(info.formats)
   if (!audio) throw new Error("YouTube SABR 沒有音訊軌")
@@ -268,7 +273,7 @@ export async function resolveYoutubeStream(
   }
 
   const routes: Array<(id: string) => Promise<ResolvedRoute>> =
-    mode === "sabr" ? [resolveSabrRoute, resolveHlsRoute] : [resolveHlsRoute, resolveSabrRoute]
+    mode === "hls" ? [resolveHlsRoute, resolveSabrRoute] : [resolveSabrRoute, resolveHlsRoute]
   let route: ResolvedRoute | null = null
   let chosenUrl: string | null = null
   let firstError: unknown = null
@@ -304,13 +309,14 @@ export async function resolveYoutubeStream(
   const { primaryUrl, qualities, prepareQuality, dispose } = route
   const details: JsonObject = asObject(route.player["videoDetails"]) ?? {}
   const resolvedPrimaryUrl: string = chosenUrl || primaryUrl
+  const backend: PlaybackBackend = route.delivery === "sabr" ? "system" : "native"
 
   return {
     provider: "yt",
     rawId: videoId,
     delivery: route.delivery,
     primaryUrl: resolvedPrimaryUrl,
-    backend: "native",
+    backend,
     qualities,
     audioTracks: route.audioTracks,
     subtitles: parseSubtitleTracks(route.player),
@@ -318,16 +324,16 @@ export async function resolveYoutubeStream(
     duration: Number(details["lengthSeconds"] ?? 0),
     resolveQuality: async (
       qualityId: string,
-    ): Promise<{ url: string; backend: "auto" | "native" | "system" | "remux" }> => {
+    ): Promise<{ url: string; backend: PlaybackBackend }> => {
       const quality: VideoQualityTrack | undefined = qualities.find(
         (entry: VideoQualityTrack): boolean => entry.id === qualityId,
       )
       if (quality && prepareQuality) {
         const preparedUrl: string | null = await prepareQuality(quality.id)
         if (!preparedUrl) throw new Error("這個畫質暫時無法播放")
-        return { url: preparedUrl, backend: "native" }
+        return { url: preparedUrl, backend }
       }
-      return { url: quality?.url || resolvedPrimaryUrl, backend: "native" }
+      return { url: quality?.url || resolvedPrimaryUrl, backend }
     },
     dispose,
   }

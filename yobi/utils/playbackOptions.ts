@@ -1,16 +1,9 @@
-import type { PlaybackBackend, YoutubeStreamPreference } from "../types/index"
+import type { YoutubeStreamPreference } from "../types/index"
 
 export interface SettingOption<T> {
   label: string
   value: T
 }
-
-export const BACKEND_OPTIONS: SettingOption<PlaybackBackend>[] = [
-  { label: "Native", value: "native" },
-  { label: "System", value: "system" },
-  { label: "Remux", value: "remux" },
-  { label: "自動", value: "auto" },
-]
 
 export const QUALITY_OPTIONS: SettingOption<number>[] = [
   { label: "4K", value: 2160 },

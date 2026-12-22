@@ -238,6 +238,15 @@ export function stripSidxBoxes(bytes: Uint8Array | null): Uint8Array | null {
   return out
 }
 
+const AV1_TRANSFER_INDEX: number = 7
+
+export function videoRangeOf(codec: string): "SDR" | "PQ" | "HLG" {
+  if (!codec.toLowerCase().startsWith("av01")) return "SDR"
+  const transfer: string | undefined = codec.split(".")[AV1_TRANSFER_INDEX]
+  if (transfer === "16") return "PQ"
+  return transfer === "18" ? "HLG" : "SDR"
+}
+
 export function buildHlsMasterPlaylist(input: SabrManifestBuilderInput): string {
   const { sessionId, video, audio } = input
   const bandwidth: number = Math.max(1, video.bitrate + audio.bitrate)
@@ -252,7 +261,7 @@ export function buildHlsMasterPlaylist(input: SabrManifestBuilderInput): string 
     "#EXT-X-VERSION:7",
     "#EXT-X-INDEPENDENT-SEGMENTS",
     `#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="audio",DEFAULT=YES,AUTOSELECT=YES,URI="/hls-media/${sessionId}/${audio.itag}/playlist.m3u8"`,
-    `#EXT-X-STREAM-INF:BANDWIDTH=${bandwidth},${resolution}${frameRate}${codecs ? `CODECS="${codecs}",` : ""}AUDIO="audio"`,
+    `#EXT-X-STREAM-INF:BANDWIDTH=${bandwidth},${resolution}${frameRate}${codecs ? `CODECS="${codecs}",` : ""}VIDEO-RANGE=${videoRangeOf(videoCodec)},AUDIO="audio"`,
     `/hls-media/${sessionId}/${video.itag}/playlist.m3u8`,
     "",
   ].join("\n")

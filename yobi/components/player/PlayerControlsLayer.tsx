@@ -19,6 +19,7 @@ import {
   setPlaybackRate,
   toggleDanmaku,
   toggleFullscreen,
+  togglePiP,
   togglePlayPause,
 } from "../../state/playerStore"
 import type { SubtitleTrackInfo } from "../../types/index"
@@ -101,7 +102,10 @@ export function PlayerControlsLayer(props: PlayerControlsLayerProps): VirtualNod
     <ZStack frame={{ width: props.width, height: props.height }}>
       {renderScrims()}
       <VStack spacing={0} frame={{ width: props.width, height: props.height }}>
-        <HStack spacing={10} padding={{ horizontal: props.edgeInset, top: props.topInset }}>
+        <HStack
+          spacing={landscapeFullscreen ? 10 : 0}
+          padding={{ horizontal: props.edgeInset, top: props.topInset }}
+        >
           <GlassCircle
             icon={store.isFullscreen ? "chevron.left" : "chevron.down"}
             size={34}
@@ -122,6 +126,12 @@ export function PlayerControlsLayer(props: PlayerControlsLayerProps): VirtualNod
           ) : null}
           <Spacer />
           <HStack spacing={4} fixedSize>
+            <IconControl
+              icon={store.isPiPActive ? "pip.exit" : "pip.enter"}
+              size={17}
+              disabled={!store.pipAvailable}
+              onTap={() => void togglePiP()}
+            />
             {provider === "bili" ? (
               <IconControl
                 icon={store.danmakuEnabled ? "text.bubble.fill" : "text.bubble"}

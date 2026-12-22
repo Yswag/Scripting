@@ -1,5 +1,4 @@
 import type {
-  PlaybackBackend,
   PlayerSettings,
   StreamManifest,
   SubtitleTrackInfo,
@@ -32,7 +31,6 @@ import {
   mapControllerState,
   patchProgress,
   patchStore,
-  pickBackend,
   readDraftProgress,
   readDraftStore,
   replaceProgress,
@@ -60,11 +58,13 @@ import {
 import {
   applyOverlayVisibility,
   ensureAudioSession,
+  getPipDriver,
   getPlayerController,
-  recoverAfterResume,
-  refreshPipAvailability,
+  recoverPlayback,
+  releasePip,
   setPlaybackErrorRecovery,
 } from "./controller"
+import { openStream, resetBackendFallback, watchSystemStart } from "./openStream"
 import {
   clearTrackCaches,
   loadBiliDanmakuForCid,
@@ -137,6 +137,7 @@ export async function openVideo(item: UnifiedVideoItem, options: OpenVideoOption
   const settings: PlayerSettings = getSettings()
   runtime.streamSwitchPending = true
   runtime.seekPendingCount = 0
+  resetBackendFallback()
   saveCurrentHistory(true)
   try {
     ctrl.pause()
@@ -287,9 +288,7 @@ export async function openVideo(item: UnifiedVideoItem, options: OpenVideoOption
       }
     }
 
-    const url: string = manifest.primaryUrl
-    const backend: PlaybackBackend = pickBackend(manifest.backend)
-    const headers = manifest.headers
+    const { primaryUrl: url, backend, headers } = manifest
     if (resumeAt > 0) {
       patchProgress({
         position: resumeAt,
@@ -298,7 +297,7 @@ export async function openVideo(item: UnifiedVideoItem, options: OpenVideoOption
       emitProgress()
       warmStreamStart(url, resumeAt)
     }
-    await ctrl.open(url, { backend, headers })
+    await openStream(ctrl, { url, backend, headers }, isStale)
     if (isStale()) return
 
     if (resumeAt > 0) {
@@ -315,6 +314,7 @@ export async function openVideo(item: UnifiedVideoItem, options: OpenVideoOption
     await ctrl.play()
     if (isStale()) return
     if (mapControllerState(ctrl.state) === "playing") syncStatus("playing")
+    void watchSystemStart(ctrl, isStale, retryPlayback)
     const pendingSubtitles = manifest.resolveSubtitles
     if (pendingSubtitles) {
       void pendingSubtitles()
@@ -359,7 +359,7 @@ export async function togglePlayPause(): Promise<void> {
     await ensureAudioSession()
     await ctrl.play()
   } catch (err: unknown) {
-    if (recoverAfterResume(true, err)) return
+    if (recoverPlayback(true, err)) return
     patchStore({ errorText: err instanceof Error ? err.message : "播放失敗" })
     emitStore()
   }
@@ -496,12 +496,11 @@ export async function selectQuality(qualityId: string, options: { resume?: boole
         }
     if (isStale()) return
 
-    const url: string = resolved.url
-    const backend: PlaybackBackend = pickBackend(resolved.backend)
+    const { url, backend } = resolved
     const headers = resolved.headers ?? manifest.headers
     runtime.streamSwitchPending = true
     if (currentPos > 0.5 && !isLivePlayback()) warmStreamStart(url, currentPos)
-    await ctrl.open(url, { backend, headers })
+    await openStream(ctrl, { url, backend, headers }, isStale)
     if (isStale()) return
     if (currentPos > 0.5 && !isLivePlayback()) {
       try {
@@ -523,6 +522,7 @@ export async function selectQuality(qualityId: string, options: { resume?: boole
       await ctrl.play()
       if (isStale()) return
       if (mapControllerState(ctrl.state) === "playing") syncStatus("playing")
+      void watchSystemStart(ctrl, isStale, retryPlayback)
     } else {
       syncStatus("paused")
     }
@@ -556,6 +556,7 @@ export async function selectPage(pagePart: VideoPagePart): Promise<void> {
     errorText: null,
   })
   resetSponsorForPageSwitch()
+  resetBackendFallback()
   replaceProgress({
     position: 0,
     duration: pagePart.duration || readDraftProgress().duration,
@@ -597,10 +598,8 @@ export async function selectPage(pagePart: VideoPagePart): Promise<void> {
     }
     emitStore()
 
-    const url: string = manifest.primaryUrl
-    const backend: PlaybackBackend = pickBackend(manifest.backend)
-    const headers = manifest.headers
-    await ctrl.open(url, { backend, headers })
+    const { primaryUrl: url, backend, headers } = manifest
+    await openStream(ctrl, { url, backend, headers }, isStale)
     if (isStale()) return
     await restoreControllerSettings()
     if (isStale()) return
@@ -611,6 +610,7 @@ export async function selectPage(pagePart: VideoPagePart): Promise<void> {
     await ctrl.play()
     if (isStale()) return
     if (mapControllerState(ctrl.state) === "playing") syncStatus("playing")
+    void watchSystemStart(ctrl, isStale, retryPlayback)
   } catch (err: unknown) {
     if (isStale()) return
     runtime.streamSwitchPending = false
@@ -663,6 +663,7 @@ export async function closePlayer(): Promise<void> {
   clearToastTimer()
   stopLiveViewerRefresh()
   publishLiveViewers("", null)
+  releasePip()
   try {
     await withTimeout(ctrl.stop(), STOP_TIMEOUT_MS)
   } catch (error) {
@@ -676,7 +677,6 @@ export async function closePlayer(): Promise<void> {
   patchStore({
     presentationMode: "hidden",
     currentItem: null,
-    pipAvailable: false,
     liveSeekable: false,
     detail: null,
     manifest: null,
@@ -700,15 +700,16 @@ export async function retryPlayback(resume?: boolean): Promise<void> {
 
 setPlaybackErrorRecovery(retryPlayback)
 
-export async function startPiP(): Promise<void> {
-  const ctrl: VideoPlaybackController = getPlayerController()
-  refreshPipAvailability(ctrl)
-  if (!readDraftStore().pipAvailable) {
-    showSkippedToast("這個片源不支援子母畫面（HLS 播放）")
+export async function togglePiP(): Promise<void> {
+  const store = readDraftStore()
+  const driver = getPipDriver()
+  if (!driver || !store.pipAvailable) return
+  if (store.isPiPActive) {
+    driver.stop()
     return
   }
   try {
-    await ctrl.startPictureInPicture()
+    await driver.start()
   } catch (err: unknown) {
     showSkippedToast(`子母畫面失敗：${err instanceof Error ? err.message : String(err)}`)
   }

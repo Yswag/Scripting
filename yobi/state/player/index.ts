@@ -50,7 +50,7 @@ export { dismissActiveSponsorSegment } from "./sponsor"
 
 export { isAtLiveEdge } from "./liveWindow"
 
-export { expandFromMiniPlayer, getPlayerController } from "./controller"
+export { expandFromMiniPlayer, getPlayerController, syncPipOnMount } from "./controller"
 
 export {
   selectSubtitle,
@@ -74,6 +74,6 @@ export {
   setStatsVisible,
   setTemporaryBoost2x,
   skipActiveSponsorSegment,
-  startPiP,
+  togglePiP,
   togglePlayPause,
 } from "./actions"

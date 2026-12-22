@@ -1,6 +1,6 @@
 
 import { fetch } from "scripting"
-import type { StreamManifest, VideoQualityTrack } from "../../types/index"
+import type { PlaybackBackend, StreamManifest, VideoQualityTrack } from "../../types/index"
 import { parseHlsMasterText, qualityLabel, resolveUrl, type HlsVariant } from "./hls"
 import { fetchPlayerResponse, type InnertubeClientKey, type JsonObject } from "./innertube"
 import { asObject } from "./parsePrimitives"
@@ -161,7 +161,7 @@ export async function resolveYoutubeLiveStream(videoId: string, preferredHeight:
     duration: 0,
     resolveQuality: async (
       qualityId: string,
-    ): Promise<{ url: string; backend: "auto" | "native" | "system" | "remux" }> => {
+    ): Promise<{ url: string; backend: PlaybackBackend }> => {
       const quality: VideoQualityTrack | undefined = qualities.find(
         (entry: VideoQualityTrack): boolean => entry.id === qualityId,
       )

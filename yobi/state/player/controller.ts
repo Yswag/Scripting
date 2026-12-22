@@ -2,6 +2,9 @@ import { AppEvents } from "scripting"
 import type { ScenePhase } from "scripting"
 import { setBiliLineSwitchListener } from "../../services/index"
 import { reportError } from "../../services/errors"
+import { takeSystemRecovery } from "./openStream"
+import { createPipSession } from "./pip/index"
+import type { PipDriver, PipSession } from "./pip/index"
 import type { LiveWindow, PlaybackStatus } from "./types"
 import {
   emitProgress,
@@ -21,6 +24,8 @@ import { handleSponsorProgress } from "./sponsor"
 import { readLiveWindow } from "./liveWindow"
 
 let controllerInstance: VideoPlaybackController | null = null
+let pipSession: PipSession | null = null
+let resumeOnActive: boolean = false
 let audioSessionReady: boolean = false
 let resumeRecoveryArmed: boolean = false
 let resumeArmedPosition: number = 0
@@ -31,12 +36,13 @@ export function setPlaybackErrorRecovery(handler: (resume: boolean) => Promise<v
   playbackErrorRecovery = handler
 }
 
-export function recoverAfterResume(resume: boolean, error: unknown): boolean {
+export function recoverPlayback(resume: boolean, error: unknown): boolean {
   if (resumeRecoveryInFlight) return true
-  if (!resumeRecoveryArmed || !playbackErrorRecovery) return false
+  if (!playbackErrorRecovery) return false
+  if (!resumeRecoveryArmed && !takeSystemRecovery()) return false
   resumeRecoveryArmed = false
   resumeRecoveryInFlight = true
-  reportError("player", "resume.recover", error)
+  reportError("player", "playback.recover", error)
   void playbackErrorRecovery(resume).finally((): void => {
     resumeRecoveryInFlight = false
   })
@@ -77,16 +83,63 @@ export async function ensureAudioSession(): Promise<void> {
   }
 }
 
-export function refreshPipAvailability(ctrl: VideoPlaybackController): void {
-  let available: boolean = false
+function createPlayerPip(ctrl: VideoPlaybackController): PipSession {
+  return createPipSession(
+    ctrl,
+    {
+      onAvailable: (available: boolean): void => {
+        patchStore({ pipAvailable: available })
+        emitStore()
+      },
+      onActive: (active: boolean): void => {
+        patchStore({ isPiPActive: active })
+        emitStore()
+      },
+      onRestoreRequested: expandFromMiniPlayer,
+      onClosed: (): void => {
+        resumeOnActive = false
+        try {
+          ctrl.pause()
+        } catch (error) {
+          reportError("player", "pip.closed.pause", error)
+        }
+        patchStore({ status: "paused" })
+        emitStore()
+      },
+      onError: (message: string): void => showSkippedToast(`子母畫面：${message}`),
+    },
+    (): boolean => runtime.streamSwitchPending,
+  )
+}
+
+export function syncPipOnMount(): void {
+  const state: VideoPlaybackState | undefined = controllerInstance?.state
+  if (state === undefined || state === "idle" || state === "loading") return
+  syncPip()
+}
+
+function syncPip(): void {
+  void pipSession?.sync().catch((error: unknown): void => reportError("player", "pip.sync", error))
+}
+
+export function releasePip(): void {
+  resumeOnActive = false
+  pipSession?.release()
+}
+
+export function getPipDriver(): PipDriver | null {
+  return pipSession?.driver() ?? null
+}
+
+async function resumeAfterBackground(ctrl: VideoPlaybackController): Promise<void> {
+  if (!resumeOnActive) return
+  resumeOnActive = false
+  if (!readDraftStore().currentItem || readDraftStore().status === "paused" || ctrl.state === "playing") return
   try {
-    available = ctrl.mediaInfo?.backend === "native" && ctrl.getPictureInPictureState().supported
-  } catch {
-    available = false
-  }
-  if (readDraftStore().pipAvailable !== available) {
-    patchStore({ pipAvailable: available })
-    emitStore()
+    await ctrl.play()
+  } catch (error) {
+    if (recoverPlayback(true, error)) return
+    reportError("player", "resume.play", error)
   }
 }
 
@@ -109,6 +162,7 @@ export function getPlayerController(): VideoPlaybackController {
   if (controllerInstance) return controllerInstance
   const ctrl: VideoPlaybackController = new VideoPlaybackController()
   controllerInstance = ctrl
+  pipSession = createPlayerPip(ctrl)
 
   setBiliLineSwitchListener((): void => {
     showSkippedToast("已切換線路")
@@ -135,7 +189,7 @@ export function getPlayerController(): VideoPlaybackController {
     if (runtime.seekPendingCount > 0 && store.status === "buffering" && (mapped === "paused" || mapped === "ready")) {
       return
     }
-    if (mapped === "error" && recoverAfterResume(wantsPlayback(store.status), snap.state)) return
+    if (mapped === "error" && recoverPlayback(wantsPlayback(store.status), snap.state)) return
     if (mapped === "paused" || mapped === "ended") saveCurrentHistory(true)
     if (store.status !== mapped) {
       patchStore({ status: mapped })
@@ -144,6 +198,11 @@ export function getPlayerController(): VideoPlaybackController {
   })
 
   AppEvents.scenePhase.addListener((phase: ScenePhase) => {
+    runtime.inForeground = phase !== "background"
+    if (phase === "active") {
+      void resumeAfterBackground(ctrl)
+      return
+    }
     if (phase !== "background") return
     saveCurrentHistory(true)
     const store = readDraftStore()
@@ -151,9 +210,13 @@ export function getPlayerController(): VideoPlaybackController {
       resumeRecoveryArmed = true
       resumeArmedPosition = readDraftProgress().position
     }
+    resumeOnActive =
+      store.currentItem !== null && runtime.activeBackend === "system" && wantsPlayback(store.status)
     if (store.status !== "playing" || !store.currentItem) return
     if (!store.pipAvailable) return
-    void ctrl.startPictureInPicture().catch(() => {})
+    const driver: PipDriver | null = getPipDriver()
+    if (!driver || driver.startsAutomatically) return
+    void driver.start().catch(() => {})
   })
 
   ctrl.on("ready", (snap: VideoPlaybackSnapshot) => {
@@ -161,7 +224,7 @@ export function getPlayerController(): VideoPlaybackController {
       patchProgress({ duration: snap.duration })
       emitProgress()
     }
-    refreshPipAvailability(ctrl)
+    syncPip()
   })
 
   ctrl.on("progress", (snap: VideoPlaybackSnapshot) => {
@@ -210,28 +273,12 @@ export function getPlayerController(): VideoPlaybackController {
 
   ctrl.on("error", (err: { message: string }) => {
     if (runtime.streamSwitchPending) return
-    if (recoverAfterResume(wantsPlayback(readDraftStore().status), err.message)) return
+    if (recoverPlayback(wantsPlayback(readDraftStore().status), err.message)) return
     patchStore({
       status: "error",
       errorText: err.message || "播放器發生錯誤",
     })
     emitStore()
-  })
-
-  ctrl.on("pictureInPictureRestoreRequested", () => {
-    expandFromMiniPlayer()
-  })
-
-  ctrl.on("pictureInPicture", (pip: VideoPictureInPictureState) => {
-    const active: boolean = Boolean(pip.active)
-    if (readDraftStore().isPiPActive !== active) {
-      patchStore({ isPiPActive: active })
-      emitStore()
-    }
-  })
-
-  ctrl.on("pictureInPictureError", (err: { message: string }) => {
-    showSkippedToast(`子母畫面：${err.message}`)
   })
 
   return ctrl

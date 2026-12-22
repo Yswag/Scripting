@@ -31,6 +31,8 @@ export interface PlayerControlsSnapshot {
   errorText: string | null
   isFullscreen: boolean
   isPortraitFullscreen: boolean
+  isPiPActive: boolean
+  pipAvailable: boolean
   danmakuEnabled: boolean
   selectedSubtitleId: string | null
   playbackRate: number
@@ -70,9 +72,19 @@ export function GlassCircle(props: { icon: string; size: number; iconSize: numbe
   )
 }
 
-export function IconControl(props: { icon: string; size: number; onTap: () => void }): VirtualNode {
+export function IconControl(props: {
+  icon: string
+  size: number
+  disabled?: boolean
+  onTap: () => void
+}): VirtualNode {
   return (
-    <Button action={props.onTap} buttonStyle="plain">
+    <Button
+      action={props.onTap}
+      buttonStyle="plain"
+      disabled={props.disabled === true}
+      opacity={props.disabled ? 0.35 : 1}
+    >
       <VStack frame={{ width: MIN_HIT_SIZE, height: MIN_HIT_SIZE }} contentShape="rect">
         <Image systemName={props.icon} font={props.size} foregroundStyle={palette.onMedia} />
       </VStack>

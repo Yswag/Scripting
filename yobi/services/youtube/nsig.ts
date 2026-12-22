@@ -35,11 +35,12 @@ function getSolver(): Promise<Solver> {
       import("./vendor/ytSolver"),
     ])
       .then(([meriyahMod, astringMod, ytSolverMod]): Solver => {
-        const meriyah: unknown = loadUmd(meriyahMod.MERIYAH_SOURCE)
-        const astring: unknown = loadUmd(astringMod.ASTRING_SOURCE)
-        solver = new Function("meriyah", "astring", `${ytSolverMod.YT_SOLVER_SOURCE}; return jsc;`)(
-          meriyah,
-          astring,
+        const modules: Record<string, unknown> = {
+          meriyah: loadUmd(meriyahMod.MERIYAH_SOURCE),
+          astring: loadUmd(astringMod.ASTRING_SOURCE),
+        }
+        solver = new Function("require", `${ytSolverMod.YT_SOLVER_SOURCE}; return jsc.default;`)(
+          (name: string): unknown => modules[name],
         ) as Solver
         return solver
       })

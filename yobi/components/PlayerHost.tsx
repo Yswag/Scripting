@@ -14,7 +14,7 @@ import {
 import type { VirtualNode } from "scripting"
 import type { OpenChannel, Provider, UnifiedVideoItem } from "../types/index"
 import type { PlayerPresentationMode, PlayerStoreSnapshot } from "../state/playerStore"
-import { expandFromMiniPlayer, getPlayerController, usePlayerSelector } from "../state/playerStore"
+import { expandFromMiniPlayer, getPlayerController, syncPipOnMount, usePlayerSelector } from "../state/playerStore"
 import { MINI_BUTTON_SIZE, MiniPlayerBar } from "./MiniPlayerBar"
 import { motion } from "../ui/theme"
 import { DanmakuSheet, QualitySheet } from "./PlaybackSheets"
@@ -152,7 +152,13 @@ export function PlayerHost(props: {
       coordinateSpace={PLAYER_DRAG_SPACE}
       frame={fullscreen
         ? { maxWidth: "infinity", maxHeight: "infinity", alignment: "topLeading" }
-        : { width: screenWidth, height: screenHeight, alignment: "topLeading" }}
+        : {
+            minWidth: screenWidth,
+            maxWidth: screenWidth,
+            minHeight: screenHeight,
+            maxHeight: screenHeight,
+            alignment: "topLeading",
+          }}
       ignoresSafeArea
     >
       <ZStack
@@ -232,6 +238,7 @@ export function PlayerHost(props: {
                   <VideoPlaybackView
                     controller={getPlayerController()}
                     gestures={false}
+                    onAppear={syncPipOnMount}
                     videoGravity={isMini || (fullscreen && videoFill) ? "resizeAspectFill" : "resizeAspect"}
                     frame={{ width: geometry.videoWidth, height: geometry.videoHeight }}
                   />

@@ -28,7 +28,6 @@ import {
 import type { AccountActionResult } from "../actions/index"
 import { runLogoutFlow, runPasteCookiesFlow, runWebLoginFlow } from "../actions/index"
 import {
-  BACKEND_OPTIONS,
   QUALITY_OPTIONS,
   RATE_OPTIONS,
   nearestOption,
@@ -205,7 +204,6 @@ export function SettingsView(props: SettingsViewProps): VirtualNode {
           color="#FF9500"
           title="播放"
           summary={[
-            optionLabelOf(BACKEND_OPTIONS, settings.videoBackend),
             optionLabelOf(QUALITY_OPTIONS, nearestOption(QUALITY_OPTIONS, settings.preferredQualityHeight)),
             optionLabelOf(RATE_OPTIONS, nearestOption(RATE_OPTIONS, settings.defaultPlaybackRate)),
           ].join("・")}

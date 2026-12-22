@@ -7,10 +7,9 @@ import {
   useState,
 } from "scripting"
 import type { VirtualNode } from "scripting"
-import type { PlaybackBackend, PlayerSettings, YoutubeStreamPreference } from "../types/index"
+import type { PlayerSettings, YoutubeStreamPreference } from "../types/index"
 import { getSettings, subscribeStorageChanges, updateSettings } from "../services/index"
 import {
-  BACKEND_OPTIONS,
   QUALITY_OPTIONS,
   RATE_OPTIONS,
   STREAM_MODE_OPTIONS,
@@ -39,13 +38,7 @@ export function PlaybackSettingsView(): VirtualNode {
       navigationBarTitleDisplayMode="inline"
       scrollEdgeEffectStyle="soft"
     >
-      <Section footer={<Text>只有 Native 支援子母畫面；直播固定用 System。下次開啟影片時生效。</Text>}>
-        <OptionPicker
-          title="播放器後端"
-          options={BACKEND_OPTIONS}
-          value={settings.videoBackend}
-          onChange={(value: PlaybackBackend) => patchSettings({ videoBackend: value })}
-        />
+      <Section>
         <NumberPicker
           title="偏好畫質"
           options={QUALITY_OPTIONS}

@@ -23,6 +23,10 @@ export interface PlayerRuntimeState {
   activeManifest: StreamManifest | null
   lastHistorySaveAt: number
   streamSwitchPending: boolean
+  activeBackend: PlaybackBackend
+  systemRetried: boolean
+  systemFailed: boolean
+  inForeground: boolean
   seekPendingCount: number
   toastTimer: number | null
   savedRateBeforeBoost: number
@@ -34,6 +38,10 @@ export const runtime: PlayerRuntimeState = {
   activeManifest: null,
   lastHistorySaveAt: 0,
   streamSwitchPending: false,
+  activeBackend: "native",
+  systemRetried: false,
+  systemFailed: false,
+  inForeground: true,
   seekPendingCount: 0,
   toastTimer: null,
   savedRateBeforeBoost: 1,
@@ -174,11 +182,6 @@ export function setProgressUpdatesPaused(paused: boolean): void {
 
 export function isLivePlayback(): boolean {
   return storeState.currentItem?.isLive === true
-}
-
-export function pickBackend(sourceBackend: PlaybackBackend): PlaybackBackend {
-  if (isLivePlayback() || sourceBackend === "system") return sourceBackend
-  return storeState.settings.videoBackend
 }
 
 export function syncStatus(next: PlaybackStatus): void {
