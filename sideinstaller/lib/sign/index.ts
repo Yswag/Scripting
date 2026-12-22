@@ -27,10 +27,12 @@ export type { RsaPublicKey } from "./asn1"
 
 export { buildPkcs12, completeRsaNumbers, pkcs12Key, MAC_ITERATIONS, PBKDF2_ITERATIONS, PKCS12_ID_MAC } from "./p12"
 export type { Pkcs12Options, RsaNumbers } from "./p12"
+export { parsePkcs12, rsaPrivateKeyDerToJwk, Pkcs12Error, Pkcs12PasswordError } from "./p12-parse"
+export type { ParsedPkcs12 } from "./p12-parse"
 
 // --- profile --------------------------------------------------------------------------------
 
-export { parseProvisioningProfile, entitlementsFor, ProvisioningError } from "./provisioning"
+export { parseProvisioningProfile, entitlementsFor, isWildcardProfile, profileMatchesCertificate, ProvisioningError } from "./provisioning"
 export type { ProvisioningProfile } from "./provisioning"
 
 // --- signing --------------------------------------------------------------------------------

@@ -17,7 +17,8 @@ export interface SourceVersion {
 }
 
 export interface SourceApp {
-  bundleIdentifier: string
+  id: string
+  bundleIdentifier?: string
   name: string
   developer: string
   subtitle?: string
@@ -36,6 +37,12 @@ export interface Source {
   iconURL?: string
   tint?: string
   apps: SourceApp[]
+}
+
+export interface SourceProfile {
+  name: string
+  summary?: string
+  iconURL?: string
 }
 
 export type SourceErrorCode = "invalidURL" | "network" | "http" | "notJSON" | "notSource" | "duplicate"
@@ -159,22 +166,26 @@ function versionsOf(app: Json): SourceVersion[] {
   return legacy === undefined ? [] : [legacy]
 }
 
-function appOf(value: unknown): SourceApp | undefined {
+function appOf(value: unknown, index: number): SourceApp | undefined {
   if (!isObject(value)) return undefined
   const bundleIdentifier = text(value.bundleIdentifier)
   const name = text(value.name)
-  if (bundleIdentifier === undefined || name === undefined) return undefined
+  if (name === undefined) return undefined
+  const beta = value.beta === true
   const versions = versionsOf(value)
   if (versions.length === 0) return undefined
   const app: SourceApp = {
-    bundleIdentifier,
+    id: bundleIdentifier === undefined
+      ? `#${index}`
+      : [bundleIdentifier, name, beta ? "beta" : ""].join("|").toLowerCase(),
     name,
     developer: text(value.developerName) ?? "",
-    beta: value.beta === true,
+    beta,
     screenshots: screenshotsOf(value),
     versions,
   }
   const optional: Partial<SourceApp> = {
+    bundleIdentifier,
     subtitle: text(value.subtitle),
     description: text(value.localizedDescription),
     iconURL: webURL(value.iconURL),
@@ -186,7 +197,40 @@ function appOf(value: unknown): SourceApp | undefined {
   return app
 }
 
-export function parseSource(body: string, url: string): Source {
+function describedVersions(app: SourceApp): SourceVersion[] {
+  const { description } = app
+  if (description === undefined) return app.versions
+  return app.versions.map(version => version.notes === undefined ? { ...version, notes: description } : version)
+}
+
+function compareNumbers(a: string, b: string): number {
+  const left = a.match(/\d+/g) ?? []
+  const right = b.match(/\d+/g) ?? []
+  for (let index = 0; index < Math.max(left.length, right.length); index++) {
+    const difference = Number(left[index] ?? 0) - Number(right[index] ?? 0)
+    if (difference !== 0) return difference
+  }
+  return 0
+}
+
+function newestFirst(versions: SourceVersion[]): SourceVersion[] {
+  const dated = versions.map(version => ({ version, time: Date.parse(version.date ?? "") }))
+  if (dated.some(entry => Number.isNaN(entry.time))) return versions
+  return dated
+    .sort((a, b) => b.time - a.time || compareNumbers(b.version.version, a.version.version))
+    .map(entry => entry.version)
+}
+
+function mergeApps(entries: SourceApp[]): SourceApp {
+  if (entries.length === 1) return entries[0]
+  const byURL = new Map<string, SourceVersion>()
+  for (const version of entries.flatMap(describedVersions)) {
+    if (!byURL.has(version.downloadURL)) byURL.set(version.downloadURL, version)
+  }
+  return { ...entries[0], versions: newestFirst([...byURL.values()]) }
+}
+
+function rootOf(body: string): { json: Json, name: string, apps: unknown[] } {
   let json: unknown
   try {
     json = JSON.parse(body)
@@ -196,14 +240,34 @@ export function parseSource(body: string, url: string): Source {
   if (!isObject(json) || !Array.isArray(json.apps)) throw new SourceError("notSource")
   const name = text(json.name)
   if (name === undefined) throw new SourceError("notSource")
-  const seen = new Set<string>()
-  const apps: SourceApp[] = []
-  for (const raw of json.apps) {
-    const app = appOf(raw)
-    if (app === undefined || seen.has(app.bundleIdentifier)) continue
-    seen.add(app.bundleIdentifier)
-    apps.push(app)
+  return { json, name, apps: json.apps }
+}
+
+export function parseSourceProfile(body: string): SourceProfile {
+  const { json, name, apps } = rootOf(body)
+  const profile: SourceProfile = { name }
+  const summary = (text(json.subtitle) ?? text(json.description))?.replace(/\s+/g, " ")
+  let iconURL = webURL(json.iconURL)
+  for (const app of apps) {
+    if (iconURL !== undefined) break
+    if (isObject(app)) iconURL = webURL(app.iconURL)
   }
+  if (summary !== undefined) profile.summary = summary
+  if (iconURL !== undefined) profile.iconURL = iconURL
+  return profile
+}
+
+export function parseSource(body: string, url: string): Source {
+  const { json, name, apps: listed } = rootOf(body)
+  const groups = new Map<string, SourceApp[]>()
+  listed.forEach((raw, index) => {
+    const app = appOf(raw, index)
+    if (app === undefined) return
+    const group = groups.get(app.id)
+    if (group === undefined) groups.set(app.id, [app])
+    else group.push(app)
+  })
+  const apps = [...groups.values()].map(mergeApps)
   const source: Source = { url, identifier: text(json.identifier) ?? url, name, apps }
   const iconURL = webURL(json.iconURL)
   const tint = normalizeTint(json.tintColor)

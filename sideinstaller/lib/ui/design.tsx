@@ -3,6 +3,8 @@ import type { Color } from "scripting"
 
 export const MARGIN = 24
 
+export const EDGE = 16
+
 export interface Palette {
   fill: Color
   onFill: Color

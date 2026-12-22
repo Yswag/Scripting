@@ -1,10 +1,18 @@
 import { useEffect, useObservable } from "scripting"
 import type { SourceTarget } from "../engine"
 import { t, subscribeToLocale } from "../i18n"
-import { SourceError, SourceLibrary, fileCache, getText, type SourceApp, type SourceVersion } from "../sources"
+import {
+  SourceDirectory, SourceError, SourceLibrary, fileCache, getText,
+  type SourceApp, type SourceVersion,
+} from "../sources"
 import { globalStore } from "../util"
 
+export const DIRECTORY_NAME = "ShrubLibrary"
+
+const DIRECTORY_URL = "https://shrublibrary.pages.dev/repos.txt"
+
 let library: SourceLibrary | null = null
+let directory: SourceDirectory | null = null
 
 export function sourceLibrary(): SourceLibrary {
   if (library === null) library = new SourceLibrary({ store: globalStore(), cache: fileCache(), getText })
@@ -13,6 +21,15 @@ export function sourceLibrary(): SourceLibrary {
 
 export function provideSourceLibrary(provided: SourceLibrary): void {
   library = provided
+}
+
+export function sourceDirectory(): SourceDirectory {
+  if (directory === null) directory = new SourceDirectory({ url: DIRECTORY_URL, cache: fileCache(), getText })
+  return directory
+}
+
+export function provideSourceDirectory(provided: SourceDirectory): void {
+  directory = provided
 }
 
 export function useSources(): number {

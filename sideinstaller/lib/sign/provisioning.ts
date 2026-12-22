@@ -6,9 +6,9 @@
 //
 // The content is read out of the CMS rather than searched for, so a profile whose signature does
 // not cover the plist it carries cannot pass as valid.
-import { Bytes } from "../util"
+import { Bytes, equal } from "../util"
 import { asDict, parsePlist, str, type PlistDict, type PlistValue } from "../util"
-import { derChildren, derContent, derRead, DerError } from "./asn1"
+import { certificatePublicKey, derChildren, derContent, derRead, DerError } from "./asn1"
 
 /** The OID of `signedData`, which is what a profile is wrapped in. */
 const OID_SIGNED_DATA = "1.2.840.113549.1.7.2"
@@ -134,13 +134,37 @@ export function isExpired(profile: ProvisioningProfile, now = new Date()): boole
   return profile.expirationDate.getTime() <= now.getTime()
 }
 
+/** Whether the profile covers wildcard App IDs (e.g. `TEAM.*` or `TEAM.com.example.*`). */
+export function isWildcardProfile(profile: ProvisioningProfile): boolean {
+  const id = profile.applicationIdentifier
+  return id === null || id === "*" || id.endsWith(".*")
+}
+
+/** Whether `profile.developerCertificates` authorizes `certificateDer` (by DER or RSA modulus). */
+export function profileMatchesCertificate(profile: ProvisioningProfile, certificateDer: Bytes): boolean {
+  if (profile.developerCertificates.some(cert => equal(cert, certificateDer))) return true
+  try {
+    const target = certificatePublicKey(certificateDer).modulus
+    return profile.developerCertificates.some(cert => {
+      try {
+        return certificatePublicKey(cert).modulus === target
+      } catch {
+        return false
+      }
+    })
+  } catch {
+    return false
+  }
+}
+
 /**
  * The entitlements to sign a given bundle identifier with.
  *
  * Re-signing replaces the identity-bearing entitlements with ones for the new identifier; keeping
  * the old `application-identifier` would make the signature describe an app the profile does not
- * cover, which the device rejects. The rest of the profile's entitlements are passed through
- * unchanged — they are the capabilities the profile grants.
+ * cover, which the device rejects. For a fixed single-App-ID custom profile (not ending in `.*`),
+ * `application-identifier` stays pinned to the profile's own App ID while `Info.plist` keeps the
+ * app's `CFBundleIdentifier`, allowing multiple apps to coexist under one profile.
  */
 export function entitlementsFor(
   profile: ProvisioningProfile,
@@ -153,7 +177,9 @@ export function entitlementsFor(
       "app identifier cannot be built",
     )
   }
-  const applicationIdentifier = `${prefix}.${bundleIdentifier}`
+  const applicationIdentifier = !isWildcardProfile(profile) && profile.applicationIdentifier !== null
+    ? profile.applicationIdentifier
+    : `${prefix}.${bundleIdentifier}`
 
   const out: PlistDict = { ...profile.entitlements }
   out["application-identifier"] = applicationIdentifier

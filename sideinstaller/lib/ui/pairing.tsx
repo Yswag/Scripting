@@ -120,9 +120,6 @@ export function PairingPage() {
         {finishedHere && failed
           ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{engine.detailOf("pair")}</Text>
           : null}
-        {finishedHere && !failed && !cancelled && exists
-          ? <Text font="footnote" foregroundStyle="systemGreen" multilineTextAlignment="leading" padding={{ top: 14 }}>{t("pairing.ready")}</Text>
-          : null}
         <VStack spacing={0} padding={{ top: 28 }}>
           <Hairline />
           {actions.map((action, index) => (

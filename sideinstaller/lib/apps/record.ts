@@ -58,6 +58,9 @@ export interface InstalledRecord {
   deviceState: DeviceState
   /** When it was asked, so the page can tell a fresh answer from an old one. */
   checkedAt: string | null
+  /** How this app was signed. Defaults to "appleId" for records written before custom certs. */
+  signerKind?: "appleId" | "customCert"
+  capabilities: string[]
 }
 
 /** What an install tells the store. */
@@ -72,6 +75,8 @@ export interface InstallFacts {
   /** The certificate the install signed with: the serial and its expiry, as the portal listed it. */
   certificateSerial: string | null
   certificateExpiresAt: Date | null
+  signerKind?: "appleId" | "customCert"
+  capabilities?: string[]
   now?: Date
 }
 
@@ -100,6 +105,8 @@ export function recordOfInstall(facts: InstallFacts): InstalledRecord {
     // A fresh install is this app's own doing; only a device check can say more.
     deviceState: "unknown",
     checkedAt: null,
+    signerKind: facts.signerKind ?? "appleId",
+    capabilities: [...(facts.capabilities ?? [])],
   }
 }
 
@@ -141,6 +148,9 @@ export function installedRecords(store: KeyValueStore = globalStore()): Installe
         : "unknown",
       deviceState: DEVICE_STATES.includes(record.deviceState) ? record.deviceState : "unknown",
       checkedAt: record.checkedAt ?? null,
+      capabilities: Array.isArray(record.capabilities)
+        ? record.capabilities.filter(id => typeof id === "string")
+        : [],
     }))
 }
 

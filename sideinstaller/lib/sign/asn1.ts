@@ -5,8 +5,10 @@
 // because the only two things this project needs are "the issuer Name's exact bytes" and "the
 // serial number", and a general X.509 object model would be a lot of untested surface.
 import type { Bytes } from "../util"
-import { bytesToBigInt } from "../util"
+import { bytesToBigInt, toHex } from "../util"
 import { OID_RSA_ENCRYPTION } from "./rsa"
+
+const decodeUtf8 = (bytes: Bytes): string => new TextDecoder().decode(bytes)
 
 export interface DerElement {
   tag: number
@@ -162,6 +164,67 @@ export function parseCertificateIdentity(der: Bytes): CertificateIdentity {
     serialNumber: derContent(der, serial),
     subjectDer: derBytes(der, subject),
   }
+}
+
+export interface CertificateSummary {
+  serialHex: string
+  commonName: string
+  notAfter: Date | null
+}
+
+function parseAsn1Time(der: Bytes, element: DerElement): Date | null {
+  const raw = decodeUtf8(derContent(der, element))
+  if (element.tag === 0x17) {
+    // UTCTime: YYMMDDHHMMSSZ
+    const m = /^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})Z$/.exec(raw)
+    if (m === null) return null
+    const yy = Number(m[1])
+    const year = yy >= 50 ? 1900 + yy : 2000 + yy
+    return new Date(Date.UTC(year, Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6])))
+  }
+  if (element.tag === 0x18) {
+    // GeneralizedTime: YYYYMMDDHHMMSSZ
+    const m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})Z$/.exec(raw)
+    if (m === null) return null
+    return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6])))
+  }
+  return null
+}
+
+/** Reads serial hex, subject Common Name (OID 2.5.4.3), and validity notAfter from a DER cert. */
+export function parseCertificateSummary(der: Bytes): CertificateSummary {
+  const fields = tbsFields(der)
+  const serial = fields[0]
+  const validity = fields[3]
+  const subject = fields[4]
+  if (serial === undefined || serial.tag !== 0x02) {
+    throw new DerError("tbsCertificate has no serial number")
+  }
+  const serialHex = toHex(derContent(der, serial)).replace(/^00(?=.)/, "")
+
+  let notAfter: Date | null = null
+  if (validity !== undefined && validity.tag === 0x30) {
+    const times = derChildren(der, validity)
+    if (times[1] !== undefined) notAfter = parseAsn1Time(der, times[1])
+  }
+
+  let commonName = ""
+  if (subject !== undefined && subject.tag === 0x30) {
+    for (const rdn of derChildren(der, subject)) {
+      if (rdn.tag !== 0x31) continue
+      for (const atv of derChildren(der, rdn)) {
+        if (atv.tag !== 0x30) continue
+        const pair = derChildren(der, atv)
+        if (pair.length >= 2 && pair[0].tag === 0x06 && derOidString(der, pair[0]) === "2.5.4.3") {
+          commonName = decodeUtf8(derContent(der, pair[1]))
+          break
+        }
+      }
+      if (commonName.length > 0) break
+    }
+  }
+
+  return { serialHex, commonName, notAfter }
 }
 
 /** An RSA public key, as a certificate carries one. */

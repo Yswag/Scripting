@@ -143,20 +143,23 @@ function groupsOf(records: InstalledRecord[], current: string | null, refreshabl
 
 function GroupHeader({ group, switching, onSwitch }: { group: Group, switching: boolean, onSwitch: (account: string) => void }) {
   const title = group.account.length > 0 ? group.account : group.teamId.length > 0 ? `Team ${group.teamId}` : t("apps.unknownAccount")
-  const saved = engine.savedAccounts.some(account => account.toLowerCase() === group.account.toLowerCase())
+  const isCustomCert = group.records.every(r => r.signerKind === "customCert")
+  const saved = !isCustomCert && engine.savedAccounts.some(account => account.toLowerCase() === group.account.toLowerCase())
   return (
     <HStack padding={{ top: 26, bottom: 10 }}>
       <Caption color="secondaryLabel" verbatim>{title}</Caption>
       <Spacer />
-      {group.current
-        ? <Caption color="systemGreen">{t("settings.account.inUse")}</Caption>
-        : saved
-          ? (
-            <Button action={() => onSwitch(group.account)} buttonStyle="plain" disabled={switching || engine.isRunning || engine.accountBusy}>
-              <Caption color="label">{switching ? t("apps.switchingAccount") : t("apps.switchAccount")}</Caption>
-            </Button>
-          )
-          : <Caption>{t("apps.otherAccountBadge")}</Caption>}
+      {isCustomCert
+        ? <Caption color="secondaryLabel">{t("apps.customCertBadge")}</Caption>
+        : group.current
+          ? <Caption color="systemGreen">{t("settings.account.inUse")}</Caption>
+          : saved
+            ? (
+              <Button action={() => onSwitch(group.account)} buttonStyle="plain" disabled={switching || engine.isRunning || engine.accountBusy}>
+                <Caption color="label">{switching ? t("apps.switchingAccount") : t("apps.switchAccount")}</Caption>
+              </Button>
+            )
+            : <Caption>{t("apps.otherAccountBadge")}</Caption>}
     </HStack>
   )
 }

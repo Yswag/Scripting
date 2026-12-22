@@ -158,7 +158,6 @@ function Report({ report }: { report: EntitlementReport }) {
           <Image systemName="xmark" font="footnote" fontWeight="semibold" foregroundStyle="tertiaryLabel" />
         </Button>
       </HStack>
-      {granted.length > 0 ? <Text font="footnote" foregroundStyle="secondaryLabel" multilineTextAlignment="leading">{t("entitlements.results.reinstall")}</Text> : null}
       {appGroups ? <Text font="footnote" foregroundStyle="secondaryLabel" multilineTextAlignment="leading">{t("entitlements.results.appGroups")}</Text> : null}
       {refused.map(outcome => (
         <VStack key={outcome.capability} alignment="leading" spacing={2}>

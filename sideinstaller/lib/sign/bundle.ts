@@ -339,6 +339,8 @@ export interface SignBundleOptions {
   onBundle?: (path: string, identifier: string) => void | Promise<void>
   /** Listings and digests for this run; the engine hands over the one it built while describing the app. */
   source?: BundleSource
+  /** Remove `PlugIns/` and `Extensions/` before signing (required for single-App-ID custom profiles). */
+  stripExtensions?: boolean
 }
 
 export interface SignedBundle {
@@ -404,9 +406,17 @@ async function signOne(
   if (wasIdentifier === undefined) {
     throw new BundleError(`${bundlePath}/Info.plist has no CFBundleIdentifier`)
   }
+  if (options.stripExtensions && host === null) {
+    for (const dir of ["PlugIns", "Extensions"]) {
+      const full = `${bundlePath}/${dir}`
+      if (fs().existsSync(full)) fs().removeSync(full)
+    }
+  }
   const source = options.source ?? new DirectorySource()
   const layoutBefore = source.inspect(bundlePath)
-  const nestedBefore = layoutBefore.nested
+  const isStrippedExt = (rel: string) =>
+    options.stripExtensions === true && host === null && (rel.startsWith("PlugIns/") || rel.startsWith("Extensions/"))
+  const nestedBefore = layoutBefore.nested.filter(rel => !isStrippedExt(rel))
 
   // An extension's identifier follows its host's; a framework keeps its own.
   const isExtension = bundlePath.endsWith(".appex")

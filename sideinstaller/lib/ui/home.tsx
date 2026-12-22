@@ -159,7 +159,7 @@ function linkKey(link: ReflectionSnapshot): TranslationKey {
 
 function heroStatus(link: ReflectionSnapshot): { key: TranslationKey, color: Color } {
   if (stoppedStepOf(engine.steps) !== null) return { key: "home.status.attention", color: "systemOrange" }
-  if (engine.savedAccount === null) return { key: "home.status.signedOut", color: "systemOrange" }
+  if (engine.activeSigner === null) return { key: "home.status.signedOut", color: "systemOrange" }
   if (link.state === "off") return { key: "home.status.offline", color: "systemRed" }
   if (link.state === "noService") return { key: "home.status.waiting", color: "systemOrange" }
   if (link.state === "connecting") return { key: "home.status.connecting", color: "tertiaryLabel" }
@@ -168,6 +168,14 @@ function heroStatus(link: ReflectionSnapshot): { key: TranslationKey, color: Col
 }
 
 function readoutCells(link: ReflectionSnapshot, onSettings: () => void): ReadoutCell[] {
+  const custom = engine.activeCustomCertificate
+  if (custom !== null) {
+    return [
+      { label: t("home.cell.link"), value: t(linkKey(link)), warn: link.state !== "active" },
+      { label: t("home.cell.signer"), value: custom.name, warn: false, action: onSettings },
+      { label: t("home.cell.appIds"), value: t("home.quota.unlimited"), warn: false },
+    ]
+  }
   const account = engine.savedAccount
   const quota = engine.appIdQuota
   const used = quota?.used ?? engine.activeAccountAppsCount

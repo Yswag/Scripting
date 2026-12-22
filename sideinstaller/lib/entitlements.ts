@@ -78,6 +78,18 @@ export function remoteEnabledCapabilityIds(features: PlistDict): Set<string> {
     .map(capability => capability.id))
 }
 
+export function capabilitiesHeldBy(features: PlistDict, granted: readonly string[] = []): string[] {
+  const held = remoteEnabledCapabilityIds(features)
+  for (const id of granted) held.add(id)
+  return CAPABILITIES
+    .map(capability => capability.id)
+    .filter(id => id !== APP_GROUPS_CAPABILITY && held.has(id))
+}
+
+export function capabilitiesToRestore(recorded: readonly string[], features: PlistDict): string[] {
+  return recorded.filter(id => id !== APP_GROUPS_CAPABILITY && !remoteCapabilityEnabled(features, id))
+}
+
 /** Start from Apple's enabled state, using recommendations only where the portal has no answer. */
 export function initialCapabilitySelection(features: PlistDict): Set<string> {
   const selected = remoteEnabledCapabilityIds(features)
