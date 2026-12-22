@@ -6,11 +6,17 @@ export interface StreamSource {
   url: string
   backend: PlaybackBackend
   headers?: Record<string, string>
+  isLive?: boolean
 }
 
 const START_LIMIT_MS: number = 10_000
 const START_POLL_MS: number = 500
 const START_ADVANCE_SECONDS: number = 0.3
+const NATIVE_HLS_START_SECONDS: number = 0.01
+
+function nativeStartTime({ url, isLive }: StreamSource): number | undefined {
+  return !isLive && /\.m3u8(\?|$)/.test(url) ? NATIVE_HLS_START_SECONDS : undefined
+}
 
 export function resetBackendFallback(): void {
   runtime.systemRetried = false
@@ -35,7 +41,7 @@ export async function openStream(
     }
   }
   runtime.activeBackend = "native"
-  await ctrl.open(url, { backend: "native", headers })
+  await ctrl.open(url, { backend: "native", headers, startTime: nativeStartTime(source) })
 }
 
 export function takeSystemRecovery(): boolean {

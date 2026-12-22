@@ -1,6 +1,6 @@
 {
   "name": "Yobi",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "entry": "index.tsx",
   "icon": "play.tv.fill",
   "color": "rgba(255, 55, 95, 1)",

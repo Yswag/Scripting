@@ -13,10 +13,11 @@ import {
   VStack,
 } from "scripting"
 import type { VirtualNode } from "scripting"
-import type { VideoQualityTrack } from "../types/index"
+import type { AudioStreamTrack, VideoQualityTrack } from "../types/index"
 import type { PlayerStoreSnapshot } from "../state/playerStore"
 import {
   getPlayerController,
+  selectAudioTrack,
   selectQuality,
   setStatsVisible,
   updateDanmakuSettings,
@@ -79,15 +80,32 @@ export function QualitySheet(props: { onDone: () => void }): VirtualNode {
   const store = usePlayerSelector((s: PlayerStoreSnapshot) => ({
     manifest: s.manifest,
     selectedQualityId: s.selectedQualityId,
+    selectedAudioTrackId: s.selectedAudioTrackId,
     statsVisible: s.statsVisible,
   }))
+  const audioTracks: AudioStreamTrack[] =
+    store.selectedAudioTrackId === null ? [] : store.manifest?.audioTracks ?? []
   const qualities: VideoQualityTrack[] = store.manifest?.qualities ?? []
   const summary: string | null = decoderSummary(
     qualities.find((quality: VideoQualityTrack): boolean => quality.id === store.selectedQualityId),
   )
 
   return (
-    <SheetShell title="畫質" onDone={props.onDone}>
+    <SheetShell title={audioTracks.length > 1 ? "畫質與音軌" : "畫質"} onDone={props.onDone}>
+      {audioTracks.length > 1 ? (
+        <Section>
+          <Picker
+            title="音軌"
+            value={store.selectedAudioTrackId ?? ""}
+            onChanged={(value: string) => void selectAudioTrack(value)}
+            pickerStyle="menu"
+          >
+            {audioTracks.map((track: AudioStreamTrack) => (
+              <Text key={track.id} tag={track.id}>{track.label}</Text>
+            ))}
+          </Picker>
+        </Section>
+      ) : null}
       <Section header={<Text>畫質</Text>} footer={summary ? <Text>{summary}</Text> : undefined}>
         {qualities.length === 0 ? (
           <Text foregroundStyle="secondaryLabel">尚無可用畫質</Text>

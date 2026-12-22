@@ -23,6 +23,7 @@ export interface PlayerRuntimeState {
   activeManifest: StreamManifest | null
   lastHistorySaveAt: number
   streamSwitchPending: boolean
+  resumeAfterSwitch: boolean | null
   activeBackend: PlaybackBackend
   systemRetried: boolean
   systemFailed: boolean
@@ -38,6 +39,7 @@ export const runtime: PlayerRuntimeState = {
   activeManifest: null,
   lastHistorySaveAt: 0,
   streamSwitchPending: false,
+  resumeAfterSwitch: null,
   activeBackend: "native",
   systemRetried: false,
   systemFailed: false,
@@ -64,6 +66,7 @@ let storeState: PlayerStoreSnapshot = {
   isBoosting2x: false,
   selectedQualityId: "auto",
   selectedQualityLabel: "自動",
+  selectedAudioTrackId: null,
   selectedSubtitleId: null,
   activeCid: undefined,
   activePage: 1,

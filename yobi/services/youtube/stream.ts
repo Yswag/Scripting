@@ -152,8 +152,9 @@ interface ResolvedRoute {
   primaryUrl: string
   qualities: VideoQualityTrack[]
   audioTracks: AudioStreamTrack[]
+  defaultAudioTrackId?: string
   player: JsonObject
-  prepareQuality?: (qualityId: string) => Promise<string | null>
+  prepareQuality: (qualityId: string, audioTrackId?: string) => Promise<string | null>
   dispose?: () => void
 }
 
@@ -164,14 +165,20 @@ async function resolveHlsRoute(videoId: string): Promise<ResolvedRoute> {
   if (failure) throw new Error(`YouTube 無法播放：${failure}`)
   const manifestUrl: string = String(asObject(player["streamingData"])?.["hlsManifestUrl"] ?? "")
   if (!manifestUrl) throw new Error("YouTube 沒有 HLS 串流")
-  const hlsMod = await import("./hls")
+  const [hlsMod, sabrFormatsMod] = await Promise.all([import("./hls"), import("./sabrFormats")])
+  const formats: SabrFormat[] = sabrFormatsMod.parseAdaptiveFormats(
+    asArray(asObject(player["streamingData"])?.["adaptiveFormats"]),
+  )
   const resolved = await hlsMod.resolveHlsManifest(manifestUrl)
   return {
     delivery: "hls",
     primaryUrl: resolved.primaryUrl,
     qualities: resolved.qualities,
-    audioTracks: [],
+    audioTracks: sabrFormatsMod.listAudioTracks(formats),
+    defaultAudioTrackId: sabrFormatsMod.defaultAudioTrackId(formats),
     player,
+    prepareQuality: async (qualityId: string, audioTrackId?: string): Promise<string | null> =>
+      resolved.qualityUrl(qualityId, audioTrackId),
     dispose: resolved.dispose,
   }
 }
@@ -185,8 +192,7 @@ async function resolveSabrRoute(videoId: string): Promise<ResolvedRoute> {
   const info: SabrPlayerInfo | null = web ?? (await loadSabrPlayer(videoId))
   if (!info) throw webError instanceof Error ? webError : new Error("YouTube 沒有 SABR 串流")
   const sabrMod = await import("./sabr")
-  const audio: SabrFormat | undefined = sabrMod.pickBestAudioFormat(info.formats)
-  if (!audio) throw new Error("YouTube SABR 沒有音訊軌")
+  if (!sabrMod.pickBestAudioFormat(info.formats)) throw new Error("YouTube SABR 沒有音訊軌")
   const pageMinterMod = web ? await import("./pageMinter") : null
   const config: SabrSessionConfig = {
     videoId,
@@ -211,50 +217,50 @@ async function resolveSabrRoute(videoId: string): Promise<ResolvedRoute> {
   const formatsById: Map<string, SabrFormat> = new Map()
   for (let i = 0; i < videos.length; i++) formatsById.set(qualities[i].id, videos[i])
   const activeSessions: Map<string, SabrQualitySession> = new Map()
-  let lastPreparedId: string | null = null
+  let lastPreparedKey: string | null = null
 
-  const prepareQuality = async (qualityId: string): Promise<string | null> => {
+  const prepareQuality = async (qualityId: string, audioTrackId?: string): Promise<string | null> => {
     const video: SabrFormat | undefined = formatsById.get(qualityId)
-    if (!video) return null
-    let entry: SabrQualitySession | undefined = activeSessions.get(qualityId)
+    const audio: SabrFormat | undefined = sabrMod.pickBestAudioFormat(info.formats, audioTrackId)
+    if (!video || !audio) return null
+    const key: string = `${qualityId}|${audio.audioTrackId ?? ""}`
+    let entry: SabrQualitySession | undefined = activeSessions.get(key)
     if (!entry) {
-      for (const [id, existing] of activeSessions.entries()) {
-        if (id !== lastPreparedId) {
+      for (const [existingKey, existing] of activeSessions.entries()) {
+        if (existingKey !== lastPreparedKey) {
           existing.dispose()
-          activeSessions.delete(id)
+          activeSessions.delete(existingKey)
         }
       }
       entry = sabrMod.createSabrQualitySession(config, video, audio)
-      activeSessions.set(qualityId, entry)
+      activeSessions.set(key, entry)
     }
     const ready: boolean = await entry.prepare()
     if (!ready) {
       entry.dispose()
-      activeSessions.delete(qualityId)
+      activeSessions.delete(key)
       return null
     }
     const track: VideoQualityTrack | undefined = qualities.find(
       (item: VideoQualityTrack): boolean => item.id === qualityId,
     )
     if (track) track.url = entry.urls.hlsUrl
-    lastPreparedId = qualityId
+    lastPreparedKey = key
     return entry.urls.hlsUrl
   }
 
   const dispose = (): void => {
     for (const entry of activeSessions.values()) entry.dispose()
     activeSessions.clear()
-    lastPreparedId = null
+    lastPreparedKey = null
   }
 
-  const audioTracks: AudioStreamTrack[] = info.formats
-    .filter((format: SabrFormat): boolean => format.isAudio && format.mimeType.startsWith("audio/mp4"))
-    .map((format: SabrFormat): AudioStreamTrack => sabrMod.audioTrackOf(format))
   return {
     delivery: "sabr",
     primaryUrl: "",
     qualities,
-    audioTracks,
+    audioTracks: sabrMod.listAudioTracks(info.formats),
+    defaultAudioTrackId: sabrMod.defaultAudioTrackId(info.formats),
     player: info.player,
     prepareQuality,
     dispose,
@@ -283,7 +289,7 @@ export async function resolveYoutubeStream(
       candidate = await resolve(videoId)
       const pick: VideoQualityTrack | undefined =
         preferredHeight > 0 ? closestQuality(candidate.qualities, preferredHeight) : undefined
-      if (candidate.prepareQuality) {
+      if (candidate.delivery === "sabr") {
         const preparedUrl: string | null = await candidate.prepareQuality(pick?.id ?? candidate.qualities[0].id)
         if (!preparedUrl) throw new Error("YouTube SABR 讀不到分段索引")
         chosenUrl = preparedUrl
@@ -319,21 +325,20 @@ export async function resolveYoutubeStream(
     backend,
     qualities,
     audioTracks: route.audioTracks,
+    defaultAudioTrackId: route.defaultAudioTrackId,
     subtitles: parseSubtitleTracks(route.player),
     isLive: Boolean(details["isLive"]),
     duration: Number(details["lengthSeconds"] ?? 0),
     resolveQuality: async (
       qualityId: string,
+      audioTrackId?: string,
     ): Promise<{ url: string; backend: PlaybackBackend }> => {
-      const quality: VideoQualityTrack | undefined = qualities.find(
-        (entry: VideoQualityTrack): boolean => entry.id === qualityId,
-      )
-      if (quality && prepareQuality) {
-        const preparedUrl: string | null = await prepareQuality(quality.id)
-        if (!preparedUrl) throw new Error("這個畫質暫時無法播放")
-        return { url: preparedUrl, backend }
+      if (!qualities.some((entry: VideoQualityTrack): boolean => entry.id === qualityId)) {
+        return { url: resolvedPrimaryUrl, backend }
       }
-      return { url: quality?.url || resolvedPrimaryUrl, backend }
+      const preparedUrl: string | null = await prepareQuality(qualityId, audioTrackId)
+      if (!preparedUrl) throw new Error("這個畫質暫時無法播放")
+      return { url: preparedUrl, backend }
     },
     dispose,
   }

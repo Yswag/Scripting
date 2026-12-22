@@ -4,6 +4,7 @@ import type { VideoQualityTrack } from "../../types/index"
 import { effectiveResolution } from "../../utils/format"
 import { clearHlsRelays, createHlsRelay } from "../hlsRelay"
 import { registerVirtualManifest, unregisterVirtualManifest } from "../localProxy"
+import { isOriginalAudioTrack } from "./sabrFormats"
 
 export interface HlsAudioGroup {
   groupId: string
@@ -11,6 +12,7 @@ export interface HlsAudioGroup {
   language?: string
   uri: string
   isDefault: boolean
+  trackId?: string
 }
 
 export interface HlsVariant {
@@ -35,6 +37,7 @@ export interface ResolvedHlsManifest {
   masterText: string
   variants: HlsVariant[]
   audioGroups: HlsAudioGroup[]
+  qualityUrl: (qualityId: string, audioTrackId?: string) => string | null
   dispose: () => void
 }
 
@@ -101,6 +104,7 @@ export function parseHlsMasterText(text: string, masterUrl: string): ParsedHlsMa
         language: attributes["LANGUAGE"],
         uri,
         isDefault: (attributes["DEFAULT"] ?? "").toUpperCase() === "YES",
+        trackId: attributes["YT-EXT-AUDIO-CONTENT-ID"],
       })
       continue
     }
@@ -170,6 +174,22 @@ function buildSingleVariantMaster(variant: HlsVariant, audio: HlsAudioGroup | un
   return `${lines.join("\n")}\n`
 }
 
+function pickAudioGroup(
+  groups: HlsAudioGroup[],
+  variant: HlsVariant,
+  trackId: string | undefined,
+): HlsAudioGroup | undefined {
+  const own: HlsAudioGroup[] = variant.audioGroup
+    ? groups.filter((group: HlsAudioGroup): boolean => group.groupId === variant.audioGroup)
+    : groups
+  return (
+    own.find((group: HlsAudioGroup): boolean => trackId !== undefined && group.trackId === trackId) ??
+    own.find((group: HlsAudioGroup): boolean => isOriginalAudioTrack(group.trackId)) ??
+    own.find((group: HlsAudioGroup): boolean => group.isDefault) ??
+    own[0]
+  )
+}
+
 function relayMasterText(text: string, masterUrl: string, relayGroup: string): string {
   const relay = (uri: string): string => {
     const absolute: string = resolveUrl(masterUrl, uri)
@@ -210,7 +230,23 @@ export async function resolveHlsManifest(masterUrl: string): Promise<ResolvedHls
   const qualities: VideoQualityTrack[] = []
   const seenLabels: Set<string> = new Set()
   const relayGroup: string = `yt${simpleHash(masterUrl)}`
-  const manifestIds: string[] = []
+  const manifestIds: Set<string> = new Set()
+  const variantsById: Map<string, HlsVariant> = new Map()
+
+  const registerVariant = (variant: HlsVariant, audioTrackId?: string): string => {
+    const audio: HlsAudioGroup | undefined = pickAudioGroup(parsed.audioGroups, variant, audioTrackId)
+    const relayedVariant: HlsVariant = { ...variant, uri: createHlsRelay(relayGroup, simpleHash(variant.uri), variant.uri) }
+    const relayedAudio: HlsAudioGroup | undefined = audio
+      ? { ...audio, uri: createHlsRelay(relayGroup, simpleHash(audio.uri), audio.uri) }
+      : undefined
+    const manifestId: string = `yt-hls-${simpleHash(`${variant.uri}|${audio?.uri ?? ""}`)}`
+    manifestIds.add(manifestId)
+    return registerVirtualManifest(
+      manifestId,
+      buildSingleVariantMaster(relayedVariant, relayedAudio),
+      "application/vnd.apple.mpegurl",
+    )
+  }
 
   for (const variant of sorted) {
     const resolution: number = effectiveResolution(variant.width, variant.height)
@@ -218,31 +254,15 @@ export async function resolveHlsManifest(masterUrl: string): Promise<ResolvedHls
     if (seenLabels.has(label)) continue
     seenLabels.add(label)
 
-    const audio: HlsAudioGroup | undefined = variant.audioGroup
-      ? parsed.audioGroups.find((group: HlsAudioGroup): boolean => group.groupId === variant.audioGroup)
-      : parsed.audioGroups.find((group: HlsAudioGroup): boolean => group.isDefault) ?? parsed.audioGroups[0]
-
-    const relayedVariant: HlsVariant = { ...variant, uri: createHlsRelay(relayGroup, simpleHash(variant.uri), variant.uri) }
-    const relayedAudio: HlsAudioGroup | undefined = audio
-      ? { ...audio, uri: createHlsRelay(relayGroup, simpleHash(audio.uri), audio.uri) }
-      : undefined
-
-    const manifestId: string = `yt-hls-${simpleHash(variant.uri)}`
-    manifestIds.push(manifestId)
-    const localUrl: string = registerVirtualManifest(
-      manifestId,
-      buildSingleVariantMaster(relayedVariant, relayedAudio),
-      "application/vnd.apple.mpegurl",
-    )
-
     const quality: VideoQualityTrack = {
       id: `hls-${resolution}p${variant.frameRate && variant.frameRate >= 50 ? "60" : ""}`,
       label,
       width: variant.width ?? 0,
       height: variant.height ?? 0,
       delivery: "hls",
-      url: localUrl,
+      url: registerVariant(variant),
     }
+    variantsById.set(quality.id, variant)
     if (variant.frameRate) quality.fps = variant.frameRate
     if (variant.bandwidth) quality.bitrate = variant.bandwidth
     if (variant.codecs) quality.codec = variant.codecs.split(",")[0]
@@ -250,15 +270,27 @@ export async function resolveHlsManifest(masterUrl: string): Promise<ResolvedHls
   }
 
   const autoManifestId: string = `yt-hls-auto-${relayGroup}`
-  manifestIds.push(autoManifestId)
+  manifestIds.add(autoManifestId)
   const primaryUrl: string = registerVirtualManifest(
     autoManifestId,
     relayMasterText(masterText, masterUrl, relayGroup),
     "application/vnd.apple.mpegurl",
   )
+  const qualityUrl = (qualityId: string, audioTrackId?: string): string | null => {
+    const variant: HlsVariant | undefined = variantsById.get(qualityId)
+    return variant ? registerVariant(variant, audioTrackId) : null
+  }
   const dispose = (): void => {
     for (const id of manifestIds) unregisterVirtualManifest(id)
     clearHlsRelays(relayGroup)
   }
-  return { primaryUrl, qualities, masterText, variants: parsed.variants, audioGroups: parsed.audioGroups, dispose }
+  return {
+    primaryUrl,
+    qualities,
+    masterText,
+    variants: parsed.variants,
+    audioGroups: parsed.audioGroups,
+    qualityUrl,
+    dispose,
+  }
 }

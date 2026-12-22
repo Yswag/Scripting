@@ -68,6 +68,7 @@ export {
   returnToLive,
   seekBy,
   seekTo,
+  selectAudioTrack,
   selectPage,
   selectQuality,
   setPlaybackRate,

@@ -35,6 +35,7 @@ export interface PlayerStoreSnapshot {
   isBoosting2x: boolean
   selectedQualityId: string
   selectedQualityLabel: string
+  selectedAudioTrackId: string | null
   selectedSubtitleId: string | null
   activeCid?: number
   activePage: number

@@ -32,6 +32,12 @@
 - SABR 交付的本機 HLS 用 system 後端（見 ADR-0002）。主清單要依編碼字串宣告 `VIDEO-RANGE`，HDR 沒標會被 CoreMedia 判 -12927。
 - VISIONOS HLS 留在 native：1440p 以上只有 VP9，system 打不開。
 
+### 音軌
+
+- 一律預設原聲：先找 id 以 `.4` 結尾的音軌（原聲），沒有才看 `audioIsDefault`。不能只比位元率，也不能拿 HLS 清單的第一條：自動配音常排在前面，而且兩條都標 `DEFAULT=NO`。
+- 原聲、配音與 DRC 版共用同一個 itag。SABR session 以 itag 當鍵，所以建立時只放進選中的那條音軌，session id 也帶上音軌。
+- 換音軌走換畫質的流程，在原位置重開。
+
 ### PO Token 與登入頁
 
 - 自己 mint 的 token 走 `potoken.ts`：首頁 ytcfg + `ytAtN` 挑戰 → 臨時 WKWebView 的 BotGuard → GenerateIT → minter。挑戰必須來自首頁快照，不能走 `/api/jnn/v1/Create`：BotGuard 讀的是同一頁的 `yt.config_.EVENT_ID`，沒有它 mint 出來的 token 會被拒。

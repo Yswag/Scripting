@@ -75,6 +75,8 @@ export {
   buildDashManifest,
   buildHlsMasterPlaylist,
   buildMediaPlaylist,
+  defaultAudioTrackId,
+  listAudioTracks,
   parseAdaptiveFormats,
   pickBestAudioFormat,
   pickVideoFormats,
@@ -606,8 +608,18 @@ export function createSabrQualitySession(
   video: SabrFormat,
   audio: SabrFormat,
 ): SabrQualitySession {
-  const session: SabrSession = new SabrSession({ ...config, pairedItags: { video: video.itag, audio: audio.itag } })
-  const sessionId: string = `sabr-${config.videoId}-${video.itag}-${audio.itag}`
+  const formats: SabrFormat[] = config.formats.filter(
+    (format: SabrFormat): boolean =>
+      !format.isAudio ||
+      (format.audioTrackId === audio.audioTrackId && Boolean(format.isDrc) === Boolean(audio.isDrc)),
+  )
+  const session: SabrSession = new SabrSession({
+    ...config,
+    formats,
+    pairedItags: { video: video.itag, audio: audio.itag },
+  })
+  const trackKey: string = (audio.audioTrackId ?? "main").replace(/[^A-Za-z0-9]/g, "_")
+  const sessionId: string = `sabr-${config.videoId}-${video.itag}-${audio.itag}-${trackKey}`
   const input: SabrManifestBuilderInput = { sessionId, session, video, audio }
 
   const prefetchers: Map<number, Prefetcher> = new Map()

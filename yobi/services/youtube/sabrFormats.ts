@@ -24,6 +24,7 @@ export interface SabrFormat {
   indexRange?: SabrByteRange
   audioTrackId?: string
   audioTrackName?: string
+  audioIsDefault?: boolean
   isDrc?: boolean
 }
 
@@ -99,6 +100,7 @@ export function parseAdaptiveFormats(formats: unknown[], fpsMap: Map<number, num
     if (audioTrack) {
       if (audioTrack["id"] !== undefined) parsed.audioTrackId = String(audioTrack["id"])
       if (audioTrack["displayName"] !== undefined) parsed.audioTrackName = String(audioTrack["displayName"])
+      if (audioTrack["audioIsDefault"] === true) parsed.audioIsDefault = true
     }
     if (format["isDrc"] === true) parsed.isDrc = true
     const initRange: SabrByteRange | undefined = parseRange(format["initRange"])
@@ -110,8 +112,37 @@ export function parseAdaptiveFormats(formats: unknown[], fpsMap: Map<number, num
   return result
 }
 
-export function pickBestAudioFormat(formats: SabrFormat[]): SabrFormat | undefined {
+export function isOriginalAudioTrack(trackId: string | undefined): boolean {
+  return trackId?.endsWith(".4") === true
+}
+
+export function defaultAudioTrackId(formats: SabrFormat[]): string | undefined {
   const audios: SabrFormat[] = formats.filter((format: SabrFormat): boolean => format.isAudio)
+  const preferred: SabrFormat | undefined =
+    audios.find((format: SabrFormat): boolean => isOriginalAudioTrack(format.audioTrackId)) ??
+    audios.find((format: SabrFormat): boolean => format.audioIsDefault === true)
+  return preferred?.audioTrackId
+}
+
+export function listAudioTracks(formats: SabrFormat[]): AudioStreamTrack[] {
+  const ids: Set<string | undefined> = new Set(
+    formats
+      .filter((format: SabrFormat): boolean => format.isAudio && format.mimeType.startsWith("audio/mp4"))
+      .map((format: SabrFormat): string | undefined => format.audioTrackId),
+  )
+  return [...ids]
+    .map((id: string | undefined): SabrFormat | undefined => pickBestAudioFormat(formats, id))
+    .filter((format: SabrFormat | undefined): format is SabrFormat => format !== undefined)
+    .map(audioTrackOf)
+}
+
+export function pickBestAudioFormat(
+  formats: SabrFormat[],
+  trackId: string | undefined = defaultAudioTrackId(formats),
+): SabrFormat | undefined {
+  const all: SabrFormat[] = formats.filter((format: SabrFormat): boolean => format.isAudio)
+  const matching: SabrFormat[] = all.filter((format: SabrFormat): boolean => format.audioTrackId === trackId)
+  const audios: SabrFormat[] = trackId !== undefined && matching.length > 0 ? matching : all
   if (audios.length === 0) return undefined
   const score = (format: SabrFormat): number => {
     let value: number = format.bitrate
@@ -190,7 +221,7 @@ export function sabrQualityTrackOf(video: SabrFormat, url: string = ""): VideoQu
 
 export function audioTrackOf(format: SabrFormat): AudioStreamTrack {
   const track: AudioStreamTrack = {
-    id: `sabr-audio-${format.itag}`,
+    id: format.audioTrackId ?? `sabr-audio-${format.itag}`,
     label: format.audioTrackName ?? format.audioQuality ?? `${Math.round(format.bitrate / 1000)}kbps`,
     bitrate: format.bitrate,
     codec: codecOf(format.mimeType),

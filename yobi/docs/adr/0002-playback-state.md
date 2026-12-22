@@ -26,6 +26,7 @@
 - 迷你播放器只是監視窗：收合時關掉字幕與彈幕，展開再依原本的選擇還原。
 - 播放後端由片源的 manifest 決定，沒有使用者設定。native 播本機 fMP4 HLS 時 seek 會卡死，所以 bilibili HLS 與 SABR 用 system；DASH、單檔、YouTube HLS 與直播用 native。
 - system 打不開、開播 10 秒沒前進，或原位重開一次後仍報錯，就改用 native 接回原位置（`state/player/openStream.ts`）。同一支片之後都用 native，換片或換分 P 再試 system。子母畫面的問題不影響後端。system 拒收自訂標頭，開流時一律不帶。
+- native 開非直播的 HLS 一律從 0.01 秒開始。從 0 開播 VP9 的 fMP4 時，播放器會把整份清單讀完才開播，讀到約 480 MB 又會停住，1440p 以上就永遠不會開始。直播沒有時間軸，不指定起點。
 - 子母畫面收在 `state/player/pip/`，呼叫端不分後端。native 用內建 API；system 的內建 API 恆為 `possible=false`，改借畫面上的 `AVPlayerLayer` 建 `AVPictureInPictureController`，所有 Objective-C 呼叫只在 `layerPip.ts`。
 - system 的 PiP 控制器跟著圖層走，不跟著片走：換片、換畫質後圖層不變，重綁反而有約 1 秒開不了。圖層離開視窗、後端改變或收掉播放器才釋放。沒有 `objcRuntime` 權限或找不到圖層時影片照播，只停用按鈕。
 - 退到背景時，system 由系統自己接 PiP，native 由我們呼叫；暫停或收掉就不接。鎖屏時系統不給開，失敗靜默。

@@ -95,6 +95,7 @@ export interface StreamManifest {
   headers?: Record<string, string>
   qualities: VideoQualityTrack[]
   audioTracks: AudioStreamTrack[]
+  defaultAudioTrackId?: string
   subtitles: SubtitleTrackInfo[]
   resolveSubtitles?: () => Promise<SubtitleTrackInfo[]>
   danmakuXmlUrl?: string
@@ -102,7 +103,7 @@ export interface StreamManifest {
   isLive?: boolean
   duration: number
   warnings?: string[]
-  resolveQuality?: (qualityId: string) => Promise<{
+  resolveQuality?: (qualityId: string, audioTrackId?: string) => Promise<{
     url: string
     backend: PlaybackBackend
     headers?: Record<string, string>
