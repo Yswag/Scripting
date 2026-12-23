@@ -6,7 +6,11 @@
 
 export type TunnelSource = "builtIn" | "proxyApp"
 
+export type PairingMode = "rp" | "lockdown"
+
 export interface ConnectionSettings {
+  /** rp: RPPairing through a reflection. lockdown: a classic lockdown record, straight to 62078. */
+  pairing?: PairingMode
   /** builtIn: Scripting's own VPN reflects. proxyApp: a proxy tool (Surge, Loon) reflects. */
   source: TunnelSource
   /** The device's address under the reflection, used when the proxy tool provides it. */
@@ -33,6 +37,7 @@ export function normalizeHost(text: string): string {
 export function loadConnectionSettings(): ConnectionSettings {
   const stored = Storage.get<Partial<ConnectionSettings>>(KEY)
   return {
+    pairing: stored?.pairing === "lockdown" ? "lockdown" : "rp",
     source: stored?.source === "proxyApp" ? "proxyApp" : "builtIn",
     host: normalizeHost(stored?.host ?? DEFAULT_DEVICE_HOST),
     reflector: stored?.reflector === true,
@@ -47,12 +52,17 @@ export function effectiveConnection(
   settings: ConnectionSettings = loadConnectionSettings(),
   builtInAvailable: boolean = builtInReflectionAvailable(),
 ): ConnectionSettings {
-  if (settings.reflector === true) return { source: "proxyApp", host: REFLECTOR_SERVER_ADDRESS, reflector: true }
-  return settings.source === "builtIn" && !builtInAvailable ? { source: "proxyApp", host: settings.host, reflector: false } : settings
+  const pairing = settings.pairing === "lockdown" ? "lockdown" : "rp"
+  if (settings.reflector === true) return { pairing, source: "proxyApp", host: REFLECTOR_SERVER_ADDRESS, reflector: true }
+  return settings.source === "builtIn" && !builtInAvailable
+    ? { pairing, source: "proxyApp", host: settings.host, reflector: false }
+    : settings
 }
 
 export function saveConnectionSettings(settings: ConnectionSettings): void {
+  const pairing = settings.pairing ?? loadConnectionSettings().pairing ?? "rp"
   Storage.set(KEY, {
+    pairing: pairing === "lockdown" ? "lockdown" : "rp",
     source: settings.source === "proxyApp" ? "proxyApp" : "builtIn",
     host: normalizeHost(settings.host),
     reflector: settings.reflector === true,

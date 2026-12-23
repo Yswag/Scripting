@@ -9,7 +9,7 @@
 // The device only dials when the SRV target is a name mDNSResponder itself owns (`li.local`), with
 // no A record of ours to compete with it: the address then resolves from the daemon's own record.
 // Records are built here rather than in Python so the wire format can be tested without sockets.
-import { pythonHosted, runPython, toBase64, type PythonRunner } from "../util"
+import { pythonHosted, runPython, toBase64, type PythonResult, type PythonRunner } from "../util"
 
 export const MDNS_GROUP = "224.0.0.251"
 export const MDNS_PORT = 5353
@@ -501,14 +501,23 @@ print(send_str(host, objc.sel_registerName(b"UTF8String")).decode() if host else
  * address record of our own — which is what makes the device dial.
  */
 export async function localHostName(run: PythonRunner | null = defaultRunner()): Promise<string> {
-  if (run === null) return ""
+  if (run === null) throw new Error("mdns: cannot read the device's Bonjour name, Python is unavailable in this run")
+  let result: PythonResult
   try {
-    const result = await run(HOST_NAME_SCRIPT)
-    const name = String(result.output ?? "").trim()
-    return /\.local$/i.test(name) ? name : ""
-  } catch {
-    return ""
+    result = await run(HOST_NAME_SCRIPT)
+  } catch (e) {
+    throw new Error(`mdns: cannot read the device's Bonjour name, Python failed: ${e instanceof Error ? e.message : String(e)}`)
   }
+  const output: string = String(result.output ?? "").trim()
+  if (result.exitCode !== 0) {
+    const reason: string = result.cancelled === true ? "cancelled" : result.timedOut === true ? "timed out" : `exit ${result.exitCode}`
+    throw new Error(`mdns: cannot read the device's Bonjour name, Python failed (${reason}): ${output.slice(-200)}`)
+  }
+  if (output.length === 0) throw new Error("mdns: the system returned an empty host name")
+  if (!/\.local$/i.test(output)) {
+    throw new Error(`mdns: the system host name is ${JSON.stringify(output.slice(0, 200))}, not a .local name`)
+  }
+  return output
 }
 
 export async function localNetworkAddresses(run: PythonRunner | null = defaultRunner()): Promise<string[]> {

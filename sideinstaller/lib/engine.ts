@@ -24,7 +24,7 @@ import {
 import {
   capabilitiesHeldBy, capabilitiesIn, capabilitiesToRestore, capabilityName, remoteCapabilityEnabled,
 } from "./entitlements"
-import { MachOTooLargeError, signBundle, parseProvisioningProfile, entitlementsFor, buildPkcs12, keyFromJwk, type BundleSource, type ProvisioningProfile, type ParsedPkcs12 } from "./sign"
+import { MachOTooLargeError, signBundle, parseProvisioningProfile, entitlementsFor, isPersonalTeamProfile, buildPkcs12, keyFromJwk, type BundleSource, type ProvisioningProfile, type ParsedPkcs12 } from "./sign"
 import {
   loadActiveSigner, loadCustomCertificateBundle, loadCustomCertificates, removeCustomCertificate,
   saveActiveSigner, saveImportedCertificate,
@@ -42,15 +42,19 @@ import {
 } from "./apps"
 import {
   InstallationProxy, MisagentClient, REMOTED_PORT, SERVICES, documentsPrefix,
-  openDeviceLink, pairingTargetFor, preferencesPath, probeTcp, seedPairingFile, writeIntoDocuments,
-  type DeliveryStage, type DeviceLink, type InstallProgress, type SeedOutcome, type TcpProbe,
+  openDeviceLink, pairingTargetFor, preferencesPath, probeTcp, seedPairingFile, handoffRecord,
+  type DeliveryStage, type DeviceLink, type InstallProgress, type PairingTarget, type SeedOutcome, type TcpProbe,
 } from "./rsd"
 import {
   PairSetupHost, PINLESS_PIN, PairStore, SocketPeer,
-  pairingFileToXml, exportPairingRecord, publishPairableHost, seesOwnPairableHost,
+  pairingFileToXml, parsePairingRecord, exportPairingRecord, publishPairableHost, seesOwnPairableHost,
   type PairingFile, type PairingExportFormat,
 } from "./rpp"
-import { builtInReflectionAvailable, effectiveConnection } from "./connection"
+import { builtInReflectionAvailable, effectiveConnection, loadConnectionSettings, saveConnectionSettings, type PairingMode } from "./connection"
+import {
+  clearLockdownRecord, directReachability, loadLockdownRecord, lockdownRecordXml, saveLockdownRecord,
+  type DirectInterface, type DirectReachability, type LockdownRecord,
+} from "./direct"
 import { awaitReflectorClient, reflectorStatus, startReflector, type ReflectorStatus } from "./reflector"
 import { DdiError, ensureDeveloperImage, type DdiStage } from "./ddi"
 import { EnableJITError, enableJIT, scriptForAppName, type EnableStep } from "./jit"
@@ -823,9 +827,9 @@ export class Engine {
 
     let device: DeviceLink | null = null
     try {
-      const address = await reflectionForDevice(this.context())
-      if (address.length === 0) throw new StepError("apps.reflectionNeeded")
-      device = await openDeviceLink({ address, onStep: message => this.sayRaw(message) })
+      const plan = await deviceLinkPlan(this.context())
+      const openLink = () => deviceLinkForPlan(plan, message => this.sayRaw(message))
+      device = await openLink()
 
       const image = await ensureDeveloperImage(device, {
         onProgress: (stage, detail) => {
@@ -840,7 +844,7 @@ export class Engine {
       // The service table was read before the image was there, so it names none of its services.
       if (image.installed) {
         await device.close()
-        device = await openDeviceLink({ address, onStep: message => this.sayRaw(message) })
+        device = await openLink()
       }
 
       const result = await enableJIT(device, {
@@ -1054,14 +1058,10 @@ export class Engine {
       // One session and one device link for the whole run: the portal is rate-limited, and a tunnel
       // allows four connections at a time.
       const bag = await fetchUrlBag(GSA_CLIENT_INFO, GSA_USER_AGENT)
-      const address = options.background === true
-        // Nobody is in front of the app to answer for a VPN, so a background run uses whatever is
-        // already live and says so when nothing is.
-        ? await liveReflectionAddress()
-        : await reflectionForDevice(this.context())
-      if (address.length === 0) throw new StepError("apps.reflectionNeeded")
-      this.say("apps.address", { address })
-      const device = await openDeviceLink({ address, onStep: message => this.sayRaw(message) })
+      const plan = await deviceLinkPlan(this.context(), options.background === true)
+      if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
+      else this.say("apps.addressDirect", { name: plan.label })
+      const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
 
       let currentAccount = ""
       let currentTeamId = ""
@@ -1181,10 +1181,10 @@ export class Engine {
     this.notify()
     this.say("apps.checkBegin", { count: records.length })
     try {
-      const address = await reflectionForDevice(this.context())
-      if (address.length === 0) throw new StepError("apps.checkNeedsDevice")
-      this.say("apps.address", { address })
-      const device = await openDeviceLink({ address, onStep: message => this.sayRaw(message) })
+      const plan = await deviceLinkPlan(this.context(), false, "apps.checkNeedsDevice")
+      if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
+      else this.say("apps.addressDirect", { name: plan.label })
+      const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
       let facts: DeviceFacts
       try {
         facts = await this.readDevice(device, records)
@@ -1331,10 +1331,15 @@ export class Engine {
   }
 
   /** The app the last successful install put on the device, or null when none has. */
-  get installedApp(): { name: string, version: string } | null {
+  get installedApp(): { name: string, version: string, trust: InstallTrust } | null {
     const name = (Storage.get<string>("install.name") ?? "").trim()
     if (name.length === 0) return null
-    return { name, version: (Storage.get<string>("install.version") ?? "").trim() }
+    const trust = Storage.get<string>("install.trust")
+    return {
+      name,
+      version: (Storage.get<string>("install.version") ?? "").trim(),
+      trust: trust === "none" || trust === "developer" ? trust : "appleId",
+    }
   }
 
   /**
@@ -1376,9 +1381,24 @@ export class Engine {
     }
     this.pushedURL = url
     this.pushedSent = opened
-    this.say(opened ? "install.certificateSent" : "install.certificateRefused", {}, opened ? "ok" : "warn")
+    const refused = this.installedApp?.trust === "none" ? "install.certificateNotOpened" : "install.certificateRefused"
+    this.say(opened ? "install.certificateSent" : refused, {}, opened ? "ok" : "warn")
     this.notify()
     return opened
+  }
+
+  get pairingMode(): PairingMode {
+    return effectiveConnection().pairing ?? "rp"
+  }
+
+  setPairingMode(mode: PairingMode): void {
+    if (this.isRunning) throw new Error("Cannot switch pairing mode while installing")
+    const current = loadConnectionSettings()
+    saveConnectionSettings({ ...current, pairing: mode })
+    this.reset("reflection")
+    this.reset("pair")
+    this.reset("install")
+    this.notify()
   }
 
   /**
@@ -1402,6 +1422,23 @@ export class Engine {
     this.notify()
   }
 
+  importLockdownRecord(input: Bytes | string): { record: LockdownRecord, includesRemotePairing: boolean } {
+    if (this.isRunning) throw new Error("Cannot import while installing")
+    const record = saveLockdownRecord(input)
+    this.reset("pair")
+    this.reset("install")
+    this.notify()
+    return { record, includesRemotePairing: holdsRemotePairing(input) }
+  }
+
+  removeLockdownRecord(): void {
+    if (this.isRunning) throw new Error("Cannot remove while installing")
+    clearLockdownRecord()
+    this.reset("pair")
+    this.reset("install")
+    this.notify()
+  }
+
   /** Serialized record for file export or clipboard. Contains the host private key. */
   pairingExport(format: PairingExportFormat): Bytes | string | null {
     const file = new PairStore().load()
@@ -1412,6 +1449,12 @@ export class Engine {
 
   /** The iPhone the last successful pairing was with, or null when none has paired. */
   get pairedDevice(): { name: string, udid: string } | null {
+    if (this.pairingMode === "lockdown") {
+      const record = loadLockdownRecord()
+      if (record === null) return null
+      const name = record.deviceName.trim().length > 0 ? record.deviceName.trim() : "iPhone"
+      return { name, udid: record.udid.trim() }
+    }
     const name = (Storage.get<string>("device.name") ?? "").trim()
     if (name.length === 0) return null
     return { name, udid: (Storage.get<string>("device.udid") ?? "").trim() }
@@ -2145,6 +2188,69 @@ export async function reflectionForDevice(ctx: EngineContext, intervalMs = 1500)
   throw new StepError("install.noReflection")
 }
 
+export type InstallTrust = "none" | "appleId" | "developer"
+
+export function installTrustOf(profile: ProvisioningProfile, custom: boolean): InstallTrust {
+  if (!custom) return "appleId"
+  return profile.provisionedDevices === null || isPersonalTeamProfile(profile) ? "developer" : "none"
+}
+
+function holdsRemotePairing(input: Bytes | string): boolean {
+  try {
+    parsePairingRecord(input)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export function directFailureOf(reach: DirectReachability): StepError | null {
+  if (reach.state === "active") return null
+  if (reach.state === "noService") return new StepError("reflection.directRefused")
+  if (reach.state === "unknown") return new StepError("reflection.directFailed")
+  if (!reach.hasInterface) return new StepError("reflection.directNoInterface")
+  return new StepError("reflection.directFailed")
+}
+
+export function directReachKey(reach: DirectReachability): TranslationKey {
+  return reach.interface === "wifi"
+    ? "reflection.directWifi"
+    : reach.interface === "hotspot" ? "reflection.directHotspot" : "reflection.directOther"
+}
+
+async function lockdownLinkRecord(ctx: EngineContext): Promise<LockdownRecord> {
+  const record = loadLockdownRecord()
+  if (record === null) throw new StepError("reflection.directNoRecord")
+  const reach = await directReachability(record)
+  const failure = directFailureOf(reach)
+  if (failure !== null) throw failure
+  ctx.say(directReachKey(reach))
+  return record
+}
+
+export type DeviceLinkPlan =
+  | { kind: "lockdown"; record: LockdownRecord; label: string }
+  | { kind: "rp"; address: string }
+
+export async function deviceLinkPlan(
+  ctx: EngineContext, background = false, emptyKey: TranslationKey = "apps.reflectionNeeded",
+): Promise<DeviceLinkPlan> {
+  const connection = effectiveConnection()
+  if (connection.pairing === "lockdown") {
+    const record = await lockdownLinkRecord(ctx)
+    return { kind: "lockdown", record, label: record.deviceName.length > 0 ? record.deviceName : "iPhone" }
+  }
+  const address = background ? await liveReflectionAddress() : await reflectionForDevice(ctx)
+  if (address.length === 0) throw new StepError(emptyKey)
+  return { kind: "rp", address }
+}
+
+export function deviceLinkForPlan(plan: DeviceLinkPlan, onStep: (message: string) => void): Promise<DeviceLink> {
+  return plan.kind === "lockdown"
+    ? openDeviceLink({ direct: plan.record, onStep })
+    : openDeviceLink({ address: plan.address, onStep })
+}
+
 // MARK: - what the link looks like now
 
 /**
@@ -2186,6 +2292,9 @@ export function reflectorLinkStateOf(probed: ReflectionState, reflector: Reflect
  */
 export async function reflectionState(port = REMOTED_PORT): Promise<ReflectionState> {
   const connection = effectiveConnection()
+  if (connection.pairing === "lockdown") {
+    return (await directReachability(loadLockdownRecord())).state
+  }
   let address = connection.host
 
   if (connection.reflector === true) {
@@ -2236,12 +2345,26 @@ export interface ReflectionSnapshot {
   state: ReflectionState
   /** Null when the system will not say. */
   wifi: boolean | null
+  mode: "rp" | "lockdown"
+  /** The interface the direct link uses; null outside lockdown mode. */
+  direct: DirectInterface
+  hasInterface: boolean
+  hasRecord: boolean
 }
 
 /** The link's state with the one context that explains a refusal. */
 export async function reflectionSnapshot(port = REMOTED_PORT): Promise<ReflectionSnapshot> {
+  const connection = effectiveConnection()
+  if (connection.pairing === "lockdown") {
+    const record = loadLockdownRecord()
+    const [reach, wifi] = await Promise.all([directReachability(record), wifiPresent()])
+    return {
+      state: reach.state, wifi, mode: "lockdown", direct: reach.interface,
+      hasInterface: reach.hasInterface, hasRecord: record !== null,
+    }
+  }
   const [state, wifi] = await Promise.all([reflectionState(port), wifiPresent()])
-  return { state, wifi }
+  return { state, wifi, mode: "rp", direct: null, hasInterface: false, hasRecord: true }
 }
 
 // MARK: - the gates
@@ -2256,6 +2379,11 @@ export const reflectionStep: StepDefinition = {
   titleKey: "step.reflection.title",
   summaryKey: "step.reflection.summary",
   run: async ctx => {
+    const connection = effectiveConnection()
+    if (connection.pairing === "lockdown") {
+      await lockdownLinkRecord(ctx)
+      return
+    }
     const VPN_ANY: any = (globalThis as any).VPN
     const builtIn = builtInReflectionAvailable()
 
@@ -2265,7 +2393,6 @@ export const reflectionStep: StepDefinition = {
       if (missing.length > 0) throw new StepError("reflection.permission", { list: missing.join(", ") })
     }
 
-    const connection = effectiveConnection()
     if (connection.reflector === true) {
       const started = await startReflector()
       ctx.say("reflection.reflectorAt", { host: started.serverAddress, client: started.clientAddress })
@@ -2681,6 +2808,11 @@ export const pairStep: StepDefinition = {
   titleKey: "step.pair.title",
   summaryKey: "step.pair.summary",
   async run(ctx) {
+    if (effectiveConnection().pairing === "lockdown") {
+      if (loadLockdownRecord() === null) throw new StepError("reflection.directNoRecord")
+      ctx.say("step.pair.already_paired")
+      return
+    }
     const store = new PairStore()
     const saved = store.load()
     const udid = (Storage.get<string>("device.udid") ?? "").trim()
@@ -3159,14 +3291,19 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
     // What the steps before this one left behind. Each of these is a fact the person can go and fix.
     // The reflection is re-checked rather than trusted: it is the one of these that can stop being
     // true on its own, and `Connection refused` at the device link is what that looks like.
-    const address = await reflectionForDevice(ctx)
-    // The device's pairing listener exists only on its Wi-Fi interface. Without Wi-Fi the download
-    // and the signature below would be spent before anything could reach the device.
-    const link = await reflectionSnapshot()
-    if (link.state === "noService" && link.wifi === false) throw new StepError("install.needsWifi")
-    const udid = (Storage.get<string>("device.udid") ?? "").trim()
+    const plan = await deviceLinkPlan(ctx)
+    if (plan.kind === "rp") {
+      // The device's pairing listener exists only on its Wi-Fi interface. Without Wi-Fi the download
+      // and the signature below would be spent before anything could reach the device.
+      const link = await reflectionSnapshot()
+      if (link.state === "noService" && link.wifi === false) throw new StepError("install.needsWifi")
+    }
+    const directRecord = plan.kind === "lockdown" ? plan.record : null
+    const udid = (directRecord !== null ? directRecord.udid : (Storage.get<string>("device.udid") ?? "")).trim()
     if (udid === "") throw new StepError("install.notPaired")
-    const deviceName = (Storage.get<string>("device.name") ?? "iPhone").trim()
+    const deviceName = directRecord !== null
+      ? (directRecord.deviceName.trim().length > 0 ? directRecord.deviceName.trim() : "iPhone")
+      : (Storage.get<string>("device.name") ?? "iPhone").trim()
     const customCertRecord = activeCustomCert()
     const customBundle = customCertRecord !== null ? loadCustomCertificateBundle(customCertRecord.serial) : null
     const stripExtensions = customBundle !== null && !customBundle.record.wildcard
@@ -3198,8 +3335,9 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
     // from either, and what signing leaves alone goes up as soon as the device link is there.
     ctx.say("install.unpacking", { path: ipaPath })
     const preparing = prepareBundle(ipaPath, unpackDirectory(), stripExtensions ? "tree" : "archive")
-    ctx.say("install.connecting", { address })
-    const linking = openDeviceLink({ address, onStep: message => ctx.sayRaw(message) })
+    if (plan.kind === "rp") ctx.say("install.connecting", { address: plan.address })
+    else ctx.say("install.connectingDirect", { name: plan.label })
+    const linking = deviceLinkForPlan(plan, message => ctx.sayRaw(message))
     const request = (app: AppInfo): ProvisionRequest => ({ email, teamId, udid, deviceName, app })
     const provisionCustom = (app: AppInfo) => Promise.resolve({
       client: null as PortalClient | null,
@@ -3409,11 +3547,13 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
         password: certificatePassword,
         anisette: client?.anisette.identity ?? null,
         importsSideconfSilently,
-      }, guest)
+      }, guest, directRecord !== null ? lockdownRecordXml() : null)
 
       // What the finished run's popup names, which outlives this line.
       Storage.set("install.name", app.name)
       Storage.set("install.version", app.version)
+      const trust = installTrustOf(profile, customBundle !== null)
+      Storage.set("install.trust", trust)
       // LiveContainer keeps its certificate where nothing but itself can write, so it is handed over
       // afterwards instead: the popup that ends the run carries the URL its scheme takes.
       if (isLiveContainer(app.identifier)) {
@@ -3430,7 +3570,9 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       ctx.say("install.done", { name: app.name, version: app.version }, "ok")
       // The original app's own guide ends here, and it is not decoration: iOS opens no
       // development-signed app until its certificate is trusted.
-      ctx.say("install.trust", { name: app.name }, "warn")
+      if (trust !== "none") {
+        ctx.say(trust === "developer" ? "install.trustDeveloper" : "install.trust", { name: app.name }, "warn")
+      }
     } finally {
       const settled = await Promise.allSettled([preparing, linking, provisioning])
       const opened = settled[1]
@@ -3491,6 +3633,7 @@ async function seedPairing(
   account: SeedAccount,
   /** Whether the bundle carries SideStore as its guest. It is the guest that reads both files. */
   carriesGuest: boolean,
+  lockdownXml: string | null,
 ): Promise<void> {
   const target = pairingTargetFor(displayName, bundleId)
   if (target === null) {
@@ -3505,8 +3648,14 @@ async function seedPairing(
   }
 
   const file = new PairStore().load()
-  if (file === null) throw new StepError("install.pairingMissing")
+  const xml = handoffRecord(target, lockdownXml, file === null ? null : pairingFileToXml(file))
+  if (xml === null) {
+    if (lockdownXml === null) throw new StepError("install.pairingMissing")
+    ctx.say("install.pairingNeedsRemote", { app: target.name }, "warn")
+    return
+  }
 
+  const accountFile = accountFileFor(target, account)
   ctx.say("install.pairingWriting", { app: target.name, path: target.relativePath })
   let seeded: SeedOutcome
   try {
@@ -3514,8 +3663,9 @@ async function seedPairing(
       link: device,
       bundleId,
       target,
-      xml: pairingFileToXml(file),
+      xml,
       udid,
+      ...(accountFile?.kind === "ready" ? { accountFile } : {}),
     })
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
@@ -3543,28 +3693,42 @@ async function seedPairing(
 
   // The certificate hand-off, last, as the original does it: without it SideStore revokes the
   // certificate that signed it and makes its own on first sign-in.
-  if (target.sideStoreHome === null) return
-  if (account.anisette === null) return
-  if (!account.importsSideconfSilently) return
-  if (account.anisette.adiPb.length === 0) {
+  if (accountFile === null) return
+  if (accountFile.kind === "noIdentity") {
     ctx.say("install.accountNoIdentity", { app: target.name }, "warn")
     return
   }
-  const relative = `${documentsPrefix(target.sideStoreHome)}${SIDECONF_FILE_NAME}`
+  const reason = accountFile.kind === "failed" ? accountFile.reason : seeded.accountError
+  if (accountFile.kind === "failed" || reason !== null) {
+    ctx.say("install.accountFailed", { app: target.name, reason: reason ?? "" }, "warn")
+    return
+  }
+  ctx.say("install.accountWritten", { app: target.name, path: accountFile.relativePath, bytes: accountFile.data.length })
+}
+
+type AccountFile =
+  | { kind: "ready", relativePath: string, data: Bytes }
+  | { kind: "noIdentity" }
+  | { kind: "failed", reason: string }
+
+function accountFileFor(target: PairingTarget, account: SeedAccount): AccountFile | null {
+  if (target.sideStoreHome === null || account.anisette === null || !account.importsSideconfSilently) return null
+  if (account.anisette.adiPb.length === 0) return { kind: "noIdentity" }
   try {
-    const bytes = sideconfBytes({
-      email: account.email,
-      certificateDer: account.certificateDer,
-      jwk: account.jwk,
-      password: account.password,
-      anisetteIdentifier: account.anisette.identifier,
-      anisetteAdiBlob: account.anisette.adiPb,
-    })
-    await writeIntoDocuments(device, bundleId, relative, bytes)
-    ctx.say("install.accountWritten", { app: target.name, path: relative, bytes: bytes.length })
+    return {
+      kind: "ready",
+      relativePath: `${documentsPrefix(target.sideStoreHome)}${SIDECONF_FILE_NAME}`,
+      data: sideconfBytes({
+        email: account.email,
+        certificateDer: account.certificateDer,
+        jwk: account.jwk,
+        password: account.password,
+        anisetteIdentifier: account.anisette.identifier,
+        anisetteAdiBlob: account.anisette.adiPb,
+      }),
+    }
   } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error)
-    ctx.say("install.accountFailed", { app: target.name, reason }, "warn")
+    return { kind: "failed", reason: error instanceof Error ? error.message : String(error) }
   }
 }
 

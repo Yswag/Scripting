@@ -244,7 +244,15 @@ function rootOf(body: string): { json: Json, name: string, apps: unknown[] } {
 }
 
 export function parseSourceProfile(body: string): SourceProfile {
-  const { json, name, apps } = rootOf(body)
+  const { json, apps } = rootOf(body)
+  const profile = profileOf(json, apps)
+  if (profile === null) throw new SourceError("notSource")
+  return profile
+}
+
+export function profileOf(json: Json, apps: unknown[]): SourceProfile | null {
+  const name = text(json.name)
+  if (name === undefined) return null
   const profile: SourceProfile = { name }
   const summary = (text(json.subtitle) ?? text(json.description))?.replace(/\s+/g, " ")
   let iconURL = webURL(json.iconURL)

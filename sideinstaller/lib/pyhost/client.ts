@@ -15,6 +15,29 @@ export interface RelayEndpoint {
   lending: boolean
 }
 
+export interface DirectFields {
+  hostId: string
+  systemBuid: string
+  hostCertificate: string
+  hostPrivateKey: string
+  deviceCertificate: string
+}
+
+export interface DirectEndpoint {
+  port: number
+  clientAddress: string
+  serverAddress: string
+  mtu: number
+  rsdPort: number
+}
+
+export interface DirectProbeResult {
+  state: "active" | "noService" | "off"
+  interface: "wifi" | "hotspot" | "other" | null
+  hasInterface: boolean
+  error: string
+}
+
 export interface LentConnection {
   source: string
   destination: string
@@ -72,6 +95,8 @@ const LEND_TIMEOUT_MS = 30 * 60_000
 export interface PythonHost {
   exec(script: string): Promise<{ exitCode: number, output: string }>
   relay(fields: RelayFields): Promise<RelayEndpoint>
+  direct(fields: DirectFields): Promise<DirectEndpoint>
+  directProbe(fields: { hostId: string, systemBuid: string }): Promise<DirectProbeResult>
   lendStart(fields: LendStart): Promise<void>
   lendOperation(relay: number, session: string, operation: LendOperation): Promise<LendOperationResult>
   lendEnd(relay: number, session: string): Promise<LendState>
@@ -187,6 +212,26 @@ class HostConnection implements PythonHost {
     const reply = await this.call({ cmd: "relay", fields }, 8000)
     if (reply?.ok !== true) throw new Error(String(reply?.error ?? "the host refused the relay"))
     return { port: Number(reply.port), checksumOffload: reply.checksumOffload === true, lending: reply.lending === true }
+  }
+
+  async direct(fields: DirectFields): Promise<DirectEndpoint> {
+    const reply = await this.call({ cmd: "direct", fields }, 40_000)
+    if (reply?.ok !== true) throw new Error(`direct: ${String(reply?.error ?? "the host refused the direct tunnel")}`)
+    return {
+      port: Number(reply.port),
+      clientAddress: String(reply.clientAddress),
+      serverAddress: String(reply.serverAddress),
+      mtu: Number(reply.mtu),
+      rsdPort: Number(reply.rsdPort),
+    }
+  }
+
+  async directProbe(fields: { hostId: string, systemBuid: string }): Promise<DirectProbeResult> {
+    const reply = await this.call({ cmd: "directProbe", fields }, 12_000)
+    if (reply?.ok !== true) throw new Error(String(reply?.error ?? "the host refused the direct probe"))
+    const state = reply.state === "active" || reply.state === "noService" ? reply.state : "off"
+    const kind = reply.interface === "wifi" || reply.interface === "hotspot" || reply.interface === "other" ? reply.interface : null
+    return { state, interface: kind, hasInterface: reply.hasInterface === true, error: typeof reply.error === "string" ? reply.error : "" }
   }
 
   private async lend(cmd: string, fields: Record<string, unknown>, timeoutMs: number): Promise<any> {

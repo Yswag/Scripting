@@ -4,9 +4,10 @@
 // mobiledevicepairing` (what AltStore-family apps hand straight to minimuxer) and, for builds that
 // read one file per protocol, `PairingFile_Lockdown.plist` / `PairingFile_RemoteRP.plist` plus the
 // two settings their own import writes. The first is required; the second only logs when it fails.
-import { parsePlist, str, utf8, writeXml, type PlistDict } from "../util"
-import { updateContainerPlist, writeIntoDocuments } from "./container"
-import type { ServiceOpener } from "./housearrest"
+import { parsePlist, str, utf8, writeXml, type Bytes, type PlistDict } from "../util"
+import type { AfcClient } from "./afc"
+import { updatePlist, writeDocument } from "./container"
+import { withAppContainer, withWidestContainer, type ServiceOpener } from "./housearrest"
 
 /** Where SideStore's own folder sits inside the app that received the pairing file. */
 export type SideStoreHome = "standalone" | "liveContainer"
@@ -21,6 +22,7 @@ export interface PairingTarget {
   sideStoreHome: SideStoreHome | null
   /** Restricts the entry to bundle ids containing this, which splits StikDebug's two builds. */
   bundleIdContains?: string
+  remoteOnly?: boolean
 }
 
 export const PAIRING_TARGETS: PairingTarget[] = [
@@ -37,6 +39,7 @@ export const PAIRING_TARGETS: PairingTarget[] = [
     relativePath: "rp_pairing_file.plist",
     sideStoreHome: null,
     bundleIdContains: "com.stik.stikdebug",
+    remoteOnly: true,
   },
   { name: "StikTest", relativePath: "stiktest_pairing.plist", sideStoreHome: null },
   { name: "Protokolle", relativePath: "pairingFile.plist", sideStoreHome: null },
@@ -132,6 +135,12 @@ export function splitPairingRecords(xml: string, udid: string | null): SplitReco
   }
 }
 
+export function handoffRecord(target: PairingTarget, lockdownXml: string | null, remoteXml: string | null): string | null {
+  if (lockdownXml === null) return remoteXml
+  if (target.remoteOnly !== true) return lockdownXml
+  return splitPairingRecords(lockdownXml, null).remote ?? remoteXml
+}
+
 /**
  * Sets what the app's own import sets: pairing no longer reset, and the protocol whose file to load.
  * A protocol chosen in the app's settings lives under another key and is left alone.
@@ -174,14 +183,18 @@ export interface SeedOptions {
   /** The bundle id installation_proxy knows the app by. */
   bundleId: string
   target: PairingTarget
-  /** The RPPairing record, as XML. */
+  /** The pairing record to hand over, as XML: RPPairing, lockdown or both. */
   xml: string
   udid: string | null
+  /** Another file for the same app, relative to its Documents. Best-effort, like the newer shape. */
+  accountFile?: { relativePath: string, data: Bytes }
 }
 
 export interface SeedOutcome extends SplitOutcome {
   /** The legacy file's byte count, read back and verified by the device. */
   bytes: number
+  /** Why the account file did not land, or null when it did or there was none. */
+  accountError: string | null
 }
 
 /**
@@ -192,19 +205,37 @@ export interface SeedOutcome extends SplitOutcome {
  * anything, which the returned `error` names.
  */
 export async function seedPairingFile(options: SeedOptions): Promise<SeedOutcome> {
-  const bytes = await writeIntoDocuments(
-    options.link, options.bundleId, options.target.relativePath, utf8(options.xml))
-
-  if (options.target.sideStoreHome === null) {
-    return { bytes, files: [], activeProtocol: null, missingLockdownKeys: [], settingsWritten: false, error: null }
-  }
-
   const home = options.target.sideStoreHome
+  const outsideDocuments = home !== null && !preferencesPath(home, options.bundleId).startsWith("Documents/")
+  const seed = async (afc: AfcClient): Promise<SeedOutcome> => {
+    const bytes = await writeDocument(afc, options.target.relativePath, utf8(options.xml))
+    const split = home === null ? NOTHING_SPLIT : await seedSplitRecords(afc, home, options)
+    return { bytes, ...split, accountError: await seedAccountFile(afc, options.accountFile) }
+  }
+  return outsideDocuments
+    ? withWidestContainer(options.link, options.bundleId, seed)
+    : withAppContainer(options.link, options.bundleId, "documents", seed)
+}
+
+const NOTHING_SPLIT: SplitOutcome = {
+  files: [], activeProtocol: null, missingLockdownKeys: [], settingsWritten: false, error: null,
+}
+
+async function seedAccountFile(afc: AfcClient, file: SeedOptions["accountFile"]): Promise<string | null> {
+  if (file === undefined) return null
+  try {
+    await writeDocument(afc, file.relativePath, file.data)
+    return null
+  } catch (error) {
+    return error instanceof Error ? error.message : String(error)
+  }
+}
+
+async function seedSplitRecords(afc: AfcClient, home: SideStoreHome, options: SeedOptions): Promise<SplitOutcome> {
   try {
     const records = splitPairingRecords(options.xml, options.udid)
     if (records.activeProtocol === null) {
       return {
-        bytes,
         files: [],
         activeProtocol: null,
         missingLockdownKeys: records.missingLockdownKeys,
@@ -221,17 +252,16 @@ export async function seedPairingFile(options: SeedOptions): Promise<SeedOutcome
     ] as Array<[string, string | null]>) {
       if (record === null) continue
       const relative = prefix + name
-      await writeIntoDocuments(options.link, options.bundleId, relative, utf8(record))
+      await writeDocument(afc, relative, utf8(record))
       files.push(relative)
     }
 
     const preferences = preferencesPath(home, options.bundleId)
-    await updateContainerPlist(options.link, options.bundleId, preferences, plist => {
+    await updatePlist(afc, preferences, plist => {
       applyPairingSettings(plist, records.activeProtocol as PairingProtocol)
     })
 
     return {
-      bytes,
       files,
       activeProtocol: records.activeProtocol,
       missingLockdownKeys: records.missingLockdownKeys,
@@ -240,7 +270,6 @@ export async function seedPairingFile(options: SeedOptions): Promise<SeedOutcome
     }
   } catch (error) {
     return {
-      bytes,
       files: [],
       activeProtocol: null,
       missingLockdownKeys: [],

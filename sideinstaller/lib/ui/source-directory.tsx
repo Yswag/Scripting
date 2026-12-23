@@ -6,6 +6,7 @@ import { engine } from "./engine"
 import { DIRECTORY_NAME, sourceDirectory, sourceErrorText, sourceLibrary, useSources } from "./source-manager"
 
 const PROGRESS_LINGER_MS = 500
+const PROGRESS_INTERVAL_MS = 100
 
 interface Row {
   url: string
@@ -96,22 +97,35 @@ export function SourceDirectoryPage() {
   const load = async (): Promise<void> => {
     const current = ++visit.current
     const left = (): boolean => visit.current !== current
-    let listed = entries
+    let described = describe(entries, left)
     setFailure(null)
     try {
-      listed = await sourceDirectory().load()
+      const listed = await sourceDirectory().load()
       if (left()) return
       setEntries(listed)
+      const urls = new Set(entries.map(entry => entry.url))
+      if (listed.some(entry => !urls.has(entry.url))) described = described.then(() => describe(listed, left))
     } catch (error) {
       if (left()) return
       setFailure(sourceErrorText(error))
     }
-    void describe(listed, left)
+    void described.then(() => {
+      setTimeout(() => { if (!left()) setProgress(null) }, PROGRESS_LINGER_MS)
+    })
   }
 
   const describe = async (listed: DirectoryEntry[], left: () => boolean): Promise<void> => {
-    await sourceDirectory().describe(listed, setProgress, () => left() || engine.isRunning)
-    setTimeout(() => { if (!left()) setProgress(null) }, PROGRESS_LINGER_MS)
+    let latest: DirectoryProgress | null = null
+    const show = (next: DirectoryProgress): void => {
+      const scheduled = latest !== null
+      latest = next
+      if (scheduled) return
+      setTimeout(() => {
+        if (!left()) setProgress(latest)
+        latest = null
+      }, PROGRESS_INTERVAL_MS)
+    }
+    await sourceDirectory().describe(listed, show, () => left() || engine.isRunning)
   }
 
   const leave = (): void => {

@@ -99,9 +99,6 @@ export async function publishPairableHost(options: PublishOptions): Promise<Publ
   }
 
   const hostName = await localHostName()
-  if (hostName.length === 0) {
-    throw new Error("bonjour: the device's Bonjour name is unavailable, so nothing can be advertised")
-  }
   const publication = await publishMdnsService({
     name: options.info.identifier,
     type: PAIRABLE_HOST_TYPE,

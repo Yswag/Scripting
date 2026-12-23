@@ -2,7 +2,7 @@ import { useEffect, useObservable } from "scripting"
 import type { SourceTarget } from "../engine"
 import { t, subscribeToLocale } from "../i18n"
 import {
-  SourceDirectory, SourceError, SourceLibrary, fileCache, getText,
+  SourceDirectory, SourceError, SourceLibrary, fileCache, getHead, getText,
   type SourceApp, type SourceVersion,
 } from "../sources"
 import { globalStore } from "../util"
@@ -24,7 +24,7 @@ export function provideSourceLibrary(provided: SourceLibrary): void {
 }
 
 export function sourceDirectory(): SourceDirectory {
-  if (directory === null) directory = new SourceDirectory({ url: DIRECTORY_URL, cache: fileCache(), getText })
+  if (directory === null) directory = new SourceDirectory({ url: DIRECTORY_URL, cache: fileCache(), getText, getHead })
   return directory
 }
 

@@ -177,6 +177,7 @@ export function SettingsPage() {
   const activeCustom = engine.activeCustomCertificate
   const locked = engine.isRunning || engine.accountBusy
 
+  const pairingMode = loadConnectionSettings().pairing ?? "rp"
   const source = useObservable<TunnelSource>(() => loadConnectionSettings().source)
   const host = useObservable<string>(() => loadConnectionSettings().host)
   const reflector = useObservable<boolean>(() => loadConnectionSettings().reflector === true)
@@ -193,15 +194,15 @@ export function SettingsPage() {
   }
   const setSource = (next: TunnelSource) => {
     source.setValue(next)
-    saveConnectionSettings({ source: next, host: host.value, reflector: reflector.value })
+    saveConnectionSettings({ pairing: pairingMode, source: next, host: host.value, reflector: reflector.value })
   }
   const setHost = (next: string) => {
     host.setValue(next)
-    saveConnectionSettings({ source: source.value, host: next, reflector: reflector.value })
+    saveConnectionSettings({ pairing: pairingMode, source: source.value, host: next, reflector: reflector.value })
   }
   const setReflector = (on: boolean) => {
     reflector.setValue(on)
-    saveConnectionSettings({ source: source.value, host: host.value, reflector: on })
+    saveConnectionSettings({ pairing: pairingMode, source: source.value, host: host.value, reflector: on })
     if (on) void startReflector().catch(() => {})
     else void stopReflector().catch(() => {})
   }
@@ -299,59 +300,63 @@ export function SettingsPage() {
           </Picker>
         </Section>
 
-        <Section header={<Text>{t("settings.connection")}</Text>} footer={<Text>{reflector.value ? t("settings.connection.reflectorNote", { address: REFLECTOR_SERVER_ADDRESS }) : builtIn ? t("settings.connection.note") : t("settings.connection.hostNote", { default: DEFAULT_DEVICE_HOST })}</Text>}>
-          <Toggle
-            title={t("settings.connection.reflector")}
-            value={reflector.value}
-            onChanged={setReflector}
-            disabled={locked}
-          />
-          {reflector.value
-            ? (
-              <>
-                <Button title={t("settings.connection.reflectorExport")} action={() => { void exportReflectorConfig() }} disabled={locked} />
-                <Button title={t("settings.connection.reflectorStatus")} action={() => { void checkReflector() }} disabled={locked} />
-              </>
-            )
-            : null}
-          {!reflector.value && builtIn
-            ? (
-              <Picker
-                title={t("settings.connection.source")}
-                value={source.value}
-                onChanged={(value: unknown) => setSource(value === "proxyApp" ? "proxyApp" : "builtIn")}
-              >
-                <Text tag="builtIn">{t("settings.connection.builtIn")}</Text>
-                <Text tag="proxyApp">{t("settings.connection.proxyApp")}</Text>
-              </Picker>
-            )
-            : null}
-          {!reflector.value && (!builtIn || source.value === "proxyApp")
-            ? (
-              <HStack>
-                <Text foregroundStyle="label">{t("settings.connection.host")}</Text>
-                <TextField
-                  title=""
-                  value={host.value}
-                  prompt={DEFAULT_DEVICE_HOST}
-                  keyboardType="numbersAndPunctuation"
-                  multilineTextAlignment="trailing"
-                  fontDesign="monospaced"
-                  onChanged={value => setHost(value)}
-                />
-              </HStack>
-            )
-            : null}
-          {reflector.value
-            ? (
-              <HStack>
-                <Text foregroundStyle="secondaryLabel">{t("settings.connection.host")}</Text>
-                <Spacer />
-                <Text fontDesign="monospaced">{REFLECTOR_SERVER_ADDRESS}</Text>
-              </HStack>
-            )
-            : null}
-        </Section>
+        {pairingMode === "lockdown"
+          ? null
+          : (
+            <Section header={<Text>{t("settings.connection")}</Text>} footer={<Text>{reflector.value ? t("settings.connection.reflectorNote", { address: REFLECTOR_SERVER_ADDRESS }) : builtIn ? t("settings.connection.note") : t("settings.connection.hostNote", { default: DEFAULT_DEVICE_HOST })}</Text>}>
+              <Toggle
+                title={t("settings.connection.reflector")}
+                value={reflector.value}
+                onChanged={setReflector}
+                disabled={locked}
+              />
+              {reflector.value
+                ? (
+                  <>
+                    <Button title={t("settings.connection.reflectorExport")} action={() => { void exportReflectorConfig() }} disabled={locked} />
+                    <Button title={t("settings.connection.reflectorStatus")} action={() => { void checkReflector() }} disabled={locked} />
+                  </>
+                )
+                : null}
+              {!reflector.value && builtIn
+                ? (
+                  <Picker
+                    title={t("settings.connection.source")}
+                    value={source.value}
+                    onChanged={(value: unknown) => setSource(value === "proxyApp" ? "proxyApp" : "builtIn")}
+                  >
+                    <Text tag="builtIn">{t("settings.connection.builtIn")}</Text>
+                    <Text tag="proxyApp">{t("settings.connection.proxyApp")}</Text>
+                  </Picker>
+                )
+                : null}
+              {!reflector.value && (!builtIn || source.value === "proxyApp")
+                ? (
+                  <HStack>
+                    <Text foregroundStyle="label">{t("settings.connection.host")}</Text>
+                    <TextField
+                      title=""
+                      value={host.value}
+                      prompt={DEFAULT_DEVICE_HOST}
+                      keyboardType="numbersAndPunctuation"
+                      multilineTextAlignment="trailing"
+                      fontDesign="monospaced"
+                      onChanged={value => setHost(value)}
+                    />
+                  </HStack>
+                )
+                : null}
+              {reflector.value
+                ? (
+                  <HStack>
+                    <Text foregroundStyle="secondaryLabel">{t("settings.connection.host")}</Text>
+                    <Spacer />
+                    <Text fontDesign="monospaced">{REFLECTOR_SERVER_ADDRESS}</Text>
+                  </HStack>
+                )
+                : null}
+            </Section>
+          )}
 
         <Section header={<Text>{t("section.language")}</Text>}>
           <Picker

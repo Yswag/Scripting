@@ -6,6 +6,8 @@
 //
 // The RSD control connection goes on top: a fixed HTTP/2 handshake whose reply carries the service
 // table, and every service after that is another `connect({ port })` to a port from that table.
+import type { LockdownRecord } from "../direct"
+import { openDirectTunnel } from "../direct"
 import { PairStore, PairVerifyClient, SocketPeer, StreamChannel, type PairingFile } from "../rpp"
 import { openTunnel, type ConnectionLender, type TcpStats, type TunnelEngine } from "../tunnel"
 import { randomBytes, type Bytes } from "../util"
@@ -32,7 +34,7 @@ export interface NativeRsdSession {
   close(): Promise<void>
 }
 
-export type DeviceTransport = "native" | TunnelEngine
+export type DeviceTransport = "native" | TunnelEngine | "direct"
 
 export function nativeTunnelAvailable(): boolean {
   return typeof (globalThis as any).VPN?.localDevVPN?.openRSDTunnel === "function"
@@ -61,7 +63,7 @@ async function connectOn(tunnel: RsdTunnel, port: number, label: string): Promis
 
 export interface OpenDeviceOptions {
   /** The reflected IPv4 alias, which is where remoted and the tunnel are reached. */
-  address: string
+  address?: string
   /**
    * The record to verify with, when the caller holds one of its own — an imported file, a probe.
    * Defaults to the one this app saved, which is the only record the device is expected to know.
@@ -71,6 +73,8 @@ export interface OpenDeviceOptions {
   stepTimeoutMs?: number
   /** Progress, in the caller's words. */
   onStep?: (message: string) => void
+  /** A classic lockdown record: reaches the device through CoreDeviceProxy instead of RPPairing. */
+  direct?: LockdownRecord
 }
 
 export interface DeviceLink {
@@ -120,25 +124,72 @@ async function ownTunnel(
 export async function openDeviceLink(options: OpenDeviceOptions): Promise<DeviceLink> {
   const timeoutMs = options.stepTimeoutMs ?? 20_000
   const say = options.onStep ?? (() => {})
+  let socket: any = null
+  let tunnel: RsdTunnel
+  let transport: DeviceTransport
+  let tunnelStats: (() => TcpStats) | undefined
+  let lender: ConnectionLender | null = null
+
+  if (options.direct !== undefined) {
+    say("connecting to lockdownd directly")
+    let own: Awaited<ReturnType<typeof openDirectTunnel>>
+    try {
+      own = await openDirectTunnel(options.direct, timeoutMs)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      throw new Error(`direct lockdown: ${message}`)
+    }
+    tunnel = {
+      getState: async () => ({ serverAddress: own.info.serverAddress, rsdPort: own.info.rsdPort }),
+      connect: connectOptions => own.connect(connectOptions.port),
+      close: async () => own.close(),
+    }
+    transport = "direct"
+    tunnelStats = () => own.stats()
+    lender = own.lender
+    say(`tunnel up (direct) — RSD on port ${own.info.rsdPort} at ${own.info.serverAddress}`)
+    let handshake: RsdHandshake
+    try {
+      const control = new TunnelStream(await connectOn(tunnel, own.info.rsdPort, "the RSD control connection"))
+      handshake = await within(timeoutMs, "the RSD handshake", RsdClient.connect(control, randomBytes(16) as Bytes))
+      say(`the device advertised ${handshake.services.size} services`)
+    } catch (error) {
+      try { await tunnel.close() } catch { }
+      throw error
+    }
+    return {
+      handshake,
+      transport,
+      tunnelStats,
+      ...(lender === null ? {} : { lender }),
+      hasNativeSession: false,
+      nativeSession: () => Promise.reject(new Error("this build of Scripting has no native device session")),
+      open: async serviceName => {
+        const service = requireService(handshake, serviceName)
+        return new TunnelStream(await connectOn(tunnel, service.port, serviceName))
+      },
+      close: async () => {
+        try { await tunnel.close() } catch { }
+      },
+    }
+  }
+
   const store = new PairStore()
+  const address = options.address ?? ""
+  if (address.length === 0) throw new Error("the reflected device address is required")
 
   const file = options.credentials?.file ?? store.load()
   if (file === null) throw new Error("this device is not paired: there is no pairing file to verify with")
   const signingKey = options.credentials?.signingKey ?? await store.signingKey(await store.identity())
 
   say("connecting to remoted")
-  let socket: any
   try {
-    socket = await redial(timeoutMs, REDIAL_ATTEMPT_MS, attemptMs => dialRemoted(options.address, attemptMs))
+    socket = await redial(timeoutMs, REDIAL_ATTEMPT_MS, attemptMs => dialRemoted(address, attemptMs))
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    throw new Error(`remoted at ${options.address}:${REMOTED_PORT} could not be reached: ${message}`)
+    throw new Error(`remoted at ${address}:${REMOTED_PORT} could not be reached: ${message}`)
   }
 
-  let tunnel: RsdTunnel
-  let transport: DeviceTransport
-  let tunnelStats: (() => TcpStats) | undefined
-  let lender: ConnectionLender | null = null
   try {
     const peer = new SocketPeer(socket)
     const verified = await within(timeoutMs, "pair-verify",
@@ -151,10 +202,10 @@ export async function openDeviceLink(options: OpenDeviceOptions): Promise<Device
     say(`the device opened a tunnel listener on ${listenerPort}`)
 
     if (nativeTunnelAvailable()) {
-      tunnel = await nativeTunnel(options.address, listenerPort, verified.preSharedKey, timeoutMs)
+      tunnel = await nativeTunnel(address, listenerPort, verified.preSharedKey, timeoutMs)
       transport = "native"
     } else {
-      const own = await ownTunnel(options.address, listenerPort, verified.preSharedKey, timeoutMs, say)
+      const own = await ownTunnel(address, listenerPort, verified.preSharedKey, timeoutMs, say)
       tunnel = own.tunnel
       transport = own.engine
       tunnelStats = own.stats
@@ -171,7 +222,7 @@ export async function openDeviceLink(options: OpenDeviceOptions): Promise<Device
     if (typeof state.rsdPort !== "number") {
       throw new Error(`the tunnel reported no RSD port: ${JSON.stringify(state)}`)
     }
-    say(`tunnel up (${transport}) — RSD on port ${state.rsdPort} at ${state.serverAddress ?? options.address}`)
+    say(`tunnel up (${transport}) — RSD on port ${state.rsdPort} at ${state.serverAddress ?? address}`)
 
     const control = new TunnelStream(await connectOn(tunnel, state.rsdPort, "the RSD control connection"))
     handshake = await within(timeoutMs, "the RSD handshake", RsdClient.connect(control, randomBytes(16) as Bytes))

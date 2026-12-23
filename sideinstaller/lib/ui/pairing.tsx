@@ -1,4 +1,4 @@
-import { Button, HStack, Image, ScrollView, Spacer, Text, VStack, useObservable } from "scripting"
+import { Button, HStack, Image, Picker, ScrollView, Spacer, Text, VStack, useObservable } from "scripting"
 import { t } from "../i18n"
 import type { PairingExportFormat } from "../rpp"
 import type { Bytes } from "../util"
@@ -7,15 +7,19 @@ import { engine, useLiveTick } from "./engine"
 
 const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
 
+function readPickedBytes(path: string): Bytes {
+  const raw: any = FileManager.readAsBytesSync(path)
+  return raw instanceof Uint8Array ? raw : new Uint8Array(raw as ArrayBuffer)
+}
+
 async function importRecord(clipboard: boolean): Promise<void> {
   try {
     const input = clipboard ? await Pasteboard.getString() : null
     const files = clipboard ? [] : await DocumentPicker.pickFiles({ types: ["public.data", "public.item"], allowsMultipleSelection: false })
     if (clipboard ? !input : files.length === 0) return
-    const raw: any = clipboard ? null : FileManager.readAsBytesSync(files[0])
     const bytes: Bytes | string = clipboard
       ? input!
-      : raw instanceof Uint8Array ? raw : new Uint8Array(raw as ArrayBuffer)
+      : readPickedBytes(files[0])
     if (engine.hasPairingRecord && !await Dialog.confirm({
       title: t("pairing.replaceTitle"), message: t("pairing.replaceMessage"),
       confirmLabel: t("pairing.replaceConfirm"),
@@ -25,6 +29,39 @@ async function importRecord(clipboard: boolean): Promise<void> {
   } catch (error) {
     await Dialog.alert(t("pairing.importFailed", { message: error instanceof Error ? error.message : String(error) }))
   }
+}
+
+async function importLockdownFile(): Promise<void> {
+  try {
+    const files = await DocumentPicker.pickFiles({ types: ["public.data", "public.item"], allowsMultipleSelection: false })
+    if (files.length === 0) return
+    const bytes = readPickedBytes(files[0])
+    if (engine.pairedDevice !== null && !await Dialog.confirm({
+      title: t("pairing.replaceTitle"), message: t("pairing.replaceMessage"),
+      confirmLabel: t("pairing.replaceConfirm"),
+    })) return
+    const { includesRemotePairing } = engine.importLockdownRecord(bytes)
+    if (includesRemotePairing && await Dialog.confirm({
+      title: t("pairing.compositeTitle"), message: t("pairing.compositeMessage"),
+      confirmLabel: t("pairing.compositeConfirm"),
+    })) {
+      await engine.importPairingRecord(bytes)
+    }
+    await Dialog.alert(t("pairing.importedLockdown"))
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    const invalid = /lockdown pairing file/.test(message)
+    await Dialog.alert(t("pairing.importFailed", { message: invalid ? t("pairing.lockdownInvalid") : message }))
+  }
+}
+
+async function removeLockdownFile(): Promise<void> {
+  if (!await Dialog.confirm({
+    title: t("pairing.removeTitle"),
+    message: t("pairing.removeMessage"),
+    confirmLabel: t("pairing.removeConfirm"),
+  })) return
+  engine.removeLockdownRecord()
 }
 
 async function exportFile(): Promise<void> {
@@ -70,8 +107,10 @@ function ActionRow({ systemImage, title, disabled, action }: { systemImage: stri
 export function PairingPage() {
   useLiveTick()
   const pressed = useObservable(false)
-  const exists = engine.hasPairingRecord
+  const mode = engine.pairingMode
+  const lockdown = mode === "lockdown"
   const device = engine.pairedDevice
+  const exists = lockdown ? device !== null : engine.hasPairingRecord
   const generating = engine.stateOf("pair") === "running"
   const cancelled = engine.failureKeyOf("pair") === "step.pair.cancelled"
   const failed = engine.stateOf("pair") === "failed" && !cancelled
@@ -84,12 +123,17 @@ export function PairingPage() {
     void engine.runStep("pair", true)
   }
 
-  const actions = [
-    { key: "importFile", systemImage: "square.and.arrow.down", title: t("pairing.importFile"), run: () => { void importRecord(false) }, shown: true },
-    { key: "importClipboard", systemImage: "doc.on.clipboard", title: t("pairing.importClipboard"), run: () => { void importRecord(true) }, shown: true },
-    { key: "export", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() }, shown: exists },
-    { key: "exportClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() }, shown: exists },
-  ].filter(action => action.shown)
+  const actions = lockdown
+    ? [
+      { key: "importLockdown", systemImage: "square.and.arrow.down", title: t("pairing.importLockdown"), run: () => { void importLockdownFile() }, shown: true },
+      { key: "removeLockdown", systemImage: "trash", title: t("pairing.removeLockdown"), run: () => { void removeLockdownFile() }, shown: exists },
+    ].filter(action => action.shown)
+    : [
+      { key: "importFile", systemImage: "square.and.arrow.down", title: t("pairing.importFile"), run: () => { void importRecord(false) }, shown: true },
+      { key: "importClipboard", systemImage: "doc.on.clipboard", title: t("pairing.importClipboard"), run: () => { void importRecord(true) }, shown: true },
+      { key: "export", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() }, shown: exists },
+      { key: "exportClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() }, shown: exists },
+    ].filter(action => action.shown)
 
   return (
     <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
@@ -98,29 +142,50 @@ export function PairingPage() {
         <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} padding={{ top: 10 }}>
           {device?.name ?? t("tool.pairing")}
         </Text>
-        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={exists ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 24 }}>
-          {generating ? t("pairing.generating") : exists ? t("pairing.fileReady") : t("pairing.fileNone")}
+        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={exists ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 16 }}>
+          {lockdown
+            ? exists ? t("pairing.lockdownReady") : t("pairing.lockdownNone")
+            : generating ? t("pairing.generating") : exists ? t("pairing.fileReady") : t("pairing.fileNone")}
         </Text>
-        <WideButton
-          title={generating ? t("pairing.generating") : exists ? t("pairing.regenerate") : t("pairing.generate")}
-          palette={NEUTRAL}
-          busy={generating}
-          disabled={busy}
-          action={generate}
-        />
-        {generating
-          ? (
-            <Button action={() => engine.cancelPairing()} buttonStyle="plain">
-              <Text font="body" fontWeight="semibold" foregroundStyle="systemRed" frame={{ maxWidth: "infinity" }} padding={{ vertical: 14 }}>
-                {t("button.cancel")}
-              </Text>
-            </Button>
-          )
-          : null}
-        {finishedHere && failed
-          ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{engine.detailOf("pair")}</Text>
-          : null}
-        <VStack spacing={0} padding={{ top: 28 }}>
+        <VStack alignment="leading" spacing={0} padding={{ bottom: 24 }}>
+          <Picker
+            title=""
+            value={mode}
+            onChanged={(value: unknown) => engine.setPairingMode(value === "lockdown" ? "lockdown" : "rp")}
+            pickerStyle="segmented"
+            disabled={busy}
+            frame={{ maxWidth: "infinity" }}
+          >
+            <Text tag="rp">{t("pairing.mode.rp")}</Text>
+            <Text tag="lockdown">{t("pairing.mode.lockdown")}</Text>
+          </Picker>
+        </VStack>
+        {lockdown
+          ? null
+          : (
+            <>
+              <WideButton
+                title={generating ? t("pairing.generating") : exists ? t("pairing.regenerate") : t("pairing.generate")}
+                palette={NEUTRAL}
+                busy={generating}
+                disabled={busy}
+                action={generate}
+              />
+              {generating
+                ? (
+                  <Button action={() => engine.cancelPairing()} buttonStyle="plain">
+                    <Text font="body" fontWeight="semibold" foregroundStyle="systemRed" frame={{ maxWidth: "infinity" }} padding={{ vertical: 14 }}>
+                      {t("button.cancel")}
+                    </Text>
+                  </Button>
+                )
+                : null}
+              {finishedHere && failed
+                ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{engine.detailOf("pair")}</Text>
+                : null}
+            </>
+          )}
+        <VStack spacing={0} padding={{ top: lockdown ? 0 : 28 }}>
           <Hairline />
           {actions.map((action, index) => (
             <VStack key={action.key} spacing={0}>

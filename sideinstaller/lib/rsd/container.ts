@@ -8,14 +8,8 @@ import { AFC_ERROR, AFC_MODE, AfcError, type AfcClient } from "./afc"
 import { withAppContainer, type ContainerScope, type ServiceOpener } from "./housearrest"
 
 /** Writes `data` into the app's Documents at `relativePath`. Returns the verified byte count. */
-export async function writeIntoDocuments(
-  link: ServiceOpener,
-  bundleId: string,
-  relativePath: string,
-  data: Bytes,
-): Promise<number> {
-  return withAppContainer(link, bundleId, "documents", afc =>
-    writeVerified(afc, `/Documents/${relativePath}`, data))
+export function writeDocument(afc: AfcClient, relativePath: string, data: Bytes): Promise<number> {
+  return writeVerified(afc, `/Documents/${relativePath}`, data)
 }
 
 /** The file at `relativePath` in the app's Documents, or null when there is none. */
@@ -46,31 +40,27 @@ export async function listContainer(
  * and cfprefsd then keeps serving the copy it cached. A file that exists but cannot be read, or is
  * not a dictionary, throws before anything is written, so the app's other settings survive.
  */
-export async function updateContainerPlist(
-  link: ServiceOpener,
-  bundleId: string,
+export async function updatePlist(
+  afc: AfcClient,
   containerPath: string,
   edit: (plist: PlistDict) => void,
 ): Promise<number> {
   const remotePath = `/${containerPath}`
-  const scope: ContainerScope = containerPath.startsWith("Documents/") ? "documents" : "container"
-  return withAppContainer(link, bundleId, scope, async afc => {
-    const existing = await readIfPresent(afc, remotePath)
-    let plist: PlistDict = {}
-    if (existing !== null && existing.length > 0) {
-      const parsed = parsePlist(existing)
-      if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed) || parsed instanceof Uint8Array) {
-        throw new Error(`house_arrest: ${containerPath} in ${bundleId} is not a plist dictionary`)
-      }
-      plist = parsed as PlistDict
+  const existing = await readIfPresent(afc, remotePath)
+  let plist: PlistDict = {}
+  if (existing !== null && existing.length > 0) {
+    const parsed = parsePlist(existing)
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed) || parsed instanceof Uint8Array) {
+      throw new Error(`house_arrest: ${containerPath} is not a plist dictionary`)
     }
+    plist = parsed as PlistDict
+  }
 
-    edit(plist)
-    const staging = `${remotePath}.sideinstaller`
-    const written = await writeVerified(afc, staging, writeBinaryPlist(plist))
-    await afc.rename(staging, remotePath)
-    return written
-  })
+  edit(plist)
+  const staging = `${remotePath}.sideinstaller`
+  const written = await writeVerified(afc, staging, writeBinaryPlist(plist))
+  await afc.rename(staging, remotePath)
+  return written
 }
 
 /**

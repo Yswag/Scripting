@@ -1,7 +1,9 @@
 const TEMPLATE = String.raw`
-import collections, contextlib, ctypes, errno, hashlib, hmac, io, json, os, select, socket, ssl, struct, sys, threading, time, traceback, zlib
+import base64, collections, contextlib, ctypes, errno, hashlib, hmac, io, json, os, plistlib, select, socket, ssl, struct, sys, tempfile, threading, time, traceback, zlib
 
 CONTROL_PORT = __CONTROL_PORT__
+THREAD_STACK = 1 << 20
+threading.stack_size(THREAD_STACK)
 stop = threading.Event()
 send_lock = threading.Lock()
 threads = []
@@ -512,6 +514,7 @@ RELAY_CHUNK = 262144
 TLS1_2_VERSION = 0x0303
 SSL_CTRL_SET_MIN_PROTO_VERSION = 123
 SSL_CTRL_SET_MAX_PROTO_VERSION = 124
+SSL_CTRL_SET_MAX_SEND_FRAGMENT = 52
 SSL_ERROR_WANT_READ = 2
 SSL_ERROR_WANT_WRITE = 3
 PskCallback = ctypes.CFUNCTYPE(ctypes.c_uint, ctypes.c_void_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_uint, ctypes.c_void_p, ctypes.c_uint)
@@ -1012,7 +1015,7 @@ class LentSession:
         except Exception as error:
             self.error = "lend: %s %s" % (type(error).__name__, error)
             return False
-        return (self.pending_bytes > 0 and self.room() > 0) or self.need_ack
+        return self.need_ack or (self.pending_bytes > 0 and self.room() >= min(LEND_BATCH, self.pending_bytes, max(self.window >> 1, 1)))
 
     def segment(self, at, payload_length, flags):
         view = self.out_view
@@ -1317,6 +1320,591 @@ def serve_relay(conn, message, announce):
         tls.close()
     reply(conn, {"id": message["id"], "ok": True, "ended": True})
 
+DIRECT_BOUND_IF = 125
+DIRECT_MSS = 16000
+DIRECT_RECORD = 8192
+
+class DirectSockaddrIn(ctypes.Structure):
+    _fields_ = [("sin_len", ctypes.c_uint8), ("sin_family", ctypes.c_uint8), ("sin_port", ctypes.c_uint16), ("sin_addr", ctypes.c_uint32), ("sin_zero", ctypes.c_char * 8)]
+
+class DirectIfAddrs(ctypes.Structure):
+    pass
+DirectIfAddrs._fields_ = [
+    ("ifa_next", ctypes.POINTER(DirectIfAddrs)),
+    ("ifa_name", ctypes.c_char_p),
+    ("ifa_flags", ctypes.c_uint),
+    ("ifa_addr", ctypes.POINTER(DirectSockaddrIn)),
+    ("ifa_netmask", ctypes.POINTER(DirectSockaddrIn)),
+    ("ifa_dstaddr", ctypes.POINTER(DirectSockaddrIn)),
+    ("ifa_data", ctypes.c_void_p),
+]
+
+def direct_interfaces():
+    try:
+        libc.getifaddrs.argtypes = [ctypes.POINTER(ctypes.POINTER(DirectIfAddrs))]
+        libc.getifaddrs.restype = ctypes.c_int
+        libc.freeifaddrs.argtypes = [ctypes.POINTER(DirectIfAddrs)]
+        head = ctypes.POINTER(DirectIfAddrs)()
+        if libc.getifaddrs(ctypes.byref(head)) != 0:
+            return []
+    except AttributeError:
+        return []
+    found = []
+    node = head
+    try:
+        while node:
+            entry = node.contents
+            if entry.ifa_addr and entry.ifa_addr.contents.sin_family == socket.AF_INET:
+                flags = entry.ifa_flags
+                if (flags & 0x1) and not (flags & 0x8) and not (flags & 0x10):
+                    ip = socket.inet_ntoa(struct.pack("<I", entry.ifa_addr.contents.sin_addr))
+                    if ip != "0.0.0.0":
+                        name = entry.ifa_name.decode() if entry.ifa_name else ""
+                        found.append((name, ip))
+            node = entry.ifa_next
+    finally:
+        libc.freeifaddrs(head)
+    return sorted(found, key=lambda item: 0 if item[0] == "en0" else 1 if item[0] == "bridge100" else 2)
+
+def direct_exact(sock, count):
+    data = b""
+    while len(data) < count:
+        part = sock.recv(count - len(data))
+        if not part:
+            raise EOFError("direct: the connection closed")
+        data += part
+    return data
+
+def direct_talk(sock, message):
+    body = plistlib.dumps(message)
+    sock.sendall(struct.pack(">I", len(body)) + body)
+    size = struct.unpack(">I", direct_exact(sock, 4))[0]
+    return plistlib.loads(direct_exact(sock, size))
+
+def direct_mapped(ip, port, timeout=10):
+    sock = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)
+    sock.settimeout(timeout)
+    sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+    sock.setsockopt(socket.IPPROTO_IPV6, DIRECT_BOUND_IF, socket.if_nametoindex("lo0"))
+    sock.connect(("::ffff:" + ip, port))
+    return sock
+
+def direct_pem_der(pem):
+    body = b"".join(line for line in pem.splitlines() if not line.startswith(b"-----"))
+    return base64.b64decode(body)
+
+def direct_tls(field, raw):
+    folder = tempfile.mkdtemp(prefix="si-direct-")
+    cert_path = os.path.join(folder, "host.pem")
+    key_path = os.path.join(folder, "host.key")
+    try:
+        with open(cert_path, "wb") as handle:
+            handle.write(base64.b64decode(field["hostCertificate"]))
+        with open(key_path, "wb") as handle:
+            handle.write(base64.b64decode(field["hostPrivateKey"]))
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        context.maximum_version = ssl.TLSVersion.TLSv1_3
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        context.options |= 0x4
+        context.load_cert_chain(cert_path, key_path)
+    finally:
+        for path in (cert_path, key_path):
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+        try:
+            os.rmdir(folder)
+        except OSError:
+            pass
+    tls = context.wrap_socket(raw, server_hostname=None)
+    peer = tls.getpeercert(binary_form=True)
+    expected = direct_pem_der(base64.b64decode(field["deviceCertificate"]))
+    if peer != expected:
+        tls.close()
+        raise ValueError("the device certificate does not match the pairing record")
+    tls.settimeout(None)
+    return tls
+
+def direct_heartbeat(lockdown, field, ip):
+    attrs = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartService", "Service": "com.apple.mobile.heartbeat"})
+    if not isinstance(attrs.get("Port"), int):
+        raise RuntimeError("heartbeat: %s" % attrs.get("Error", "the device did not start the heartbeat"))
+    raw = direct_mapped(ip, attrs["Port"])
+    sock = direct_tls(field, raw) if attrs.get("EnableServiceSSL", False) else raw
+    state = {"stop": threading.Event(), "failed": threading.Event(), "sock": sock}
+    def answer():
+        try:
+            while not state["stop"].is_set():
+                size = struct.unpack(">I", direct_exact(sock, 4))[0]
+                plistlib.loads(direct_exact(sock, size))
+                body = plistlib.dumps({"Command": "Polo"})
+                sock.sendall(struct.pack(">I", len(body)) + body)
+        except Exception:
+            if not state["stop"].is_set():
+                state["failed"].set()
+        finally:
+            state["stop"].set()
+    thread = threading.Thread(target=answer, daemon=True)
+    thread.start()
+    return state
+
+def direct_native_tls_lib():
+    if LIBSSL is None:
+        return None
+    lib = LIBSSL
+    try:
+        lib.SSL_CTX_use_certificate_file.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+        lib.SSL_CTX_use_certificate_file.restype = ctypes.c_int
+        lib.SSL_CTX_use_PrivateKey_file.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+        lib.SSL_CTX_use_PrivateKey_file.restype = ctypes.c_int
+        lib.SSL_CTX_check_private_key.argtypes = [ctypes.c_void_p]
+        lib.SSL_CTX_check_private_key.restype = ctypes.c_int
+        lib.SSL_CTX_set_verify.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
+        lib.SSL_get1_peer_certificate.argtypes = [ctypes.c_void_p]
+        lib.SSL_get1_peer_certificate.restype = ctypes.c_void_p
+        lib.X509_free.argtypes = [ctypes.c_void_p]
+        lib.i2d_X509.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+        lib.i2d_X509.restype = ctypes.c_int
+        return lib
+    except AttributeError:
+        return None
+
+class NativeClientTls:
+    def __init__(self, lib, field):
+        self.lib = lib
+        folder = tempfile.mkdtemp(prefix="si-direct-")
+        cert_path = os.path.join(folder, "host.pem")
+        key_path = os.path.join(folder, "host.key")
+        try:
+            with open(cert_path, "wb") as handle:
+                handle.write(base64.b64decode(field["hostCertificate"]))
+            with open(key_path, "wb") as handle:
+                handle.write(base64.b64decode(field["hostPrivateKey"]))
+            self.context = lib.SSL_CTX_new(lib.TLS_client_method())
+            if not self.context:
+                raise OSError("SSL_CTX_new failed")
+            lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MIN_PROTO_VERSION, TLS1_2_VERSION, None)
+            lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MAX_PROTO_VERSION, TLS1_2_VERSION, None)
+            lib.SSL_CTX_set_cipher_list(self.context, b"ALL:!aNULL:!eNULL:@SECLEVEL=0")
+            if lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MAX_SEND_FRAGMENT, DIRECT_RECORD, None) != 1:
+                raise OSError("SSL_CTX_set_max_send_fragment failed")
+            lib.SSL_CTX_set_verify(self.context, 0, None)
+            if lib.SSL_CTX_use_certificate_file(self.context, cert_path.encode(), 1) != 1:
+                raise OSError("SSL_CTX_use_certificate_file failed")
+            if lib.SSL_CTX_use_PrivateKey_file(self.context, key_path.encode(), 1) != 1:
+                raise OSError("SSL_CTX_use_PrivateKey_file failed")
+            if lib.SSL_CTX_check_private_key(self.context) != 1:
+                raise OSError("SSL_CTX_check_private_key failed")
+        finally:
+            for path in (cert_path, key_path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    pass
+            try:
+                os.rmdir(folder)
+            except OSError:
+                pass
+        self.session = None
+        self.raw = None
+        self.expected = direct_pem_der(base64.b64decode(field["deviceCertificate"]))
+
+    def connect(self, raw):
+        self.raw = raw
+        self.session = self.lib.SSL_new(self.context)
+        if not self.session or self.lib.SSL_set_fd(self.session, raw.fileno()) != 1:
+            raise OSError("SSL_new failed")
+        result = self.lib.SSL_connect(self.session)
+        deadline = time.time() + 10.0
+        while result != 1:
+            code = self.lib.SSL_get_error(self.session, result)
+            if code not in (SSL_ERROR_WANT_READ, SSL_ERROR_WANT_WRITE) or time.time() > deadline:
+                raise OSError("SSL_connect failed (error %d)" % code)
+            if code == SSL_ERROR_WANT_READ:
+                select.select([raw], [], [], 0.5)
+            else:
+                select.select([], [raw], [], 0.5)
+            result = self.lib.SSL_connect(self.session)
+        cert = self.lib.SSL_get1_peer_certificate(self.session)
+        if not cert:
+            raise ValueError("the device sent no certificate")
+        try:
+            length = self.lib.i2d_X509(cert, None)
+            if length <= 0:
+                raise ValueError("the device certificate could not be encoded")
+            buffer = ctypes.create_string_buffer(length)
+            pointer = ctypes.c_void_p(ctypes.addressof(buffer))
+            self.lib.i2d_X509(cert, ctypes.byref(pointer))
+            if buffer.raw[:length] != self.expected:
+                raise ValueError("the device certificate does not match the pairing record")
+        finally:
+            self.lib.X509_free(cert)
+        return raw
+
+    def pending(self):
+        return self.lib.SSL_pending(self.session) > 0
+
+    def receive(self, buffer, view):
+        result = self.lib.SSL_read(self.session, buffer, len(view))
+        if result > 0:
+            return result
+        if self.lib.SSL_get_error(self.session, result) in (SSL_ERROR_WANT_READ, SSL_ERROR_WANT_WRITE):
+            return None
+        return 0
+
+    def send(self, buffer, view, length):
+        if self.lib.SSL_write(self.session, buffer, length) != length:
+            raise EOFError
+
+    def send_bytes(self, data):
+        if self.lib.SSL_write(self.session, ctypes.cast(ctypes.c_char_p(data), ctypes.c_void_p), len(data)) != len(data):
+            raise EOFError
+
+    def close(self):
+        if self.session is not None:
+            self.lib.SSL_free(self.session)
+            self.session = None
+        if self.context:
+            self.lib.SSL_CTX_free(self.context)
+            self.context = None
+        if self.raw is not None:
+            self.raw.close()
+            self.raw = None
+
+class PythonClientTls:
+    def __init__(self, field):
+        folder = tempfile.mkdtemp(prefix="si-direct-")
+        cert_path = os.path.join(folder, "host.pem")
+        key_path = os.path.join(folder, "host.key")
+        try:
+            with open(cert_path, "wb") as handle:
+                handle.write(base64.b64decode(field["hostCertificate"]))
+            with open(key_path, "wb") as handle:
+                handle.write(base64.b64decode(field["hostPrivateKey"]))
+            self.context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            self.context.minimum_version = ssl.TLSVersion.TLSv1_2
+            self.context.maximum_version = ssl.TLSVersion.TLSv1_3
+            self.context.check_hostname = False
+            self.context.verify_mode = ssl.CERT_NONE
+            self.context.options |= 0x4
+            self.context.load_cert_chain(cert_path, key_path)
+        finally:
+            for path in (cert_path, key_path):
+                try:
+                    os.unlink(path)
+                except OSError:
+                    pass
+            try:
+                os.rmdir(folder)
+            except OSError:
+                pass
+        self.raw = None
+        self.tls = None
+        self.expected = direct_pem_der(base64.b64decode(field["deviceCertificate"]))
+
+    def connect(self, raw):
+        self.raw = raw
+        self.tls = self.context.wrap_socket(raw, server_hostname=None)
+        peer = self.tls.getpeercert(binary_form=True)
+        if peer != self.expected:
+            self.tls.close()
+            raise ValueError("the device certificate does not match the pairing record")
+        return self.tls
+
+    def pending(self):
+        return self.tls.pending() > 0
+
+    def receive(self, buffer, view):
+        return self.tls.recv_into(view)
+
+    def send(self, buffer, view, length):
+        for at in range(0, length, DIRECT_RECORD):
+            self.tls.sendall(view[at:min(at + DIRECT_RECORD, length)])
+
+    def send_bytes(self, data):
+        self.tls.sendall(data)
+
+    def close(self):
+        if self.tls is not None:
+            self.tls.close()
+            self.tls = None
+            self.raw = None
+        elif self.raw is not None:
+            self.raw.close()
+            self.raw = None
+
+def direct_open_service_tls(field, raw):
+    lib = direct_native_tls_lib()
+    tls = NativeClientTls(lib, field) if lib is not None else PythonClientTls(field)
+    try:
+        remote = tls.connect(raw)
+    except Exception:
+        tls.close()
+        raise
+    return tls, remote
+
+def direct_tls_read_exact(tls, remote, scratch, view, count, seconds=10):
+    deadline = time.monotonic() + seconds
+    out = bytearray()
+    while len(out) < count:
+        need = count - len(out)
+        got = tls.receive(scratch, view[:need])
+        if got is None:
+            left = deadline - time.monotonic()
+            if left <= 0 or not select.select([remote], [], [], left)[0]:
+                raise TimeoutError("direct: the device did not answer the tunnel handshake")
+            continue
+        if got == 0:
+            raise EOFError("direct: the tunnel closed during the handshake")
+        out.extend(view[:got])
+    return bytes(out)
+
+def direct_tunnel_socket(lockdown, field, ip):
+    attrs = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartService", "Service": "com.apple.internal.devicecompute.CoreDeviceProxy"})
+    if not isinstance(attrs.get("Port"), int):
+        raise RuntimeError("CoreDeviceProxy: %s" % attrs.get("Error", "the device did not start the service"))
+    raw = direct_mapped(ip, attrs["Port"])
+    raw.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    raw.settimeout(10)
+    tls = None
+    try:
+        if not attrs.get("EnableServiceSSL", False):
+            raise RuntimeError("CoreDeviceProxy: the device did not request TLS")
+        tls, remote = direct_open_service_tls(field, raw)
+        scratch = ctypes.create_string_buffer(65536)
+        view = memoryview(scratch).cast("B")
+        payload = json.dumps({"type": "clientHandshakeRequest", "mtu": DIRECT_MSS}).encode()
+        tls.send_bytes(b"CDTunnel" + struct.pack(">H", len(payload)) + payload)
+        head = direct_tls_read_exact(tls, remote, scratch, view, 10)
+        if head[:8] != b"CDTunnel":
+            raise RuntimeError("CoreDeviceProxy: the reply is not a CDTunnel packet")
+        info = json.loads(direct_tls_read_exact(tls, remote, scratch, view, struct.unpack(">H", head[8:10])[0]))
+        address = info.get("clientParameters", {}).get("address")
+        server = info.get("serverAddress")
+        port = info.get("serverRSDPort")
+        if not isinstance(address, str) or not isinstance(server, str) or not isinstance(port, int):
+            raise RuntimeError("CoreDeviceProxy: incomplete CDTunnel reply")
+    except Exception:
+        if tls is not None:
+            tls.close()
+        else:
+            raw.close()
+        raise
+    remote.settimeout(None)
+    return tls, remote, info
+
+def direct_probe(field):
+    interfaces = direct_interfaces()
+    if not interfaces:
+        return {"ok": True, "state": "off", "interface": None, "hasInterface": False, "error": "no Wi-Fi or Personal Hotspot interface"}
+    errors = []
+    for name, ip in interfaces:
+        kind = "wifi" if name == "en0" else "hotspot" if name == "bridge100" else "other"
+        sock = None
+        try:
+            sock = direct_mapped(ip, 62078, timeout=3)
+            answer = direct_talk(sock, {"Label": "SideInstaller", "Request": "StartSession", "HostID": field.get("hostId", ""), "SystemBUID": field.get("systemBuid", "")})
+            if answer.get("SessionID"):
+                return {"ok": True, "state": "active", "interface": kind, "hasInterface": True}
+            if answer.get("Error") == "InvalidHostID":
+                return {"ok": True, "state": "noService", "interface": kind, "hasInterface": True}
+            errors.append("%s: %s" % (name, answer.get("Error", "the device refused the session")))
+        except Exception as error:
+            errors.append("%s: %s" % (name, error))
+        finally:
+            if sock is not None:
+                try:
+                    sock.close()
+                except Exception:
+                    pass
+    return {"ok": True, "state": "off", "interface": None, "hasInterface": True, "error": "; ".join(errors)}
+
+def serve_direct_probe(conn, message):
+    try:
+        payload = direct_probe(message.get("fields", {}))
+    except Exception as error:
+        payload = {"ok": False, "error": "direct probe: %s %s" % (type(error).__name__, error)}
+    reply(conn, dict({"id": message.get("id")}, **payload))
+
+def serve_direct(conn, message, announce):
+    field = message["fields"]
+    interfaces = direct_interfaces()
+    if not interfaces:
+        announce(0, "", {"error": "no Wi-Fi or Personal Hotspot interface"})
+        return
+    state = None
+    errors = []
+    for name, ip in interfaces:
+        opened = []
+        try:
+            lockdown = direct_mapped(ip, 62078)
+            opened.append(lockdown)
+            session = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartSession", "HostID": field["hostId"], "SystemBUID": field["systemBuid"]})
+            if not session.get("SessionID"):
+                raise RuntimeError("lockdownd: %s" % session.get("Error", "the device did not open a session"))
+            if session.get("EnableSessionSSL", False):
+                lockdown = direct_tls(field, lockdown)
+                opened[0] = lockdown
+            heartbeat = direct_heartbeat(lockdown, field, ip)
+            opened.append(heartbeat["sock"])
+            tls, raw, info = direct_tunnel_socket(lockdown, field, ip)
+            opened.append(tls)
+            state = {"lockdown": lockdown, "heartbeat": heartbeat, "tls": tls, "raw": raw, "info": info}
+            break
+        except Exception as error:
+            for sock in opened:
+                try:
+                    sock.close()
+                except Exception:
+                    pass
+            errors.append("%s (%s): %s" % (name, ip, error))
+    if state is None:
+        announce(0, "", {"error": "; ".join(errors)})
+        return
+    info = state["info"]
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        server.settimeout(30)
+    except OSError as error:
+        state["heartbeat"]["stop"].set()
+        for sock in (state["heartbeat"]["sock"], state["tls"], state["lockdown"]):
+            try:
+                sock.close()
+            except Exception:
+                pass
+        server.close()
+        announce(0, "", {"error": "direct: bind failed: %s" % error})
+        return
+    local_port = server.getsockname()[1]
+    lending = RelayLending()
+    RELAYS[local_port] = lending
+    announce(local_port, "", {
+        "clientAddress": info["clientParameters"]["address"],
+        "serverAddress": info["serverAddress"],
+        "mtu": int(info["clientParameters"].get("mtu", 1500)),
+        "rsdPort": int(info["serverRSDPort"]),
+    })
+    local = None
+    try:
+        local, _ = server.accept()
+    except Exception:
+        local = None
+    server.close()
+    failure = "the direct tunnel closed"
+    if local is not None:
+        try:
+            local.settimeout(None)
+            local.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            tls = state["tls"]
+            raw = state["raw"]
+            heartbeat = state["heartbeat"]
+            up = ctypes.create_string_buffer(RELAY_CHUNK)
+            up_view = memoryview(up).cast("B")
+            up_base = ctypes.addressof(up)
+            carry = 0
+            down = ctypes.create_string_buffer(RELAY_CHUNK)
+            down_view = memoryview(down).cast("B")
+            downlink = Downlink()
+            watched = [local, raw, lending.wake_reader]
+            while not stop.is_set() and not heartbeat["failed"].is_set():
+                sent = False
+                for session in list(lending.sessions.values()):
+                    if session.sendable():
+                        session.send(tls)
+                        sent = True
+                lending.finish(conn)
+                if tls.pending():
+                    ready = [raw]
+                else:
+                    timeout = 0 if sent else (0.05 if lending.sessions else 0.5)
+                    ready = select.select(watched, [], [], timeout)[0]
+                    if not ready:
+                        continue
+                closed = False
+                for end in ready:
+                    if end is lending.wake_reader:
+                        lending.admit(conn)
+                    elif end is local:
+                        length = local.recv_into(up_view[carry:])
+                        if length == 0:
+                            closed = True
+                            break
+                        filled = carry + length
+                        position = 0
+                        while filled - position >= IPV6_HEADER:
+                            if up_view[position] >> 4 != 6:
+                                raise ValueError("direct: not an IPv6 packet")
+                            total = IPV6_HEADER + ((up_view[position + 4] << 8) | up_view[position + 5])
+                            if filled - position < total:
+                                break
+                            position += total
+                        if position:
+                            tls.send(up, up_view, position)
+                        carry = filled - position
+                        if carry and position:
+                            ctypes.memmove(up_base, up_base + position, carry)
+                    else:
+                        length = tls.receive(down, down_view)
+                        if length is None:
+                            continue
+                        if length == 0:
+                            closed = True
+                            break
+                        runs, taken = downlink.split(down_view[:length], lending.by_port)
+                        for run in runs:
+                            local.sendall(run)
+                        for session, packet in taken:
+                            try:
+                                session.receive(packet)
+                            except Exception as error:
+                                session.error = "lend: a reply could not be read: %s" % error
+                if closed:
+                    break
+        except Exception as error:
+            failure = "the direct tunnel failed: %s %s" % (type(error).__name__, error)
+    RELAYS.pop(local_port, None)
+    lending.close(conn, failure)
+    state["heartbeat"]["stop"].set()
+    for closeable in (local, state["heartbeat"]["sock"], state["lockdown"]):
+        try:
+            if closeable is not None:
+                closeable.close()
+        except Exception:
+            pass
+    try:
+        state["tls"].close()
+    except Exception:
+        pass
+
+def launch(conn, message, target, args):
+    thread = threading.Thread(target=target, args=args, daemon=True)
+    try:
+        thread.start()
+    except RuntimeError as error:
+        reply(conn, {"id": message.get("id"), "ok": False, "error": "the host could not start a thread: %s" % error})
+        return False
+    threads.append(thread)
+    return True
+
+def answer_start(conn, message, mixed, opened, seconds):
+    if not opened.wait(seconds):
+        reply(conn, {"id": message["id"], "ok": False, "error": "the %s did not start in time" % message["cmd"]})
+        return
+    if mixed["extra"].get("error"):
+        reply(conn, {"id": message["id"], "ok": False, "error": mixed["extra"]["error"]})
+        return
+    payload = {"id": message["id"], "ok": True, "port": mixed["port"]}
+    if mixed["publicKey"]:
+        payload["publicKey"] = mixed["publicKey"]
+    payload.update(mixed["extra"])
+    reply(conn, payload)
+
 def main():
     halt = stop
     reflector_ports = []
@@ -1363,11 +1951,11 @@ def main():
         elif command == "keypair":
             private = os.urandom(32)
             reply(connection, {"id": message.get("id"), "ok": True, "privateKey": private.hex(), "publicKey": x25519_public(private).hex()})
+        elif command == "directProbe":
+            launch(connection, message, serve_direct_probe, (connection, message))
         elif command == "exec":
-            thread = threading.Thread(target=run_script, args=(connection, message), daemon=True)
-            thread.start()
-            threads.append(thread)
-        elif command == "relay" or command == "reflector":
+            launch(connection, message, run_script, (connection, message))
+        elif command in ("relay", "reflector", "direct"):
             mixed = {}
             opened = threading.Event()
             def announce(port, public="", extra=None, mixed=mixed, opened=opened):
@@ -1376,19 +1964,17 @@ def main():
                 mixed["extra"] = extra or {}
                 opened.set()
             if command == "relay":
-                thread = threading.Thread(target=serve_relay, args=(connection, message, announce), daemon=True)
+                started = launch(connection, message, serve_relay, (connection, message, announce))
+            elif command == "direct":
+                started = launch(connection, message, serve_direct, (connection, message, announce))
             else:
-                thread = threading.Thread(target=serve_reflector, args=(connection, message, announce, halt, reflector_ports), daemon=True)
-            thread.start()
-            threads.append(thread)
-            if opened.wait(5):
-                payload = {"id": message["id"], "ok": True, "port": mixed["port"]}
-                if mixed["publicKey"]:
-                    payload["publicKey"] = mixed["publicKey"]
-                payload.update(mixed["extra"])
-                reply(connection, payload)
+                started = launch(connection, message, serve_reflector, (connection, message, announce, halt, reflector_ports))
+            if not started:
+                continue
+            if command == "direct":
+                launch(connection, message, answer_start, (connection, message, mixed, opened, 20))
             else:
-                reply(connection, {"id": message["id"], "ok": False, "error": "the %s did not start in time" % command})
+                answer_start(connection, message, mixed, opened, 5)
         else:
             reply(connection, {"id": message.get("id"), "ok": False, "error": "unknown command %r" % command})
     halt.set()

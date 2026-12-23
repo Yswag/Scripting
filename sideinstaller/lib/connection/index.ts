@@ -2,5 +2,5 @@
 export {
   DEFAULT_DEVICE_HOST, REFLECTOR_SERVER_ADDRESS, builtInReflectionAvailable, effectiveConnection,
   loadConnectionSettings, normalizeHost, saveConnectionSettings,
-  type ConnectionSettings, type TunnelSource,
+  type ConnectionSettings, type PairingMode, type TunnelSource,
 } from "./settings"

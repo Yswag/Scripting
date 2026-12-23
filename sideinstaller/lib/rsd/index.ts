@@ -15,14 +15,14 @@ export { RsdClient, requireService, toPlain, type RsdHandshake, type RsdService 
 export { RemoteXpcSession } from "./remote-xpc"
 
 // AFC — file transfer
-export { AfcClient, AFC_ERROR, parseFileInfo } from "./afc"
+export { AfcClient, AFC_ERROR, AFC_MODE, parseFileInfo } from "./afc"
 
 // misagent — the device's provisioning profiles, which a refresh replaces
 export { MisagentClient } from "./misagent"
 
 // house_arrest — another app's container, as an AFC volume
 export { HouseArrestClient, withAppContainer, type ContainerScope, type ServiceOpener } from "./housearrest"
-export { listContainer, readFromDocuments, updateContainerPlist, writeIntoDocuments } from "./container"
+export { listContainer, readFromDocuments } from "./container"
 
 // Seeding another app with the pairing file
 export {
@@ -33,7 +33,7 @@ export {
   pairingTargetFor,
   preferencesPath,
   seedPairingFile,
-  splitPairingRecords,
+  splitPairingRecords, handoffRecord,
   type PairingTarget,
   type SeedOutcome,
   type SideStoreHome,

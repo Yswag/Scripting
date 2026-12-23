@@ -20,6 +20,13 @@ const VEND_COMMAND: Record<ContainerScope, string> = {
   container: "VendContainer",
 }
 
+export class VendRefusedError extends Error {
+  constructor(command: string, bundleId: string, readonly refusal: string) {
+    super(`house_arrest: ${command} for ${bundleId} was refused: ${refusal}`)
+    this.name = "VendRefusedError"
+  }
+}
+
 export class HouseArrestClient {
   private readonly plists: PlistStream
 
@@ -48,7 +55,7 @@ export class HouseArrestClient {
     }
     const refusal = reply.Error
     if (typeof refusal === "string" && refusal.length > 0) {
-      throw new Error(`house_arrest: ${command} for ${bundleId} was refused: ${refusal}`)
+      throw new VendRefusedError(command, bundleId, refusal)
     }
     return AfcClient.fromStream(this.stream)
   }
@@ -72,5 +79,18 @@ export async function withAppContainer<T>(
     return await body(await houseArrest.vend(bundleId, scope))
   } finally {
     if (stream.close !== undefined) await stream.close()
+  }
+}
+
+export async function withWidestContainer<T>(
+  link: ServiceOpener,
+  bundleId: string,
+  body: (afc: AfcClient) => Promise<T>,
+): Promise<T> {
+  try {
+    return await withAppContainer(link, bundleId, "container", body)
+  } catch (error) {
+    if (!(error instanceof VendRefusedError) || error.refusal === "ApplicationLookupFailed") throw error
+    return withAppContainer(link, bundleId, "documents", body)
   }
 }

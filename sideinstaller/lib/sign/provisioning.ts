@@ -140,6 +140,10 @@ export function isWildcardProfile(profile: ProvisioningProfile): boolean {
   return id === null || id === "*" || id.endsWith(".*")
 }
 
+export function isPersonalTeamProfile(profile: ProvisioningProfile): boolean {
+  return profile.plist.LocalProvision === true
+}
+
 /** Whether `profile.developerCertificates` authorizes `certificateDer` (by DER or RSA modulus). */
 export function profileMatchesCertificate(profile: ProvisioningProfile, certificateDer: Bytes): boolean {
   if (profile.developerCertificates.some(cert => equal(cert, certificateDer))) return true
