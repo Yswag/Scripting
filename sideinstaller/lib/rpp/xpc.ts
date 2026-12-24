@@ -370,6 +370,7 @@ export type Http2Frame =
   | { type: "settings"; streamId: number; flags: number; settings: Array<[number, number]> }
   | { type: "windowUpdate"; streamId: number; increment: number }
   | { type: "rstStream"; streamId: number }
+  | { type: "ping"; streamId: number; ack: boolean; payload: Bytes }
   | { type: "goAway"; lastStreamId: number; debug: string }
 
 function frameHeader(length: number, type: number, flags: number, streamId: number): Bytes {
@@ -399,6 +400,10 @@ export function http2SettingsFrame(settings: Array<[number, number]>, streamId =
     body[at + 5] = entry[1] & 0xff
   })
   return concat(frameHeader(body.length, 0x04, flags, streamId), body)
+}
+
+export function http2PingReplyFrame(payload: Bytes): Bytes {
+  return concat(frameHeader(payload.length, 0x06, 0x01, 0), payload)
 }
 
 export function http2WindowUpdateFrame(increment: number, streamId = 0): Bytes {
@@ -443,6 +448,7 @@ export function parseHttp2Frame(bytes: Bytes): { frame: Http2Frame; consumed: nu
     }
     return { frame: { type: "settings", streamId, flags, settings }, consumed }
   }
+  if (type === 0x06) return { frame: { type: "ping", streamId, ack: (flags & 0x01) !== 0, payload: body }, consumed }
   if (type === 0x07) {
     const lastStreamId = length >= 4 ? ((body[0] << 24) | (body[1] << 16) | (body[2] << 8) | body[3]) >>> 0 : 0
     const debug = length > 8 ? new TextDecoder().decode(body.subarray(8)) : ""

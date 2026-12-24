@@ -29,6 +29,7 @@ export {
   encodeXpcMessage,
   http2DataFrame,
   http2HeadersFrame,
+  http2PingReplyFrame,
   http2WindowUpdateFrame,
   parseHttp2Frame,
   rsdHandshakeFrames,

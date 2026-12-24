@@ -161,6 +161,7 @@ export function transferProgress(
 ): StepProgress {
   const base = { done: megabytes(sent), total: megabytes(total) }
   if (foreground !== null) {
+    if (total <= 0) return { phase: `transfer:${foreground.key}`, fraction, key: foreground.key, params: foreground.params }
     return {
       phase: `transfer:${foreground.key}`,
       fraction,

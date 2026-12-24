@@ -1,4 +1,4 @@
-import { holdPython, setPythonRunner } from "../util"
+import { concat, holdPython, setPythonRunner, utf8 } from "../util"
 import { hostSource } from "./host"
 
 export interface RelayFields {
@@ -29,6 +29,7 @@ export interface DirectEndpoint {
   serverAddress: string
   mtu: number
   rsdPort: number
+  lending: boolean
 }
 
 export interface DirectAfcEndpoint {
@@ -59,8 +60,33 @@ export interface LendStart {
   relay: number
   session: string
   connection: LentConnection
-  packet: number
+  packet?: number
+  stream?: LentStream
 }
+
+export interface LentStream {
+  id: number
+  connectionWindow: number
+  streamWindow: number
+  initialWindow: number
+  received: string
+  stopOn: string[]
+}
+
+export type PackageRecord = {
+  name: string
+  mode: number
+  date: number
+  time: number
+  method: number
+  size: number
+  packed: number
+  crc?: number
+} & ({ data: string } | { path: string, offset: number })
+
+export type StreamOperation =
+  | { kind: "package", records: PackageRecord[], size: number }
+  | { kind: "pause", paused: boolean }
 
 export type LendOperation =
   | { kind: "mkdir", path: string }
@@ -79,6 +105,7 @@ export interface LendPart {
 export interface LendOperationResult {
   bytes?: number
   exists?: boolean
+  stopped?: boolean
 }
 
 export interface LendState {
@@ -86,16 +113,35 @@ export interface LendState {
   ack: number
   window: number
   packet: number
+  stream: StreamLeftover | null
+}
+
+export interface StreamLeftover {
+  received: string
+  ended: boolean
+  connectionWindow: number
+  initialWindow: number
+  tcp: { seq: number, ack: number, window: number }
 }
 
 export class LendError extends Error {
-  constructor(message: string, readonly code: number | null) {
+  constructor(message: string, readonly code: number | null, readonly stream: StreamLeftover | null = null) {
     super(message)
     this.name = "LendError"
   }
 }
 
 const LEND_TIMEOUT_MS = 30 * 60_000
+const LARGEST_WRITE = 256 * 1024
+
+function streamLeftover(reply: any): StreamLeftover | null {
+  if (typeof reply?.received !== "string") return null
+  return {
+    received: reply.received, ended: reply.streamEnded === true,
+    connectionWindow: Number(reply.connectionWindow), initialWindow: Number(reply.initialWindow),
+    tcp: { seq: Number(reply.seq), ack: Number(reply.ack), window: Number(reply.window) },
+  }
+}
 
 export interface PythonHost {
   exec(script: string): Promise<{ exitCode: number, output: string }>
@@ -104,7 +150,7 @@ export interface PythonHost {
   directAfc(link: number): Promise<DirectAfcEndpoint>
   directProbe(fields: { hostId: string, systemBuid: string }): Promise<DirectProbeResult>
   lendStart(fields: LendStart): Promise<void>
-  lendOperation(relay: number, session: string, operation: LendOperation): Promise<LendOperationResult>
+  lendOperation(relay: number, session: string, operation: LendOperation | StreamOperation): Promise<LendOperationResult>
   lendEnd(relay: number, session: string): Promise<LendState>
   lendProgress(relay: number, session: string): Promise<number>
   reflector(fields: { port: number, privateKey: string, peerPublicKey: string }): Promise<number>
@@ -151,6 +197,8 @@ function connect(port: number, timeoutMs: number): Promise<any> {
 class HostConnection implements PythonHost {
   private nextId = 1
   private buffered: Uint8Array = new Uint8Array(0)
+  private outgoing: Uint8Array[] = []
+  private sending = false
   private readonly waiting = new Map<number, (message: any) => void>()
 
   constructor(private readonly socket: any, private readonly onClose: () => void) {
@@ -199,8 +247,26 @@ class HostConnection implements PythonHost {
         clearTimeout(handle)
         resolve(message)
       })
-      this.socket.write(JSON.stringify({ id, ...payload }) + "\n")
+      this.outgoing.push(utf8(JSON.stringify({ id, ...payload }) + "\n"))
+      if (!this.sending) void this.sendOutgoing()
     })
+  }
+
+  private async sendOutgoing(): Promise<void> {
+    this.sending = true
+    while (this.outgoing.length > 0) {
+      const batch: Uint8Array[] = []
+      let room = LARGEST_WRITE
+      while (room > 0 && this.outgoing.length > 0) {
+        const piece = this.outgoing[0].subarray(0, room)
+        if (piece.length === this.outgoing[0].length) this.outgoing.shift()
+        else this.outgoing[0] = this.outgoing[0].subarray(piece.length)
+        batch.push(piece)
+        room -= piece.length
+      }
+      await new Promise<void>(resolve => { this.socket.write(batch.length === 1 ? batch[0] : concat(...batch), () => resolve()) })
+    }
+    this.sending = false
   }
 
   async ping(): Promise<void> {
@@ -229,6 +295,7 @@ class HostConnection implements PythonHost {
       serverAddress: String(reply.serverAddress),
       mtu: Number(reply.mtu),
       rsdPort: Number(reply.rsdPort),
+      lending: reply.lending === true,
     }
   }
 
@@ -249,7 +316,7 @@ class HostConnection implements PythonHost {
   private async lend(cmd: string, fields: Record<string, unknown>, timeoutMs: number): Promise<any> {
     const reply = await this.call({ cmd, fields }, timeoutMs)
     if (reply?.ok !== true) {
-      throw new LendError(String(reply?.error ?? `the host refused ${cmd}`), typeof reply?.code === "number" ? reply.code : null)
+      throw new LendError(String(reply?.error ?? `the host refused ${cmd}`), typeof reply?.code === "number" ? reply.code : null, streamLeftover(reply))
     }
     return reply
   }
@@ -258,17 +325,21 @@ class HostConnection implements PythonHost {
     await this.lend("lendStart", { ...fields }, 8000)
   }
 
-  async lendOperation(relay: number, session: string, operation: LendOperation): Promise<LendOperationResult> {
+  async lendOperation(relay: number, session: string, operation: LendOperation | StreamOperation): Promise<LendOperationResult> {
     const reply = await this.lend("lendOp", { relay, session, ...operation }, LEND_TIMEOUT_MS)
     return {
       ...(typeof reply.bytes === "number" ? { bytes: reply.bytes } : {}),
       ...(typeof reply.exists === "boolean" ? { exists: reply.exists } : {}),
+      ...(typeof reply.stopped === "boolean" ? { stopped: reply.stopped } : {}),
     }
   }
 
   async lendEnd(relay: number, session: string): Promise<LendState> {
     const reply = await this.lend("lendEnd", { relay, session }, LEND_TIMEOUT_MS)
-    return { seq: Number(reply.seq), ack: Number(reply.ack), window: Number(reply.window), packet: Number(reply.packet) }
+    return {
+      seq: Number(reply.seq), ack: Number(reply.ack), window: Number(reply.window), packet: Number(reply.packet),
+      stream: streamLeftover(reply),
+    }
   }
 
   async lendProgress(relay: number, session: string): Promise<number> {

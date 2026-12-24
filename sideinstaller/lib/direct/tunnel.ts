@@ -1,10 +1,11 @@
 import { startPythonHost, type DirectFields } from "../pyhost"
-import { connectSocket, PlainPipe, SocketReader, TunnelTcp, type AfcSession, type TcpConnection, type TcpStats, type TunnelInfo } from "../tunnel"
+import { connectSocket, PlainPipe, relayLender, SocketReader, TunnelTcp, type AfcSession, type ConnectionLender, type TcpConnection, type TcpStats, type TunnelInfo } from "../tunnel"
 import { toBase64 } from "../util"
 import type { LockdownRecord } from "./record"
 
 export interface DirectTunnel {
   readonly info: TunnelInfo
+  readonly lender: ConnectionLender | null
   openAfc(): Promise<AfcSession>
   connect(port: number): Promise<TcpConnection>
   stats(): TcpStats
@@ -45,6 +46,7 @@ export async function openDirectTunnel(record: LockdownRecord, timeoutMs = 20_00
   const stack = new TunnelTcp(pipe, info.clientAddress, info.serverAddress, { mtu: info.mtu })
   return {
     info,
+    lender: endpoint.lending ? relayLender(endpoint.port) : null,
     async openAfc() {
       const { relay, session } = await host.directAfc(endpoint.port)
       return {

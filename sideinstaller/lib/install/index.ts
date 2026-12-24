@@ -6,4 +6,5 @@ export {
   deliverApp, prepareBundle,
   type Delivered, type DeliveryHandlers, type DeliveryOptions, type DeliveryRetry, type PreparedBundle, type PreparedKind,
 } from "./deliver"
+export { streamPackage } from "./package"
 export { chooseDelivery, type DeliveryKind } from "./strategy"

@@ -205,6 +205,14 @@ export class TcpConnection {
     return this.stack.handover(this)
   }
 
+  takeUnread(): Bytes {
+    return concat(...this.chunks.splice(0))
+  }
+
+  returnUnread(bytes: Bytes): void {
+    if (bytes.length > 0) this.chunks.unshift(bytes)
+  }
+
   reclaim(state: TcpReclaim): void {
     if (!this.lent) throw new Error(`tcp: port ${this.remotePort} was not lent`)
     this.seq = state.seq >>> 0

@@ -80,6 +80,10 @@ export function installCommand(packagePath: string): PlistDict {
   }
 }
 
+export function uninstallCommand(bundleId: string): PlistDict {
+  return { Command: "Uninstall", ApplicationIdentifier: bundleId }
+}
+
 /** Reading the installed apps, which needs no options at all. */
 export function lookupCommand(bundleIds?: string[]): PlistDict {
   const options: PlistDict = { ApplicationType: "Any" }
@@ -121,7 +125,15 @@ export class InstallationProxy {
    * says it is done or reports an error.
    */
   async install(packagePath: string, options: InstallOptions = {}): Promise<void> {
-    await this.plists.send(installCommand(packagePath))
+    await this.follow(installCommand(packagePath), options)
+  }
+
+  async uninstall(bundleId: string): Promise<void> {
+    await this.follow(uninstallCommand(bundleId))
+  }
+
+  private async follow(command: PlistDict, options: InstallOptions = {}): Promise<void> {
+    await this.plists.send(command)
 
     for (;;) {
       const dict = await this.plists.receive()

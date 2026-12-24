@@ -1,3 +1,5 @@
+import { STREAM_WORK } from "./stream-work"
+
 const TEMPLATE = String.raw`
 import base64, collections, contextlib, ctypes, errno, hashlib, hmac, io, itertools, json, os, plistlib, select, socket, ssl, struct, sys, tempfile, threading, time, traceback, zlib
 
@@ -679,7 +681,7 @@ class Uplink:
             if filled - position < total:
                 break
             segment = total - IPV6_HEADER
-            if view[position + 6] == 6 and segment >= 20:
+            if self.checksum is not None and view[position + 6] == 6 and segment >= 20:
                 view[position + 56] = 0
                 view[position + 57] = 0
                 start = self.base + position
@@ -972,15 +974,11 @@ class LentOperation:
             self.file.close()
             self.file = None
 
-class AfcWork:
+class Outbox:
     local_port = None
-    request_limit = float("inf")
 
-    def __init__(self, session, number):
+    def __init__(self, session):
         self.session = session
-        self.number = number
-        self.operations = []
-        self.awaiting = collections.deque()
         self.pending = collections.deque()
         self.pending_bytes = 0
         self.rx = bytearray()
@@ -989,7 +987,39 @@ class AfcWork:
         self.done = False
         self.replies = []
         self.touched = time.monotonic()
+
+    def queue(self, data):
+        self.pending.append([data, 0])
+        self.pending_bytes += len(data)
+
+    def fill(self, view, at, length):
+        end = at + length
+        while at < end:
+            piece = self.pending[0]
+            data, offset = piece
+            take = min(end - at, len(data) - offset)
+            view[at:at + take] = memoryview(data)[offset:offset + take]
+            at += take
+            piece[1] += take
+            if piece[1] == len(data):
+                self.pending.popleft()
+        self.pending_bytes -= length
+
+    def leftover(self):
+        return {}
+
+class AfcWork(Outbox):
+    request_limit = float("inf")
+
+    def __init__(self, session, number):
+        super().__init__(session)
+        self.number = number
+        self.operations = []
+        self.awaiting = collections.deque()
         self.ahead = InflateAhead()
+
+    def accept(self, message):
+        self.operations.append(LentOperation(message))
 
     def open_contents(self, operation):
         if operation.inflates:
@@ -1008,11 +1038,9 @@ class AfcWork:
         header_length = AFC_HEADER + len(header_payload)
         head = AFC_MAGIC + struct.pack("<QQQQ", header_length + len(body), header_length, self.number, code) + header_payload
         self.number += 1
-        self.pending.append([head, 0])
-        self.pending_bytes += len(head)
+        self.queue(head)
         if body:
-            self.pending.append([body, 0])
-            self.pending_bytes += len(body)
+            self.queue(body)
         if not self.awaiting:
             self.touched = time.monotonic()
         self.awaiting.append((operation, kind, len(body)))
@@ -1115,19 +1143,6 @@ class AfcWork:
                 self.fail_operation(operation, status)
             self.complete(operation)
 
-    def fill(self, view, at, length):
-        end = at + length
-        while at < end:
-            piece = self.pending[0]
-            data, offset = piece
-            take = min(end - at, len(data) - offset)
-            view[at:at + take] = memoryview(data)[offset:offset + take]
-            at += take
-            piece[1] += take
-            if piece[1] == len(data):
-                self.pending.popleft()
-        self.pending_bytes -= length
-
     def parse(self):
         while len(self.rx) >= AFC_HEADER:
             if self.rx[0:8] != AFC_MAGIC:
@@ -1173,11 +1188,8 @@ class AfcWork:
         self.awaiting.clear()
         self.operations = []
 
-class LentSession(AfcWork):
-    def __init__(self, message):
-        field = message["fields"]
-        connection = field["connection"]
-        super().__init__(field["session"], field["packet"])
+class LentTcp:
+    def adopt(self, connection):
         self.source = bytes.fromhex(connection["source"])
         self.destination = bytes.fromhex(connection["destination"])
         self.local_port = connection["localPort"]
@@ -1261,8 +1273,18 @@ class LentSession(AfcWork):
         return self.una == self.seq and not self.need_ack
 
     def state(self):
-        return {"seq": self.seq, "ack": self.rcv, "window": self.window, "packet": self.number}
+        return {"seq": self.seq, "ack": self.rcv, "window": self.window}
 
+class LentSession(LentTcp, AfcWork):
+    def __init__(self, message):
+        field = message["fields"]
+        AfcWork.__init__(self, field["session"], field["packet"])
+        self.adopt(field["connection"])
+
+    def state(self):
+        return dict(super().state(), packet=self.number)
+
+__STREAM_WORK__
 class RelayLending:
     def __init__(self):
         self.incoming = []
@@ -1277,6 +1299,9 @@ class RelayLending:
     def submit(self, message):
         with self.lock:
             self.incoming.append(message)
+        self.wake()
+
+    def wake(self):
         try:
             self.waker.send(b"\x01")
         except OSError:
@@ -1299,7 +1324,7 @@ class RelayLending:
                     reply(conn, {"id": message["id"], "ok": False, "error": "lend: session %s already exists" % field.get("session")})
                     continue
                 try:
-                    session = LentSession(message)
+                    session = LentStream(message, self.wake) if "stream" in field else LentSession(message)
                 except Exception as error:
                     reply(conn, {"id": message["id"], "ok": False, "error": "lend: %s" % error})
                     continue
@@ -1312,7 +1337,10 @@ class RelayLending:
             elif session.ending is not None:
                 reply(conn, {"id": message["id"], "ok": False, "error": "lend: session %s is ending" % session.session})
             elif command == "lendOp":
-                session.operations.append(LentOperation(message))
+                try:
+                    session.accept(message)
+                except Exception as error:
+                    reply(conn, {"id": message["id"], "ok": False, "error": "lend: %s %s" % (type(error).__name__, error)})
             elif command == "lendEnd":
                 session.ending = message["id"]
 
@@ -1335,7 +1363,7 @@ class RelayLending:
                     if session.error is None:
                         reply(conn, dict({"id": session.ending, "ok": True}, **session.state()))
                     else:
-                        reply(conn, {"id": session.ending, "ok": False, "error": session.error})
+                        reply(conn, dict({"id": session.ending, "ok": False, "error": session.error}, **session.leftover()))
 
     def close(self, conn, failure):
         with self.lock:
@@ -1351,6 +1379,57 @@ def relay_tls(field):
     if LIBSSL is not None and field.get("tls", "auto") != "python":
         return NativeTls(LIBSSL, psk)
     return PythonTls(psk)
+
+def carry_traffic(conn, local, tls, remote, uplink_for, lending, alive):
+    up = ctypes.create_string_buffer(RELAY_CHUNK)
+    up_view = memoryview(up).cast("B")
+    up_base = ctypes.addressof(up)
+    uplink = None if uplink_for is None else uplink_for(up_base)
+    carry = 0
+    down = ctypes.create_string_buffer(RELAY_CHUNK)
+    down_view = memoryview(down).cast("B")
+    downlink = Downlink() if lending is not None else None
+    watched = [local, remote] if lending is None else [local, remote, lending.wake_reader]
+    while alive():
+        sent = False
+        if lending is not None:
+            for session in list(lending.sessions.values()):
+                if session.sendable():
+                    session.send(tls)
+                    sent = True
+            lending.finish(conn)
+        ready = [remote] if tls.pending() else select.select(watched, [], [], 0 if sent else (0.05 if lending is not None and lending.sessions else 0.5))[0]
+        for end in ready:
+            if lending is not None and end is lending.wake_reader:
+                lending.admit(conn)
+            elif end is local:
+                length = local.recv_into(up_view[carry:])
+                if length == 0:
+                    raise EOFError
+                filled = carry + length
+                complete = filled if uplink is None else uplink.complete(up_view, filled)
+                if complete:
+                    tls.send(up, up_view, complete)
+                carry = filled - complete
+                if carry and complete:
+                    ctypes.memmove(up_base, up_base + complete, carry)
+            else:
+                length = tls.receive(down, down_view)
+                if length is None:
+                    continue
+                if length == 0:
+                    raise EOFError
+                if downlink is None:
+                    local.sendall(down_view[:length])
+                    continue
+                runs, taken = downlink.split(down_view[:length], lending.by_port)
+                for run in runs:
+                    local.sendall(run)
+                for session, packet in taken:
+                    try:
+                        session.receive(packet)
+                    except Exception as error:
+                        session.error = "lend: a reply could not be read: %s" % error
 
 def serve_relay(conn, message, announce):
     field = message["fields"]
@@ -1398,57 +1477,9 @@ def serve_relay(conn, message, announce):
         reply(conn, {"id": message["id"], "ok": False, "error": "TLS-PSK handshake failed: %s %s" % (type(error).__name__, error)})
         return
     local.sendall(bytes([1]))
-    up = ctypes.create_string_buffer(RELAY_CHUNK)
-    up_view = memoryview(up).cast("B")
-    up_base = ctypes.addressof(up)
-    uplink = Uplink(CHECKSUM, up_base) if offload else None
-    carry = 0
-    down = ctypes.create_string_buffer(RELAY_CHUNK)
-    down_view = memoryview(down).cast("B")
-    downlink = Downlink() if lending is not None else None
-    watched = [local, remote] if lending is None else [local, remote, lending.wake_reader]
     failure = "the relay closed"
     try:
-        while not stop.is_set():
-            sent = False
-            if lending is not None:
-                for session in list(lending.sessions.values()):
-                    if session.sendable():
-                        session.send(tls)
-                        sent = True
-                lending.finish(conn)
-            ready = [remote] if tls.pending() else select.select(watched, [], [], 0 if sent else (0.05 if lending is not None and lending.sessions else 0.5))[0]
-            for end in ready:
-                if lending is not None and end is lending.wake_reader:
-                    lending.admit(conn)
-                elif end is local:
-                    length = local.recv_into(up_view[carry:])
-                    if length == 0:
-                        raise EOFError
-                    filled = carry + length
-                    complete = filled if uplink is None else uplink.complete(up_view, filled)
-                    if complete:
-                        tls.send(up, up_view, complete)
-                    carry = filled - complete
-                    if carry and complete:
-                        ctypes.memmove(up_base, up_base + complete, carry)
-                else:
-                    length = tls.receive(down, down_view)
-                    if length is None:
-                        continue
-                    if length == 0:
-                        raise EOFError
-                    if downlink is None:
-                        local.sendall(down_view[:length])
-                        continue
-                    runs, taken = downlink.split(down_view[:length], lending.by_port)
-                    for run in runs:
-                        local.sendall(run)
-                    for session, packet in taken:
-                        try:
-                            session.receive(packet)
-                        except Exception as error:
-                            session.error = "lend: a reply could not be read: %s" % error
+        carry_traffic(conn, local, tls, remote, (lambda base: Uplink(CHECKSUM, base)) if offload else None, lending, lambda: not stop.is_set())
     except Exception as error:
         failure = "the relay failed: %s %s" % (type(error).__name__, error)
     finally:
@@ -2056,7 +2087,12 @@ def serve_direct(conn, message, announce):
         return
     local_port = server.getsockname()[1]
     DIRECT_LINKS[local_port] = {"field": field, "ip": state["ip"], "stop": state["heartbeat"]["stop"]}
+    lending = RelayLending() if CHECKSUM is not None else None
+    if lending is not None:
+        RELAYS[local_port] = lending
+    failure = "the direct link closed"
     announce(local_port, "", {
+        "lending": lending is not None,
         "clientAddress": info["clientParameters"]["address"],
         "serverAddress": info["serverAddress"],
         "mtu": int(info["clientParameters"].get("mtu", 1500)),
@@ -2072,51 +2108,16 @@ def serve_direct(conn, message, announce):
         try:
             local.settimeout(None)
             local.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-            tls = state["tls"]
-            raw = state["raw"]
-            heartbeat = state["heartbeat"]
-            up = ctypes.create_string_buffer(RELAY_CHUNK)
-            up_view = memoryview(up).cast("B")
-            up_base = ctypes.addressof(up)
-            carry = 0
-            down = ctypes.create_string_buffer(RELAY_CHUNK)
-            down_view = memoryview(down).cast("B")
-            while not stop.is_set() and not heartbeat["failed"].is_set():
-                ready = [raw] if tls.pending() else select.select([local, raw], [], [], 0.5)[0]
-                closed = False
-                for end in ready:
-                    if end is local:
-                        length = local.recv_into(up_view[carry:])
-                        if length == 0:
-                            closed = True
-                            break
-                        filled = carry + length
-                        position = 0
-                        while filled - position >= IPV6_HEADER:
-                            if up_view[position] >> 4 != 6:
-                                raise ValueError("direct: not an IPv6 packet")
-                            total = IPV6_HEADER + ((up_view[position + 4] << 8) | up_view[position + 5])
-                            if filled - position < total:
-                                break
-                            position += total
-                        if position:
-                            tls.send(up, up_view, position)
-                        carry = filled - position
-                        if carry and position:
-                            ctypes.memmove(up_base, up_base + position, carry)
-                    else:
-                        length = tls.receive(down, down_view)
-                        if length is None:
-                            continue
-                        if length == 0:
-                            closed = True
-                            break
-                        local.sendall(down_view[:length])
-                if closed:
-                    break
-        except Exception:
+            failed = state["heartbeat"]["failed"]
+            carry_traffic(conn, local, state["tls"], state["raw"], lambda base: Uplink(None, base), lending, lambda: not stop.is_set() and not failed.is_set())
+        except EOFError:
             pass
+        except Exception as error:
+            failure = "the direct link failed: %s %s" % (type(error).__name__, error)
     DIRECT_LINKS.pop(local_port, None)
+    if lending is not None:
+        RELAYS.pop(local_port, None)
+        lending.close(conn, failure)
     state["heartbeat"]["stop"].set()
     for closeable in (local, state["heartbeat"]["sock"], state["lockdown"]):
         try:
@@ -2240,5 +2241,5 @@ main()
 `
 
 export function hostSource(controlPort: number): string {
-  return TEMPLATE.replace("__CONTROL_PORT__", String(controlPort))
+  return TEMPLATE.replace("__STREAM_WORK__", () => STREAM_WORK).replace("__CONTROL_PORT__", String(controlPort))
 }

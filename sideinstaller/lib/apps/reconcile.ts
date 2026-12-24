@@ -56,6 +56,13 @@ function entitlementsOf(info: PlistDict): PlistDict | null {
   }
 }
 
+export function conflictingSignature(info: PlistDict, claimed: string): string | null {
+  if (info.ApplicationType !== "User" || info.IsPlaceholder === true) return null
+  const entitlements = entitlementsOf(info)
+  const installed = entitlements === null ? undefined : str(entitlements, "application-identifier")
+  return installed === undefined || installed === claimed ? null : installed
+}
+
 /** One app as `installation_proxy` describes it: the bundle id it answered under, and its team. */
 export function deviceAppFrom(bundleIdentifier: string, info: PlistDict): DeviceApp {
   const entitlements = entitlementsOf(info)

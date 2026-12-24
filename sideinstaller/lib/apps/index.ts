@@ -10,7 +10,7 @@ export {
   type CertificateReading, type ListedCertificate,
 } from "./certificates"
 export {
-  deviceAppFrom, deviceStateOf, refreshableOnDevice, splitApplicationIdentifier,
+  conflictingSignature, deviceAppFrom, deviceStateOf, refreshableOnDevice, splitApplicationIdentifier,
   type DeviceApp, type DeviceFacts, type DeviceProfile,
 } from "./reconcile"
 export {

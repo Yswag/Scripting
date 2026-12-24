@@ -34,14 +34,14 @@ import {
   InstallTimeline, RateMeter, megabytes, transferProgress, type ForegroundTask, type StepProgress,
 } from "./progress"
 import {
-  certificateBlocksRefresh, deviceAppFrom, deviceStateOf, installedRecords, forgetInstalled, loadRefreshScope,
+  certificateBlocksRefresh, conflictingSignature, deviceAppFrom, deviceStateOf, installedRecords, forgetInstalled, loadRefreshScope,
   recordOfInstall, refreshableOnDevice, rememberInstalled, saveRefreshScope, splitApplicationIdentifier,
   statusOfRecord, updateCertificateStatus, updateDeviceStates, updateInstalledDates,
   type DeviceApp, type DeviceFacts, type DeviceProfile, type DeviceState,
   type InstalledRecord, type ListedCertificate, type RefreshScope,
 } from "./apps"
 import {
-  InstallationProxy, MisagentClient, REMOTED_PORT, SERVICES, documentsPrefix,
+  InstallationProxy, MisagentClient, REMOTED_PORT, SERVICES, StreamInstallError, documentsPrefix,
   openDeviceLink, pairingTargetFor, preferencesPath, probeTcp, seedPairingFile, handoffRecord,
   type DeliveryStage, type DeviceLink, type InstallProgress, type PairingTarget, type SeedOutcome, type TcpProbe,
 } from "./rsd"
@@ -59,7 +59,7 @@ import { awaitReflectorClient, reflectorStatus, startReflector, type ReflectorSt
 import { DdiError, ensureDeveloperImage, type DdiStage } from "./ddi"
 import { EnableJITError, enableJIT, scriptForAppName, type EnableStep } from "./jit"
 import { CERTIFICATE_KEY, certificatePushURL, isLiveContainer } from "./livecontainer"
-import { extractIpaIcon } from "./icons"
+import { extractIpaIcon, placeholderIcon } from "./icons"
 import { RunCache } from "./run-cache"
 import { deliverApp, prepareBundle, type DeliveryKind, type DeliveryRetry, type PreparedBundle } from "./install"
 import {
@@ -304,9 +304,11 @@ const DDI_STAGE: Record<DdiStage, TranslationKey> = {
 const DELIVERY_KIND: Record<DeliveryKind, TranslationKey> = {
   archive: "install.delivery.asArchive",
   folder: "install.delivery.asFolder",
+  stream: "install.delivery.asStream",
 }
 
 const DELIVERY_RETRY: Record<DeliveryRetry, TranslationKey> = {
+  archive: "install.delivery.retryArchive",
   folder: "install.delivery.retryFolder",
   unpacked: "install.delivery.retryUnpacked",
 }
@@ -1949,6 +1951,51 @@ export async function askWhichCertificateToRevoke(
   return sure ? chosen.serialNumber : null
 }
 
+// MARK: - an app already there under another signature
+
+type InstallTalk = Pick<EngineContext, "t" | "say">
+type AppLink = Pick<DeviceLink, "open">
+
+async function withInstaller<T>(device: AppLink, body: (proxy: InstallationProxy) => Promise<T>): Promise<T> {
+  const proxy = await InstallationProxy.connect(await device.open(SERVICES.installationProxy), "sideinstaller-installed")
+  try {
+    return await body(proxy)
+  } finally {
+    await proxy.disconnect()
+  }
+}
+
+export async function mustReplace(
+  ctx: InstallTalk, device: AppLink, app: { identifier: string, name: string }, claimed: () => Promise<string>,
+): Promise<boolean> {
+  const installed = await withInstaller(device, proxy => proxy.lookup([app.identifier])).then(
+    apps => apps[app.identifier],
+    (error: unknown) => {
+      ctx.say("install.replace.unchecked", { message: textOf(error) }, "warn")
+      return undefined
+    },
+  )
+  if (installed === undefined) return false
+  const signature = conflictingSignature(installed, await claimed())
+  if (signature === null) return false
+  ctx.say("install.replace.found", { name: app.name, signature }, "warn")
+  const agreed = await confirm(
+    ctx.t("install.replace.title", { name: app.name }), ctx.t("install.replace.message"), ctx.t("install.replace.button"),
+  )
+  if (!agreed) throw new StepError("install.replace.declined", { name: app.name })
+  return true
+}
+
+export async function removeInstalled(ctx: InstallTalk, device: AppLink, app: { identifier: string, name: string }): Promise<void> {
+  try {
+    await withInstaller(device, proxy => proxy.uninstall(app.identifier))
+    if (await withInstaller(device, proxy => proxy.isInstalled(app.identifier))) throw new Error("the app is still installed")
+  } catch (error) {
+    throw new StepError("install.replace.failed", { name: app.name, message: textOf(error) })
+  }
+  ctx.say("install.replace.removed", { name: app.name })
+}
+
 // MARK: - entitlements
 
 /**
@@ -3167,6 +3214,12 @@ export async function requestMemoryCapabilities(
 
 const INELIGIBLE_MEMBERSHIP = /does not have a program membership that is eligible/i
 
+function withoutResult(error: unknown): unknown {
+  if (!(error instanceof StreamInstallError)) return error
+  if (error.kind === "cancelled") return new StepError("install.cancelled")
+  return error.kind === "unanswered" ? new StepError("install.unanswered") : error
+}
+
 function machOTooLarge(error: unknown, appPath: string): unknown {
   if (!(error instanceof MachOTooLargeError)) return error
   return new StepError("install.machOTooLarge", {
@@ -3201,6 +3254,10 @@ interface Provisioned {
   identity: SigningIdentity
 }
 
+function portalIdentifier(app: AppInfo, teamId: string): string {
+  return `${app.identifier}.${teamId}`
+}
+
 /**
  * The portal half of an install: register this device, cut an App ID, and take the profile for it.
  * This is the only place in the flow that spends the account's quota. It needs only what the
@@ -3211,7 +3268,7 @@ async function provisionApp(ctx: EngineContext, request: ProvisionRequest): Prom
   const client = await savedPortal(ctx, email)
   if (client === null) throw new StepError("identity.noSession", { email })
 
-  const identifier = `${app.identifier}.${teamId}`
+  const identifier = portalIdentifier(app, teamId)
   const groupIdentifier = appGroupIdentifier(identifier, teamId, app.guest)
   const signing = loadOrCreateSigningKey(email).then(async ({ key, jwk }) =>
     ({ key, jwk, identity: await signingIdentityFor(ctx, client, teamId, key) }))
@@ -3325,7 +3382,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
     const manager: any = (globalThis as any).FileManager
     if (manager === undefined) throw new StepError("install.noFileManager")
     if (!manager.existsSync(ipaPath)) throw new StepError("install.ipaMissing", { path: ipaPath })
-    await extractIpaIcon(ipaPath)
+    const iconPath = (await extractIpaIcon(ipaPath))?.path ?? null
     const manifest = await readIpaManifest(ipaPath)
     const early = manifest === null ? null : appInfoFrom(manifest)
 
@@ -3386,6 +3443,11 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       }
       const provisioned = provisioning
       const device = await linking
+      const target = { identifier: customBundle !== null ? app.identifier : portalIdentifier(app, teamId), name: app.name }
+      let replaces = await mustReplace(ctx, device, target, async () => {
+        const { profile, identifier } = await provisioned
+        return String(entitlementsFor(profile, identifier)["application-identifier"])
+      })
       const meter = new RateMeter()
       let foreground: ForegroundTask | null = { key: "install.phase.portal" }
       let sent = 0
@@ -3470,6 +3532,10 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
           },
         }).catch((error: unknown) => { throw machOTooLarge(error, target.appPath) })
         ctx.say("install.signed", { bundles: 1 + signed.nested.length, libraries: signed.libraries.length })
+        if (replaces) {
+          await removeInstalled(ctx, device, { identifier, name: app.name })
+          replaces = false
+        }
         foreground = null
         meter.restart()
         reportTransfer()
@@ -3480,6 +3546,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       const delivered = await deliverApp(ipaPath, prepared, device, {
         unpackDirectory: unpackDirectory(),
         glue: archivePath(`glue-${Date.now()}.bin`),
+        icon: iconPath === null ? undefined : placeholderIcon(iconPath) ?? undefined,
         handlers: {
           sign,
           onAttempt: (kind, shape) => {
@@ -3506,8 +3573,15 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
             foreground = { key: "install.phase.staging" }
             reportTransfer()
           },
+          onPause: paused => {
+            ctx.say(paused ? "install.paused" : "install.resumed")
+            if (tracker.timeline.phase !== "transfer") return
+            foreground = paused ? { key: "install.phase.paused" } : null
+            meter.restart()
+            reportTransfer()
+          },
         },
-      })
+      }).catch((error: unknown) => { throw withoutResult(error) })
       const { client, identifier, group, granted, capabilities, profile, jwk, identity } = await provisioned
       const guest = app.guest
       // What the archives this step hands over are protected with: AltStore-family apps expect the

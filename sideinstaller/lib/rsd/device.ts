@@ -161,6 +161,7 @@ export async function openDeviceLink(options: OpenDeviceOptions): Promise<Device
       handshake,
       transport,
       tunnelStats,
+      ...(own.lender === null ? {} : { lender: own.lender }),
       openAfcSession: () => own.openAfc(),
       hasNativeSession: false,
       nativeSession: () => Promise.reject(new Error("this build of Scripting has no native device session")),

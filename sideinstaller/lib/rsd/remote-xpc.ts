@@ -18,12 +18,14 @@ import {
   encodeXpcMessage,
   http2DataFrame,
   http2HeadersFrame,
+  http2PingReplyFrame,
   parseHttp2Frame,
   rsdHandshakeFrames,
   type XpcValue,
 } from "../rpp"
 import { toPlain } from "./rsd"
-import type { ByteStream } from "./stream"
+import type { ConnectionLender, StreamLoan, StreamRemainder } from "../tunnel"
+import { TunnelStream, type ByteStream } from "./stream"
 
 /** The HTTP/2 flow-control window before the peer says otherwise. */
 const INITIAL_WINDOW = 65535
@@ -42,6 +44,7 @@ export class RemoteXpcSession {
   private connectionWindow = INITIAL_WINDOW
   private defaultStreamWindow = INITIAL_WINDOW
   private nextStream = FIRST_OUTBOUND_STREAM
+  private unansweredPings: Bytes[] = []
 
   private constructor(private readonly stream: ByteStream) {}
 
@@ -107,13 +110,56 @@ export class RemoteXpcSession {
    * streams the way the request listed them.
    */
   async sendFileTransfer(index: number, transferId: bigint, payload: Bytes): Promise<void> {
-    const streamId = this.nextStream + index * 2
-    await this.stream.write(http2HeadersFrame(streamId))
-    const preamble = encodeXpcMessage(
-      XPC_FLAG.FileTxStreamRequest | XPC_FLAG.AlwaysSet, null, transferId)
-    await this.writeStream(streamId, preamble)
+    const streamId = await this.openFileTransfer(index, transferId)
     await this.writeStream(streamId, payload)
     await this.stream.write(http2DataFrame(new Uint8Array(0), streamId, true))
+  }
+
+  async lendFileTransfer(index: number, transferId: bigint, lender: ConnectionLender, stopOn: Bytes[]): Promise<StreamLoan> {
+    if (!(this.stream instanceof TunnelStream)) throw new Error("remote xpc: only a tunnel connection can be lent")
+    const streamId = await this.openFileTransfer(index, transferId)
+    while (this.midMessage()) await this.readMore()
+    const loan = await lender.lendStream(this.stream.connection, {
+      id: streamId, connectionWindow: this.connectionWindow, streamWindow: this.windowOf(streamId),
+      initialWindow: this.defaultStreamWindow, unread: this.h2, stopOn,
+    })
+    this.h2 = new Uint8Array(0)
+    return loan
+  }
+
+  resume(remainder: StreamRemainder): void {
+    this.connectionWindow = remainder.connectionWindow
+    this.defaultStreamWindow = remainder.initialWindow
+    this.push(remainder.received)
+  }
+
+  takeReceived(): unknown[] {
+    const messages: unknown[] = []
+    for (const channel of [REPLY_CHANNEL, ROOT_CHANNEL]) {
+      for (let body = this.take(channel); body !== undefined; body = this.take(channel)) {
+        if (body !== null) messages.push(toPlain(body))
+      }
+    }
+    return messages
+  }
+
+  private async openFileTransfer(index: number, transferId: bigint): Promise<number> {
+    const streamId = this.nextStream + index * 2
+    await this.stream.write(http2HeadersFrame(streamId))
+    await this.writeStream(streamId, encodeXpcMessage(XPC_FLAG.FileTxStreamRequest | XPC_FLAG.AlwaysSet, null, transferId))
+    return streamId
+  }
+
+  private midMessage(): boolean {
+    for (const buffer of this.streamData.values()) {
+      let rest = buffer
+      while (rest.length > 0) {
+        const message = decodeXpcMessage(rest)
+        if (message === null) return true
+        rest = rest.subarray(24 + (message.body?.length ?? 0))
+      }
+    }
+    return false
   }
 
   async close(): Promise<void> {
@@ -153,6 +199,7 @@ export class RemoteXpcSession {
     const chunk = await this.stream.read()
     if (chunk === null) throw new Error("remote xpc: the device closed while a message was expected")
     this.push(chunk)
+    for (const payload of this.unansweredPings.splice(0)) await this.stream.write(http2PingReplyFrame(payload))
   }
 
   /** Appends a chunk and drains every complete HTTP/2 frame it completes. */
@@ -179,6 +226,10 @@ export class RemoteXpcSession {
       if (frame.type === "windowUpdate") {
         if (frame.streamId === 0) this.connectionWindow += frame.increment
         else this.streamWindows.set(frame.streamId, this.windowOf(frame.streamId) + frame.increment)
+        continue
+      }
+      if (frame.type === "ping") {
+        if (!frame.ack) this.unansweredPings.push(frame.payload)
         continue
       }
       if (frame.type !== "data") continue
