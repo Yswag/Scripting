@@ -110,7 +110,11 @@ export function runFraction(steps: ReadonlyArray<RunStepProgress>): number {
 export class RateMeter {
   private readonly samples: Array<{ at: number, bytes: number }> = []
 
-  constructor(private readonly windowMs: number = 5000, private readonly minimumSpanMs: number = 1000) {}
+  constructor(private readonly windowMs: number = 2000, private readonly minimumSpanMs: number = 500) {}
+
+  restart(): void {
+    this.samples.length = 0
+  }
 
   sample(bytes: number, at: number = Date.now()): void {
     this.samples.push({ at, bytes })

@@ -1,5 +1,5 @@
 const TEMPLATE = String.raw`
-import base64, collections, contextlib, ctypes, errno, hashlib, hmac, io, json, os, plistlib, select, socket, ssl, struct, sys, tempfile, threading, time, traceback, zlib
+import base64, collections, contextlib, ctypes, errno, hashlib, hmac, io, itertools, json, os, plistlib, select, socket, ssl, struct, sys, tempfile, threading, time, traceback, zlib
 
 CONTROL_PORT = __CONTROL_PORT__
 THREAD_STACK = 1 << 20
@@ -703,6 +703,7 @@ TCP_ACK_FLAG = 0x10
 TCP_HEADER = 20
 ADVERTISED_WINDOW = 0xfffe
 RELAYS = {}
+RELAY_FAILURES = {}
 
 class Downlink:
     def __init__(self):
@@ -753,6 +754,10 @@ AFC_APPEND = 5
 
 LEND_INFLATE_CHUNK = 1 << 18
 LEND_OPEN_AHEAD = 8
+LEND_INFLATERS = 3
+LEND_INFLATE_FILES = 32
+LEND_INFLATE_BLOCKS = 4
+LEND_INFLATE_BYTES = 48 << 20
 
 class PartReader:
     def __init__(self, parts):
@@ -762,6 +767,7 @@ class PartReader:
         self.left = 0
         self.part = None
         self.inflater = None
+        self.packed = b""
         self.produced = 0
         self.crc = 0
         self.buffer = b""
@@ -779,6 +785,7 @@ class PartReader:
         self.handle.seek(self.part["offset"])
         self.left = self.part["length"]
         self.inflater = zlib.decompressobj(-15) if self.part.get("inflate") is not None else None
+        self.packed = b""
         self.produced = 0
         self.crc = 0
 
@@ -810,7 +817,7 @@ class PartReader:
                 if not self.parts:
                     break
                 self.begin()
-            if self.left == 0:
+            if self.left == 0 and not self.packed:
                 self.buffer, self.at = self.finish(), 0
                 continue
             if self.inflater is None:
@@ -818,16 +825,20 @@ class PartReader:
                 if not block:
                     raise ValueError("%s ended %d bytes early" % (self.part["path"], self.left))
                 self.left -= len(block)
+                if not out and len(block) == size:
+                    return block
                 out += block
                 continue
-            compressed = self.handle.read(min(LEND_INFLATE_CHUNK, self.left))
-            if not compressed:
-                raise ValueError("%s ended %d bytes early" % (self.part["path"], self.left))
-            self.left -= len(compressed)
-            inflated = self.inflater.decompress(compressed)
+            if not self.packed:
+                self.packed = self.handle.read(min(LEND_INFLATE_CHUNK, self.left))
+                if not self.packed:
+                    raise ValueError("%s ended %d bytes early" % (self.part["path"], self.left))
+                self.left -= len(self.packed)
+            inflated = self.inflater.decompress(self.packed, size - len(out))
+            self.packed = self.inflater.unconsumed_tail
             self.produced += len(inflated)
             self.crc = zlib.crc32(inflated, self.crc)
-            self.buffer, self.at = inflated, 0
+            out += inflated
         return bytes(out)
 
     def end(self):
@@ -840,6 +851,103 @@ class PartReader:
             self.handle = None
         self.path = None
 
+class InflatedFile:
+    def __init__(self, ahead, parts, size):
+        self.ahead = ahead
+        self.parts = parts
+        self.left = size
+        self.held = min(size, LEND_INFLATE_BLOCKS * LEND_CHUNK)
+        self.blocks = collections.deque()
+        self.problem = None
+        self.finished = False
+        self.closed = False
+
+    def inflate(self):
+        reader = PartReader(self.parts)
+        try:
+            while self.left > 0 and self.wait_for_room():
+                block = reader.read(min(LEND_CHUNK, self.left))
+                if not block:
+                    return
+                self.left -= len(block)
+                with self.ahead.changed:
+                    if self.closed:
+                        return
+                    self.blocks.append(block)
+                    self.ahead.changed.notify_all()
+            if self.left == 0:
+                reader.end()
+        except Exception as problem:
+            self.problem = problem
+        finally:
+            reader.close()
+            with self.ahead.changed:
+                self.finished = True
+                self.ahead.changed.notify_all()
+
+    def wait_for_room(self):
+        with self.ahead.changed:
+            self.ahead.changed.wait_for(lambda: self.closed or len(self.blocks) < LEND_INFLATE_BLOCKS)
+            return not self.closed
+
+    def read(self, size):
+        with self.ahead.changed:
+            self.ahead.changed.wait_for(lambda: self.blocks or self.finished)
+            if self.blocks:
+                block = self.blocks.popleft()
+                self.ahead.changed.notify_all()
+                return block
+        if self.problem is not None:
+            raise self.problem
+        return b""
+
+    def end(self):
+        if self.read(1):
+            raise ValueError("the parts hold more than the size they were sent as")
+
+    def close(self):
+        with self.ahead.changed:
+            if not self.closed:
+                self.closed = True
+                self.blocks.clear()
+                self.ahead.held -= self.held
+                self.ahead.changed.notify_all()
+
+class InflateAhead:
+    def __init__(self):
+        self.changed = threading.Condition()
+        self.waiting = collections.deque()
+        self.workers = 0
+        self.held = 0
+
+    def room(self, size):
+        return self.held == 0 or self.held + min(size, LEND_INFLATE_BLOCKS * LEND_CHUNK) <= LEND_INFLATE_BYTES
+
+    def open(self, parts, size):
+        file = InflatedFile(self, parts, size)
+        with self.changed:
+            if self.workers < LEND_INFLATERS:
+                try:
+                    threading.Thread(target=self.work, daemon=True).start()
+                    self.workers += 1
+                except RuntimeError:
+                    if self.workers == 0:
+                        raise
+            self.held += file.held
+            self.waiting.append(file)
+            self.changed.notify_all()
+        return file
+
+    def work(self):
+        while True:
+            with self.changed:
+                if not self.changed.wait_for(lambda: self.waiting, 0.5):
+                    self.workers -= 1
+                    return
+                file = self.waiting.popleft()
+            if not file.closed:
+                file.inflate()
+
 class LentOperation:
     def __init__(self, message):
         field = message["fields"]
@@ -848,6 +956,7 @@ class LentOperation:
         self.path = field["path"].encode()
         self.local = field.get("local")
         self.parts = field.get("parts")
+        self.inflates = self.parts is not None and any(part.get("inflate") is not None for part in self.parts)
         self.append = field.get("append") is True
         self.size = field.get("size", 0)
         self.remaining = self.size
@@ -863,36 +972,37 @@ class LentOperation:
             self.file.close()
             self.file = None
 
-class LentSession:
-    def __init__(self, message):
-        field = message["fields"]
-        connection = field["connection"]
-        self.session = field["session"]
-        self.source = bytes.fromhex(connection["source"])
-        self.destination = bytes.fromhex(connection["destination"])
-        self.local_port = connection["localPort"]
-        self.remote_port = connection["remotePort"]
-        self.seq = connection["seq"] & 0xffffffff
-        self.una = self.seq
-        self.rcv = connection["ack"] & 0xffffffff
-        self.window = connection["window"]
-        self.wscale = connection["wscale"]
-        self.mss = connection["mss"]
-        self.number = field["packet"]
+class AfcWork:
+    local_port = None
+    request_limit = float("inf")
+
+    def __init__(self, session, number):
+        self.session = session
+        self.number = number
         self.operations = []
         self.awaiting = collections.deque()
         self.pending = collections.deque()
         self.pending_bytes = 0
         self.rx = bytearray()
-        self.need_ack = False
         self.error = None
         self.ending = None
         self.done = False
         self.replies = []
-        self.out = ctypes.create_string_buffer(LEND_BATCH + self.mss + IPV6_HEADER + TCP_HEADER)
-        self.out_view = memoryview(self.out).cast("B")
-        self.out_base = ctypes.addressof(self.out)
         self.touched = time.monotonic()
+        self.ahead = InflateAhead()
+
+    def open_contents(self, operation):
+        if operation.inflates:
+            return self.ahead.open(operation.parts, operation.size)
+        return PartReader(operation.parts) if operation.parts is not None else open(operation.local, "rb")
+
+    def inflate_ahead(self):
+        for operation in self.operations[:LEND_INFLATE_FILES]:
+            if not operation.inflates or operation.file is not None or operation.remaining == 0 or operation.error is not None:
+                continue
+            if not self.ahead.room(operation.size):
+                return
+            operation.file = self.open_contents(operation)
 
     def request(self, code, header_payload, body, operation, kind):
         header_length = AFC_HEADER + len(header_payload)
@@ -919,8 +1029,9 @@ class LentSession:
                 self.request(AFC_OPEN, struct.pack("<Q", mode) + operation.path, b"", operation, "open")
 
     def emit(self):
-        while self.operations and self.pending_bytes < LEND_FLIGHT:
+        while self.operations and self.pending_bytes < LEND_FLIGHT and len(self.awaiting) < self.request_limit:
             self.open_ahead()
+            self.inflate_ahead()
             operation = self.operations[0]
             if operation.kind == "mkdir":
                 self.request(AFC_MAKE_DIR, operation.path, b"", operation, "mkdir")
@@ -937,7 +1048,7 @@ class LentSession:
                 handle = struct.pack("<Q", operation.handle)
                 if operation.remaining > 0 and operation.error is None:
                     if operation.file is None:
-                        operation.file = PartReader(operation.parts) if operation.parts is not None else open(operation.local, "rb")
+                        operation.file = self.open_contents(operation)
                     try:
                         data = operation.file.read(min(LEND_CHUNK, operation.remaining))
                     except (OSError, ValueError, zlib.error) as problem:
@@ -951,7 +1062,7 @@ class LentSession:
                     operation.remaining -= len(data)
                     self.request(AFC_WRITE, handle, data, operation, "write")
                     continue
-                if operation.error is None and isinstance(operation.file, PartReader):
+                if operation.error is None and operation.parts is not None and operation.file is not None:
                     try:
                         operation.file.end()
                     except (OSError, ValueError, zlib.error) as problem:
@@ -1004,6 +1115,84 @@ class LentSession:
                 self.fail_operation(operation, status)
             self.complete(operation)
 
+    def fill(self, view, at, length):
+        end = at + length
+        while at < end:
+            piece = self.pending[0]
+            data, offset = piece
+            take = min(end - at, len(data) - offset)
+            view[at:at + take] = memoryview(data)[offset:offset + take]
+            at += take
+            piece[1] += take
+            if piece[1] == len(data):
+                self.pending.popleft()
+        self.pending_bytes -= length
+
+    def parse(self):
+        while len(self.rx) >= AFC_HEADER:
+            if self.rx[0:8] != AFC_MAGIC:
+                self.error = "the device sent something that is not AFC"
+                return
+            entire, header_length = struct.unpack_from("<QQ", self.rx, 8)
+            if entire < AFC_HEADER or header_length < AFC_HEADER or header_length > entire:
+                self.error = "the device sent an AFC header with impossible lengths"
+                return
+            if len(self.rx) < entire:
+                break
+            code = struct.unpack_from("<Q", self.rx, 32)[0]
+            header_payload = bytes(self.rx[AFC_HEADER:header_length])
+            del self.rx[0:entire]
+            self.answer(code, header_payload)
+
+    def progress(self):
+        uploads = {}
+        for operation, _, _ in self.awaiting:
+            if operation.kind == "upload":
+                uploads[id(operation)] = operation
+        for operation in self.operations:
+            if operation.kind == "upload":
+                uploads[id(operation)] = operation
+        return sum(operation.written for operation in uploads.values())
+
+    def settle(self):
+        if self.error is None and self.awaiting and time.monotonic() - self.touched > LEND_STALL:
+            self.error = "the device stopped answering for %d s" % LEND_STALL
+        if self.error is None and self.ending is not None and not self.operations and not self.awaiting \
+                and self.pending_bytes == 0 and self.drained():
+            self.done = True
+
+    def fail_all(self, reason):
+        failed = set()
+        for operation, _, _ in list(self.awaiting) + [(operation, None, 0) for operation in self.operations]:
+            if id(operation) in failed:
+                continue
+            failed.add(id(operation))
+            if operation.error is None:
+                operation.error = reason
+            self.complete(operation)
+        self.awaiting.clear()
+        self.operations = []
+
+class LentSession(AfcWork):
+    def __init__(self, message):
+        field = message["fields"]
+        connection = field["connection"]
+        super().__init__(field["session"], field["packet"])
+        self.source = bytes.fromhex(connection["source"])
+        self.destination = bytes.fromhex(connection["destination"])
+        self.local_port = connection["localPort"]
+        self.remote_port = connection["remotePort"]
+        self.seq = connection["seq"] & 0xffffffff
+        self.una = self.seq
+        self.rcv = connection["ack"] & 0xffffffff
+        self.window = connection["window"]
+        self.wscale = connection["wscale"]
+        self.mss = connection["mss"]
+        self.need_ack = False
+        self.out = ctypes.create_string_buffer(LEND_BATCH + self.mss + IPV6_HEADER + TCP_HEADER)
+        self.out_view = memoryview(self.out).cast("B")
+        self.out_base = ctypes.addressof(self.out)
+
     def room(self):
         return min(self.window, LEND_FLIGHT) - ((self.seq - self.una) & 0xffffffff)
 
@@ -1036,18 +1225,7 @@ class LentSession:
         room = self.room()
         while self.pending_bytes > 0 and room > 0 and at < LEND_BATCH:
             length = min(self.mss, room, self.pending_bytes)
-            payload_at = at + IPV6_HEADER + TCP_HEADER
-            filled = 0
-            while filled < length:
-                piece = self.pending[0]
-                data, offset = piece
-                take = min(length - filled, len(data) - offset)
-                self.out_view[payload_at + filled:payload_at + filled + take] = memoryview(data)[offset:offset + take]
-                filled += take
-                piece[1] += take
-                if piece[1] == len(data):
-                    self.pending.popleft()
-            self.pending_bytes -= length
+            self.fill(self.out_view, at + IPV6_HEADER + TCP_HEADER, length)
             at += self.segment(at, length, TCP_DATA_FLAGS)
             self.seq = (self.seq + length) & 0xffffffff
             room -= length
@@ -1077,49 +1255,10 @@ class LentSession:
                 self.rcv = (self.rcv + len(payload)) & 0xffffffff
                 self.touched = time.monotonic()
             self.need_ack = True
-        while len(self.rx) >= AFC_HEADER:
-            if self.rx[0:8] != AFC_MAGIC:
-                self.error = "the device sent something that is not AFC"
-                return
-            entire, header_length = struct.unpack_from("<QQ", self.rx, 8)
-            if entire < AFC_HEADER or header_length < AFC_HEADER or header_length > entire:
-                self.error = "the device sent an AFC header with impossible lengths"
-                return
-            if len(self.rx) < entire:
-                break
-            code = struct.unpack_from("<Q", self.rx, 32)[0]
-            header_payload = bytes(self.rx[AFC_HEADER:header_length])
-            del self.rx[0:entire]
-            self.answer(code, header_payload)
+        self.parse()
 
-    def progress(self):
-        uploads = {}
-        for operation, _, _ in self.awaiting:
-            if operation.kind == "upload":
-                uploads[id(operation)] = operation
-        for operation in self.operations:
-            if operation.kind == "upload":
-                uploads[id(operation)] = operation
-        return sum(operation.written for operation in uploads.values())
-
-    def settle(self):
-        if self.error is None and self.awaiting and time.monotonic() - self.touched > LEND_STALL:
-            self.error = "the device stopped answering for %d s" % LEND_STALL
-        if self.error is None and self.ending is not None and not self.operations and not self.awaiting \
-                and self.pending_bytes == 0 and self.una == self.seq and not self.need_ack:
-            self.done = True
-
-    def fail_all(self, reason):
-        failed = set()
-        for operation, _, _ in list(self.awaiting) + [(operation, None, 0) for operation in self.operations]:
-            if id(operation) in failed:
-                continue
-            failed.add(id(operation))
-            if operation.error is None:
-                operation.error = reason
-            self.complete(operation)
-        self.awaiting.clear()
-        self.operations = []
+    def drained(self):
+        return self.una == self.seq and not self.need_ack
 
     def state(self):
         return {"seq": self.seq, "ack": self.rcv, "window": self.window, "packet": self.number}
@@ -1323,6 +1462,11 @@ def serve_relay(conn, message, announce):
 DIRECT_BOUND_IF = 125
 DIRECT_MSS = 16000
 DIRECT_RECORD = 8192
+DIRECT_AFC_RECORD = 16384
+DIRECT_AFC_FLIGHT = 4 * LEND_CHUNK
+DIRECT_AFC_REQUESTS = 256
+DIRECT_LINKS = {}
+direct_afc_numbers = itertools.count(1)
 
 class DirectSockaddrIn(ctypes.Structure):
     _fields_ = [("sin_len", ctypes.c_uint8), ("sin_family", ctypes.c_uint8), ("sin_port", ctypes.c_uint16), ("sin_addr", ctypes.c_uint32), ("sin_zero", ctypes.c_char * 8)]
@@ -1473,7 +1617,7 @@ def direct_native_tls_lib():
         return None
 
 class NativeClientTls:
-    def __init__(self, lib, field):
+    def __init__(self, lib, field, record=DIRECT_RECORD):
         self.lib = lib
         folder = tempfile.mkdtemp(prefix="si-direct-")
         cert_path = os.path.join(folder, "host.pem")
@@ -1489,7 +1633,7 @@ class NativeClientTls:
             lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MIN_PROTO_VERSION, TLS1_2_VERSION, None)
             lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MAX_PROTO_VERSION, TLS1_2_VERSION, None)
             lib.SSL_CTX_set_cipher_list(self.context, b"ALL:!aNULL:!eNULL:@SECLEVEL=0")
-            if lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MAX_SEND_FRAGMENT, DIRECT_RECORD, None) != 1:
+            if lib.SSL_CTX_ctrl(self.context, SSL_CTRL_SET_MAX_SEND_FRAGMENT, record, None) != 1:
                 raise OSError("SSL_CTX_set_max_send_fragment failed")
             lib.SSL_CTX_set_verify(self.context, 0, None)
             if lib.SSL_CTX_use_certificate_file(self.context, cert_path.encode(), 1) != 1:
@@ -1544,6 +1688,15 @@ class NativeClientTls:
             self.lib.X509_free(cert)
         return raw
 
+    def poll(self, buffer, view):
+        return self.receive(buffer, view)
+
+    def limit(self, seconds):
+        self.raw.settimeout(None)
+        value = struct.pack("@qi4x", int(seconds), 0)
+        self.raw.setsockopt(socket.SOL_SOCKET, socket.SO_RCVTIMEO, value)
+        self.raw.setsockopt(socket.SOL_SOCKET, socket.SO_SNDTIMEO, value)
+
     def pending(self):
         return self.lib.SSL_pending(self.session) > 0
 
@@ -1575,7 +1728,8 @@ class NativeClientTls:
             self.raw = None
 
 class PythonClientTls:
-    def __init__(self, field):
+    def __init__(self, field, record=DIRECT_RECORD):
+        self.record = record
         folder = tempfile.mkdtemp(prefix="si-direct-")
         cert_path = os.path.join(folder, "host.pem")
         key_path = os.path.join(folder, "host.key")
@@ -1614,6 +1768,19 @@ class PythonClientTls:
             raise ValueError("the device certificate does not match the pairing record")
         return self.tls
 
+    def poll(self, buffer, view):
+        patience = self.tls.gettimeout()
+        self.tls.settimeout(0)
+        try:
+            return self.tls.recv_into(view)
+        except (ssl.SSLWantReadError, ssl.SSLWantWriteError):
+            return None
+        finally:
+            self.tls.settimeout(patience)
+
+    def limit(self, seconds):
+        self.tls.settimeout(seconds)
+
     def pending(self):
         return self.tls.pending() > 0
 
@@ -1621,8 +1788,8 @@ class PythonClientTls:
         return self.tls.recv_into(view)
 
     def send(self, buffer, view, length):
-        for at in range(0, length, DIRECT_RECORD):
-            self.tls.sendall(view[at:min(at + DIRECT_RECORD, length)])
+        for at in range(0, length, self.record):
+            self.tls.sendall(view[at:min(at + self.record, length)])
 
     def send_bytes(self, data):
         self.tls.sendall(data)
@@ -1636,9 +1803,9 @@ class PythonClientTls:
             self.raw.close()
             self.raw = None
 
-def direct_open_service_tls(field, raw):
+def direct_open_service_tls(field, raw, record=DIRECT_RECORD):
     lib = direct_native_tls_lib()
-    tls = NativeClientTls(lib, field) if lib is not None else PythonClientTls(field)
+    tls = NativeClientTls(lib, field, record) if lib is not None else PythonClientTls(field, record)
     try:
         remote = tls.connect(raw)
     except Exception:
@@ -1696,6 +1863,118 @@ def direct_tunnel_socket(lockdown, field, ip):
     remote.settimeout(None)
     return tls, remote, info
 
+def direct_session(field, ip):
+    lockdown = direct_mapped(ip, 62078)
+    try:
+        session = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartSession", "HostID": field["hostId"], "SystemBUID": field["systemBuid"]})
+        if not session.get("SessionID"):
+            raise RuntimeError("lockdownd: %s" % session.get("Error", "the device did not open a session"))
+        return direct_tls(field, lockdown) if session.get("EnableSessionSSL", False) else lockdown
+    except Exception:
+        lockdown.close()
+        raise
+
+def direct_afc_socket(field, ip):
+    lockdown = direct_session(field, ip)
+    try:
+        attrs = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartService", "Service": "com.apple.afc"})
+        if not isinstance(attrs.get("Port"), int):
+            raise RuntimeError("afc: %s" % attrs.get("Error", "the device did not start the service"))
+        if not attrs.get("EnableServiceSSL", False):
+            raise RuntimeError("afc: the device did not request TLS")
+        raw = direct_mapped(ip, attrs["Port"])
+        try:
+            raw.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            return direct_open_service_tls(field, raw, DIRECT_AFC_RECORD)
+        except Exception:
+            raw.close()
+            raise
+    finally:
+        lockdown.close()
+
+class DirectAfcSession(AfcWork):
+    request_limit = DIRECT_AFC_REQUESTS
+
+    def __init__(self, session, tls):
+        super().__init__(session, 0)
+        self.tls = tls
+        self.out = ctypes.create_string_buffer(LEND_CHUNK + 65536)
+        self.out_view = memoryview(self.out).cast("B")
+        self.inbox = ctypes.create_string_buffer(65536)
+        self.inbox_view = memoryview(self.inbox).cast("B")
+
+    def drained(self):
+        return True
+
+    def state(self):
+        return {"packet": self.number}
+
+    def push(self):
+        if sum(length for _, _, length in self.awaiting) >= DIRECT_AFC_FLIGHT:
+            return False
+        self.emit()
+        sent = self.pending_bytes > 0
+        while self.pending_bytes > 0:
+            length = min(self.pending_bytes, len(self.out_view))
+            self.fill(self.out_view, 0, length)
+            self.tls.send(self.out, self.out_view, length)
+        return sent
+
+    def pull(self):
+        length = self.tls.poll(self.inbox, self.inbox_view)
+        if length is None:
+            return
+        if length == 0:
+            raise EOFError
+        self.rx += self.inbox_view[:length]
+        self.touched = time.monotonic()
+        self.parse()
+
+def serve_direct_afc(conn, message, announce):
+    link = DIRECT_LINKS.get(message["fields"]["link"])
+    if link is None:
+        announce(0, "", {"error": "afc: the direct link is closed"})
+        return
+    try:
+        tls, remote = direct_afc_socket(link["field"], link["ip"])
+    except Exception as error:
+        announce(0, "", {"error": "afc: %s %s" % (type(error).__name__, error)})
+        return
+    relay = -next(direct_afc_numbers)
+    name = "direct-afc"
+    lending = RelayLending()
+    failure = "the direct link closed"
+    opened = False
+    try:
+        tls.limit(LEND_STALL)
+        session = DirectAfcSession(name, tls)
+        lending.sessions[name] = session
+        lending.progress[name] = 0
+        RELAYS[relay] = lending
+        opened = True
+        announce(relay, "", {"session": name})
+        while not stop.is_set() and not link["stop"].is_set():
+            sent = session.push()
+            lending.finish(conn)
+            if name not in lending.sessions:
+                break
+            ready = [remote] if tls.pending() else select.select([remote, lending.wake_reader], [], [], 0 if sent else 0.5)[0]
+            if lending.wake_reader in ready:
+                lending.admit(conn)
+            if remote in ready:
+                session.pull()
+    except EOFError:
+        failure = "the device closed the AFC connection"
+    except Exception as error:
+        failure = "the AFC connection failed: %s %s" % (type(error).__name__, error)
+    finally:
+        RELAY_FAILURES[relay] = failure
+        RELAYS.pop(relay, None)
+        lending.close(conn, failure)
+        tls.close()
+        if not opened:
+            announce(0, "", {"error": failure})
+
 def direct_probe(field):
     interfaces = direct_interfaces()
     if not interfaces:
@@ -1740,19 +2019,13 @@ def serve_direct(conn, message, announce):
     for name, ip in interfaces:
         opened = []
         try:
-            lockdown = direct_mapped(ip, 62078)
+            lockdown = direct_session(field, ip)
             opened.append(lockdown)
-            session = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartSession", "HostID": field["hostId"], "SystemBUID": field["systemBuid"]})
-            if not session.get("SessionID"):
-                raise RuntimeError("lockdownd: %s" % session.get("Error", "the device did not open a session"))
-            if session.get("EnableSessionSSL", False):
-                lockdown = direct_tls(field, lockdown)
-                opened[0] = lockdown
             heartbeat = direct_heartbeat(lockdown, field, ip)
             opened.append(heartbeat["sock"])
             tls, raw, info = direct_tunnel_socket(lockdown, field, ip)
             opened.append(tls)
-            state = {"lockdown": lockdown, "heartbeat": heartbeat, "tls": tls, "raw": raw, "info": info}
+            state = {"ip": ip, "lockdown": lockdown, "heartbeat": heartbeat, "tls": tls, "raw": raw, "info": info}
             break
         except Exception as error:
             for sock in opened:
@@ -1782,8 +2055,7 @@ def serve_direct(conn, message, announce):
         announce(0, "", {"error": "direct: bind failed: %s" % error})
         return
     local_port = server.getsockname()[1]
-    lending = RelayLending()
-    RELAYS[local_port] = lending
+    DIRECT_LINKS[local_port] = {"field": field, "ip": state["ip"], "stop": state["heartbeat"]["stop"]}
     announce(local_port, "", {
         "clientAddress": info["clientParameters"]["address"],
         "serverAddress": info["serverAddress"],
@@ -1796,7 +2068,6 @@ def serve_direct(conn, message, announce):
     except Exception:
         local = None
     server.close()
-    failure = "the direct tunnel closed"
     if local is not None:
         try:
             local.settimeout(None)
@@ -1810,27 +2081,11 @@ def serve_direct(conn, message, announce):
             carry = 0
             down = ctypes.create_string_buffer(RELAY_CHUNK)
             down_view = memoryview(down).cast("B")
-            downlink = Downlink()
-            watched = [local, raw, lending.wake_reader]
             while not stop.is_set() and not heartbeat["failed"].is_set():
-                sent = False
-                for session in list(lending.sessions.values()):
-                    if session.sendable():
-                        session.send(tls)
-                        sent = True
-                lending.finish(conn)
-                if tls.pending():
-                    ready = [raw]
-                else:
-                    timeout = 0 if sent else (0.05 if lending.sessions else 0.5)
-                    ready = select.select(watched, [], [], timeout)[0]
-                    if not ready:
-                        continue
+                ready = [raw] if tls.pending() else select.select([local, raw], [], [], 0.5)[0]
                 closed = False
                 for end in ready:
-                    if end is lending.wake_reader:
-                        lending.admit(conn)
-                    elif end is local:
+                    if end is local:
                         length = local.recv_into(up_view[carry:])
                         if length == 0:
                             closed = True
@@ -1856,20 +2111,12 @@ def serve_direct(conn, message, announce):
                         if length == 0:
                             closed = True
                             break
-                        runs, taken = downlink.split(down_view[:length], lending.by_port)
-                        for run in runs:
-                            local.sendall(run)
-                        for session, packet in taken:
-                            try:
-                                session.receive(packet)
-                            except Exception as error:
-                                session.error = "lend: a reply could not be read: %s" % error
+                        local.sendall(down_view[:length])
                 if closed:
                     break
-        except Exception as error:
-            failure = "the direct tunnel failed: %s %s" % (type(error).__name__, error)
-    RELAYS.pop(local_port, None)
-    lending.close(conn, failure)
+        except Exception:
+            pass
+    DIRECT_LINKS.pop(local_port, None)
     state["heartbeat"]["stop"].set()
     for closeable in (local, state["heartbeat"]["sock"], state["lockdown"]):
         try:
@@ -1936,7 +2183,7 @@ def main():
         elif command in ("lendStart", "lendOp", "lendEnd"):
             lending = RELAYS.get(message.get("fields", {}).get("relay"))
             if lending is None:
-                reply(connection, {"id": message.get("id"), "ok": False, "error": "lend: no relay that can take a connection"})
+                reply(connection, {"id": message.get("id"), "ok": False, "error": RELAY_FAILURES.get(message.get("fields", {}).get("relay"), "lend: no relay that can take a connection")})
             else:
                 lending.submit(message)
         elif command == "lendProgress":
@@ -1955,7 +2202,7 @@ def main():
             launch(connection, message, serve_direct_probe, (connection, message))
         elif command == "exec":
             launch(connection, message, run_script, (connection, message))
-        elif command in ("relay", "reflector", "direct"):
+        elif command in ("relay", "reflector", "direct", "directAfc"):
             mixed = {}
             opened = threading.Event()
             def announce(port, public="", extra=None, mixed=mixed, opened=opened):
@@ -1967,11 +2214,13 @@ def main():
                 started = launch(connection, message, serve_relay, (connection, message, announce))
             elif command == "direct":
                 started = launch(connection, message, serve_direct, (connection, message, announce))
+            elif command == "directAfc":
+                started = launch(connection, message, serve_direct_afc, (connection, message, announce))
             else:
                 started = launch(connection, message, serve_reflector, (connection, message, announce, halt, reflector_ports))
             if not started:
                 continue
-            if command == "direct":
+            if command in ("direct", "directAfc"):
                 launch(connection, message, answer_start, (connection, message, mixed, opened, 20))
             else:
                 answer_start(connection, message, mixed, opened, 5)

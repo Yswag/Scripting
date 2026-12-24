@@ -551,7 +551,7 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
           </Toolbar>
         }
       >
-        <VStack alignment="leading" spacing={0}>
+        <VStack alignment="leading" spacing={0} padding={{ bottom: 40 }}>
           <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN }} animation={{ animation: SWAP, value: showStage }}>
             <Caption>{t("app.title")}</Caption>
             {showStage
@@ -591,18 +591,22 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
               {PLATES.map(kind => <PlateView key={kind} kind={kind} disabled={running} onRun={run} />)}
             </HStack>
           </ScrollView>
-          <VStack spacing={0} padding={{ horizontal: MARGIN, top: 28, bottom: 40 }}>
-            <Hairline />
-            <Toggle
-              title={t("install.moreMemory")}
-              value={engine.requestMoreMemory}
-              onChanged={(on: boolean) => engine.setRequestMoreMemory(on)}
-              disabled={running}
-              font="subheadline"
-              padding={{ vertical: 12 }}
-            />
-            <Hairline />
-          </VStack>
+          {engine.activeCustomCertificate === null
+            ? (
+              <VStack spacing={0} padding={{ horizontal: MARGIN, top: 28 }}>
+                <Hairline />
+                <Toggle
+                  title={t("install.moreMemory")}
+                  value={engine.requestMoreMemory}
+                  onChanged={(on: boolean) => engine.setRequestMoreMemory(on)}
+                  disabled={running}
+                  font="subheadline"
+                  padding={{ vertical: 12 }}
+                />
+                <Hairline />
+              </VStack>
+            )
+            : null}
         </VStack>
       </ScrollView>
     </NavigationStack>

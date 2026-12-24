@@ -5,6 +5,7 @@ import { sha1, sha256 } from "./hash"
 import { pythonHeld, pythonHosted, runPython } from "./python"
 
 export const FILE_CHUNK_BYTES = 16 * 1024 * 1024
+const DIGEST_PIECE_BYTES = 1024 * 1024
 export const WHOLE_READ_LIMIT = 1024 * 1024 * 1024 - 1
 
 export interface FileDigests {
@@ -109,17 +110,54 @@ export function* readFileRanges(ranges: FileRange[], chunkBytes: number = FILE_C
 }
 
 export function writeFileRanges(ranges: FileRange[], output: string): number {
+  return writeFileParts(ranges, output)
+}
+
+export function writeFileParts(parts: (Bytes | FileRange)[], output: string, chunkBytes: number = FILE_CHUNK_BYTES): number {
   const entity: any = runtime("FileEntity").openNewForWriting(output)
   let written = 0
   try {
-    for (const data of rangeData(ranges, FILE_CHUNK_BYTES)) {
-      entity.write(data)
-      written += data.length
+    for (const part of parts) {
+      if (part instanceof Uint8Array) {
+        if (part.length > 0) entity.write(runtime("Data").fromUint8Array(part))
+        written += part.length
+        continue
+      }
+      for (const data of rangeData([part], chunkBytes)) {
+        entity.write(data)
+        written += data.length
+      }
     }
   } finally {
     entity.close()
   }
   return written
+}
+
+export interface FilePatch {
+  offset: number
+  bytes: Bytes
+}
+
+export async function patchFile(path: string, patches: FilePatch[], length: number): Promise<void> {
+  if (length < fileSize(path)) await truncateFile(path, length)
+  const entity: any = runtime("FileEntity").openForWritingAndReading(path)
+  try {
+    for (const patch of patches) {
+      if (patch.bytes.length === 0) continue
+      if (!entity.seek(patch.offset)) throw new Error(`file: cannot seek ${path} to ${patch.offset}`)
+      entity.write(runtime("Data").fromUint8Array(patch.bytes))
+    }
+  } finally {
+    entity.close()
+  }
+  const size = fileSize(path)
+  if (size !== length) throw new Error(`file: ${path} is ${size} bytes after patching, not ${length}`)
+}
+
+async function truncateFile(path: string, length: number): Promise<void> {
+  const result = await runPython(`import os\nos.truncate(${JSON.stringify(path)}, ${length})`)
+  if (result.exitCode !== 0) throw new Error(`file: shortening ${path} failed: ${result.output.trim().slice(-400)}`)
 }
 
 export function digestBytes(bytes: Bytes): FileDigests {
@@ -128,24 +166,40 @@ export function digestBytes(bytes: Bytes): FileDigests {
 
 export async function digestFile(path: string, knownSize?: number): Promise<FileDigests> {
   const size = knownSize ?? fileSize(path)
-  if (size > WHOLE_READ_LIMIT) {
-    if (pythonHeld() && !pythonHosted()) throw new Error(`file: ${path} is ${size} bytes, over ${WHOLE_READ_LIMIT}, and Python is held by the device link`)
-    return digestFileStreaming(path)
-  }
+  if (size > WHOLE_READ_LIMIT) return digestFileInPieces(path)
   const data: any = runtime("FileManager").readAsDataSync(path)
+  if (data == null || data.length < size) return digestFileInPieces(path)
   const crypto: any = runtime("Crypto")
   return { sha1: dataBytes(crypto.sha1(data)), sha256: dataBytes(crypto.sha256(data)) }
 }
 
 export function streamingDigestScript(path: string): string {
   return [
-    "import hashlib",
-    "a = hashlib.sha1()",
-    "b = hashlib.sha256()",
-    `with open(${JSON.stringify(path)}, "rb") as f:`,
-    `    for chunk in iter(lambda: f.read(${FILE_CHUNK_BYTES}), b""):`,
-    "        a.update(chunk)",
-    "        b.update(chunk)",
+    "import ctypes, hashlib",
+    "class Native:",
+    "    def __init__(self, name, size):",
+    "        lib = ctypes.CDLL(None)",
+    "        self.begin, self.add, self.end = (getattr(lib, 'CC_%s_%s' % (name, step)) for step in ('Init', 'Update', 'Final'))",
+    "        self.add.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint32]",
+    "        self.context, self.out = ctypes.create_string_buffer(512), ctypes.create_string_buffer(size)",
+    "        self.begin(self.context)",
+    "    def update(self, view):",
+    "        self.add(self.context, ctypes.addressof(ctypes.c_char.from_buffer(view)), len(view))",
+    "    def hexdigest(self):",
+    "        self.end(self.out, self.context)",
+    "        return self.out.raw.hex()",
+    "try:",
+    "    a, b = Native('SHA1', 20), Native('SHA256', 32)",
+    "except AttributeError:",
+    "    a, b = hashlib.sha1(), hashlib.sha256()",
+    `buffer = memoryview(bytearray(${DIGEST_PIECE_BYTES}))`,
+    `with open(${JSON.stringify(path)}, "rb", buffering=0) as f:`,
+    "    while True:",
+    "        count = f.readinto(buffer)",
+    "        if not count:",
+    "            break",
+    "        a.update(buffer[:count])",
+    "        b.update(buffer[:count])",
     "print(a.hexdigest(), b.hexdigest())",
   ].join("\n")
 }
@@ -196,12 +250,19 @@ export async function crc32Files(paths: string[]): Promise<Map<string, number>> 
   return result
 }
 
-async function digestFileStreaming(path: string): Promise<FileDigests> {
-  const result = await runPython(streamingDigestScript(path))
-  const digests = result.exitCode === 0 ? parseStreamingDigest(result.output) : null
-  if (digests === null) {
+export async function hashWithPython(path: string, script: string): Promise<string> {
+  if (pythonHeld() && !pythonHosted()) throw new Error(`file: ${path} has to be hashed in pieces, and Python is held by the device link`)
+  const result = await runPython(script)
+  if (result.exitCode !== 0) {
     const reason = result.cancelled === true ? "cancelled" : result.timedOut === true ? "timed out" : `exit ${result.exitCode}`
     throw new Error(`file: hashing ${path} failed (${reason}): ${result.output.trim().slice(-400)}`)
   }
+  return result.output
+}
+
+export async function digestFileInPieces(path: string): Promise<FileDigests> {
+  const output = await hashWithPython(path, streamingDigestScript(path))
+  const digests = parseStreamingDigest(output)
+  if (digests === null) throw new Error(`file: hashing ${path} failed: ${output.trim().slice(-400)}`)
   return digests
 }

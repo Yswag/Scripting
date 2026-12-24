@@ -74,7 +74,7 @@ export function codeSignatureOffset(macho: MachO): { offset: number, size: numbe
     return { offset: existing.dataOffset, size: existing.dataSize, exists: true }
   }
   if (macho.linkedit === null) throw new MachOError("no LC_CODE_SIGNATURE and no __LINKEDIT to append to")
-  return { offset: macho.file.length, size: 0, exists: false }
+  return { offset: macho.length, size: 0, exists: false }
 }
 
 /**
@@ -108,67 +108,94 @@ export interface SignatureRegion {
  *   3. a region that is too small but ends the file — grow `__LINKEDIT` and extend the file.
  */
 export function reserveSignatureRegion(file: Bytes, plannedLength: number): SignatureRegion {
-  if (plannedLength <= 0) throw new MachOError("reserveSignatureRegion: nothing to reserve")
-
   const macho = MachO.parse(file)
   if (macho.base !== 0 || isFat(file)) {
     throw new MachOError(
       "reserveSignatureRegion: universal binaries are not supported (later slices would need moving)",
     )
   }
+  return applySignaturePlan(file, planSignatureRegion(macho, plannedLength))
+}
+
+export interface SignaturePlan {
+  head: Bytes
+  codeLimit: number
+  size: number
+  length: number
+  zeroFrom: number
+  zeroTo: number
+  previousFileSize: number
+  previousSignatureSize: number
+}
+
+export function applySignaturePlan(file: Bytes, plan: SignaturePlan): SignatureRegion {
+  const out = new Uint8Array(plan.length)
+  out.set(file.subarray(0, Math.min(file.length, plan.length)))
+  out.fill(0, plan.zeroFrom, plan.zeroTo)
+  out.set(plan.head)
+  return {
+    file: out, codeLimit: plan.codeLimit, size: plan.size,
+    previousFileSize: plan.previousFileSize, previousSignatureSize: plan.previousSignatureSize,
+  }
+}
+
+export function signatureHeadLength(commandsEnd: number, fileLength: number): number {
+  return Math.min(commandsEnd + LINKEDIT_DATA_COMMAND_SIZE, fileLength)
+}
+
+export function planSignatureRegion(macho: MachO, plannedLength: number): SignaturePlan {
+  if (plannedLength <= 0) throw new MachOError("reserveSignatureRegion: nothing to reserve")
   if (macho.linkedit === null) throw new MachOError("reserveSignatureRegion: no __LINKEDIT segment")
 
   const existing = macho.codeSignature
-  if (existing !== null && existing.dataOffset + existing.dataSize > file.length) {
+  if (existing !== null && existing.dataOffset + existing.dataSize > macho.length) {
     throw new MachOError("reserveSignatureRegion: the existing signature runs past the end of the file")
   }
 
-  let out: Uint8Array = new Uint8Array(file)
+  const commandsEnd = (macho.header.is64 ? 32 : 28) + macho.header.sizeOfCommands
+  const head = new Uint8Array(macho.file.subarray(0, signatureHeadLength(commandsEnd, macho.length)))
   let commandOffset = macho.commands.find(command => command.command === LC_CODE_SIGNATURE)?.offset
-  if (commandOffset === undefined) commandOffset = installCodeSignatureCommand(out, macho)
+  if (commandOffset === undefined) commandOffset = installCodeSignatureCommand(head, macho)
 
-  const previousFileSize = file.length
+  const previousFileSize = macho.length
   const previousSignatureSize = existing?.dataSize ?? 0
-  const dataOffset = readU32le(out, commandOffset + 8)
-  const dataSize = readU32le(out, commandOffset + 12)
+  const dataOffset = readU32le(head, commandOffset + 8)
+  const dataSize = readU32le(head, commandOffset + 12)
 
   // 1. The command is there but nothing was ever allocated: the region goes after `__LINKEDIT`.
   if (dataSize === 0) {
     const linkeditEnd = linkeditFileEnd(macho)
     const at = align(linkeditEnd, CODE_SIGNATURE_ALIGNMENT)
-    const grown = truncateAndGrow(out, linkeditEnd, at + plannedLength)
-    patchU32le(grown, commandOffset + 8, at)
-    patchU32le(grown, commandOffset + 12, plannedLength)
-    patchLinkeditSize(grown, macho, at + plannedLength)
+    if (linkeditEnd > macho.length) throw new MachOError("attachSignature: a resize would start past the end of the file")
+    patchU32le(head, commandOffset + 8, at)
+    patchU32le(head, commandOffset + 12, plannedLength)
+    patchLinkeditSize(head, macho, at + plannedLength)
     return {
-      file: grown, codeLimit: at, size: plannedLength, previousFileSize, previousSignatureSize,
+      head, codeLimit: at, size: plannedLength, length: at + plannedLength,
+      zeroFrom: linkeditEnd, zeroTo: at + plannedLength, previousFileSize, previousSignatureSize,
     }
-  }
-
-  if (dataOffset + dataSize > out.length) {
-    throw new MachOError("reserveSignatureRegion: the existing signature runs past the end of the file")
   }
 
   // 2. It fits: the region keeps its length and is emptied.
   if (plannedLength <= dataSize) {
-    out.fill(0, dataOffset, dataOffset + dataSize)
     return {
-      file: out, codeLimit: dataOffset, size: dataSize, previousFileSize, previousSignatureSize,
+      head, codeLimit: dataOffset, size: dataSize, length: macho.length,
+      zeroFrom: dataOffset, zeroTo: dataOffset + dataSize, previousFileSize, previousSignatureSize,
     }
   }
 
   // 3. It has to grow, which is only safe when the region is the end of the file.
-  if (dataOffset + dataSize !== out.length) {
+  if (dataOffset + dataSize !== macho.length) {
     throw new MachOError(
       `reserveSignatureRegion: the signature cannot grow — its region ends at ` +
-      `${dataOffset + dataSize} and the file is ${out.length} bytes long`,
+      `${dataOffset + dataSize} and the file is ${macho.length} bytes long`,
     )
   }
-  const grown = truncateAndGrow(out, dataOffset, dataOffset + plannedLength)
-  patchU32le(grown, commandOffset + 12, plannedLength)
-  patchLinkeditSize(grown, macho, dataOffset + plannedLength)
+  patchU32le(head, commandOffset + 12, plannedLength)
+  patchLinkeditSize(head, macho, dataOffset + plannedLength)
   return {
-    file: grown, codeLimit: dataOffset, size: plannedLength, previousFileSize, previousSignatureSize,
+    head, codeLimit: dataOffset, size: plannedLength, length: dataOffset + plannedLength,
+    zeroFrom: dataOffset, zeroTo: dataOffset + plannedLength, previousFileSize, previousSignatureSize,
   }
 }
 
@@ -186,15 +213,6 @@ export function writeSignature(
   const out = file instanceof Uint8Array ? file : new Uint8Array(file)
   out.set(signature, region.codeLimit)
   out.fill(0, region.codeLimit + signature.length, region.codeLimit + region.size)
-  return out
-}
-
-/** Everything at and after `from` goes; the file then runs to `to`, zero-filled. */
-function truncateAndGrow(file: Uint8Array, from: number, to: number): Uint8Array {
-  if (from > file.length) throw new MachOError("attachSignature: a resize would start past the end of the file")
-  if (to < from) throw new MachOError("attachSignature: a resize would shorten the file")
-  const out = new Uint8Array(to)
-  out.set(file.subarray(0, from))
   return out
 }
 
@@ -220,7 +238,7 @@ function installCodeSignatureCommand(target: Uint8Array, macho: MachO): number {
   const commandOffset = macho.base + headerSize + macho.header.sizeOfCommands
   const commandEnd = commandOffset + LINKEDIT_DATA_COMMAND_SIZE
   const limit = macho.firstSectionOffset === null
-    ? target.length
+    ? macho.length
     : macho.base + macho.firstSectionOffset
 
   if (commandEnd > Math.min(limit, target.length)) {

@@ -9,7 +9,7 @@
 import type { LockdownRecord } from "../direct"
 import { openDirectTunnel } from "../direct"
 import { PairStore, PairVerifyClient, SocketPeer, StreamChannel, type PairingFile } from "../rpp"
-import { openTunnel, type ConnectionLender, type TcpStats, type TunnelEngine } from "../tunnel"
+import { openTunnel, type AfcSession, type ConnectionLender, type TcpStats, type TunnelEngine } from "../tunnel"
 import { randomBytes, type Bytes } from "../util"
 import { RsdClient, requireService, type RsdHandshake } from "./rsd"
 import { TunnelStream, type ByteStream, type TunnelConnection } from "./stream"
@@ -87,6 +87,7 @@ export interface DeviceLink {
   tunnelStats?: () => TcpStats
   /** Hands a service connection to the relay, when the relay can carry one itself. */
   lender?: ConnectionLender
+  openAfcSession?: () => Promise<AfcSession>
   hasNativeSession: boolean
   nativeSession: () => Promise<NativeRsdSession>
   /** Closes the tunnel. The caller's other connections die with it. */
@@ -146,7 +147,6 @@ export async function openDeviceLink(options: OpenDeviceOptions): Promise<Device
     }
     transport = "direct"
     tunnelStats = () => own.stats()
-    lender = own.lender
     say(`tunnel up (direct) — RSD on port ${own.info.rsdPort} at ${own.info.serverAddress}`)
     let handshake: RsdHandshake
     try {
@@ -161,7 +161,7 @@ export async function openDeviceLink(options: OpenDeviceOptions): Promise<Device
       handshake,
       transport,
       tunnelStats,
-      ...(lender === null ? {} : { lender }),
+      openAfcSession: () => own.openAfc(),
       hasNativeSession: false,
       nativeSession: () => Promise.reject(new Error("this build of Scripting has no native device session")),
       open: async serviceName => {

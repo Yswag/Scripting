@@ -31,6 +31,11 @@ export interface DirectEndpoint {
   rsdPort: number
 }
 
+export interface DirectAfcEndpoint {
+  relay: number
+  session: string
+}
+
 export interface DirectProbeResult {
   state: "active" | "noService" | "off"
   interface: "wifi" | "hotspot" | "other" | null
@@ -96,6 +101,7 @@ export interface PythonHost {
   exec(script: string): Promise<{ exitCode: number, output: string }>
   relay(fields: RelayFields): Promise<RelayEndpoint>
   direct(fields: DirectFields): Promise<DirectEndpoint>
+  directAfc(link: number): Promise<DirectAfcEndpoint>
   directProbe(fields: { hostId: string, systemBuid: string }): Promise<DirectProbeResult>
   lendStart(fields: LendStart): Promise<void>
   lendOperation(relay: number, session: string, operation: LendOperation): Promise<LendOperationResult>
@@ -224,6 +230,12 @@ class HostConnection implements PythonHost {
       mtu: Number(reply.mtu),
       rsdPort: Number(reply.rsdPort),
     }
+  }
+
+  async directAfc(link: number): Promise<DirectAfcEndpoint> {
+    const reply = await this.call({ cmd: "directAfc", fields: { link } }, 40_000)
+    if (reply?.ok !== true) throw new Error(`direct: ${String(reply?.error ?? "the host refused the AFC connection")}`)
+    return { relay: Number(reply.port), session: String(reply.session) }
   }
 
   async directProbe(fields: { hostId: string, systemBuid: string }): Promise<DirectProbeResult> {

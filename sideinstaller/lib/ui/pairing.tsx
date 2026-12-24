@@ -31,6 +31,15 @@ async function importRecord(clipboard: boolean): Promise<void> {
   }
 }
 
+async function updateRemoteRecord(bytes: Bytes): Promise<string> {
+  try {
+    await engine.importPairingRecord(bytes)
+    return t("pairing.importedBoth")
+  } catch (error) {
+    return t("pairing.importedLockdownOnly", { message: error instanceof Error ? error.message : String(error) })
+  }
+}
+
 async function importLockdownFile(): Promise<void> {
   try {
     const files = await DocumentPicker.pickFiles({ types: ["public.data", "public.item"], allowsMultipleSelection: false })
@@ -41,13 +50,11 @@ async function importLockdownFile(): Promise<void> {
       confirmLabel: t("pairing.replaceConfirm"),
     })) return
     const { includesRemotePairing } = engine.importLockdownRecord(bytes)
-    if (includesRemotePairing && await Dialog.confirm({
+    const updatesRemote: boolean = includesRemotePairing && await Dialog.confirm({
       title: t("pairing.compositeTitle"), message: t("pairing.compositeMessage"),
       confirmLabel: t("pairing.compositeConfirm"),
-    })) {
-      await engine.importPairingRecord(bytes)
-    }
-    await Dialog.alert(t("pairing.importedLockdown"))
+    })
+    await Dialog.alert(updatesRemote ? await updateRemoteRecord(bytes) : t("pairing.importedLockdown"))
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     const invalid = /lockdown pairing file/.test(message)

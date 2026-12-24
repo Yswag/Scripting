@@ -100,6 +100,7 @@ export class MachO {
      * segment, and a section's data is what follows. Slice-relative, like every other Mach-O offset.
      */
     readonly firstSectionOffset: number | null,
+    readonly length: number,
   ) {}
 
   /**
@@ -124,7 +125,7 @@ export class MachO {
   }
 
   /** Parses exactly one thin Mach-O at `base`. Throws when there is no header there. */
-  static parseThin(file: Bytes, base: number): MachO {
+  static parseThin(file: Bytes, base: number, length: number = file.length): MachO {
     if (base + 28 > file.length) throw new MachOError("truncated Mach-O header")
 
     const magic = readU32be(file, base)
@@ -214,7 +215,7 @@ export class MachO {
       at += size
     }
 
-    return new MachO(file, base, header, commands, segments, firstSectionOffset)
+    return new MachO(file, base, header, commands, segments, firstSectionOffset, length)
   }
 
   /** The LC_CODE_SIGNATURE payload location, in FILE offsets (not slice-relative). */
@@ -249,6 +250,19 @@ export class MachO {
   }
 }
 
+export const MACHO_PREFIX_BYTES = 32
+
+export function loadCommandsEnd(prefix: Bytes): number {
+  if (prefix.length < 28) throw new MachOError("truncated Mach-O header")
+  const magic = readU32be(prefix, 0)
+  const is64 = magic === MH_MAGIC_64 || magic === MH_CIGAM_64
+  if (!is64 && magic !== MH_MAGIC && magic !== MH_CIGAM) {
+    throw new MachOError(`not a Mach-O: magic 0x${magic.toString(16).padStart(8, "0")}`)
+  }
+  const little = magic === MH_CIGAM_64 || magic === MH_CIGAM
+  return (is64 ? 32 : 28) + (little ? readU32le(prefix, 20) : readU32be(prefix, 20))
+}
+
 // MARK: - fat binaries
 
 export interface FatSlice {
@@ -266,7 +280,7 @@ export interface FatSlice {
  * A fat header is always big-endian regardless of the slices inside it, which is a separate rule
  * from the slice endianness and worth stating once.
  */
-export function fatSlices(file: Bytes): FatSlice[] {
+export function fatSlices(file: Bytes, length: number = file.length): FatSlice[] {
   if (readU32be(file, 0) !== FAT_MAGIC) throw new MachOError("not a fat binary")
   const count = readU32be(file, 4)
   const slices: FatSlice[] = []
@@ -280,9 +294,9 @@ export function fatSlices(file: Bytes): FatSlice[] {
       size: readU32be(file, at + 12),
       align: readU32be(file, at + 16),
     }
-    if (slice.offset + slice.size > file.length) {
+    if (slice.offset + slice.size > length) {
       throw new MachOError(
-        `slice ${i} runs to ${slice.offset + slice.size}, past the end of a ${file.length}-byte file`,
+        `slice ${i} runs to ${slice.offset + slice.size}, past the end of a ${length}-byte file`,
       )
     }
     slices.push(slice)
@@ -291,13 +305,26 @@ export function fatSlices(file: Bytes): FatSlice[] {
 }
 
 /** The slices of a universal binary; null when the file is a thin Mach-O. */
-export function fatBinary(file: Bytes): FatSlice[] | null {
+export function fatBinary(file: Bytes, length: number = file.length): FatSlice[] | null {
   const first = readU32be(file, 0)
   if (first === FAT_CIGAM) {
     throw new MachOError("fat binaries in little-endian byte order are not supported")
   }
   if (first === FAT_MAGIC_64) throw new MachOError("64-bit fat Mach-O headers are not supported")
-  return first === FAT_MAGIC ? fatSlices(file) : null
+  return first === FAT_MAGIC ? fatSlices(file, length) : null
+}
+
+export interface FatSliceSize {
+  cpuType: number
+  cpuSubtype: number
+  align: number
+  size: number
+}
+
+export interface FatLayout {
+  header: Bytes
+  offsets: number[]
+  length: number
 }
 
 export interface FatSliceBytes {
@@ -311,7 +338,7 @@ export interface FatSliceBytes {
  * Lays slices out behind a fresh fat header: each starts on its own alignment and the offsets are
  * recomputed, which is what makes a slice that grew a signature storable again.
  */
-export function buildFatBinary(slices: FatSliceBytes[]): Bytes {
+export function layoutFatBinary(slices: FatSliceSize[]): FatLayout {
   if (slices.length === 0) throw new MachOError("a universal binary needs at least one slice")
   const offsets: number[] = []
   let cursor = 8 + slices.length * 20
@@ -320,22 +347,29 @@ export function buildFatBinary(slices: FatSliceBytes[]): Bytes {
     const alignment = 2 ** slice.align
     cursor = Math.ceil(cursor / alignment) * alignment
     offsets.push(cursor)
-    cursor += slice.bytes.length
+    cursor += slice.size
   }
   if (cursor > 0xffffffff) throw new MachOError("a 32-bit fat header cannot describe a file this long")
 
-  const out = new Uint8Array(cursor)
-  writeU32be(out, 0, FAT_MAGIC)
-  writeU32be(out, 4, slices.length)
+  const header = new Uint8Array(8 + slices.length * 20)
+  writeU32be(header, 0, FAT_MAGIC)
+  writeU32be(header, 4, slices.length)
   slices.forEach((slice, index) => {
     const at = 8 + index * 20
-    writeU32be(out, at, slice.cpuType)
-    writeU32be(out, at + 4, slice.cpuSubtype)
-    writeU32be(out, at + 8, offsets[index])
-    writeU32be(out, at + 12, slice.bytes.length)
-    writeU32be(out, at + 16, slice.align)
-    out.set(slice.bytes, offsets[index])
+    writeU32be(header, at, slice.cpuType)
+    writeU32be(header, at + 4, slice.cpuSubtype)
+    writeU32be(header, at + 8, offsets[index])
+    writeU32be(header, at + 12, slice.size)
+    writeU32be(header, at + 16, slice.align)
   })
+  return { header, offsets, length: cursor }
+}
+
+export function buildFatBinary(slices: FatSliceBytes[]): Bytes {
+  const layout = layoutFatBinary(slices.map(({ bytes, ...slice }) => ({ ...slice, size: bytes.length })))
+  const out = new Uint8Array(layout.length)
+  out.set(layout.header)
+  slices.forEach((slice, index) => out.set(slice.bytes, layout.offsets[index]))
   return out
 }
 

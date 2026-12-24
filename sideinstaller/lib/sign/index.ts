@@ -38,10 +38,10 @@ export type { ProvisioningProfile } from "./provisioning"
 // --- signing --------------------------------------------------------------------------------
 
 export {
-  BundleError, DirectorySource, MachOTooLargeError, MACHO_READ_LIMIT, inspectBundle, signBundle, signExecutable, untouchedBySigning,
+  BundleError, DirectorySource, MachOTooLargeError, MACHO_SIZE_LIMIT, inspectBundle, signBundle, signExecutable, untouchedBySigning,
 } from "./bundle"
 export type {
-  BundleLayout, BundleSource, InspectedBundle, SignBundleOptions, SignExecutableOptions, SignedBundle,
+  BundleLayout, BundleSource, InspectedBundle, SignBundleOptions, SignExecutableOptions, SignedBundle, SignedExecutable,
 } from "./bundle"
 export { ArchiveSource, ArchiveSourceUnsupportedError } from "./archive-source"
 export type { ArchiveSourceStats } from "./archive-source"

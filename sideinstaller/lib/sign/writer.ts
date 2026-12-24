@@ -315,7 +315,7 @@ export interface SignatureBlobsInput {
   teamId?: string | null
   sliceBase?: number
   /** The file the page hashes are taken from, signature excluded. */
-  file: Bytes
+  file?: Bytes
   /** Page hashes already taken from `file`, so the second build of the same region does not repeat them. */
   codeSlots?: CodeSlots
   /**
@@ -389,7 +389,7 @@ export function buildSignatureBlobs(input: SignatureBlobsInput): SignatureBlobsO
       executableSegment: input.executableSegment,
       codeSlots: input.codeSlots !== undefined
         ? input.codeSlots[algorithm]
-        : codeSlotHashes(input.file, algorithm, input.codeLimit, input.sliceBase ?? 0, input.pageSizeLog2),
+        : codeSlotHashes(pagesOf(input), algorithm, input.codeLimit, input.sliceBase ?? 0, input.pageSizeLog2),
       specialSlotCount: slotCount,
       ...(input.teamId != null ? { teamId: input.teamId } : {}),
     })
@@ -434,6 +434,11 @@ export function buildSignatureBlobs(input: SignatureBlobsInput): SignatureBlobsO
     primaryCodeDirectory: primary,
     alternateCodeDirectory: alternate,
   }
+}
+
+function pagesOf(input: SignatureBlobsInput): Bytes {
+  if (input.file === undefined) throw new Error("codedirectory: neither page hashes nor a file to take them from")
+  return input.file
 }
 
 function hex(bytes: Bytes): string {

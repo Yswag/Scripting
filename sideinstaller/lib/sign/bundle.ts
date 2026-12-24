@@ -10,16 +10,19 @@
 //      slot 3;
 //   5. the executable last, because signing it writes the CodeDirectory that references all of it.
 import { Bytes } from "../util"
-import { asDict, digestBytes, digestFile, equal, fileSize, parsePlist, str, writeXml, WHOLE_READ_LIMIT, type FileDigests, type PlistDict } from "../util"
-import { codeSignatureOffset, reserveSignatureRegion, writeSignature } from "./attach"
-import { MachO, MH_FILE_TYPE, buildFatBinary, fatBinary, CPU_TYPE_ARM64 } from "./macho"
+import {
+  asDict, digestBytes, digestFile, digestFileInPieces, equal, fileSize, parsePlist, RandomAccessFile, str, temporaryRoot, writeFileParts,
+  writeFileRanges, writeXml, type FileDigests, type FileRange, type PlistDict,
+} from "../util"
+import { codeSignatureOffset, planSignatureRegion, type SignaturePlan } from "./attach"
+import { FileImage, MemoryImage, type ThinImage } from "./image"
+import { MH_FILE_TYPE, buildFatBinary, fatBinary, layoutFatBinary, CPU_TYPE_ARM64, type FatSlice } from "./macho"
 import { buildCodeResources, type ResourceEntry } from "./coderesources"
 import { buildCmsSignature } from "./cms"
 import { emptyRequirements } from "./requirements"
-import { DEFAULT_PAGE_SIZE_LOG2 } from "./signature"
 import type { RsaPrivateKey } from "./rsa"
 import {
-  buildSignatureBlobs, codeSlotsFor, execSegFlagsFor, plannedSignatureLength, nextCmsReservation,
+  buildSignatureBlobs, execSegFlagsFor, plannedSignatureLength, nextCmsReservation,
   DEFAULT_CMS_BLOB_RESERVATION, type CodeSlots,
 } from "./writer"
 import {
@@ -45,11 +48,13 @@ export class BundleError extends Error {
   }
 }
 
-export const MACHO_READ_LIMIT = WHOLE_READ_LIMIT
+export const MACHO_SIZE_LIMIT = 0xffffffff
+export const IN_MEMORY_LIMIT = 32 * 1024 * 1024
+const FAT_HEADER_BYTES = 4096
 
 export class MachOTooLargeError extends BundleError {
   constructor(readonly path: string, readonly bytes: number) {
-    super(`${path} is ${bytes} bytes; a Mach-O over ${MACHO_READ_LIMIT} bytes cannot be read whole`)
+    super(`${path} is ${bytes} bytes; a Mach-O over ${MACHO_SIZE_LIMIT} bytes cannot be signed`)
     this.name = "MachOTooLargeError"
   }
 }
@@ -63,7 +68,10 @@ function fs(): any {
 /** Reads a file as bytes. The runtime's byte reader returns an ArrayBuffer despite its types. */
 export function readBytes(path: string): Bytes {
   const raw = fs().readAsBytesSync(path)
-  return raw instanceof Uint8Array ? raw : new Uint8Array(raw as ArrayBuffer)
+  const bytes: Bytes = raw instanceof Uint8Array ? raw : new Uint8Array(raw as ArrayBuffer)
+  const size = fileSize(path)
+  if (bytes.length < size) throw new BundleError(`${path} is ${size} bytes but only ${bytes.length} could be read`)
+  return bytes
 }
 
 /** Writes bytes. Sync on purpose: an unawaited async write is dropped when the script ends. */
@@ -339,8 +347,6 @@ export interface SignBundleOptions {
   onBundle?: (path: string, identifier: string) => void | Promise<void>
   /** Listings and digests for this run; the engine hands over the one it built while describing the app. */
   source?: BundleSource
-  /** Remove `PlugIns/` and `Extensions/` before signing (required for single-App-ID custom profiles). */
-  stripExtensions?: boolean
 }
 
 export interface SignedBundle {
@@ -406,17 +412,9 @@ async function signOne(
   if (wasIdentifier === undefined) {
     throw new BundleError(`${bundlePath}/Info.plist has no CFBundleIdentifier`)
   }
-  if (options.stripExtensions && host === null) {
-    for (const dir of ["PlugIns", "Extensions"]) {
-      const full = `${bundlePath}/${dir}`
-      if (fs().existsSync(full)) fs().removeSync(full)
-    }
-  }
   const source = options.source ?? new DirectorySource()
   const layoutBefore = source.inspect(bundlePath)
-  const isStrippedExt = (rel: string) =>
-    options.stripExtensions === true && host === null && (rel.startsWith("PlugIns/") || rel.startsWith("Extensions/"))
-  const nestedBefore = layoutBefore.nested.filter(rel => !isStrippedExt(rel))
+  const nestedBefore = layoutBefore.nested
 
   // An extension's identifier follows its host's; a framework keeps its own.
   const isExtension = bundlePath.endsWith(".appex")
@@ -458,8 +456,10 @@ async function signOne(
   const nested: SignedBundle[] = childResults.map(result => result.signed)
 
   // 2. the `.dylib` files, which are signed in their own right.
-  const libraries = layoutBefore.libraries.map(relative =>
-    signLibrary(`${bundlePath}/${relative}`, relative, options))
+  const libraries: string[] = []
+  for (const relative of layoutBefore.libraries) {
+    libraries.push(await signLibrary(`${bundlePath}/${relative}`, relative, options))
+  }
 
   // 3. Info.plist, because slot 1 hashes it. Written when the identifier moves, and whenever a key
   // has to go in — a framework's file keeps the bytes it shipped with either way.
@@ -499,7 +499,7 @@ async function signOne(
 
   // 6. the executable, last.
   const executablePath = `${bundlePath}/${executableName}`
-  const signed = signExecutable(executablePath, {
+  const signed = await signExecutable(executablePath, {
     entitlements: signedEntitlements,
     infoPlist: infoBytes,
     codeResources: envelopeBytes,
@@ -557,9 +557,9 @@ function withAltAppGroups(
  * identifier (`TweakLoader.dylib`, extension and all), it carries an empty entitlements dictionary,
  * and it has neither an `Info.plist` nor a resource envelope of its own — it is a file, not a bundle.
  */
-function signLibrary(path: string, relative: string, options: SignBundleOptions): string {
+async function signLibrary(path: string, relative: string, options: SignBundleOptions): Promise<string> {
   const identifier = relative.slice(relative.lastIndexOf("/") + 1)
-  signExecutable(path, {
+  await signExecutable(path, {
     entitlements: {},
     infoPlist: null,
     codeResources: null,
@@ -588,6 +588,12 @@ export interface SignExecutableOptions {
   privateKey: RsaPrivateKey
   identifier: string
   signingTime?: Date
+  inMemoryLimit?: number
+}
+
+export interface SignedExecutable {
+  cdhash: string
+  digests: FileDigests
 }
 
 /**
@@ -609,13 +615,14 @@ function execSegFlagsForFile(entitlements: PlistDict, fileType: number): bigint 
  * superblob with the CMS in place. Both builds must be given identical inputs, so they are made
  * from one options object here.
  */
-export function signExecutable(path: string, options: SignExecutableOptions): { cdhash: string, digests: FileDigests } {
+export async function signExecutable(path: string, options: SignExecutableOptions): Promise<SignedExecutable> {
   const size = fileSize(path)
-  if (size > MACHO_READ_LIMIT) throw new MachOTooLargeError(path, size)
+  if (size > MACHO_SIZE_LIMIT) throw new MachOTooLargeError(path, size)
+  if (size > (options.inMemoryLimit ?? IN_MEMORY_LIMIT)) return signLargeExecutable(path, size, options)
   const file = readBytes(path)
   const slices = fatBinary(file)
   if (slices === null) {
-    const signed = signThinMachO(file, options)
+    const signed = await signBytes(file, options)
     writeBytes(path, signed.file)
     return { cdhash: signed.cdhash, digests: digestBytes(signed.file) }
   }
@@ -624,27 +631,84 @@ export function signExecutable(path: string, options: SignExecutableOptions): { 
   // right: its load-command offsets count from its own first byte, so nothing of the container
   // reaches the hashes. The container is then rebuilt around the slices that came back, since a
   // signature that had to grow moves every slice after it.
-  let cdhash = ""
-  const signed = slices.map(slice => {
-    const result = signThinMachO(file.subarray(slice.offset, slice.offset + slice.size), options)
-    if (slice.cpuType === CPU_TYPE_ARM64 && cdhash === "") cdhash = result.cdhash
-    return {
-      cpuType: slice.cpuType, cpuSubtype: slice.cpuSubtype, align: slice.align, bytes: result.file,
-    }
-  })
-  if (cdhash === "") {
+  const signed: { file: Bytes, cdhash: string }[] = []
+  for (const slice of slices) {
+    signed.push(await signBytes(file.subarray(slice.offset, slice.offset + slice.size), options))
+  }
+  const cdhash = arm64Hash(slices, signed)
+  const rebuilt = buildFatBinary(slices.map(({ cpuType, cpuSubtype, align }, index) =>
+    ({ cpuType, cpuSubtype, align, bytes: signed[index].file })))
+  writeBytes(path, rebuilt)
+  return { cdhash, digests: digestBytes(rebuilt) }
+}
+
+function arm64Hash(slices: FatSlice[], signed: { cdhash: string }[]): string {
+  const index = slices.findIndex(slice => slice.cpuType === CPU_TYPE_ARM64)
+  if (index === -1) {
     throw new BundleError(
       "a universal binary with no arm64 slice cannot be signed (cpu types " +
       slices.map(slice => `0x${slice.cpuType.toString(16)}`).join(", ") + ")",
     )
   }
-  const rebuilt = buildFatBinary(signed)
-  writeBytes(path, rebuilt)
-  return { cdhash, digests: digestBytes(rebuilt) }
+  return signed[index].cdhash
+}
+
+async function signLargeExecutable(path: string, size: number, options: SignExecutableOptions): Promise<SignedExecutable> {
+  const file = new RandomAccessFile(path)
+  let slices: FatSlice[] | null
+  try {
+    slices = fatBinary(file.read(0, Math.min(FAT_HEADER_BYTES, size)), size)
+  } finally {
+    file.close()
+  }
+  if (slices === null) return signFile(path, options)
+  const cdhash = await signFatFile(path, slices, options)
+  return { cdhash, digests: await digestFileInPieces(path) }
+}
+
+async function signFatFile(path: string, slices: FatSlice[], options: SignExecutableOptions): Promise<string> {
+  const folder = `${temporaryRoot()}/slices`
+  if (fs().existsSync(folder)) fs().removeSync(folder)
+  fs().createDirectorySync(folder, true)
+  try {
+    const signed: { path: string, size: number, cdhash: string }[] = []
+    for (const [index, slice] of slices.entries()) {
+      const slicePath = `${folder}/${index}`
+      writeFileRanges([{ path, offset: slice.offset, length: slice.size }], slicePath)
+      const { cdhash } = await signFile(slicePath, options)
+      signed.push({ path: slicePath, size: fileSize(slicePath), cdhash })
+    }
+    const cdhash = arm64Hash(slices, signed)
+    const layout = layoutFatBinary(slices.map(({ cpuType, cpuSubtype, align }, index) =>
+      ({ cpuType, cpuSubtype, align, size: signed[index].size })))
+    const parts: (Bytes | FileRange)[] = [layout.header]
+    let at = layout.header.length
+    signed.forEach((slice, index) => {
+      parts.push(new Uint8Array(layout.offsets[index] - at), { path: slice.path, offset: 0, length: slice.size })
+      at = layout.offsets[index] + slice.size
+    })
+    fs().removeSync(path)
+    writeFileParts(parts, path)
+    return cdhash
+  } finally {
+    fs().removeSync(folder)
+  }
+}
+
+async function signFile(path: string, options: SignExecutableOptions): Promise<SignedExecutable> {
+  const image = new FileImage(path)
+  const { plan, signature, cdhash } = await signImage(image, options)
+  return { cdhash, digests: await image.write(plan, signature) }
+}
+
+async function signBytes(file: Bytes, options: SignExecutableOptions): Promise<{ file: Bytes, cdhash: string }> {
+  const image = new MemoryImage(file)
+  const { signature, cdhash } = await signImage(image, options)
+  return { file: image.signed(signature), cdhash }
 }
 
 /**
- * Signs one thin Mach-O held in memory and hands the signed bytes back.
+ * Makes the signature for one thin Mach-O, and the plan for where it goes.
  *
  * The region is reserved before anything is hashed, the order the reference signer uses: reserving
  * writes into the Mach-O header, the header is inside the first page, and the page hashes cover that
@@ -653,8 +717,10 @@ export function signExecutable(path: string, options: SignExecutableOptions): { 
  * the CodeDirectories exist; the CMS is therefore built from a provisional pair, and a reservation
  * that turns out too small is doubled and the whole region re-planned.
  */
-function signThinMachO(file: Bytes, options: SignExecutableOptions): { file: Bytes, cdhash: string } {
-  const macho = MachO.parse(file)
+async function signImage(
+  image: ThinImage, options: SignExecutableOptions,
+): Promise<{ plan: SignaturePlan, signature: Bytes, cdhash: string }> {
+  const macho = image.macho
 
   const text = macho.segments.find(segment => segment.name === "__TEXT")
   if (text === undefined) throw new BundleError("this Mach-O has no __TEXT segment")
@@ -664,7 +730,7 @@ function signThinMachO(file: Bytes, options: SignExecutableOptions): { file: Byt
   // The reference signer writes an empty requirements superblob; see `emptyRequirements`.
   const requirement = emptyRequirements()
 
-  const blobsFor = (cms: Bytes | null, bytes: Bytes, codeLimit: number, slots: CodeSlots) => buildSignatureBlobs({
+  const blobsFor = (cms: Bytes | null, codeLimit: number, slots: CodeSlots) => buildSignatureBlobs({
     identifier: options.identifier,
     entitlements: options.entitlements,
     derEntitlements: isExecutable,
@@ -680,7 +746,6 @@ function signThinMachO(file: Bytes, options: SignExecutableOptions): { file: Byt
     cms,
     flags: 0,
     ...(options.teamId != null ? { teamId: options.teamId } : {}),
-    file: bytes,
     codeSlots: slots,
     infoPlist: options.infoPlist,
     codeResources: options.codeResources,
@@ -702,11 +767,11 @@ function signThinMachO(file: Bytes, options: SignExecutableOptions): { file: Byt
       cmsReservation: reservation,
     })
 
-    const region = reserveSignatureRegion(file, planned)
-    planCodeLimit = region.codeLimit
+    const plan = planSignatureRegion(macho, planned)
+    planCodeLimit = plan.codeLimit
 
-    const slots = codeSlotsFor(region.file, region.codeLimit, 0, DEFAULT_PAGE_SIZE_LOG2)
-    const provisional = blobsFor(null, region.file, region.codeLimit, slots)
+    const slots = await image.codeSlots(plan)
+    const provisional = blobsFor(null, plan.codeLimit, slots)
     const cms = buildCmsSignature({
       // Both CodeDirectories, so the Apple attributes can name a SHA-1 and a SHA-256 digest of the
       // same binary. Neither depends on the CMS, which is why the provisional build's two are the
@@ -725,13 +790,16 @@ function signThinMachO(file: Bytes, options: SignExecutableOptions): { file: Byt
       continue
     }
 
-    const blobs = blobsFor(cms.cms, region.file, region.codeLimit, slots)
+    const blobs = blobsFor(cms.cms, plan.codeLimit, slots)
     if (!equal(blobs.primaryCodeDirectory, provisional.primaryCodeDirectory)
       || !equal(blobs.alternateCodeDirectory, provisional.alternateCodeDirectory)) {
       throw new BundleError("the CMS changed the CodeDirectory it signs, so the signature would not verify")
     }
 
-    return { file: writeSignature(region.file, blobs.superblob, region), cdhash: blobs.cdhashSHA1 }
+    if (blobs.superblob.length > plan.size) {
+      throw new BundleError(`the signature is ${blobs.superblob.length} bytes but the region is ${plan.size}`)
+    }
+    return { plan, signature: blobs.superblob, cdhash: blobs.cdhashSHA1 }
   }
   throw new BundleError("the CMS did not fit the reserved region after repeated growth")
 }

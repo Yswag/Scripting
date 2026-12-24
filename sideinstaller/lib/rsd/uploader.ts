@@ -118,6 +118,16 @@ async function asAfc(operation: number, work: Promise<unknown>): Promise<void> {
 }
 
 export function lentAfcUploader(client: AfcClient, session: AfcSession): BundleUploader {
+  return sessionUploader(session, async () => {
+    try {
+      client.continueFrom(await session.end())
+    } finally {
+      await client.disconnect()
+    }
+  })
+}
+
+function sessionUploader(session: AfcSession, close: () => Promise<void>): BundleUploader {
   const upload = async (operation: LendOperation & { kind: "upload" }, onBytes: (sent: number) => void): Promise<number> => {
     const size = operation.size
     let finished = false
@@ -203,18 +213,16 @@ export function lentAfcUploader(client: AfcClient, session: AfcSession): BundleU
     uploadRanges: (ranges, remotePath, onBytes, options) =>
       upload({ kind: "upload", path: remotePath, parts: ranges, size: rangesLength(ranges), append: options?.append === true }, onBytes),
     appends: true,
-    close: async () => {
-      try {
-        client.continueFrom(await session.end())
-      } finally {
-        await client.disconnect()
-      }
-    },
+    close,
   }
 }
 
 export async function openBundleUploader(device: DeviceLink, label: string): Promise<BundleUploader> {
   if (device.hasNativeSession) return openNativeAfcUploader(device)
+  if (device.openAfcSession !== undefined) {
+    const session = await device.openAfcSession()
+    return sessionUploader(session, async () => { await session.end() })
+  }
   const stream = await device.open(SERVICES.afc)
   const client = await AfcClient.connect(stream, label)
   if (device.lender !== undefined && stream instanceof TunnelStream) {

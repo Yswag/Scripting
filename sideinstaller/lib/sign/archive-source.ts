@@ -64,20 +64,24 @@ function partition(files: Map<string, ZipEntry>, bundle: string): Partition {
   return { files: kept, nested: nested.sort() }
 }
 
-function digestsOf(entry: unknown): FileDigests | null {
-  if (entry === null || typeof entry !== "object" || Array.isArray(entry)) return null
-  const dict = entry as PlistDict
-  const sha1 = dict.hash
-  const sha256 = dict.hash2
-  if (!(sha1 instanceof Uint8Array) || !(sha256 instanceof Uint8Array)) return null
-  return { sha1, sha256 }
+function dictOf(value: unknown): PlistDict {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof Uint8Array)
+    ? value as PlistDict
+    : {}
 }
 
-function filesTwoOf(envelope: PlistDict): PlistDict {
-  const table = envelope.files2
-  return table !== null && typeof table === "object" && !Array.isArray(table) && !(table instanceof Uint8Array)
-    ? table as PlistDict
-    : {}
+export function sealedDigests(envelope: PlistDict): (path: string) => FileDigests | null {
+  const files = dictOf(envelope.files)
+  const files2 = dictOf(envelope.files2)
+  return path => {
+    const entry = dictOf(files2[path])
+    const legacy = files[path]
+    const sha1 = entry.hash ?? (legacy instanceof Uint8Array ? legacy : dictOf(legacy).hash)
+    const sha256 = entry.hash2
+    if (!(sha1 instanceof Uint8Array) || sha1.length !== 20) return null
+    if (!(sha256 instanceof Uint8Array) || sha256.length !== 32) return null
+    return { sha1, sha256 }
+  }
 }
 
 export class ArchiveSource implements BundleSource {
@@ -155,10 +159,10 @@ export class ArchiveSource implements BundleSource {
       const reusable = new Map<string, FileDigests>()
       const envelopeEntry = files.get(inBundle(bundle, ENVELOPE_PATH))
       if (envelopeEntry !== undefined) {
-        const sealed = filesTwoOf(readPlistFile(`${bundlePath}/${ENVELOPE_PATH}`))
+        const sealed = sealedDigests(readPlistFile(`${bundlePath}/${ENVELOPE_PATH}`))
         for (const path of resources) {
           if (path === "Info.plist" || libraries.includes(path) || executables.has(path)) continue
-          const digests = digestsOf(sealed[path])
+          const digests = sealed(path)
           if (digests === null) continue
           if (files.get(inBundle(bundle, path))!.modified > envelopeEntry.modified) continue
           reusable.set(path, digests)
