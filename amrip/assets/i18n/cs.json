@@ -1,0 +1,193 @@
+{
+  "common": {
+    "close": "Zavřít",
+    "retry": "Zkusit znovu",
+    "cancel": "Zrušit",
+    "done": "Hotovo",
+    "more": "Více",
+    "failed": "Selhalo",
+    "expand": "Rozbalit",
+    "collapse": "Sbalit"
+  },
+  "tabs": {
+    "browse": "Procházet",
+    "library": "Knihovna",
+    "downloads": "Stahování",
+    "search": "Hledat"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} skladba se stále stahuje",
+      "few": "{count} skladby se stále stahují",
+      "other": "{count} skladeb se stále stahuje"
+    },
+    "minimize": "Minimalizovat a pokračovat ve stahování",
+    "cancelAndClose": "Zrušit stahování a zavřít"
+  },
+  "login": {
+    "title": "Přihlásit se",
+    "account": "Účet Apple",
+    "password": "Heslo",
+    "code": "Ověřovací kód",
+    "wrongCredentials": "Nesprávný účet Apple nebo heslo",
+    "wrongCode": "Nesprávný ověřovací kód",
+    "refused": "Apple toto přihlášení odmítl",
+    "refusedCode": "Apple toto přihlášení odmítl ({code})",
+    "unavailable": "Nepodařilo se přihlásit"
+  },
+  "browse": {
+    "new": "Nové",
+    "recommended": "Pro vás",
+    "charts": "Žebříčky"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} skladba",
+      "few": "{count} skladby",
+      "other": "{count} skladeb"
+    },
+    "download": {
+      "one": "Stáhnout {count} skladbu",
+      "few": "Stáhnout {count} skladby",
+      "other": "Stáhnout {count} skladeb"
+    },
+    "selected": "Vybráno: {count}",
+    "select": "Vybrat",
+    "selectAll": "Vybrat vše",
+    "deselectAll": "Zrušit výběr",
+    "unavailable": "Nedostupné"
+  },
+  "artist": {
+    "topSongs": "Nejlepší skladby",
+    "albums": "Alba",
+    "singles": "Singly a EP",
+    "live": "Živá alba",
+    "compilations": "Kompilace",
+    "allAlbums": "Všechna alba",
+    "showAll": "Zobrazit vše",
+    "showLess": "Zobrazit méně"
+  },
+  "library": {
+    "playlists": "Playlisty",
+    "albums": "Alba",
+    "songs": "Skladby",
+    "noPlaylists": "Žádné playlisty",
+    "noAlbums": "Žádná alba",
+    "noSongs": "Žádné skladby"
+  },
+  "types": {
+    "artist": "Interpret",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Skladba",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Všechny skladby",
+    "album": "Všechna alba",
+    "artist": "Všichni interpreti",
+    "playlist": "Všechny playlisty",
+    "nothing": "Žádné výsledky pro „{term}“"
+  },
+  "media": {
+    "download": "Stáhnout",
+    "cancel": "Zrušit stahování",
+    "downloaded": "Staženo",
+    "retry": "Stahování selhalo, zkusit znovu",
+    "again": "Stáhnout znovu",
+    "play": "Přehrát",
+    "pause": "Pozastavit",
+    "next": "Další",
+    "idle": "Nepřehrává se",
+    "goToAlbum": "Přejít na album",
+    "stopPlaying": "Vypnout přehrávání"
+  },
+  "downloads": {
+    "empty": "Žádná stahování",
+    "retryAll": "Zkusit vše znovu",
+    "clearFailed": "Vymazat neúspěšná",
+    "share": "Sdílet",
+    "delete": "Smazat",
+    "confirmDelete": {
+      "=1": "Smazat „{title}“?",
+      "one": "Smazat {count} skladbu z „{title}“?",
+      "few": "Smazat {count} skladby z „{title}“?",
+      "other": "Smazat {count} skladeb z „{title}“?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Smazat {count} skladbu?",
+      "few": "Smazat {count} skladby?",
+      "other": "Smazat {count} skladeb?"
+    },
+    "deleteFailed": {
+      "one": "{count} skladbu se nepodařilo smazat",
+      "few": "{count} skladby se nepodařilo smazat",
+      "other": "{count} skladeb se nepodařilo smazat"
+    },
+    "sort": "Řadit podle",
+    "orders": {
+      "recent": "Nedávno stažené",
+      "artist": "Interpret",
+      "size": "Velikost"
+    },
+    "cancelAll": "Zrušit vše",
+    "musicVideo": "Hudební videa zatím nejsou podporována",
+    "unavailable": "Nedostupné ve vaší zemi nebo oblasti",
+    "unknown": "Neznámá chyba",
+    "exists": "Již staženo",
+    "missing": "Chybí: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "obálka",
+      "lyrics": "text",
+      "tags": "tagy"
+    },
+    "substitute": "Použita verze z „{album}“"
+  },
+  "settings": {
+    "title": "Nastavení",
+    "quality": "Kvalita zvuku",
+    "lossless": "Bezztrátová",
+    "high": "Vysoká (256 kbps)",
+    "low": "Nízká (128 kbps)",
+    "concurrency": "Souběžná stahování",
+    "concurrent": "{count}",
+    "overwrite": "Přepsat existující soubory",
+    "lyrics": "Texty skladeb",
+    "embed": "Vložit do skladby",
+    "file": "Uložit jako soubor",
+    "off": "Vyp.",
+    "plainText": "Prostý text",
+    "wordByWord": "{format} (slovo po slově)",
+    "region": "Oblast procházení",
+    "followAccount": "Stejně jako účet",
+    "followAccountRegion": "Stejně jako účet ({region})",
+    "playback": "Přehrávání skladeb",
+    "language": "Jazyk",
+    "followSystem": "Stejně jako systém",
+    "logout": "Odhlásit se",
+    "loggingOut": "Odhlašování…",
+    "confirmLogout": "Odhlásit se a zrušit všechna stahování?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Vždy se zeptat"
+  },
+  "errors": {
+    "launch": "Nepodařilo se spustit",
+    "engine": "Nepodařilo se spustit dešifrování. Zkuste to znovu.",
+    "decrypt": "Dešifrování selhalo. Zkuste to znovu.",
+    "offline": "Žádné připojení k internetu",
+    "timeout": "Vypršel časový limit připojení. Zkuste to znovu.",
+    "storage": "Nedostatek úložného prostoru",
+    "session": "Vaše relace vypršela. Odhlaste se a poté se znovu přihlaste.",
+    "tooMany": "Příliš mnoho požadavků. Zkuste to znovu později.",
+    "busy": "Servery Apple jsou zaneprázdněny. Zkuste to znovu později.",
+    "isrc": "Pro toto ISRC nebyla nalezena žádná shoda",
+    "region": "Nedostupné ve vaší oblasti",
+    "link": "Tento odkaz není podporován",
+    "audio": "Apple pro tuto skladbu neposkytuje zvuk",
+    "device": "Aplikace Hudba nemohla tuto skladbu přehrát. Ujistěte se, že účet, který používá, má předplatné Apple Music.",
+    "interrupted": "Stahování bylo přerušeno. Zkuste to znovu.",
+    "other": "Něco se pokazilo: {message}",
+    "quality": "Apple nenabízí tuto kvalitu zvuku"
+  }
+}

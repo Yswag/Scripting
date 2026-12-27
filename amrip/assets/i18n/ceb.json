@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Sirad-i",
+    "retry": "Sulayi Pag-usab",
+    "cancel": "Kanselaha",
+    "done": "Human na",
+    "more": "Dugang Pa",
+    "failed": "Napakyas",
+    "expand": "Palapda",
+    "collapse": "Pilo-a"
+  },
+  "tabs": {
+    "browse": "Tan-aw",
+    "library": "Librarya",
+    "downloads": "Mga Download",
+    "search": "Pangita"
+  },
+  "leave": {
+    "downloading": "{count} ka Kanta ang Gi-download Pa",
+    "minimize": "Pagamya ug Ipadayon ang Pag-download",
+    "cancelAndClose": "Kanselaha ang mga Download ug Sirad-i"
+  },
+  "login": {
+    "title": "Sign In",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Verification Code",
+    "wrongCredentials": "Sayop ang Apple Account o password",
+    "wrongCode": "Sayop ang verification code",
+    "refused": "Gibalibaran sa Apple kini nga sign-in",
+    "refusedCode": "Gibalibaran sa Apple kini nga sign-in ({code})",
+    "unavailable": "Dili maka-sign in"
+  },
+  "browse": {
+    "new": "Bag-o",
+    "recommended": "Para Kanimo",
+    "charts": "Mga Tsart"
+  },
+  "collection": {
+    "songs": "{count} ka Kanta",
+    "download": "I-download ang {count} ka Kanta",
+    "selected": "{count} ang Napili",
+    "select": "Pili",
+    "selectAll": "Pilia Tanan",
+    "deselectAll": "Kuhaa Tanan",
+    "unavailable": "Dili Magamit"
+  },
+  "artist": {
+    "topSongs": "Sikat nga Kanta",
+    "albums": "Mga Album",
+    "singles": "Mga Single ug EP",
+    "live": "Mga Live Album",
+    "compilations": "Mga Kompilasyon",
+    "allAlbums": "Tanang Album",
+    "showAll": "Ipakita Tanan",
+    "showLess": "Ipakita Gamay"
+  },
+  "library": {
+    "playlists": "Mga Playlist",
+    "albums": "Mga Album",
+    "songs": "Mga Kanta",
+    "noPlaylists": "Walay Playlist",
+    "noAlbums": "Walay Album",
+    "noSongs": "Walay Kanta"
+  },
+  "types": {
+    "artist": "Mag-aawit",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Kanta",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Tanang Kanta",
+    "album": "Tanang Album",
+    "artist": "Tanang Mag-aawit",
+    "playlist": "Tanang Playlist",
+    "nothing": "Walay resulta para sa “{term}”"
+  },
+  "media": {
+    "download": "I-download",
+    "cancel": "Kanselaha ang download",
+    "downloaded": "Na-download na",
+    "retry": "Napakyas ang pag-download, sulayi pag-usab",
+    "again": "I-download pag-usab",
+    "play": "Patokara",
+    "pause": "Hunonga Kadiyot",
+    "next": "Sunod",
+    "idle": "Walay Nagtokar",
+    "goToAlbum": "Adto sa Album",
+    "stopPlaying": "Palunga ang Pagtokar"
+  },
+  "downloads": {
+    "empty": "Walay Download",
+    "retryAll": "Sulayi Pag-usab Tanan",
+    "clearFailed": "Hawan-a ang Napakyas",
+    "share": "Ipaambit",
+    "delete": "Papasa",
+    "confirmDelete": {
+      "=1": "Papason ang “{title}”?",
+      "other": "Papason ang {count} ka kanta gikan sa “{title}”?"
+    },
+    "confirmDeleteSelected": "Papason ang {count} ka kanta?",
+    "deleteFailed": "Dili mapapas ang {count} ka kanta",
+    "sort": "Han-aya Sumala sa",
+    "orders": {
+      "recent": "Bag-ong Gi-download",
+      "artist": "Mag-aawit",
+      "size": "Gidak-on"
+    },
+    "cancelAll": "Kanselaha Tanan",
+    "musicVideo": "Dili pa suportado ang mga MV",
+    "unavailable": "Dili magamit sa imong nasud o rehiyon",
+    "unknown": "Wala mailhing sayop",
+    "exists": "Na-download na daan",
+    "missing": "Kulang og {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "hulagway sa hapin",
+      "lyrics": "liriko",
+      "tags": "mga tag"
+    },
+    "substitute": "Gigamit ang bersyon gikan sa “{album}”"
+  },
+  "settings": {
+    "title": "Mga Setting",
+    "quality": "Kalidad sa Tingog",
+    "lossless": "Walay Pagkawala (Lossless)",
+    "high": "Taas (256 kbps)",
+    "low": "Ubos (128 kbps)",
+    "concurrency": "Dungan nga Download",
+    "concurrent": "{count}",
+    "overwrite": "Sapawi ang Anaa na nga File",
+    "lyrics": "Liriko",
+    "embed": "Isulod sa Kanta",
+    "file": "Tipigi isip File",
+    "off": "Palong",
+    "plainText": "Yano nga Teksto",
+    "wordByWord": "{format} (Pulong por Pulong)",
+    "region": "Rehiyon sa Pagtan-aw",
+    "followAccount": "Sama sa Account",
+    "followAccountRegion": "Sama sa Account ({region})",
+    "playback": "Patokar og Kanta",
+    "language": "Pinulongan",
+    "followSystem": "Sama sa Sistema",
+    "logout": "Sign Out",
+    "loggingOut": "Nag-sign Out…",
+    "confirmLogout": "Mag-sign out ug kanselahon ang tanang download?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Pangutan-a kada higayon"
+  },
+  "errors": {
+    "launch": "Dili Makasugod",
+    "engine": "Dili masugdan ang pag-decrypt. Sulayi pag-usab.",
+    "decrypt": "Napakyas ang pag-decrypt. Sulayi pag-usab.",
+    "offline": "Walay koneksyon sa internet",
+    "timeout": "Nahuman ang oras sa koneksyon. Sulayi pag-usab.",
+    "storage": "Kulang ang espasyo sa storage",
+    "session": "Napupos na ang imong session. Pag-sign out unya sign in pag-usab.",
+    "tooMany": "Daghan ra kaayong hangyo. Sulayi pag-usab unya.",
+    "busy": "Busy ang mga server sa Apple. Sulayi pag-usab unya.",
+    "isrc": "Walay tugma para niini nga ISRC",
+    "region": "Dili magamit sa imong rehiyon",
+    "link": "Dili suportado kini nga link",
+    "audio": "Walay gihatag nga audio ang Apple para niini nga kanta",
+    "device": "Dili mapatokar sa Music app kini nga kanta. Siguroha nga ang gigamit nga account adunay subscription sa Apple Music.",
+    "interrupted": "Naputol ang pag-download. Sulayi pag-usab.",
+    "other": "Naay nahitabong sayop: {message}",
+    "quality": "Walay gihatag nga mao kini nga kalidad sa audio ang Apple"
+  }
+}

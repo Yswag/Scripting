@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Tanca",
+    "retry": "Torna-ho a provar",
+    "cancel": "Cancel·la",
+    "done": "Fet",
+    "more": "Més",
+    "failed": "Ha fallat",
+    "expand": "Desplega",
+    "collapse": "Replega"
+  },
+  "tabs": {
+    "browse": "Explora",
+    "library": "Biblioteca",
+    "downloads": "Baixades",
+    "search": "Cerca"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} cançó encara s’està baixant",
+      "other": "{count} cançons encara s’estan baixant"
+    },
+    "minimize": "Minimitza i continua baixant",
+    "cancelAndClose": "Cancel·la les baixades i tanca"
+  },
+  "login": {
+    "title": "Inicia la sessió",
+    "account": "Apple Account",
+    "password": "Contrasenya",
+    "code": "Codi de verificació",
+    "wrongCredentials": "L’Apple Account o la contrasenya no són correctes",
+    "wrongCode": "El codi de verificació no és correcte",
+    "refused": "Apple ha rebutjat aquest inici de sessió",
+    "refusedCode": "Apple ha rebutjat aquest inici de sessió ({code})",
+    "unavailable": "No s’ha pogut iniciar la sessió"
+  },
+  "browse": {
+    "new": "Novetats",
+    "recommended": "Per a tu",
+    "charts": "Llistes d’èxits"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} cançó",
+      "other": "{count} cançons"
+    },
+    "download": {
+      "one": "Baixa {count} cançó",
+      "other": "Baixa {count} cançons"
+    },
+    "selected": "{count} seleccionades",
+    "select": "Selecciona",
+    "selectAll": "Selecciona-ho tot",
+    "deselectAll": "Desselecciona-ho tot",
+    "unavailable": "No disponible"
+  },
+  "artist": {
+    "topSongs": "Cançons destacades",
+    "albums": "Àlbums",
+    "singles": "Senzills i EP",
+    "live": "Àlbums en directe",
+    "compilations": "Recopilatoris",
+    "allAlbums": "Tots els àlbums",
+    "showAll": "Mostra-ho tot",
+    "showLess": "Mostra’n menys"
+  },
+  "library": {
+    "playlists": "Llistes",
+    "albums": "Àlbums",
+    "songs": "Cançons",
+    "noPlaylists": "Cap llista",
+    "noAlbums": "Cap àlbum",
+    "noSongs": "Cap cançó"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Àlbum",
+    "playlist": "Llista",
+    "song": "Cançó",
+    "video": "Vídeo"
+  },
+  "search": {
+    "song": "Totes les cançons",
+    "album": "Tots els àlbums",
+    "artist": "Tots els artistes",
+    "playlist": "Totes les llistes",
+    "nothing": "Cap resultat per a «{term}»"
+  },
+  "media": {
+    "download": "Baixa",
+    "cancel": "Cancel·la la baixada",
+    "downloaded": "Baixada",
+    "retry": "La baixada ha fallat, torna-ho a provar",
+    "again": "Torna a baixar",
+    "play": "Reprodueix",
+    "pause": "Pausa",
+    "next": "Següent",
+    "idle": "No s’està reproduint",
+    "goToAlbum": "Ves a l’àlbum",
+    "stopPlaying": "Atura la reproducció"
+  },
+  "downloads": {
+    "empty": "Cap baixada",
+    "retryAll": "Reintenta-ho tot",
+    "clearFailed": "Neteja les fallides",
+    "share": "Comparteix",
+    "delete": "Elimina",
+    "confirmDelete": {
+      "=1": "Vols eliminar «{title}»?",
+      "other": "Vols eliminar {count} cançons de «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Vols eliminar {count} cançó?",
+      "other": "Vols eliminar {count} cançons?"
+    },
+    "deleteFailed": {
+      "one": "No s’ha pogut eliminar {count} cançó",
+      "other": "No s’han pogut eliminar {count} cançons"
+    },
+    "sort": "Ordena per",
+    "orders": {
+      "recent": "Baixades recentment",
+      "artist": "Artista",
+      "size": "Mida"
+    },
+    "cancelAll": "Cancel·la-ho tot",
+    "musicVideo": "Els vídeos musicals encara no són compatibles",
+    "unavailable": "No disponible al teu país o regió",
+    "unknown": "Error desconegut",
+    "exists": "Ja baixada",
+    "missing": "Falten: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "caràtula",
+      "lyrics": "lletra",
+      "tags": "etiquetes"
+    },
+    "substitute": "S’ha fet servir la versió de «{album}»"
+  },
+  "settings": {
+    "title": "Configuració",
+    "quality": "Qualitat d’àudio",
+    "lossless": "Sense pèrdua",
+    "high": "Alta (256 kbps)",
+    "low": "Baixa (128 kbps)",
+    "concurrency": "Baixades simultànies",
+    "concurrent": "{count}",
+    "overwrite": "Sobreescriu els fitxers existents",
+    "lyrics": "Lletra",
+    "embed": "Incrusta a la cançó",
+    "file": "Desa com a fitxer",
+    "off": "Desactivada",
+    "plainText": "Text pla",
+    "wordByWord": "{format} (paraula per paraula)",
+    "region": "Regió d’exploració",
+    "followAccount": "Igual que el compte",
+    "followAccountRegion": "Igual que el compte ({region})",
+    "playback": "Reprodueix cançons",
+    "language": "Idioma",
+    "followSystem": "Igual que el sistema",
+    "logout": "Tanca la sessió",
+    "loggingOut": "S’està tancant la sessió…",
+    "confirmLogout": "Vols tancar la sessió i cancel·lar totes les baixades?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Preguntar cada vegada"
+  },
+  "errors": {
+    "launch": "No s’ha pogut iniciar",
+    "engine": "No s’ha pogut iniciar el desxifratge. Torna-ho a provar.",
+    "decrypt": "El desxifratge ha fallat. Torna-ho a provar.",
+    "offline": "Sense connexió a internet",
+    "timeout": "La connexió ha caducat. Torna-ho a provar.",
+    "storage": "No hi ha prou espai d’emmagatzematge",
+    "session": "La sessió ha caducat. Tanca la sessió i torna-la a iniciar.",
+    "tooMany": "Massa sol·licituds. Torna-ho a provar més tard.",
+    "busy": "Els servidors d’Apple estan ocupats. Torna-ho a provar més tard.",
+    "isrc": "Cap coincidència per a aquest ISRC",
+    "region": "No disponible a la teva regió",
+    "link": "Aquest enllaç no és compatible",
+    "audio": "Apple no proporciona àudio per a aquesta cançó",
+    "device": "L’app Música no ha pogut reproduir aquesta cançó. Assegura’t que el compte que utilitza tingui una subscripció a Apple Music.",
+    "interrupted": "La baixada s’ha interromput. Torna-ho a provar.",
+    "other": "Alguna cosa ha anat malament: {message}",
+    "quality": "Apple no ofereix aquesta qualitat d’àudio"
+  }
+}

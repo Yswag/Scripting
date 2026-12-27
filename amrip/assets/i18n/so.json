@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Xir",
+    "retry": "Mar kale isku day",
+    "cancel": "Jooji",
+    "done": "Dhammaaday",
+    "more": "Wax badan",
+    "failed": "Fashilmay",
+    "expand": "Balaari",
+    "collapse": "Laab"
+  },
+  "tabs": {
+    "browse": "Daalaco",
+    "library": "Maktabad",
+    "downloads": "Soo dejinta",
+    "search": "Raadi"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} hees ayaa weli la soo dejinayaa",
+      "other": "{count} heesood ayaa weli la soo dejinayaa"
+    },
+    "minimize": "Yaree oo sii wad soo dejinta",
+    "cancelAndClose": "Jooji soo dejinta oo xir"
+  },
+  "login": {
+    "title": "Soo gal",
+    "account": "Apple Account",
+    "password": "Erayga sirta ah",
+    "code": "Koodhka xaqiijinta",
+    "wrongCredentials": "Apple Account ama erayga sirta ah waa khalad",
+    "wrongCode": "Koodhka xaqiijinta waa khalad",
+    "refused": "Apple way diiday soo gelitaankan",
+    "refusedCode": "Apple way diiday soo gelitaankan ({code})",
+    "unavailable": "Waa la awoodi waayay in la soo galo"
+  },
+  "browse": {
+    "new": "Cusub",
+    "recommended": "Adiga",
+    "charts": "Shaxaha"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} hees",
+      "other": "{count} heesood"
+    },
+    "download": {
+      "one": "Soo deji {count} hees",
+      "other": "Soo deji {count} heesood"
+    },
+    "selected": "{count} la doortay",
+    "select": "Dooro",
+    "selectAll": "Dooro dhammaan",
+    "deselectAll": "Ka noqo doorashada dhammaan",
+    "unavailable": "Lama heli karo"
+  },
+  "artist": {
+    "topSongs": "Heesaha ugu sarreeya",
+    "albums": "Albamyo",
+    "singles": "Singles iyo EP",
+    "live": "Albamyada tooska ah",
+    "compilations": "Ururinta",
+    "allAlbums": "Dhammaan albamyada",
+    "showAll": "Muuji dhammaan",
+    "showLess": "Muuji wax ka yar"
+  },
+  "library": {
+    "playlists": "Liisaska heesaha",
+    "albums": "Albamyo",
+    "songs": "Heeso",
+    "noPlaylists": "Liisas heeso ah ma jiraan",
+    "noAlbums": "Albamyo ma jiraan",
+    "noSongs": "Heeso ma jiraan"
+  },
+  "types": {
+    "artist": "Fannaan",
+    "album": "Albam",
+    "playlist": "Liis heeso",
+    "song": "Hees",
+    "video": "Muuqaal"
+  },
+  "search": {
+    "song": "Dhammaan heesaha",
+    "album": "Dhammaan albamyada",
+    "artist": "Dhammaan fannaaniinta",
+    "playlist": "Dhammaan liisaska heesaha",
+    "nothing": "Natiijooyin looma helin “{term}”"
+  },
+  "media": {
+    "download": "Soo deji",
+    "cancel": "Jooji soo dejinta",
+    "downloaded": "La soo dejiyay",
+    "retry": "Soo dejintu way fashilantay, mar kale isku day",
+    "again": "Mar kale soo deji",
+    "play": "Daar",
+    "pause": "Haki",
+    "next": "Kan xiga",
+    "idle": "Lama daarayo",
+    "goToAlbum": "Aad albamka",
+    "stopPlaying": "Demi daarista"
+  },
+  "downloads": {
+    "empty": "Ma jiraan wax la soo dejiyay",
+    "retryAll": "Dhammaan mar kale isku day",
+    "clearFailed": "Tirtir kuwii fashilmay",
+    "share": "La wadaag",
+    "delete": "Tirtir",
+    "confirmDelete": {
+      "=1": "Ma tirtirtaa “{title}”?",
+      "other": "Ma ka tirtirtaa {count} heesood “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ma tirtirtaa {count} hees?",
+      "other": "Ma tirtirtaa {count} heesood?"
+    },
+    "deleteFailed": {
+      "one": "{count} hees lama tirtiri karin",
+      "other": "{count} heesood lama tirtiri karin"
+    },
+    "sort": "U kala saar",
+    "orders": {
+      "recent": "Dhowaan la soo dejiyay",
+      "artist": "Fannaan",
+      "size": "Cabbir"
+    },
+    "cancelAll": "Jooji dhammaan",
+    "musicVideo": "Muuqaallada muusigga weli lama taageero",
+    "unavailable": "Lama heli karo dalkaaga ama gobolkaaga",
+    "unknown": "Khalad aan la garanayn",
+    "exists": "Horay ayaa loo soo dejiyay",
+    "missing": "{items} ayaa maqan",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sawirka daboolka",
+      "lyrics": "miraha heesta",
+      "tags": "sumadaha"
+    },
+    "substitute": "Waxaa la isticmaalay nooca ka yimid “{album}”"
+  },
+  "settings": {
+    "title": "Dejinta",
+    "quality": "Tayada codka",
+    "lossless": "Khasaarola’aan",
+    "high": "Sare (256 kbps)",
+    "low": "Hoose (128 kbps)",
+    "concurrency": "Soo dejin isku mar ah",
+    "concurrent": "{count}",
+    "overwrite": "Ku dul qor faylasha jira",
+    "lyrics": "Miraha heesta",
+    "embed": "Ku dhex dar heesta",
+    "file": "U kaydi fayl ahaan",
+    "off": "Demi",
+    "plainText": "Qoraal caadi ah",
+    "wordByWord": "{format} (Eray eray)",
+    "region": "Gobolka daalacashada",
+    "followAccount": "La mid ah akoonka",
+    "followAccountRegion": "La mid ah akoonka ({region})",
+    "playback": "Daar heesaha",
+    "language": "Luqad",
+    "followSystem": "La mid ah nidaamka",
+    "logout": "Ka bax",
+    "loggingOut": "Waa laga baxayaa…",
+    "confirmLogout": "Ma ka baxdaa oo ma joojisaa dhammaan soo dejinta?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Weydii mar kasta"
+  },
+  "errors": {
+    "launch": "Lama bilaabi karin",
+    "engine": "Lama bilaabi karin furitaanka sirta. Mar kale isku day.",
+    "decrypt": "Furitaanka sirtu wuu fashilmay. Mar kale isku day.",
+    "offline": "Xiriir internet ma jiro",
+    "timeout": "Xiriirku wuxuu ku dhacay waqtiga. Mar kale isku day.",
+    "storage": "Kaydin kugu filan ma jirto",
+    "session": "Fadhigaagu wuu dhacay. Ka bax, ka dibna mar kale soo gal.",
+    "tooMany": "Codsiyo aad u badan. Mar dambe isku day.",
+    "busy": "Adeegayaasha Apple way mashquulsan yihiin. Mar dambe isku day.",
+    "isrc": "Wax u dhigma ISRC-gan lama helin",
+    "region": "Lama heli karo gobolkaaga",
+    "link": "Xiriiriyahan lama taageero",
+    "audio": "Apple uma bixiso cod heestan",
+    "device": "Abka Music wuu awoodi waayay inuu daaro heestan. Hubi in akoonka uu isticmaalayo leeyahay rukunka Apple Music.",
+    "interrupted": "Soo dejintii way go’day. Mar kale isku day.",
+    "other": "Wax baa khaldamay: {message}",
+    "quality": "Apple ma bixiso tayadan codka"
+  }
+}

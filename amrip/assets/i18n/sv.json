@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Stäng",
+    "retry": "Försök igen",
+    "cancel": "Avbryt",
+    "done": "Klar",
+    "more": "Mer",
+    "failed": "Misslyckades",
+    "expand": "Visa mer",
+    "collapse": "Visa mindre"
+  },
+  "tabs": {
+    "browse": "Utforska",
+    "library": "Bibliotek",
+    "downloads": "Hämtningar",
+    "search": "Sök"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} låt hämtas fortfarande",
+      "other": "{count} låtar hämtas fortfarande"
+    },
+    "minimize": "Minimera och fortsätt hämta",
+    "cancelAndClose": "Avbryt hämtningar och stäng"
+  },
+  "login": {
+    "title": "Logga in",
+    "account": "Apple-konto",
+    "password": "Lösenord",
+    "code": "Verifieringskod",
+    "wrongCredentials": "Felaktigt Apple-konto eller lösenord",
+    "wrongCode": "Felaktig verifieringskod",
+    "refused": "Apple avvisade inloggningen",
+    "refusedCode": "Apple avvisade inloggningen ({code})",
+    "unavailable": "Det gick inte att logga in"
+  },
+  "browse": {
+    "new": "Nytt",
+    "recommended": "För dig",
+    "charts": "Topplistor"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} låt",
+      "other": "{count} låtar"
+    },
+    "download": {
+      "one": "Hämta {count} låt",
+      "other": "Hämta {count} låtar"
+    },
+    "selected": "{count} valda",
+    "select": "Välj",
+    "selectAll": "Välj alla",
+    "deselectAll": "Avmarkera alla",
+    "unavailable": "Inte tillgänglig"
+  },
+  "artist": {
+    "topSongs": "Populäraste låtar",
+    "albums": "Album",
+    "singles": "Singlar och EP",
+    "live": "Livealbum",
+    "compilations": "Samlingsalbum",
+    "allAlbums": "Alla album",
+    "showAll": "Visa alla",
+    "showLess": "Visa färre"
+  },
+  "library": {
+    "playlists": "Spellistor",
+    "albums": "Album",
+    "songs": "Låtar",
+    "noPlaylists": "Inga spellistor",
+    "noAlbums": "Inga album",
+    "noSongs": "Inga låtar"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Album",
+    "playlist": "Spellista",
+    "song": "Låt",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alla låtar",
+    "album": "Alla album",
+    "artist": "Alla artister",
+    "playlist": "Alla spellistor",
+    "nothing": "Inga resultat för ”{term}”"
+  },
+  "media": {
+    "download": "Hämta",
+    "cancel": "Avbryt hämtning",
+    "downloaded": "Hämtad",
+    "retry": "Hämtningen misslyckades, försök igen",
+    "again": "Hämta igen",
+    "play": "Spela",
+    "pause": "Pausa",
+    "next": "Nästa",
+    "idle": "Spelas inte",
+    "goToAlbum": "Gå till album",
+    "stopPlaying": "Stäng av uppspelning"
+  },
+  "downloads": {
+    "empty": "Inga hämtningar",
+    "retryAll": "Försök igen alla",
+    "clearFailed": "Rensa misslyckade",
+    "share": "Dela",
+    "delete": "Radera",
+    "confirmDelete": {
+      "=1": "Radera ”{title}”?",
+      "other": "Radera {count} låtar från ”{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Radera {count} låt?",
+      "other": "Radera {count} låtar?"
+    },
+    "deleteFailed": {
+      "one": "{count} låt kunde inte raderas",
+      "other": "{count} låtar kunde inte raderas"
+    },
+    "sort": "Sortera efter",
+    "orders": {
+      "recent": "Senast hämtade",
+      "artist": "Artist",
+      "size": "Storlek"
+    },
+    "cancelAll": "Avbryt alla",
+    "musicVideo": "Musikvideor stöds inte ännu",
+    "unavailable": "Inte tillgänglig i ditt land eller din region",
+    "unknown": "Okänt fel",
+    "exists": "Redan hämtad",
+    "missing": "Saknas: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "omslag",
+      "lyrics": "låttext",
+      "tags": "taggar"
+    },
+    "substitute": "Använde versionen från ”{album}”"
+  },
+  "settings": {
+    "title": "Inställningar",
+    "quality": "Ljudkvalitet",
+    "lossless": "Förlustfri",
+    "high": "Hög (256 kbps)",
+    "low": "Låg (128 kbps)",
+    "concurrency": "Samtidiga hämtningar",
+    "concurrent": "{count}",
+    "overwrite": "Skriv över befintliga filer",
+    "lyrics": "Låttext",
+    "embed": "Bädda in i låten",
+    "file": "Spara som fil",
+    "off": "Av",
+    "plainText": "Ren text",
+    "wordByWord": "{format} (ord för ord)",
+    "region": "Bläddringsregion",
+    "followAccount": "Samma som konto",
+    "followAccountRegion": "Samma som konto ({region})",
+    "playback": "Spela låtar",
+    "language": "Språk",
+    "followSystem": "Samma som systemet",
+    "logout": "Logga ut",
+    "loggingOut": "Loggar ut…",
+    "confirmLogout": "Logga ut och avbryt alla hämtningar?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Fråga varje gång"
+  },
+  "errors": {
+    "launch": "Kunde inte starta",
+    "engine": "Kunde inte starta dekryptering. Försök igen.",
+    "decrypt": "Dekrypteringen misslyckades. Försök igen.",
+    "offline": "Ingen internetanslutning",
+    "timeout": "Anslutningen tog för lång tid. Försök igen.",
+    "storage": "Inte tillräckligt med lagringsutrymme",
+    "session": "Din session har gått ut. Logga ut och logga sedan in igen.",
+    "tooMany": "För många förfrågningar. Försök igen senare.",
+    "busy": "Apples servrar är upptagna. Försök igen senare.",
+    "isrc": "Ingen träff för denna ISRC",
+    "region": "Inte tillgänglig i din region",
+    "link": "Den här länken stöds inte",
+    "audio": "Apple tillhandahåller inget ljud för den här låten",
+    "device": "Appen Musik kunde inte spela den här låten. Kontrollera att kontot som används har ett Apple Music-abonnemang.",
+    "interrupted": "Hämtningen avbröts. Försök igen.",
+    "other": "Något gick fel: {message}",
+    "quality": "Apple erbjuder inte den här ljudkvaliteten"
+  }
+}

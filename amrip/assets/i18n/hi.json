@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "बंद करें",
+    "retry": "फिर कोशिश करें",
+    "cancel": "रद्द करें",
+    "done": "हो गया",
+    "more": "और देखें",
+    "failed": "विफल",
+    "expand": "फैलाएँ",
+    "collapse": "समेटें"
+  },
+  "tabs": {
+    "browse": "ब्राउज़ करें",
+    "library": "लाइब्रेरी",
+    "downloads": "डाउनलोड",
+    "search": "खोजें"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} गीत अभी डाउनलोड हो रहा है",
+      "other": "{count} गीत अभी डाउनलोड हो रहे हैं"
+    },
+    "minimize": "छोटा करें और डाउनलोड जारी रखें",
+    "cancelAndClose": "डाउनलोड रद्द करें और बंद करें"
+  },
+  "login": {
+    "title": "साइन इन करें",
+    "account": "Apple Account",
+    "password": "पासवर्ड",
+    "code": "सत्यापन कोड",
+    "wrongCredentials": "Apple Account या पासवर्ड गलत है",
+    "wrongCode": "सत्यापन कोड गलत है",
+    "refused": "Apple ने इस साइन-इन को अस्वीकार कर दिया",
+    "refusedCode": "Apple ने इस साइन-इन को अस्वीकार कर दिया ({code})",
+    "unavailable": "साइन इन नहीं हो सका"
+  },
+  "browse": {
+    "new": "नया",
+    "recommended": "आपके लिए",
+    "charts": "चार्ट"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} गीत",
+      "other": "{count} गीत"
+    },
+    "download": {
+      "one": "{count} गीत डाउनलोड करें",
+      "other": "{count} गीत डाउनलोड करें"
+    },
+    "selected": "{count} चयनित",
+    "select": "चुनें",
+    "selectAll": "सभी चुनें",
+    "deselectAll": "सभी अचयनित करें",
+    "unavailable": "उपलब्ध नहीं"
+  },
+  "artist": {
+    "topSongs": "लोकप्रिय गीत",
+    "albums": "एल्बम",
+    "singles": "सिंगल और EP",
+    "live": "लाइव एल्बम",
+    "compilations": "संकलन",
+    "allAlbums": "सभी एल्बम",
+    "showAll": "सभी दिखाएँ",
+    "showLess": "कम दिखाएँ"
+  },
+  "library": {
+    "playlists": "प्लेलिस्ट",
+    "albums": "एल्बम",
+    "songs": "गीत",
+    "noPlaylists": "कोई प्लेलिस्ट नहीं",
+    "noAlbums": "कोई एल्बम नहीं",
+    "noSongs": "कोई गीत नहीं"
+  },
+  "types": {
+    "artist": "कलाकार",
+    "album": "एल्बम",
+    "playlist": "प्लेलिस्ट",
+    "song": "गीत",
+    "video": "वीडियो"
+  },
+  "search": {
+    "song": "सभी गीत",
+    "album": "सभी एल्बम",
+    "artist": "सभी कलाकार",
+    "playlist": "सभी प्लेलिस्ट",
+    "nothing": "“{term}” के लिए कोई परिणाम नहीं"
+  },
+  "media": {
+    "download": "डाउनलोड करें",
+    "cancel": "डाउनलोड रद्द करें",
+    "downloaded": "डाउनलोड हो गया",
+    "retry": "डाउनलोड विफल, फिर कोशिश करें",
+    "again": "फिर डाउनलोड करें",
+    "play": "चलाएँ",
+    "pause": "रोकें",
+    "next": "अगला",
+    "idle": "कुछ नहीं चल रहा",
+    "goToAlbum": "एल्बम पर जाएँ",
+    "stopPlaying": "प्लेबैक बंद करें"
+  },
+  "downloads": {
+    "empty": "कोई डाउनलोड नहीं",
+    "retryAll": "सभी फिर से आज़माएँ",
+    "clearFailed": "विफल आइटम हटाएँ",
+    "share": "शेयर करें",
+    "delete": "हटाएँ",
+    "confirmDelete": {
+      "=1": "क्या “{title}” को हटाएँ?",
+      "other": "क्या “{title}” से {count} गीत हटाएँ?"
+    },
+    "confirmDeleteSelected": {
+      "one": "क्या {count} गीत हटाएँ?",
+      "other": "क्या {count} गीत हटाएँ?"
+    },
+    "deleteFailed": {
+      "one": "{count} गीत हटाया नहीं जा सका",
+      "other": "{count} गीत हटाए नहीं जा सके"
+    },
+    "sort": "क्रमबद्ध करें",
+    "orders": {
+      "recent": "हाल ही में डाउनलोड",
+      "artist": "कलाकार",
+      "size": "आकार"
+    },
+    "cancelAll": "सभी रद्द करें",
+    "musicVideo": "MV अभी समर्थित नहीं हैं",
+    "unavailable": "आपके देश या क्षेत्र में उपलब्ध नहीं है",
+    "unknown": "अज्ञात त्रुटि",
+    "exists": "पहले से डाउनलोड है",
+    "missing": "{items} गायब हैं",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "कवर इमेज",
+      "lyrics": "बोल",
+      "tags": "टैग"
+    },
+    "substitute": "“{album}” के संस्करण का उपयोग किया गया"
+  },
+  "settings": {
+    "title": "सेटिंग्स",
+    "quality": "ऑडियो गुणवत्ता",
+    "lossless": "लॉसलेस",
+    "high": "उच्च (256 kbps)",
+    "low": "कम (128 kbps)",
+    "concurrency": "एक साथ डाउनलोड",
+    "concurrent": "{count}",
+    "overwrite": "मौजूदा फ़ाइलें बदलें",
+    "lyrics": "गीत के बोल",
+    "embed": "गीत में जोड़ें",
+    "file": "फ़ाइल के रूप में सहेजें",
+    "off": "बंद",
+    "plainText": "सादा टेक्स्ट",
+    "wordByWord": "{format} (शब्द-दर-शब्द)",
+    "region": "ब्राउज़िंग क्षेत्र",
+    "followAccount": "खाते के अनुसार",
+    "followAccountRegion": "खाते के अनुसार ({region})",
+    "playback": "गीत चलाएँ",
+    "language": "भाषा",
+    "followSystem": "सिस्टम के अनुसार",
+    "logout": "साइन आउट करें",
+    "loggingOut": "साइन आउट हो रहा है…",
+    "confirmLogout": "साइन आउट करें और सभी डाउनलोड रद्द करें?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "हर बार पूछें"
+  },
+  "errors": {
+    "launch": "शुरू नहीं हो सका",
+    "engine": "डिक्रिप्शन शुरू नहीं हो सका। फिर कोशिश करें।",
+    "decrypt": "डिक्रिप्शन विफल। फिर कोशिश करें।",
+    "offline": "इंटरनेट कनेक्शन नहीं है",
+    "timeout": "कनेक्शन का समय समाप्त हो गया। फिर कोशिश करें।",
+    "storage": "पर्याप्त स्टोरेज नहीं है",
+    "session": "आपका सत्र समाप्त हो गया है। साइन आउट करके फिर साइन इन करें।",
+    "tooMany": "बहुत अधिक अनुरोध। बाद में फिर कोशिश करें।",
+    "busy": "Apple के सर्वर व्यस्त हैं। बाद में फिर कोशिश करें।",
+    "isrc": "इस ISRC के लिए कोई मिलान नहीं",
+    "region": "आपके क्षेत्र में उपलब्ध नहीं है",
+    "link": "यह लिंक समर्थित नहीं है",
+    "audio": "Apple इस गीत के लिए ऑडियो प्रदान नहीं करता",
+    "device": "संगीत ऐप इस गीत को नहीं चला सका। सुनिश्चित करें कि उपयोग किए जा रहे खाते में Apple Music सदस्यता है।",
+    "interrupted": "डाउनलोड बाधित हो गया। फिर कोशिश करें।",
+    "other": "कुछ गलत हो गया: {message}",
+    "quality": "Apple यह ऑडियो गुणवत्ता प्रदान नहीं करता"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Itxi",
+    "retry": "Saiatu berriro",
+    "cancel": "Utzi",
+    "done": "Eginda",
+    "more": "Gehiago",
+    "failed": "Huts egin du",
+    "expand": "Zabaldu",
+    "collapse": "Tolestu"
+  },
+  "tabs": {
+    "browse": "Arakatu",
+    "library": "Liburutegia",
+    "downloads": "Deskargak",
+    "search": "Bilatu"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Abesti {count} deskargatzen ari da oraindik",
+      "other": "{count} abesti deskargatzen ari dira oraindik"
+    },
+    "minimize": "Minimizatu eta jarraitu deskargatzen",
+    "cancelAndClose": "Utzi deskargak eta itxi"
+  },
+  "login": {
+    "title": "Hasi saioa",
+    "account": "Apple Account",
+    "password": "Pasahitza",
+    "code": "Egiaztapen-kodea",
+    "wrongCredentials": "Apple Account edo pasahitza okerra da",
+    "wrongCode": "Egiaztapen-kodea okerra da",
+    "refused": "Applek saio-hasiera hau ukatu du",
+    "refusedCode": "Applek saio-hasiera hau ukatu du ({code})",
+    "unavailable": "Ezin izan da saioa hasi"
+  },
+  "browse": {
+    "new": "Berria",
+    "recommended": "Zuretzat",
+    "charts": "Zerrendak"
+  },
+  "collection": {
+    "songs": {
+      "one": "Abesti {count}",
+      "other": "{count} abesti"
+    },
+    "download": {
+      "one": "Deskargatu abesti {count}",
+      "other": "Deskargatu {count} abesti"
+    },
+    "selected": "{count} hautatuta",
+    "select": "Hautatu",
+    "selectAll": "Hautatu dena",
+    "deselectAll": "Desautatu dena",
+    "unavailable": "Ez dago erabilgarri"
+  },
+  "artist": {
+    "topSongs": "Abesti nagusiak",
+    "albums": "Albumak",
+    "singles": "Singleak eta EPak",
+    "live": "Zuzeneko albumak",
+    "compilations": "Bildumak",
+    "allAlbums": "Album guztiak",
+    "showAll": "Erakutsi dena",
+    "showLess": "Erakutsi gutxiago"
+  },
+  "library": {
+    "playlists": "Erreprodukzio-zerrendak",
+    "albums": "Albumak",
+    "songs": "Abestiak",
+    "noPlaylists": "Zerrendarik ez",
+    "noAlbums": "Albumik ez",
+    "noSongs": "Abestirik ez"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Albuma",
+    "playlist": "Zerrenda",
+    "song": "Abestia",
+    "video": "Bideoa"
+  },
+  "search": {
+    "song": "Abesti guztiak",
+    "album": "Album guztiak",
+    "artist": "Artista guztiak",
+    "playlist": "Zerrenda guztiak",
+    "nothing": "Ez dago emaitzarik «{term}» bilaketarako"
+  },
+  "media": {
+    "download": "Deskargatu",
+    "cancel": "Utzi deskarga",
+    "downloaded": "Deskargatuta",
+    "retry": "Deskargak huts egin du, saiatu berriro",
+    "again": "Deskargatu berriro",
+    "play": "Erreproduzitu",
+    "pause": "Pausatu",
+    "next": "Hurrengoa",
+    "idle": "Ez da erreproduzitzen ari",
+    "goToAlbum": "Joan albumera",
+    "stopPlaying": "Gelditu erreprodukzioa"
+  },
+  "downloads": {
+    "empty": "Deskargarik ez",
+    "retryAll": "Saiatu dena berriro",
+    "clearFailed": "Garbitu huts egin dutenak",
+    "share": "Partekatu",
+    "delete": "Ezabatu",
+    "confirmDelete": {
+      "=1": "«{title}» ezabatu nahi duzu?",
+      "other": "«{title}» albumeko {count} abesti ezabatu nahi dituzu?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Abesti {count} ezabatu nahi duzu?",
+      "other": "{count} abesti ezabatu nahi dituzu?"
+    },
+    "deleteFailed": {
+      "one": "Ezin izan da abesti {count} ezabatu",
+      "other": "Ezin izan dira {count} abesti ezabatu"
+    },
+    "sort": "Ordenatu honen arabera",
+    "orders": {
+      "recent": "Duela gutxi deskargatuta",
+      "artist": "Artista",
+      "size": "Tamaina"
+    },
+    "cancelAll": "Utzi dena",
+    "musicVideo": "Musika-bideoak oraindik ez dira onartzen",
+    "unavailable": "Ez dago erabilgarri zure herrialde edo eskualdean",
+    "unknown": "Errore ezezaguna",
+    "exists": "Dagoeneko deskargatuta",
+    "missing": "Falta da: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "azala",
+      "lyrics": "letra",
+      "tags": "etiketak"
+    },
+    "substitute": "«{album}» albumeko bertsioa erabili da"
+  },
+  "settings": {
+    "title": "Ezarpenak",
+    "quality": "Audio-kalitatea",
+    "lossless": "Galerarik gabea",
+    "high": "Handia (256 kbps)",
+    "low": "Txikia (128 kbps)",
+    "concurrency": "Aldibereko deskargak",
+    "concurrent": "{count}",
+    "overwrite": "Gainidatzi lehendik dauden fitxategiak",
+    "lyrics": "Letrak",
+    "embed": "Txertatu abestian",
+    "file": "Gorde fitxategi gisa",
+    "off": "Itzalita",
+    "plainText": "Testu arrunta",
+    "wordByWord": "{format} (hitzez hitz)",
+    "region": "Arakatze-eskualdea",
+    "followAccount": "Kontuaren berdina",
+    "followAccountRegion": "Kontuaren berdina ({region})",
+    "playback": "Erreproduzitu abestiak",
+    "language": "Hizkuntza",
+    "followSystem": "Sistemaren berdina",
+    "logout": "Amaitu saioa",
+    "loggingOut": "Saioa amaitzen…",
+    "confirmLogout": "Saioa amaitu eta deskarga guztiak utzi nahi dituzu?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Galdetu beti"
+  },
+  "errors": {
+    "launch": "Ezin izan da abiarazi",
+    "engine": "Ezin izan da deszifratzea abiarazi. Saiatu berriro.",
+    "decrypt": "Deszifratzeak huts egin du. Saiatu berriro.",
+    "offline": "Ez dago Interneteko konexiorik",
+    "timeout": "Konexioaren denbora-muga agortu da. Saiatu berriro.",
+    "storage": "Ez dago nahikoa leku",
+    "session": "Saioa iraungi da. Amaitu saioa eta hasi berriro.",
+    "tooMany": "Eskaera gehiegi. Saiatu berriro geroago.",
+    "busy": "Appleren zerbitzariak lanpetuta daude. Saiatu berriro geroago.",
+    "isrc": "Ez dago bat datorren emaitzarik ISRC honentzat",
+    "region": "Ez dago erabilgarri zure eskualdean",
+    "link": "Esteka hau ez da onartzen",
+    "audio": "Applek ez du audiorik ematen abesti honetarako",
+    "device": "Musika aplikazioak ezin izan du abesti hau erreproduzitu. Ziurtatu erabiltzen duen kontuak Apple Music harpidetza duela.",
+    "interrupted": "Deskarga eten egin da. Saiatu berriro.",
+    "other": "Zerbait gaizki joan da: {message}",
+    "quality": "Applek ez du audio-kalitate hau eskaintzen"
+  }
+}

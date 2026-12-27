@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Pa dé",
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "cancel": "Fagilé",
+    "done": "Parí",
+    "more": "Síwájú sí i",
+    "failed": "Kùnà",
+    "expand": "Fẹ̀ẹ́",
+    "collapse": "Pa á pọ̀"
+  },
+  "tabs": {
+    "browse": "Ṣàwárí",
+    "library": "Ilé ìkàwé orin",
+    "downloads": "Àwọn ìgbàsílẹ̀",
+    "search": "Wá"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Orin {count} ṣì ń gbà sílẹ̀",
+      "other": "Orin {count} ṣì ń gbà sílẹ̀"
+    },
+    "minimize": "Dín kù kí o sì máa gbà sílẹ̀",
+    "cancelAndClose": "Fagilé ìgbàsílẹ̀ kí o sì pa dé"
+  },
+  "login": {
+    "title": "Wọlé",
+    "account": "Apple Account",
+    "password": "Ọ̀rọ̀ aṣínà",
+    "code": "Kóòdù ìjẹ́rìísí",
+    "wrongCredentials": "Apple Account tàbí ọ̀rọ̀ aṣínà kò tọ́",
+    "wrongCode": "Kóòdù ìjẹ́rìísí kò tọ́",
+    "refused": "Apple kọ̀ láti wọlé yìí",
+    "refusedCode": "Apple kọ̀ láti wọlé yìí ({code})",
+    "unavailable": "Kò lè wọlé"
+  },
+  "browse": {
+    "new": "Tuntun",
+    "recommended": "Fún Ọ",
+    "charts": "Àtẹ Orin"
+  },
+  "collection": {
+    "songs": {
+      "one": "Orin {count}",
+      "other": "Orin {count}"
+    },
+    "download": {
+      "one": "Gbà orin {count} sílẹ̀",
+      "other": "Gbà orin {count} sílẹ̀"
+    },
+    "selected": "A ti yan {count}",
+    "select": "Yan",
+    "selectAll": "Yan gbogbo rẹ̀",
+    "deselectAll": "Yọ ìyàn gbogbo rẹ̀",
+    "unavailable": "Kò sí"
+  },
+  "artist": {
+    "topSongs": "Àwọn orin tó gbajúmọ̀",
+    "albums": "Àlìbọ́ọ̀mù",
+    "singles": "Orin àdákọ àti EP",
+    "live": "Àlìbọ́ọ̀mù orí ìtàgé",
+    "compilations": "Àkójọpọ̀",
+    "allAlbums": "Gbogbo àlìbọ́ọ̀mù",
+    "showAll": "Fi gbogbo rẹ̀ hàn",
+    "showLess": "Fi díẹ̀ hàn"
+  },
+  "library": {
+    "playlists": "Àtòjọ orin",
+    "albums": "Àlìbọ́ọ̀mù",
+    "songs": "Àwọn orin",
+    "noPlaylists": "Kò sí àtòjọ orin",
+    "noAlbums": "Kò sí àlìbọ́ọ̀mù",
+    "noSongs": "Kò sí orin"
+  },
+  "types": {
+    "artist": "Olórin",
+    "album": "Àlìbọ́ọ̀mù",
+    "playlist": "Àtòjọ orin",
+    "song": "Orin",
+    "video": "Fídíò"
+  },
+  "search": {
+    "song": "Gbogbo orin",
+    "album": "Gbogbo àlìbọ́ọ̀mù",
+    "artist": "Gbogbo olórin",
+    "playlist": "Gbogbo àtòjọ orin",
+    "nothing": "Kò sí èsì fún “{term}”"
+  },
+  "media": {
+    "download": "Gbà sílẹ̀",
+    "cancel": "Fagilé ìgbàsílẹ̀",
+    "downloaded": "A ti gbà sílẹ̀",
+    "retry": "Ìgbàsílẹ̀ kùnà, gbìyànjú lẹ́ẹ̀kan sí i",
+    "again": "Gbà sílẹ̀ lẹ́ẹ̀kan sí i",
+    "play": "Ṣeré",
+    "pause": "Dá dúró díẹ̀",
+    "next": "Èyí tó kàn",
+    "idle": "Kò ń ṣeré",
+    "goToAlbum": "Lọ sí àlìbọ́ọ̀mù",
+    "stopPlaying": "Pa ìṣeré orin"
+  },
+  "downloads": {
+    "empty": "Kò sí ìgbàsílẹ̀",
+    "retryAll": "Gbìyànjú gbogbo rẹ̀ lẹ́ẹ̀kan sí i",
+    "clearFailed": "Pa àwọn tó kùnà rẹ́",
+    "share": "Pín",
+    "delete": "Pa rẹ́",
+    "confirmDelete": {
+      "=1": "Pa “{title}” rẹ́?",
+      "other": "Pa orin {count} rẹ́ láti inú “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Pa orin {count} rẹ́?",
+      "other": "Pa orin {count} rẹ́?"
+    },
+    "deleteFailed": {
+      "one": "A kò lè pa orin {count} rẹ́",
+      "other": "A kò lè pa orin {count} rẹ́"
+    },
+    "sort": "Tò gẹ́gẹ́ bí",
+    "orders": {
+      "recent": "Àwọn tí a ṣẹ̀ṣẹ̀ gbà sílẹ̀",
+      "artist": "Olórin",
+      "size": "Ìwọ̀n"
+    },
+    "cancelAll": "Fagilé gbogbo rẹ̀",
+    "musicVideo": "A kò tí ì ṣètìlẹ́yìn fún fídíò orin",
+    "unavailable": "Kò sí ní orílẹ̀-èdè tàbí agbègbè rẹ",
+    "unknown": "Àṣìṣe àìmọ̀",
+    "exists": "A ti gbà á sílẹ̀ tẹ́lẹ̀",
+    "missing": "{items} kò sí",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "àwòrán ìbòrí",
+      "lyrics": "ọ̀rọ̀ orin",
+      "tags": "àwọn àmì"
+    },
+    "substitute": "A lo ẹ̀yà láti inú “{album}”"
+  },
+  "settings": {
+    "title": "Ètò",
+    "quality": "Ìwọ̀n dídára ohùn",
+    "lossless": "Láìpàdánù ohùn",
+    "high": "Gíga (256 kbps)",
+    "low": "Kékeré (128 kbps)",
+    "concurrency": "Ìgbàsílẹ̀ lẹ́ẹ̀kan náà",
+    "concurrent": "{count}",
+    "overwrite": "Kọ lé àwọn fáìlì tó wà tẹ́lẹ̀",
+    "lyrics": "Ọ̀rọ̀ orin",
+    "embed": "Fi sínú orin",
+    "file": "Fipamọ́ bí fáìlì",
+    "off": "Pa",
+    "plainText": "Ọ̀rọ̀ lásán",
+    "wordByWord": "{format} (Ọ̀rọ̀ kọ̀ọ̀kan)",
+    "region": "Agbègbè ìṣàwárí",
+    "followAccount": "Bákan náà pẹ̀lú àkọọ́lẹ̀",
+    "followAccountRegion": "Bákan náà pẹ̀lú àkọọ́lẹ̀ ({region})",
+    "playback": "Ṣeré àwọn orin",
+    "language": "Èdè",
+    "followSystem": "Bákan náà pẹ̀lú ẹ̀rọ",
+    "logout": "Jáde",
+    "loggingOut": "Ń jáde…",
+    "confirmLogout": "Jáde kí o sì fagilé gbogbo ìgbàsílẹ̀?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Bèèrè nígbà gbogbo"
+  },
+  "errors": {
+    "launch": "Kò lè bẹ̀rẹ̀",
+    "engine": "Kò lè bẹ̀rẹ̀ ìtúpalẹ̀ àṣírí. Gbìyànjú lẹ́ẹ̀kan sí i.",
+    "decrypt": "Ìtúpalẹ̀ àṣírí kùnà. Gbìyànjú lẹ́ẹ̀kan sí i.",
+    "offline": "Kò sí àsopọ̀ íńtánẹ́ẹ̀tì",
+    "timeout": "Àkókò àsopọ̀ ti parí. Gbìyànjú lẹ́ẹ̀kan sí i.",
+    "storage": "Àyè ìpamọ́ kò tó",
+    "session": "Àkókò rẹ ti parí. Jáde, lẹ́yìn náà tún wọlé.",
+    "tooMany": "Àwọn ìbéèrè pọ̀ jù. Gbìyànjú lẹ́ẹ̀kan sí i nígbà mìíràn.",
+    "busy": "Àwọn sáfà Apple kún fún iṣẹ́. Gbìyànjú lẹ́ẹ̀kan sí i nígbà mìíràn.",
+    "isrc": "Kò sí ìbámu fún ISRC yìí",
+    "region": "Kò sí ní agbègbè rẹ",
+    "link": "A kò ṣètìlẹ́yìn fún ìjápọ̀ yìí",
+    "audio": "Apple kò pèsè ohùn fún orin yìí",
+    "device": "Àpù Music kò lè ṣeré orin yìí. Rí i dájú pé àkọọ́lẹ̀ tó ń lò ní ìforúkọsílẹ̀ Apple Music.",
+    "interrupted": "Ìgbàsílẹ̀ ti dáwọ́ dúró. Gbìyànjú lẹ́ẹ̀kan sí i.",
+    "other": "Nǹkan kan kò tọ́: {message}",
+    "quality": "Apple kò pèsè ìwọ̀n dídára ohùn yìí"
+  }
+}

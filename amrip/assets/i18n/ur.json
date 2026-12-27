@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "بند کریں",
+    "retry": "دوبارہ کوشش کریں",
+    "cancel": "منسوخ کریں",
+    "done": "ہو گیا",
+    "more": "مزید",
+    "failed": "ناکام",
+    "expand": "پھیلائیں",
+    "collapse": "سکیڑیں"
+  },
+  "tabs": {
+    "browse": "براؤز کریں",
+    "library": "لائبریری",
+    "downloads": "ڈاؤن لوڈز",
+    "search": "تلاش کریں"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} گانا ابھی ڈاؤن لوڈ ہو رہا ہے",
+      "other": "{count} گانے ابھی ڈاؤن لوڈ ہو رہے ہیں"
+    },
+    "minimize": "چھوٹا کریں اور ڈاؤن لوڈ جاری رکھیں",
+    "cancelAndClose": "ڈاؤن لوڈ منسوخ کریں اور بند کریں"
+  },
+  "login": {
+    "title": "سائن ان کریں",
+    "account": "Apple Account",
+    "password": "پاس ورڈ",
+    "code": "تصدیقی کوڈ",
+    "wrongCredentials": "Apple Account یا پاس ورڈ غلط ہے",
+    "wrongCode": "تصدیقی کوڈ غلط ہے",
+    "refused": "Apple نے اس سائن ان کو مسترد کر دیا",
+    "refusedCode": "Apple نے اس سائن ان کو مسترد کر دیا ({code})",
+    "unavailable": "سائن ان نہیں ہو سکا"
+  },
+  "browse": {
+    "new": "نیا",
+    "recommended": "آپ کے لیے",
+    "charts": "چارٹس"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} گانا",
+      "other": "{count} گانے"
+    },
+    "download": {
+      "one": "{count} گانا ڈاؤن لوڈ کریں",
+      "other": "{count} گانے ڈاؤن لوڈ کریں"
+    },
+    "selected": "{count} منتخب",
+    "select": "منتخب کریں",
+    "selectAll": "سب منتخب کریں",
+    "deselectAll": "سب غیر منتخب کریں",
+    "unavailable": "دستیاب نہیں"
+  },
+  "artist": {
+    "topSongs": "مشہور گانے",
+    "albums": "البمز",
+    "singles": "سنگلز اور EP",
+    "live": "لائیو البمز",
+    "compilations": "مجموعے",
+    "allAlbums": "تمام البمز",
+    "showAll": "سب دکھائیں",
+    "showLess": "کم دکھائیں"
+  },
+  "library": {
+    "playlists": "پلے لسٹس",
+    "albums": "البمز",
+    "songs": "گانے",
+    "noPlaylists": "کوئی پلے لسٹ نہیں",
+    "noAlbums": "کوئی البم نہیں",
+    "noSongs": "کوئی گانا نہیں"
+  },
+  "types": {
+    "artist": "فنکار",
+    "album": "البم",
+    "playlist": "پلے لسٹ",
+    "song": "گانا",
+    "video": "ویڈیو"
+  },
+  "search": {
+    "song": "تمام گانے",
+    "album": "تمام البمز",
+    "artist": "تمام فنکار",
+    "playlist": "تمام پلے لسٹس",
+    "nothing": "“{term}” کے لیے کوئی نتیجہ نہیں ملا"
+  },
+  "media": {
+    "download": "ڈاؤن لوڈ کریں",
+    "cancel": "ڈاؤن لوڈ منسوخ کریں",
+    "downloaded": "ڈاؤن لوڈ ہو گیا",
+    "retry": "ڈاؤن لوڈ ناکام، دوبارہ کوشش کریں",
+    "again": "دوبارہ ڈاؤن لوڈ کریں",
+    "play": "چلائیں",
+    "pause": "روکیں",
+    "next": "اگلا",
+    "idle": "کچھ نہیں چل رہا",
+    "goToAlbum": "البم پر جائیں",
+    "stopPlaying": "پلے بیک بند کریں"
+  },
+  "downloads": {
+    "empty": "کوئی ڈاؤن لوڈ نہیں",
+    "retryAll": "سب دوبارہ کوشش کریں",
+    "clearFailed": "ناکام آئٹمز صاف کریں",
+    "share": "شیئر کریں",
+    "delete": "حذف کریں",
+    "confirmDelete": {
+      "=1": "کیا “{title}” کو حذف کریں؟",
+      "other": "کیا “{title}” سے {count} گانے حذف کریں؟"
+    },
+    "confirmDeleteSelected": {
+      "one": "کیا {count} گانا حذف کریں؟",
+      "other": "کیا {count} گانے حذف کریں؟"
+    },
+    "deleteFailed": {
+      "one": "{count} گانا حذف نہیں ہو سکا",
+      "other": "{count} گانے حذف نہیں ہو سکے"
+    },
+    "sort": "ترتیب",
+    "orders": {
+      "recent": "حال ہی میں ڈاؤن لوڈ",
+      "artist": "فنکار",
+      "size": "سائز"
+    },
+    "cancelAll": "سب منسوخ کریں",
+    "musicVideo": "MV ابھی معاون نہیں ہیں",
+    "unavailable": "آپ کے ملک یا خطے میں دستیاب نہیں",
+    "unknown": "نامعلوم خرابی",
+    "exists": "پہلے ہی ڈاؤن لوڈ ہو چکا ہے",
+    "missing": "{items} غائب ہیں",
+    "missingSeparator": "، ",
+    "missingKinds": {
+      "cover": "سرورق",
+      "lyrics": "بول",
+      "tags": "ٹیگز"
+    },
+    "substitute": "“{album}” کا ورژن استعمال کیا گیا"
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "quality": "آڈیو کا معیار",
+    "lossless": "لاس لیس",
+    "high": "اعلیٰ (256 kbps)",
+    "low": "کم (128 kbps)",
+    "concurrency": "بیک وقت ڈاؤن لوڈز",
+    "concurrent": "{count}",
+    "overwrite": "موجودہ فائلیں تبدیل کریں",
+    "lyrics": "گانے کے بول",
+    "embed": "گانے میں شامل کریں",
+    "file": "فائل کے طور پر محفوظ کریں",
+    "off": "بند",
+    "plainText": "سادہ متن",
+    "wordByWord": "{format} (لفظ بہ لفظ)",
+    "region": "براؤزنگ کا خطہ",
+    "followAccount": "اکاؤنٹ کے مطابق",
+    "followAccountRegion": "اکاؤنٹ کے مطابق ({region})",
+    "playback": "گانے چلائیں",
+    "language": "زبان",
+    "followSystem": "سسٹم کے مطابق",
+    "logout": "سائن آؤٹ کریں",
+    "loggingOut": "سائن آؤٹ ہو رہا ہے…",
+    "confirmLogout": "سائن آؤٹ کریں اور تمام ڈاؤن لوڈز منسوخ کریں؟",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "ہر بار پوچھیں"
+  },
+  "errors": {
+    "launch": "شروع نہیں ہو سکا",
+    "engine": "ڈکرپشن شروع نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+    "decrypt": "ڈکرپشن ناکام ہو گئی۔ دوبارہ کوشش کریں۔",
+    "offline": "انٹرنیٹ کنکشن نہیں ہے",
+    "timeout": "کنکشن کا وقت ختم ہو گیا۔ دوبارہ کوشش کریں۔",
+    "storage": "اسٹوریج کافی نہیں ہے",
+    "session": "آپ کا سیشن ختم ہو گیا ہے۔ سائن آؤٹ کر کے دوبارہ سائن ان کریں۔",
+    "tooMany": "بہت زیادہ درخواستیں۔ بعد میں دوبارہ کوشش کریں۔",
+    "busy": "Apple کے سرور مصروف ہیں۔ بعد میں دوبارہ کوشش کریں۔",
+    "isrc": "اس ISRC کے لیے کوئی نتیجہ نہیں ملا",
+    "region": "آپ کے خطے میں دستیاب نہیں",
+    "link": "یہ لنک معاون نہیں ہے",
+    "audio": "Apple اس گانے کے لیے آڈیو فراہم نہیں کرتا",
+    "device": "میوزک ایپ یہ گانا نہیں چلا سکی۔ یقینی بنائیں کہ استعمال ہونے والے اکاؤنٹ میں Apple Music کی رکنیت ہے۔",
+    "interrupted": "ڈاؤن لوڈ منقطع ہو گیا۔ دوبارہ کوشش کریں۔",
+    "other": "کچھ غلط ہو گیا: {message}",
+    "quality": "Apple یہ آڈیو معیار فراہم نہیں کرتا"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Batten Down",
+    "retry": "Give It Another Go",
+    "cancel": "Belay That",
+    "done": "Aye, Done",
+    "more": "More Loot",
+    "failed": "Sunk",
+    "expand": "Unfurl",
+    "collapse": "Furl"
+  },
+  "tabs": {
+    "browse": "Spyglass",
+    "library": "Treasure Chest",
+    "downloads": "Plunder",
+    "search": "Hunt"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Shanty Still Plunderin’",
+      "other": "{count} Shanties Still Plunderin’"
+    },
+    "minimize": "Stow Below & Keep Plunderin’",
+    "cancelAndClose": "Scuttle Plunder & Abandon Ship"
+  },
+  "login": {
+    "title": "Board the Ship",
+    "account": "Apple Papers",
+    "password": "Secret Word",
+    "code": "Signal Code",
+    "wrongCredentials": "Blimey! Wrong Apple Papers or Secret Word",
+    "wrongCode": "That signal code be bogus",
+    "refused": "Apple slammed the gangplank shut",
+    "refusedCode": "Apple slammed the gangplank shut ({code})",
+    "unavailable": "Couldn’t climb aboard"
+  },
+  "browse": {
+    "new": "Fresh Loot",
+    "recommended": "Charted fer Ye",
+    "charts": "Top o’ the Seas"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Shanty",
+      "other": "{count} Shanties"
+    },
+    "download": {
+      "one": "Plunder {count} Shanty",
+      "other": "Plunder {count} Shanties"
+    },
+    "selected": "{count} Marked",
+    "select": "Mark",
+    "selectAll": "Mark All",
+    "deselectAll": "Unmark All",
+    "unavailable": "Lost at Sea"
+  },
+  "artist": {
+    "topSongs": "Finest Shanties",
+    "albums": "Chests",
+    "singles": "Singles & Skiffs",
+    "live": "Tavern Gigs",
+    "compilations": "Booty Mixes",
+    "allAlbums": "All Chests",
+    "showAll": "Show the Lot",
+    "showLess": "Hide ’Em"
+  },
+  "library": {
+    "playlists": "Voyage Lists",
+    "albums": "Chests",
+    "songs": "Shanties",
+    "noPlaylists": "No Voyage Lists",
+    "noAlbums": "No Chests",
+    "noSongs": "No Shanties"
+  },
+  "types": {
+    "artist": "Bard",
+    "album": "Chest",
+    "playlist": "Voyage List",
+    "song": "Shanty",
+    "video": "Spyglass Reel"
+  },
+  "search": {
+    "song": "All Shanties",
+    "album": "All Chests",
+    "artist": "All Bards",
+    "playlist": "All Voyage Lists",
+    "nothing": "Nothin’ found fer “{term}”"
+  },
+  "media": {
+    "download": "Plunder",
+    "cancel": "Belay plunder",
+    "downloaded": "In the Hold",
+    "retry": "Plunder sunk, try again",
+    "again": "Plunder again",
+    "play": "Sing It",
+    "pause": "Hold Yer Horses",
+    "next": "Next Shanty",
+    "idle": "Dead Calm",
+    "goToAlbum": "Sail to Chest",
+    "stopPlaying": "Silence the Crew"
+  },
+  "downloads": {
+    "empty": "Hold Be Empty",
+    "retryAll": "Retry the Lot",
+    "clearFailed": "Toss the Wrecks",
+    "share": "Split the Loot",
+    "delete": "Walk the Plank",
+    "confirmDelete": {
+      "=1": "Toss “{title}” overboard?",
+      "other": "Toss {count} shanties from “{title}” overboard?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Toss {count} shanty overboard?",
+      "other": "Toss {count} shanties overboard?"
+    },
+    "deleteFailed": {
+      "one": "{count} shanty refused the plank",
+      "other": "{count} shanties refused the plank"
+    },
+    "sort": "Order By",
+    "orders": {
+      "recent": "Freshly Plundered",
+      "artist": "Bard",
+      "size": "Heft"
+    },
+    "cancelAll": "Belay All",
+    "musicVideo": "No spyglass reels yet, matey",
+    "unavailable": "Not traded in yer waters",
+    "unknown": "Cursed mystery",
+    "exists": "Already in the hold",
+    "missing": "Missin’ {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "flag",
+      "lyrics": "verse",
+      "tags": "marks"
+    },
+    "substitute": "Swapped fer the chest “{album}”"
+  },
+  "settings": {
+    "title": "Ship’s Riggin’",
+    "quality": "Sound Heft",
+    "lossless": "Pure Gold (Lossless)",
+    "high": "Fine Rum (256 kbps)",
+    "low": "Grog (128 kbps)",
+    "concurrency": "Cannons Firing at Once",
+    "concurrent": "{count}",
+    "overwrite": "Replace Loot in the Hold",
+    "lyrics": "Shanty Verses",
+    "embed": "Carve Into Shanty",
+    "file": "Parchment Scroll",
+    "off": "Belayed",
+    "plainText": "Plain Ink",
+    "wordByWord": "{format} (Word fer Word)",
+    "region": "Sailin’ Waters",
+    "followAccount": "Same as yer Papers",
+    "followAccountRegion": "Same as yer Papers ({region})",
+    "playback": "Play Shanties",
+    "language": "Tongue",
+    "followSystem": "Same as the Ship",
+    "logout": "Abandon Ship",
+    "loggingOut": "Lowerin’ the Boat…",
+    "confirmLogout": "Abandon ship and scuttle all plunder?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ask Each Voyage"
+  },
+  "errors": {
+    "launch": "Ship Wouldn’t Leave Port",
+    "engine": "Couldn’t crack the cipher. Give it another go.",
+    "decrypt": "Cipher held fast. Give it another go.",
+    "offline": "No wind in the sails (offline)",
+    "timeout": "Waitin’ too long fer port. Give it another go.",
+    "storage": "The hold be full, cap’n",
+    "session": "Yer papers expired. Abandon ship and board again.",
+    "tooMany": "Whoa there, too many hails! Try later.",
+    "busy": "Apple’s harbor be jammed. Try later.",
+    "isrc": "No treasure matches that ISRC",
+    "region": "Not traded in yer waters",
+    "link": "That map makes no sense, matey",
+    "audio": "Apple hoarded the sound fer this shanty",
+    "device": "The Music deck couldn’t sing this shanty. Make sure yer crew holds an Apple Music pass.",
+    "interrupted": "Plunder cut short. Give it another go.",
+    "other": "Blimey, trouble ahead: {message}",
+    "quality": "Apple hoarded this audio quality fer this shanty"
+  }
+}

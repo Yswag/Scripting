@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Hidio",
+    "retry": "Andramo indray",
+    "cancel": "Fanafoano",
+    "done": "Vita",
+    "more": "Bebe kokoa",
+    "failed": "Tsy nahomby",
+    "expand": "Velaro",
+    "collapse": "Aforitra"
+  },
+  "tabs": {
+    "browse": "Zahao",
+    "library": "Tranom-boky",
+    "downloads": "Fampidinana",
+    "search": "Hikaroka"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Hira {count} mbola eo am-pampidinana",
+      "other": "Hira {count} mbola eo am-pampidinana"
+    },
+    "minimize": "Ahena ary tohizo ny fampidinana",
+    "cancelAndClose": "Fanafoano ny fampidinana dia hidio"
+  },
+  "login": {
+    "title": "Hiditra",
+    "account": "Apple Account",
+    "password": "Tenimiafina",
+    "code": "Kaody fanamarinana",
+    "wrongCredentials": "Diso ny Apple Account na ny tenimiafina",
+    "wrongCode": "Diso ny kaody fanamarinana",
+    "refused": "Nolavin’i Apple ity fidirana ity",
+    "refusedCode": "Nolavin’i Apple ity fidirana ity ({code})",
+    "unavailable": "Tsy afaka niditra"
+  },
+  "browse": {
+    "new": "Vaovao",
+    "recommended": "Ho anao",
+    "charts": "Filaharana"
+  },
+  "collection": {
+    "songs": {
+      "one": "Hira {count}",
+      "other": "Hira {count}"
+    },
+    "download": {
+      "one": "Alaina hira {count}",
+      "other": "Alaina hira {count}"
+    },
+    "selected": "{count} voafidy",
+    "select": "Misafidiana",
+    "selectAll": "Safidio daholo",
+    "deselectAll": "Esory ny safidy rehetra",
+    "unavailable": "Tsy misy"
+  },
+  "artist": {
+    "topSongs": "Hira malaza indrindra",
+    "albums": "Rakikira",
+    "singles": "Singles sy EP",
+    "live": "Rakikira mivantana",
+    "compilations": "Fanangonana",
+    "allAlbums": "Ny rakikira rehetra",
+    "showAll": "Asehoy daholo",
+    "showLess": "Asehoy kely kokoa"
+  },
+  "library": {
+    "playlists": "Lisitry ny hira",
+    "albums": "Rakikira",
+    "songs": "Hira",
+    "noPlaylists": "Tsy misy lisitry ny hira",
+    "noAlbums": "Tsy misy rakikira",
+    "noSongs": "Tsy misy hira"
+  },
+  "types": {
+    "artist": "Mpanakanto",
+    "album": "Rakikira",
+    "playlist": "Lisitry ny hira",
+    "song": "Hira",
+    "video": "Horonan-tsary"
+  },
+  "search": {
+    "song": "Ny hira rehetra",
+    "album": "Ny rakikira rehetra",
+    "artist": "Ny mpanakanto rehetra",
+    "playlist": "Ny lisitry ny hira rehetra",
+    "nothing": "Tsy misy valiny ho an’ny “{term}”"
+  },
+  "media": {
+    "download": "Ampidino",
+    "cancel": "Fanafoano ny fampidinana",
+    "downloaded": "Voapetraka",
+    "retry": "Tsy nahomby ny fampidinana, andramo indray",
+    "again": "Ampidino indray",
+    "play": "Alefaso",
+    "pause": "Ajanony kely",
+    "next": "Manaraka",
+    "idle": "Tsy mandeha",
+    "goToAlbum": "Mankanesa any amin’ny rakikira",
+    "stopPlaying": "Atsaharo ny fandefasana"
+  },
+  "downloads": {
+    "empty": "Tsy misy fampidinana",
+    "retryAll": "Andramo indray daholo",
+    "clearFailed": "Fafao izay tsy nahomby",
+    "share": "Zarao",
+    "delete": "Fafao",
+    "confirmDelete": {
+      "=1": "Fafana ve ny “{title}”?",
+      "other": "Fafana ve ny hira {count} avy amin’ny “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Fafana ve ny hira {count}?",
+      "other": "Fafana ve ny hira {count}?"
+    },
+    "deleteFailed": {
+      "one": "Tsy afaka nofafana ny hira {count}",
+      "other": "Tsy afaka nofafana ny hira {count}"
+    },
+    "sort": "Alaharo araka ny",
+    "orders": {
+      "recent": "Vao nampidinina",
+      "artist": "Mpanakanto",
+      "size": "Habe"
+    },
+    "cancelAll": "Fanafoano daholo",
+    "musicVideo": "Tsy mbola tohanana ny horonan-tsary mozika",
+    "unavailable": "Tsy misy ao amin’ny firenenao na faritra misy anao",
+    "unknown": "Hadisoana tsy fantatra",
+    "exists": "Efa voaampidina",
+    "missing": "Tsy ampy {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sarin-fonony",
+      "lyrics": "tononkira",
+      "tags": "marika"
+    },
+    "substitute": "Nampiasaina ny dikan-teny avy amin’ny “{album}”"
+  },
+  "settings": {
+    "title": "Fikirakirana",
+    "quality": "Kalitaon’ny feo",
+    "lossless": "Tsy misy fahaverezana",
+    "high": "Avo (256 kbps)",
+    "low": "Ambany (128 kbps)",
+    "concurrency": "Fampidinana miaraka",
+    "concurrent": "{count}",
+    "overwrite": "Manorata eo ambonin’ny rakitra efa misy",
+    "lyrics": "Tononkira",
+    "embed": "Ampidiro ao anaty hira",
+    "file": "Tehirizo ho rakitra",
+    "off": "Maty",
+    "plainText": "Lahatsoratra tsotra",
+    "wordByWord": "{format} (Teny isan-teny)",
+    "region": "Faritra fikarohana",
+    "followAccount": "Mitovy amin’ny kaonty",
+    "followAccountRegion": "Mitovy amin’ny kaonty ({region})",
+    "playback": "Alefaso ny hira",
+    "language": "Fiteny",
+    "followSystem": "Mitovy amin’ny rafitra",
+    "logout": "Hivoaka",
+    "loggingOut": "Eo am-pivoahana…",
+    "confirmLogout": "Hivoaka sy hanafoana ny fampidinana rehetra?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Anontany isaky ny mandeha"
+  },
+  "errors": {
+    "launch": "Tsy afaka nanomboka",
+    "engine": "Tsy afaka nanomboka ny famahana kaody. Andramo indray.",
+    "decrypt": "Tsy nahomby ny famahana kaody. Andramo indray.",
+    "offline": "Tsy misy fifandraisana aterineto",
+    "timeout": "Lany fotoana ny fifandraisana. Andramo indray.",
+    "storage": "Tsy ampy ny toerana fitahirizana",
+    "session": "Tapitra ny fe-potoanan’ny fidirana. Mivoaha dia midira indray.",
+    "tooMany": "Fangatahana maro loatra. Andramo indray afaka kelikely.",
+    "busy": "Be asa ny mpizara Apple. Andramo indray afaka kelikely.",
+    "isrc": "Tsy misy mifanaraka amin’ity ISRC ity",
+    "region": "Tsy misy ao amin’ny faritra misy anao",
+    "link": "Tsy tohanana ity rohy ity",
+    "audio": "Tsy manome feo ho an’ity hira ity i Apple",
+    "device": "Tsy afaka nandefa ity hira ity ny fampiharana Music. Ataovy azo antoka fa manana famandrihana Apple Music ny kaonty ampiasainy.",
+    "interrupted": "Tapaka ny fampidinana. Andramo indray.",
+    "other": "Nisy olana nitranga: {message}",
+    "quality": "Tsy manome ity kalitaon’ny feo ity i Apple"
+  }
+}

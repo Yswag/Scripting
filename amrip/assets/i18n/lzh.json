@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "闔",
+    "retry": "復試",
+    "cancel": "罷",
+    "done": "既成",
+    "more": "餘詳",
+    "failed": "弗成",
+    "expand": "展",
+    "collapse": "斂"
+  },
+  "tabs": {
+    "browse": "覽",
+    "library": "藏樂",
+    "downloads": "所擷",
+    "search": "覓"
+  },
+  "leave": {
+    "downloading": "尚有 {count} 曲未竟",
+    "minimize": "退居幕後而續擷",
+    "cancelAndClose": "罷擷而闔"
+  },
+  "login": {
+    "title": "登錄",
+    "account": "蘋果名籍",
+    "password": "密符",
+    "code": "驗契",
+    "wrongCredentials": "名籍或密符有誤",
+    "wrongCode": "驗契不符",
+    "refused": "蘋果卻此登錄",
+    "refusedCode": "蘋果卻此登錄（{code}）",
+    "unavailable": "未能登錄"
+  },
+  "browse": {
+    "new": "新聲",
+    "recommended": "為君薦",
+    "charts": "樂榜"
+  },
+  "collection": {
+    "songs": "{count} 曲",
+    "download": "擷 {count} 曲",
+    "selected": "已擇 {count} 曲",
+    "select": "擇",
+    "selectAll": "盡擇",
+    "deselectAll": "盡釋",
+    "unavailable": "不可得"
+  },
+  "artist": {
+    "topSongs": "名曲",
+    "albums": "樂輯",
+    "singles": "單曲與小輯",
+    "live": "臨場錄音",
+    "compilations": "彙輯",
+    "allAlbums": "諸輯",
+    "showAll": "盡覽",
+    "showLess": "略覽"
+  },
+  "library": {
+    "playlists": "樂單",
+    "albums": "樂輯",
+    "songs": "樂曲",
+    "noPlaylists": "無樂單",
+    "noAlbums": "無樂輯",
+    "noSongs": "無樂曲"
+  },
+  "types": {
+    "artist": "樂師",
+    "album": "樂輯",
+    "playlist": "樂單",
+    "song": "樂曲",
+    "video": "影像"
+  },
+  "search": {
+    "song": "諸曲",
+    "album": "諸輯",
+    "artist": "諸樂師",
+    "playlist": "諸樂單",
+    "nothing": "覓「{term}」而無所得"
+  },
+  "media": {
+    "download": "擷取",
+    "cancel": "罷擷",
+    "downloaded": "已擷",
+    "retry": "擷取未竟，復試",
+    "again": "重擷",
+    "play": "奏",
+    "pause": "止",
+    "next": "次曲",
+    "idle": "絲竹未作",
+    "goToAlbum": "赴其樂輯",
+    "stopPlaying": "息樂"
+  },
+  "downloads": {
+    "empty": "未有所擷",
+    "retryAll": "盡復試",
+    "clearFailed": "汰其不成者",
+    "share": "傳予他人",
+    "delete": "刪削",
+    "confirmDelete": {
+      "=1": "刪削「{title}」乎？",
+      "other": "刪削「{title}」凡 {count} 曲乎？"
+    },
+    "confirmDeleteSelected": "刪削此 {count} 曲乎？",
+    "deleteFailed": "有 {count} 曲不可刪削",
+    "sort": "序次",
+    "orders": {
+      "recent": "近所擷",
+      "artist": "樂師",
+      "size": "卷帙大小"
+    },
+    "cancelAll": "盡罷",
+    "musicVideo": "尚未納樂影",
+    "unavailable": "此方疆域無此曲",
+    "unknown": "莫名之失",
+    "exists": "既藏於斯",
+    "missing": "闕{items}",
+    "missingSeparator": "、",
+    "missingKinds": {
+      "cover": "封畫",
+      "lyrics": "詞章",
+      "tags": "題籤"
+    },
+    "substitute": "改取《{album}》之本"
+  },
+  "settings": {
+    "title": "規制",
+    "quality": "音品",
+    "lossless": "無損",
+    "high": "上品（256 kbps）",
+    "low": "常品（128 kbps）",
+    "concurrency": "並擷之數",
+    "concurrent": "{count} 曲",
+    "overwrite": "覆蓋舊卷",
+    "lyrics": "詞章",
+    "embed": "納於曲中",
+    "file": "別存成卷",
+    "off": "止",
+    "plainText": "素文",
+    "wordByWord": "{format}（逐字）",
+    "region": "所覽疆域",
+    "followAccount": "從名籍",
+    "followAccountRegion": "從名籍（{region}）",
+    "playback": "奏曲",
+    "language": "言語",
+    "followSystem": "從器制",
+    "logout": "辭出",
+    "loggingOut": "方辭出…",
+    "confirmLogout": "辭出並盡罷所擷乎？",
+    "atmos": "全景聲（768 kbps）",
+    "ask": "每問之"
+  },
+  "errors": {
+    "launch": "未能啟行",
+    "engine": "解鑰之器莫能啟，請復試",
+    "decrypt": "解鑰弗成，請復試",
+    "offline": "驛路不通（無網路）",
+    "timeout": "候久弗應，請復試",
+    "storage": "庫藏已盈，無處容納",
+    "session": "憑信已逾時，請辭出而復登",
+    "tooMany": "求索過頻，請少頃再試",
+    "busy": "蘋果府署方忙，請少頃再試",
+    "isrc": "查無此 ISRC",
+    "region": "君之疆域無此物",
+    "link": "弗識此徑",
+    "audio": "蘋果未授此曲之聲",
+    "device": "「音樂」弗能奏此曲，請察其名籍曾訂 Apple Music 否",
+    "interrupted": "擷取中輟，請復試",
+    "other": "偶生異變：{message}",
+    "quality": "蘋果未授斯音品"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Clauder",
+    "retry": "Retentar",
+    "cancel": "Cancellar",
+    "done": "Finite",
+    "more": "Plus",
+    "failed": "Fallite",
+    "expand": "Expander",
+    "collapse": "Collaber"
+  },
+  "tabs": {
+    "browse": "Explorar",
+    "library": "Bibliotheca",
+    "downloads": "Discargamentos",
+    "search": "Cercar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Cantion ancora se discarga",
+      "other": "{count} Cantiones ancora se discarga"
+    },
+    "minimize": "Minimisar e continuar a discargar",
+    "cancelAndClose": "Cancellar discargamentos e clauder"
+  },
+  "login": {
+    "title": "Initiar session",
+    "account": "Apple Account",
+    "password": "Contrasigno",
+    "code": "Codice de verification",
+    "wrongCredentials": "Apple Account o contrasigno incorrecte",
+    "wrongCode": "Codice de verification incorrecte",
+    "refused": "Apple refusava iste accesso",
+    "refusedCode": "Apple refusava iste accesso ({code})",
+    "unavailable": "Non poteva initiar session"
+  },
+  "browse": {
+    "new": "Nove",
+    "recommended": "Pro te",
+    "charts": "Tabulas"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Cantion",
+      "other": "{count} Cantiones"
+    },
+    "download": {
+      "one": "Discargar {count} cantion",
+      "other": "Discargar {count} cantiones"
+    },
+    "selected": "{count} selecte",
+    "select": "Selectionar",
+    "selectAll": "Selectionar toto",
+    "deselectAll": "Deselectionar toto",
+    "unavailable": "Indisponibile"
+  },
+  "artist": {
+    "topSongs": "Melior cantiones",
+    "albums": "Albumes",
+    "singles": "Singulos e EP",
+    "live": "Albumes in directo",
+    "compilations": "Compilationes",
+    "allAlbums": "Tote le albumes",
+    "showAll": "Monstrar toto",
+    "showLess": "Monstrar minus"
+  },
+  "library": {
+    "playlists": "Listas de reproduction",
+    "albums": "Albumes",
+    "songs": "Cantiones",
+    "noPlaylists": "Nulle listas de reproduction",
+    "noAlbums": "Nulle albumes",
+    "noSongs": "Nulle cantiones"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Album",
+    "playlist": "Lista de reproduction",
+    "song": "Cantion",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Tote le cantiones",
+    "album": "Tote le albumes",
+    "artist": "Tote le artistas",
+    "playlist": "Tote le listas de reproduction",
+    "nothing": "Nulle resultatos pro «{term}»"
+  },
+  "media": {
+    "download": "Discargar",
+    "cancel": "Cancellar discargamento",
+    "downloaded": "Discargate",
+    "retry": "Discargamento fallite, retenta",
+    "again": "Discargar de novo",
+    "play": "Reproducer",
+    "pause": "Pausar",
+    "next": "Sequente",
+    "idle": "Non reproducente",
+    "goToAlbum": "Ir al album",
+    "stopPlaying": "Stoppar reproduction"
+  },
+  "downloads": {
+    "empty": "Nulle discargamentos",
+    "retryAll": "Retentar toto",
+    "clearFailed": "Rader fallitos",
+    "share": "Divider",
+    "delete": "Deler",
+    "confirmDelete": {
+      "=1": "Deler «{title}»?",
+      "other": "Deler {count} cantiones de «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Deler {count} cantion?",
+      "other": "Deler {count} cantiones?"
+    },
+    "deleteFailed": {
+      "one": "{count} cantion non poteva esser delite",
+      "other": "{count} cantiones non poteva esser delite"
+    },
+    "sort": "Ordinar per",
+    "orders": {
+      "recent": "Recentemente discargate",
+      "artist": "Artista",
+      "size": "Dimension"
+    },
+    "cancelAll": "Cancellar toto",
+    "musicVideo": "Videos musical non es ancora supportate",
+    "unavailable": "Indisponibile in tu pais o region",
+    "unknown": "Error incognite",
+    "exists": "Jam discargate",
+    "missing": "Manca {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "copertura",
+      "lyrics": "parolas",
+      "tags": "etiquettas"
+    },
+    "substitute": "Usava le version de «{album}»"
+  },
+  "settings": {
+    "title": "Configurationes",
+    "quality": "Qualitate audio",
+    "lossless": "Sin perdita",
+    "high": "Alta (256 kbps)",
+    "low": "Bassa (128 kbps)",
+    "concurrency": "Discargamentos simultanee",
+    "concurrent": "{count}",
+    "overwrite": "Superscriber files existente",
+    "lyrics": "Parolas",
+    "embed": "Incorporar in cantion",
+    "file": "Salveguardar como file",
+    "off": "Disactivate",
+    "plainText": "Texto simple",
+    "wordByWord": "{format} (Parola per parola)",
+    "region": "Region de exploration",
+    "followAccount": "Mesmo que conto",
+    "followAccountRegion": "Mesmo que conto ({region})",
+    "playback": "Reproducer cantiones",
+    "language": "Lingua",
+    "followSystem": "Mesmo que systema",
+    "logout": "Clauder session",
+    "loggingOut": "Claudente session…",
+    "confirmLogout": "Clauder session e cancellar tote le discargamentos?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Demandar cata vice"
+  },
+  "errors": {
+    "launch": "Non poteva initiar",
+    "engine": "Non poteva initiar le decryptation. Retenta.",
+    "decrypt": "Decryptation fallite. Retenta.",
+    "offline": "Nulle connexion a internet",
+    "timeout": "Le connexion expirava. Retenta.",
+    "storage": "Spatio de immagazinage insufficiente",
+    "session": "Tu session expirava. Claude session, pois initia de novo.",
+    "tooMany": "Troppo de requestas. Retenta plus tarde.",
+    "busy": "Le servitores de Apple es occupate. Retenta plus tarde.",
+    "isrc": "Nulle correspondentia pro iste ISRC",
+    "region": "Indisponibile in tu region",
+    "link": "Iste ligamine non es supportate",
+    "audio": "Apple non provide audio pro iste cantion",
+    "device": "Le application Music non poteva reproducer iste cantion. Assecura te que su conto ha un subscription a Apple Music.",
+    "interrupted": "Le discargamento esseva interrumpite. Retenta.",
+    "other": "Un cosa ha vadite mal: {message}",
+    "quality": "Apple non provide iste qualitate audio"
+  }
+}

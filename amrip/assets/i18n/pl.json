@@ -1,0 +1,199 @@
+{
+  "common": {
+    "close": "Zamknij",
+    "retry": "Spróbuj ponownie",
+    "cancel": "Anuluj",
+    "done": "Gotowe",
+    "more": "Więcej",
+    "failed": "Niepowodzenie",
+    "expand": "Rozwiń",
+    "collapse": "Zwiń"
+  },
+  "tabs": {
+    "browse": "Przeglądaj",
+    "library": "Biblioteka",
+    "downloads": "Pobrane",
+    "search": "Szukaj"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} utwór wciąż się pobiera",
+      "few": "{count} utwory wciąż się pobierają",
+      "many": "{count} utworów wciąż się pobiera",
+      "other": "{count} utworu wciąż się pobiera"
+    },
+    "minimize": "Zminimalizuj i kontynuuj pobieranie",
+    "cancelAndClose": "Anuluj pobieranie i zamknij"
+  },
+  "login": {
+    "title": "Zaloguj się",
+    "account": "Konto Apple",
+    "password": "Hasło",
+    "code": "Kod weryfikacyjny",
+    "wrongCredentials": "Nieprawidłowe konto Apple lub hasło",
+    "wrongCode": "Nieprawidłowy kod weryfikacyjny",
+    "refused": "Apple odrzuciło to logowanie",
+    "refusedCode": "Apple odrzuciło to logowanie ({code})",
+    "unavailable": "Nie udało się zalogować"
+  },
+  "browse": {
+    "new": "Nowości",
+    "recommended": "Dla Ciebie",
+    "charts": "Listy przebojów"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} utwór",
+      "few": "{count} utwory",
+      "many": "{count} utworów",
+      "other": "{count} utworu"
+    },
+    "download": {
+      "one": "Pobierz {count} utwór",
+      "few": "Pobierz {count} utwory",
+      "many": "Pobierz {count} utworów",
+      "other": "Pobierz {count} utworu"
+    },
+    "selected": "Wybrano: {count}",
+    "select": "Zaznacz",
+    "selectAll": "Zaznacz wszystko",
+    "deselectAll": "Odznacz wszystko",
+    "unavailable": "Niedostępne"
+  },
+  "artist": {
+    "topSongs": "Najpopularniejsze utwory",
+    "albums": "Albumy",
+    "singles": "Single i EP-ki",
+    "live": "Albumy na żywo",
+    "compilations": "Kompilacje",
+    "allAlbums": "Wszystkie albumy",
+    "showAll": "Pokaż wszystko",
+    "showLess": "Pokaż mniej"
+  },
+  "library": {
+    "playlists": "Playlisty",
+    "albums": "Albumy",
+    "songs": "Utwory",
+    "noPlaylists": "Brak playlist",
+    "noAlbums": "Brak albumów",
+    "noSongs": "Brak utworów"
+  },
+  "types": {
+    "artist": "Wykonawca",
+    "album": "Album",
+    "playlist": "Playlista",
+    "song": "Utwór",
+    "video": "Wideo"
+  },
+  "search": {
+    "song": "Wszystkie utwory",
+    "album": "Wszystkie albumy",
+    "artist": "Wszyscy wykonawcy",
+    "playlist": "Wszystkie playlisty",
+    "nothing": "Brak wyników dla „{term}”"
+  },
+  "media": {
+    "download": "Pobierz",
+    "cancel": "Anuluj pobieranie",
+    "downloaded": "Pobrano",
+    "retry": "Błąd pobierania, spróbuj ponownie",
+    "again": "Pobierz ponownie",
+    "play": "Odtwórz",
+    "pause": "Pauza",
+    "next": "Następny",
+    "idle": "Nie odtwarza",
+    "goToAlbum": "Przejdź do albumu",
+    "stopPlaying": "Wyłącz odtwarzanie"
+  },
+  "downloads": {
+    "empty": "Brak pobranych plików",
+    "retryAll": "Ponów wszystkie",
+    "clearFailed": "Wyczyść nieudane",
+    "share": "Udostępnij",
+    "delete": "Usuń",
+    "confirmDelete": {
+      "=1": "Usunąć „{title}”?",
+      "one": "Usunąć {count} utwór z „{title}”?",
+      "few": "Usunąć {count} utwory z „{title}”?",
+      "many": "Usunąć {count} utworów z „{title}”?",
+      "other": "Usunąć {count} utworu z „{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Usunąć {count} utwór?",
+      "few": "Usunąć {count} utwory?",
+      "many": "Usunąć {count} utworów?",
+      "other": "Usunąć {count} utworu?"
+    },
+    "deleteFailed": {
+      "one": "Nie udało się usunąć {count} utworu",
+      "few": "Nie udało się usunąć {count} utworów",
+      "many": "Nie udało się usunąć {count} utworów",
+      "other": "Nie udało się usunąć {count} utworu"
+    },
+    "sort": "Sortuj według",
+    "orders": {
+      "recent": "Ostatnio pobrane",
+      "artist": "Wykonawca",
+      "size": "Rozmiar"
+    },
+    "cancelAll": "Anuluj wszystkie",
+    "musicVideo": "Teledyski nie są jeszcze obsługiwane",
+    "unavailable": "Niedostępne w Twoim kraju lub regionie",
+    "unknown": "Nieznany błąd",
+    "exists": "Już pobrano",
+    "missing": "Brakuje: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "okładka",
+      "lyrics": "tekst",
+      "tags": "tagi"
+    },
+    "substitute": "Użyto wersji z „{album}”"
+  },
+  "settings": {
+    "title": "Ustawienia",
+    "quality": "Jakość dźwięku",
+    "lossless": "Bezstratna",
+    "high": "Wysoka (256 kbps)",
+    "low": "Niska (128 kbps)",
+    "concurrency": "Jednoczesne pobierania",
+    "concurrent": "{count}",
+    "overwrite": "Nadpisuj istniejące pliki",
+    "lyrics": "Teksty utworów",
+    "embed": "Osadź w utworze",
+    "file": "Zapisz jako plik",
+    "off": "Wył.",
+    "plainText": "Zwykły tekst",
+    "wordByWord": "{format} (słowo po słowie)",
+    "region": "Region przeglądania",
+    "followAccount": "Jak na koncie",
+    "followAccountRegion": "Jak na koncie ({region})",
+    "playback": "Odtwarzaj utwory",
+    "language": "Język",
+    "followSystem": "Jak w systemie",
+    "logout": "Wyloguj się",
+    "loggingOut": "Wylogowywanie…",
+    "confirmLogout": "Wylogować się i anulować wszystkie pobierania?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Pytaj za każdym razem"
+  },
+  "errors": {
+    "launch": "Nie udało się uruchomić",
+    "engine": "Nie udało się uruchomić odszyfrowywania. Spróbuj ponownie.",
+    "decrypt": "Odszyfrowywanie nie powiodło się. Spróbuj ponownie.",
+    "offline": "Brak połączenia z internetem",
+    "timeout": "Przekroczono limit czasu połączenia. Spróbuj ponownie.",
+    "storage": "Za mało miejsca",
+    "session": "Twoja sesja wygasła. Wyloguj się, a następnie zaloguj ponownie.",
+    "tooMany": "Zbyt wiele żądań. Spróbuj ponownie później.",
+    "busy": "Serwery Apple są zajęte. Spróbuj ponownie później.",
+    "isrc": "Brak dopasowania dla tego ISRC",
+    "region": "Niedostępne w Twoim regionie",
+    "link": "Ten link nie jest obsługiwany",
+    "audio": "Apple nie udostępnia dźwięku dla tego utworu",
+    "device": "Aplikacja Muzyka nie mogła odtworzyć tego utworu. Upewnij się, że konto, z którego korzysta, ma subskrypcję Apple Music.",
+    "interrupted": "Pobieranie zostało przerwane. Spróbuj ponownie.",
+    "other": "Coś poszło nie tak: {message}",
+    "quality": "Apple nie oferuje tej jakości dźwięku"
+  }
+}

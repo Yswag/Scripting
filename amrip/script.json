@@ -1,0 +1,18 @@
+{
+  "version" : "0.1.0",
+  "entry" : "index.tsx",
+  "color" : "rgba(250, 45, 72, 1)",
+  "description" : "Apple Music downloader.",
+  "permissions" : [
+    "fileSystem"
+  ],
+  "icon" : "music.note.list",
+  "localizedNames" : {
+    "zh" : "AMRip"
+  },
+  "runInApp" : true,
+  "name" : "amrip",
+  "localizedDescriptions" : {
+    "zh" : "Apple Music 下載器。"
+  }
+}

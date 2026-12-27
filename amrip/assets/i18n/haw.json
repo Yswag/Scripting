@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Pani",
+    "retry": "E hoʻāʻo hou",
+    "cancel": "Hoʻopau",
+    "done": "Pau",
+    "more": "Hou aku",
+    "failed": "Ua hāʻule",
+    "expand": "Hoʻonui",
+    "collapse": "Hoʻopiʻi"
+  },
+  "tabs": {
+    "browse": "Kele",
+    "library": "Waihona",
+    "downloads": "Hoʻoili",
+    "search": "Huli"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Ke hoʻoili ʻia nei naʻe {count} mele",
+      "other": "Ke hoʻoili ʻia nei naʻe {count} mau mele"
+    },
+    "minimize": "Hoʻoliʻiliʻi a hoʻomau i ka hoʻoili",
+    "cancelAndClose": "Hoʻopau i nā hoʻoili a pani"
+  },
+  "login": {
+    "title": "ʻEʻe",
+    "account": "Apple Account",
+    "password": "ʻŌlelo hūnā",
+    "code": "Pāʻālua hōʻoia",
+    "wrongCredentials": "Hewa ka Apple Account a i ʻole ka ʻōlelo hūnā",
+    "wrongCode": "Hewa ka pāʻālua hōʻoia",
+    "refused": "Ua hōʻole ʻo Apple i kēia ʻeʻe ʻana",
+    "refusedCode": "Ua hōʻole ʻo Apple i kēia ʻeʻe ʻana ({code})",
+    "unavailable": "ʻAʻole hiki ke ʻeʻe"
+  },
+  "browse": {
+    "new": "Hou",
+    "recommended": "Nou",
+    "charts": "Papakū"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} mele",
+      "other": "{count} mau mele"
+    },
+    "download": {
+      "one": "Hoʻoili iā {count} mele",
+      "other": "Hoʻoili iā {count} mau mele"
+    },
+    "selected": "Ua koho ʻia he {count}",
+    "select": "Koho",
+    "selectAll": "Koho i nā mea a pau",
+    "deselectAll": "Wehe i ke koho a pau",
+    "unavailable": "ʻAʻole loaʻa"
+  },
+  "artist": {
+    "topSongs": "Mele kaulana",
+    "albums": "Puke mele",
+    "singles": "Mele hoʻokahi a me EP",
+    "live": "Puke mele ola",
+    "compilations": "Hoʻuluʻulu ʻana",
+    "allAlbums": "Puke mele a pau",
+    "showAll": "Hōʻike i nā mea a pau",
+    "showLess": "Hōʻike i ka liʻiliʻi"
+  },
+  "library": {
+    "playlists": "Papa mele",
+    "albums": "Puke mele",
+    "songs": "Mele",
+    "noPlaylists": "ʻAʻohe papa mele",
+    "noAlbums": "ʻAʻohe puke mele",
+    "noSongs": "ʻAʻohe mele"
+  },
+  "types": {
+    "artist": "Mea hīmeni",
+    "album": "Puke mele",
+    "playlist": "Papa mele",
+    "song": "Mele",
+    "video": "Wikiō"
+  },
+  "search": {
+    "song": "Nā mele a pau",
+    "album": "Nā puke mele a pau",
+    "artist": "Nā mea hīmeni a pau",
+    "playlist": "Nā papa mele a pau",
+    "nothing": "ʻAʻohe hopena no “{term}”"
+  },
+  "media": {
+    "download": "Hoʻoili",
+    "cancel": "Hoʻopau i ka hoʻoili",
+    "downloaded": "Ua hoʻoili ʻia",
+    "retry": "Ua hāʻule ka hoʻoili, e hoʻāʻo hou",
+    "again": "Hoʻoili hou",
+    "play": "Hoʻokani",
+    "pause": "Hoʻomaha",
+    "next": "Aʻe",
+    "idle": "ʻAʻole hoʻokani ʻia",
+    "goToAlbum": "E hele i ka Puke mele",
+    "stopPlaying": "Hoʻopau i ka hoʻokani"
+  },
+  "downloads": {
+    "empty": "ʻAʻohe hoʻoili",
+    "retryAll": "Hoʻāʻo hou i nā mea a pau",
+    "clearFailed": "Holoi i nā mea i hāʻule",
+    "share": "Kaʻana like",
+    "delete": "Holoi",
+    "confirmDelete": {
+      "=1": "Holoi iā “{title}”?",
+      "other": "Holoi iā {count} mau mele mai “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Holoi iā {count} mele?",
+      "other": "Holoi iā {count} mau mele?"
+    },
+    "deleteFailed": {
+      "one": "ʻAʻole hiki ke holoi iā {count} mele",
+      "other": "ʻAʻole hiki ke holoi iā {count} mau mele"
+    },
+    "sort": "Hoʻokaʻina ma",
+    "orders": {
+      "recent": "Hoʻoili hou loa",
+      "artist": "Mea hīmeni",
+      "size": "Nui"
+    },
+    "cancelAll": "Hoʻopau i nā mea a pau",
+    "musicVideo": "ʻAʻole i kākoʻo ʻia nā wikiō mele i kēia manawa",
+    "unavailable": "ʻAʻole loaʻa ma kou ʻāina a i ʻole wahi",
+    "unknown": "Hewa ʻike ʻole ʻia",
+    "exists": "Ua hoʻoili ʻia ma mua",
+    "missing": "Nalo {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kiʻi uhi",
+      "lyrics": "hua mele",
+      "tags": "lepili"
+    },
+    "substitute": "Ua hoʻohana ʻia ka mana mai “{album}”"
+  },
+  "settings": {
+    "title": "Nā Hoʻonohonoho",
+    "quality": "Kūlana leo",
+    "lossless": "Nalo ʻole",
+    "high": "Kiʻekiʻe (256 kbps)",
+    "low": "Haʻahaʻa (128 kbps)",
+    "concurrency": "Hoʻoili i ka manawa hoʻokahi",
+    "concurrent": "{count}",
+    "overwrite": "Kākau ma luna o nā faila e kū nei",
+    "lyrics": "Hua mele",
+    "embed": "Hoʻokomo i loko o ke mele",
+    "file": "Mālama ma ke ʻano he faila",
+    "off": "Hoʻopio",
+    "plainText": "Kikokikona maʻamau",
+    "wordByWord": "{format} (Huaʻōlelo ma ka huaʻōlelo)",
+    "region": "Wahi kele",
+    "followAccount": "Like me ka moʻokāki",
+    "followAccountRegion": "Like me ka moʻokāki ({region})",
+    "playback": "Hoʻokani mele",
+    "language": "ʻŌlelo",
+    "followSystem": "Like me ka ʻōnaehana",
+    "logout": "Haʻalele",
+    "loggingOut": "Ke haʻalele nei…",
+    "confirmLogout": "Haʻalele a hoʻopau i nā hoʻoili a pau?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Nīnau i kēlā me kēia manawa"
+  },
+  "errors": {
+    "launch": "ʻAʻole hiki ke hoʻomaka",
+    "engine": "ʻAʻole hiki ke hoʻomaka i ka wehe pāʻālua. E hoʻāʻo hou.",
+    "decrypt": "Ua hāʻule ka wehe pāʻālua. E hoʻāʻo hou.",
+    "offline": "ʻAʻohe pili pūnaewele",
+    "timeout": "Ua pau ka manawa pili. E hoʻāʻo hou.",
+    "storage": "ʻAʻole lawa kahi mālama",
+    "session": "Ua pau kou kau. Haʻalele, a laila ʻeʻe hou.",
+    "tooMany": "Nui loa nā noi. E hoʻāʻo hou ma hope.",
+    "busy": "Paʻahana nā kikowaena Apple. E hoʻāʻo hou ma hope.",
+    "isrc": "ʻAʻohe mea like no kēia ISRC",
+    "region": "ʻAʻole loaʻa ma kou wahi",
+    "link": "ʻAʻole kākoʻo ʻia kēia loulou",
+    "audio": "ʻAʻole hāʻawi ʻo Apple i leo no kēia mele",
+    "device": "ʻAʻole hiki i ka polokalamu Music ke hoʻokani i kēia mele. E hōʻoia he kau inoa Apple Music kā ka moʻokāki āna e hoʻohana nei.",
+    "interrupted": "Ua ʻoki ʻia ka hoʻoili. E hoʻāʻo hou.",
+    "other": "Ua hewa kekahi mea: {message}",
+    "quality": "ʻAʻole hāʻawi ʻo Apple i kēia kūlana leo"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "cancel": "Cancelar",
+    "done": "Listo",
+    "more": "Más",
+    "failed": "Error",
+    "expand": "Expandir",
+    "collapse": "Contraer"
+  },
+  "tabs": {
+    "browse": "Explorar",
+    "library": "Biblioteca",
+    "downloads": "Descargas",
+    "search": "Buscar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} canción aún descargándose",
+      "other": "{count} canciones aún descargándose"
+    },
+    "minimize": "Minimizar y seguir descargando",
+    "cancelAndClose": "Cancelar descargas y cerrar"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "account": "Apple Account",
+    "password": "Contraseña",
+    "code": "Código de verificación",
+    "wrongCredentials": "Apple Account o contraseña incorrectos",
+    "wrongCode": "Código de verificación incorrecto",
+    "refused": "Apple rechazó este inicio de sesión",
+    "refusedCode": "Apple rechazó este inicio de sesión ({code})",
+    "unavailable": "No se pudo iniciar sesión"
+  },
+  "browse": {
+    "new": "Novedades",
+    "recommended": "Para ti",
+    "charts": "Listas de éxitos"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} canción",
+      "other": "{count} canciones"
+    },
+    "download": {
+      "one": "Descargar {count} canción",
+      "other": "Descargar {count} canciones"
+    },
+    "selected": "{count} seleccionadas",
+    "select": "Seleccionar",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Deseleccionar todo",
+    "unavailable": "No disponible"
+  },
+  "artist": {
+    "topSongs": "Canciones populares",
+    "albums": "Álbumes",
+    "singles": "Sencillos y EP",
+    "live": "Álbumes en vivo",
+    "compilations": "Recopilaciones",
+    "allAlbums": "Todos los álbumes",
+    "showAll": "Mostrar todo",
+    "showLess": "Mostrar menos"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Álbumes",
+    "songs": "Canciones",
+    "noPlaylists": "Sin playlists",
+    "noAlbums": "Sin álbumes",
+    "noSongs": "Sin canciones"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Álbum",
+    "playlist": "Playlist",
+    "song": "Canción",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Todas las canciones",
+    "album": "Todos los álbumes",
+    "artist": "Todos los artistas",
+    "playlist": "Todas las playlists",
+    "nothing": "No hay resultados para “{term}”"
+  },
+  "media": {
+    "download": "Descargar",
+    "cancel": "Cancelar descarga",
+    "downloaded": "Descargada",
+    "retry": "Falló la descarga, intenta de nuevo",
+    "again": "Descargar de nuevo",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "next": "Siguiente",
+    "idle": "Sin reproducir",
+    "goToAlbum": "Ir al álbum",
+    "stopPlaying": "Desactivar reproducción"
+  },
+  "downloads": {
+    "empty": "Sin descargas",
+    "retryAll": "Reintentar todo",
+    "clearFailed": "Borrar fallidas",
+    "share": "Compartir",
+    "delete": "Eliminar",
+    "confirmDelete": {
+      "=1": "¿Eliminar “{title}”?",
+      "other": "¿Eliminar {count} canciones de “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "¿Eliminar {count} canción?",
+      "other": "¿Eliminar {count} canciones?"
+    },
+    "deleteFailed": {
+      "one": "No se pudo eliminar {count} canción",
+      "other": "No se pudieron eliminar {count} canciones"
+    },
+    "sort": "Ordenar por",
+    "orders": {
+      "recent": "Descargas recientes",
+      "artist": "Artista",
+      "size": "Tamaño"
+    },
+    "cancelAll": "Cancelar todo",
+    "musicVideo": "Los videos musicales aún no son compatibles",
+    "unavailable": "No disponible en tu país o región",
+    "unknown": "Error desconocido",
+    "exists": "Ya descargada",
+    "missing": "Falta: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "portada",
+      "lyrics": "letra",
+      "tags": "etiquetas"
+    },
+    "substitute": "Se usó la versión de “{album}”"
+  },
+  "settings": {
+    "title": "Configuración",
+    "quality": "Calidad de audio",
+    "lossless": "Lossless",
+    "high": "Alta (256 kbps)",
+    "low": "Baja (128 kbps)",
+    "concurrency": "Descargas simultáneas",
+    "concurrent": "{count}",
+    "overwrite": "Sobrescribir archivos existentes",
+    "lyrics": "Letras",
+    "embed": "Incrustar en la canción",
+    "file": "Guardar como archivo",
+    "off": "Desactivadas",
+    "plainText": "Texto sin formato",
+    "wordByWord": "{format} (palabra por palabra)",
+    "region": "Región de exploración",
+    "followAccount": "Igual que la cuenta",
+    "followAccountRegion": "Igual que la cuenta ({region})",
+    "playback": "Reproducir canciones",
+    "language": "Idioma",
+    "followSystem": "Igual que el sistema",
+    "logout": "Cerrar sesión",
+    "loggingOut": "Cerrando sesión…",
+    "confirmLogout": "¿Cerrar sesión y cancelar todas las descargas?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Preguntar cada vez"
+  },
+  "errors": {
+    "launch": "No se pudo iniciar",
+    "engine": "No se pudo iniciar el descifrado. Intenta de nuevo.",
+    "decrypt": "Falló el descifrado. Intenta de nuevo.",
+    "offline": "No hay conexión a internet",
+    "timeout": "Se agotó el tiempo de conexión. Intenta de nuevo.",
+    "storage": "No hay suficiente espacio de almacenamiento",
+    "session": "Tu sesión expiró. Cierra sesión e inicia sesión de nuevo.",
+    "tooMany": "Demasiadas solicitudes. Intenta de nuevo más tarde.",
+    "busy": "Los servidores de Apple están ocupados. Intenta de nuevo más tarde.",
+    "isrc": "No hay coincidencias para este ISRC",
+    "region": "No disponible en tu región",
+    "link": "Este enlace no es compatible",
+    "audio": "Apple no proporciona audio para esta canción",
+    "device": "La app Música no pudo reproducir esta canción. Asegúrate de que la cuenta que usa tenga una suscripción a Apple Music.",
+    "interrupted": "Se interrumpió la descarga. Intenta de nuevo.",
+    "other": "Algo salió mal: {message}",
+    "quality": "Apple no ofrece esta calidad de audio"
+  }
+}

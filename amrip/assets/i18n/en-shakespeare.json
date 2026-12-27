@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Close",
+    "retry": "Try Once More",
+    "cancel": "Forbear",
+    "done": "’Tis Done",
+    "more": "More",
+    "failed": "Hath Failed",
+    "expand": "Unfold",
+    "collapse": "Fold Up"
+  },
+  "tabs": {
+    "browse": "Peruse",
+    "library": "Treasury",
+    "downloads": "Fetches",
+    "search": "Seek"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Song Yet Fetching",
+      "other": "{count} Songs Yet Fetching"
+    },
+    "minimize": "Hide Away and Keep Fetching",
+    "cancelAndClose": "Abort Fetches and Depart"
+  },
+  "login": {
+    "title": "Enter",
+    "account": "Apple Account",
+    "password": "Watchword",
+    "code": "Signet Code",
+    "wrongCredentials": "False Apple Account or watchword",
+    "wrongCode": "False signet code",
+    "refused": "Apple hath refused thine entry",
+    "refusedCode": "Apple hath refused thine entry ({code})",
+    "unavailable": "Could not gain entry"
+  },
+  "browse": {
+    "new": "Fresh",
+    "recommended": "For Thy Pleasure",
+    "charts": "Rolls of Renown"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Song",
+      "other": "{count} Songs"
+    },
+    "download": {
+      "one": "Fetch {count} Song",
+      "other": "Fetch {count} Songs"
+    },
+    "selected": "{count} Chosen",
+    "select": "Choose",
+    "selectAll": "Choose All",
+    "deselectAll": "Unchoose All",
+    "unavailable": "Not to Be Had"
+  },
+  "artist": {
+    "topSongs": "Chiefest Songs",
+    "albums": "Volumes",
+    "singles": "Singles & EPs",
+    "live": "Performances Live",
+    "compilations": "Gatherings",
+    "allAlbums": "All Volumes",
+    "showAll": "Shew All",
+    "showLess": "Shew Fewer"
+  },
+  "library": {
+    "playlists": "Song-Lists",
+    "albums": "Volumes",
+    "songs": "Songs",
+    "noPlaylists": "No Song-Lists",
+    "noAlbums": "No Volumes",
+    "noSongs": "No Songs"
+  },
+  "types": {
+    "artist": "Minstrel",
+    "album": "Volume",
+    "playlist": "Song-List",
+    "song": "Song",
+    "video": "Moving Picture"
+  },
+  "search": {
+    "song": "All Songs",
+    "album": "All Volumes",
+    "artist": "All Minstrels",
+    "playlist": "All Song-Lists",
+    "nothing": "Nought found for “{term}”"
+  },
+  "media": {
+    "download": "Fetch",
+    "cancel": "Forbear fetch",
+    "downloaded": "Fetched",
+    "retry": "Fetch miscarried, try once more",
+    "again": "Fetch anew",
+    "play": "Play",
+    "pause": "Stay",
+    "next": "Next",
+    "idle": "Silent Now",
+    "goToAlbum": "Repair to Volume",
+    "stopPlaying": "Cease Playing"
+  },
+  "downloads": {
+    "empty": "No Fetches",
+    "retryAll": "Try All Once More",
+    "clearFailed": "Sweep Away the Fallen",
+    "share": "Bestow",
+    "delete": "Blot Out",
+    "confirmDelete": {
+      "=1": "Blot out “{title}”?",
+      "other": "Blot out {count} songs from “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Blot out {count} song?",
+      "other": "Blot out {count} songs?"
+    },
+    "deleteFailed": {
+      "one": "{count} song could not be blotted out",
+      "other": "{count} songs could not be blotted out"
+    },
+    "sort": "Order By",
+    "orders": {
+      "recent": "Lately Fetched",
+      "artist": "Minstrel",
+      "size": "Measure"
+    },
+    "cancelAll": "Forbear All",
+    "musicVideo": "Musical moving pictures are not yet borne",
+    "unavailable": "Not to be had in thy realm or shire",
+    "unknown": "An unknown mishap",
+    "exists": "Already fetched",
+    "missing": "Wanting {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cover-limning",
+      "lyrics": "verses",
+      "tags": "marks"
+    },
+    "substitute": "Took the setting from “{album}”"
+  },
+  "settings": {
+    "title": "Ordinances",
+    "quality": "Worth of Sound",
+    "lossless": "Unblemished",
+    "high": "High (256 kbps)",
+    "low": "Humble (128 kbps)",
+    "concurrency": "Fetches Together",
+    "concurrent": "{count}",
+    "overwrite": "Write Over Present Scrolls",
+    "lyrics": "Verses",
+    "embed": "Inlay in Song",
+    "file": "Keep as Scroll",
+    "off": "Quenched",
+    "plainText": "Plain Writ",
+    "wordByWord": "{format} (Word by Word)",
+    "region": "Shire of Perusal",
+    "followAccount": "As Thy Account",
+    "followAccountRegion": "As Thy Account ({region})",
+    "playback": "Sound the Songs",
+    "language": "Tongue",
+    "followSystem": "As the System",
+    "logout": "Take Leave",
+    "loggingOut": "Taking Leave…",
+    "confirmLogout": "Take leave and forbear all fetches?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ask thou each time"
+  },
+  "errors": {
+    "launch": "Could Not Begin",
+    "engine": "Could not wake the unsealer. Try once more.",
+    "decrypt": "Unsealing miscarried. Try once more.",
+    "offline": "No fellowship with the net",
+    "timeout": "The hourglass ran dry. Try once more.",
+    "storage": "Thy coffer lacks room",
+    "session": "Thy watch hath expired. Take leave, then enter anew.",
+    "tooMany": "Too many petitions. Try again anon.",
+    "busy": "Apple’s stewards are thronged. Try again anon.",
+    "isrc": "No twin found for this ISRC",
+    "region": "Not to be had in thy realm",
+    "link": "This link is not borne",
+    "audio": "Apple bestoweth no sound for this song",
+    "device": "The Music player could not sound this song. See that its account holdeth an Apple Music covenant.",
+    "interrupted": "The fetch was broken off. Try once more.",
+    "other": "Some ill befell: {message}",
+    "quality": "Apple bestoweth no such quality of sound"
+  }
+}

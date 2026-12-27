@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Rufe",
+    "retry": "Sake gwadawa",
+    "cancel": "Soke",
+    "done": "An gama",
+    "more": "Ƙari",
+    "failed": "Ya gaza",
+    "expand": "Faɗaɗa",
+    "collapse": "Rufewa"
+  },
+  "tabs": {
+    "browse": "Bincika",
+    "library": "Laburare",
+    "downloads": "Abubuwan da aka sauke",
+    "search": "Nema"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Waƙa {count} har yanzu tana sauka",
+      "other": "Waƙoƙi {count} har yanzu suna sauka"
+    },
+    "minimize": "Rage kuma ci gaba da saukewa",
+    "cancelAndClose": "Soke saukewa kuma rufe"
+  },
+  "login": {
+    "title": "Shiga",
+    "account": "Apple Account",
+    "password": "Kalmar sirri",
+    "code": "Lambar tabbatarwa",
+    "wrongCredentials": "Apple Account ko kalmar sirri ba daidai ba ne",
+    "wrongCode": "Lambar tabbatarwa ba daidai ba ce",
+    "refused": "Apple ya ƙi wannan shigar",
+    "refusedCode": "Apple ya ƙi wannan shigar ({code})",
+    "unavailable": "Ba a iya shiga ba"
+  },
+  "browse": {
+    "new": "Sabbi",
+    "recommended": "Don Kai",
+    "charts": "Jadawali"
+  },
+  "collection": {
+    "songs": {
+      "one": "Waƙa {count}",
+      "other": "Waƙoƙi {count}"
+    },
+    "download": {
+      "one": "Sauke waƙa {count}",
+      "other": "Sauke waƙoƙi {count}"
+    },
+    "selected": "An zaɓi {count}",
+    "select": "Zaɓa",
+    "selectAll": "Zaɓi duka",
+    "deselectAll": "Cire zaɓin duka",
+    "unavailable": "Ba ya samuwa"
+  },
+  "artist": {
+    "topSongs": "Shahararrun waƙoƙi",
+    "albums": "Kundaye",
+    "singles": "Waƙoƙi ɗaya da EP",
+    "live": "Kundaye na kai tsaye",
+    "compilations": "Tarin waƙoƙi",
+    "allAlbums": "Duk kundaye",
+    "showAll": "Nuna duka",
+    "showLess": "Nuna kaɗan"
+  },
+  "library": {
+    "playlists": "Jerin waƙoƙi",
+    "albums": "Kundaye",
+    "songs": "Waƙoƙi",
+    "noPlaylists": "Babu jerin waƙoƙi",
+    "noAlbums": "Babu kundaye",
+    "noSongs": "Babu waƙoƙi"
+  },
+  "types": {
+    "artist": "Mawaƙi",
+    "album": "Kundi",
+    "playlist": "Jerin waƙoƙi",
+    "song": "Waƙa",
+    "video": "Bidiyo"
+  },
+  "search": {
+    "song": "Duk waƙoƙi",
+    "album": "Duk kundaye",
+    "artist": "Duk mawaƙa",
+    "playlist": "Duk jerin waƙoƙi",
+    "nothing": "Babu sakamako don “{term}”"
+  },
+  "media": {
+    "download": "Sauke",
+    "cancel": "Soke saukewa",
+    "downloaded": "An sauke",
+    "retry": "Saukewa ta gaza, sake gwadawa",
+    "again": "Sake saukewa",
+    "play": "Kunna",
+    "pause": "Dakata",
+    "next": "Na gaba",
+    "idle": "Ba ya kunna",
+    "goToAlbum": "Je zuwa Kundi",
+    "stopPlaying": "Kashe kunnawa"
+  },
+  "downloads": {
+    "empty": "Babu abubuwan da aka sauke",
+    "retryAll": "Sake gwada duka",
+    "clearFailed": "Share waɗanda suka gaza",
+    "share": "Raba",
+    "delete": "Goge",
+    "confirmDelete": {
+      "=1": "A goge “{title}”?",
+      "other": "A goge waƙoƙi {count} daga “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "A goge waƙa {count}?",
+      "other": "A goge waƙoƙi {count}?"
+    },
+    "deleteFailed": {
+      "one": "Ba a iya goge waƙa {count} ba",
+      "other": "Ba a iya goge waƙoƙi {count} ba"
+    },
+    "sort": "Tsara ta",
+    "orders": {
+      "recent": "Na baya-bayan nan",
+      "artist": "Mawaƙi",
+      "size": "Girma"
+    },
+    "cancelAll": "Soke duka",
+    "musicVideo": "Har yanzu ba a tallafa wa bidiyon kiɗa ba",
+    "unavailable": "Ba ya samuwa a ƙasarka ko yankinka",
+    "unknown": "Kuskuren da ba a sani ba",
+    "exists": "An riga an sauke",
+    "missing": "Babu {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "hoton bango",
+      "lyrics": "kalaman waƙa",
+      "tags": "alamomi"
+    },
+    "substitute": "An yi amfani da sigar daga “{album}”"
+  },
+  "settings": {
+    "title": "Saituna",
+    "quality": "Ingancin sauti",
+    "lossless": "Maras hasara",
+    "high": "Babba (256 kbps)",
+    "low": "Ƙasa (128 kbps)",
+    "concurrency": "Saukewa a lokaci guda",
+    "concurrent": "{count}",
+    "overwrite": "Rubuta akan fayilolin da ke akwai",
+    "lyrics": "Kalaman waƙa",
+    "embed": "Saka cikin waƙa",
+    "file": "Ajiye a matsayin fayil",
+    "off": "Kashe",
+    "plainText": "Rubutu kawai",
+    "wordByWord": "{format} (Kalma bayan kalma)",
+    "region": "Yankin bincike",
+    "followAccount": "Daidai da asusu",
+    "followAccountRegion": "Daidai da asusu ({region})",
+    "playback": "Kunna waƙoƙi",
+    "language": "Harshe",
+    "followSystem": "Daidai da tsari",
+    "logout": "Fita",
+    "loggingOut": "Ana fita…",
+    "confirmLogout": "A fita kuma a soke duk saukewa?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Tambaya kowane lokaci"
+  },
+  "errors": {
+    "launch": "Ba a iya farawa ba",
+    "engine": "Ba a iya fara buɗe rufaffiyar lamba ba. Sake gwadawa.",
+    "decrypt": "Buɗe rufaffiyar lamba ya gaza. Sake gwadawa.",
+    "offline": "Babu haɗin intanet",
+    "timeout": "Haɗin ya ƙare lokaci. Sake gwadawa.",
+    "storage": "Babu isasshen sararin ajiya",
+    "session": "Zamanka ya ƙare. Fita sannan ka sake shiga.",
+    "tooMany": "Buƙatun sun yi yawa. Sake gwadawa daga baya.",
+    "busy": "Sabobin Apple sun cika aiki. Sake gwadawa daga baya.",
+    "isrc": "Babu abin da ya dace da wannan ISRC",
+    "region": "Ba ya samuwa a yankinka",
+    "link": "Ba a tallafa wa wannan hanyar haɗin ba",
+    "audio": "Apple ba ya samar da sauti don wannan waƙar",
+    "device": "Manhajar Music ba ta iya kunna wannan waƙar ba. Tabbatar asusun da take amfani da shi yana da biyan kuɗin Apple Music.",
+    "interrupted": "An katse saukewa. Sake gwadawa.",
+    "other": "Wani abu ya tafi ba daidai ba: {message}",
+    "quality": "Apple ba ya samar da wannan ingancin sauti"
+  }
+}

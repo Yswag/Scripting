@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "بندول",
+    "retry": "بیا هڅه وکړئ",
+    "cancel": "لغوه کول",
+    "done": "بشپړ شو",
+    "more": "نور",
+    "failed": "ناکام شو",
+    "expand": "پراخول",
+    "collapse": "راټولول"
+  },
+  "tabs": {
+    "browse": "لټون",
+    "library": "کتابتون",
+    "downloads": "ډاونلوډونه",
+    "search": "پلټنه"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} سندره لا هم ډاونلوډ کېږي",
+      "other": "{count} سندرې لا هم ډاونلوډ کېږي"
+    },
+    "minimize": "کوچنی کول او ډاونلوډ ته دوام ورکول",
+    "cancelAndClose": "ډاونلوډونه لغوه کول او بندول"
+  },
+  "login": {
+    "title": "ننوتل",
+    "account": "Apple Account",
+    "password": "پټنوم",
+    "code": "د تایید کوډ",
+    "wrongCredentials": "Apple Account یا پټنوم ناسم دی",
+    "wrongCode": "د تایید کوډ ناسم دی",
+    "refused": "Apple دا ننوتل رد کړل",
+    "refusedCode": "Apple دا ننوتل رد کړل ({code})",
+    "unavailable": "ننوتل ونه شول"
+  },
+  "browse": {
+    "new": "نوي",
+    "recommended": "ستاسو لپاره",
+    "charts": "غوره لیستونه"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} سندره",
+      "other": "{count} سندرې"
+    },
+    "download": {
+      "one": "{count} سندره ډاونلوډ کړئ",
+      "other": "{count} سندرې ډاونلوډ کړئ"
+    },
+    "selected": "{count} غوره شوي",
+    "select": "غوره کول",
+    "selectAll": "ټول غوره کول",
+    "deselectAll": "ټول ناغوره کول",
+    "unavailable": "شتون نه لري"
+  },
+  "artist": {
+    "topSongs": "غوره سندرې",
+    "albums": "البومونه",
+    "singles": "یوې سندرې او EP",
+    "live": "ژوندي البومونه",
+    "compilations": "راټولونې",
+    "allAlbums": "ټول البومونه",
+    "showAll": "ټول ښودل",
+    "showLess": "لږ ښودل"
+  },
+  "library": {
+    "playlists": "پلی لیستونه",
+    "albums": "البومونه",
+    "songs": "سندرې",
+    "noPlaylists": "هیڅ پلی لیست نشته",
+    "noAlbums": "هیڅ البوم نشته",
+    "noSongs": "هیڅ سندره نشته"
+  },
+  "types": {
+    "artist": "هنرمند",
+    "album": "البوم",
+    "playlist": "پلی لیست",
+    "song": "سندره",
+    "video": "ویډیو"
+  },
+  "search": {
+    "song": "ټولې سندرې",
+    "album": "ټول البومونه",
+    "artist": "ټول هنرمندان",
+    "playlist": "ټول پلی لیستونه",
+    "nothing": "د «{term}» لپاره هیڅ پایله ونه موندل شوه"
+  },
+  "media": {
+    "download": "ډاونلوډ",
+    "cancel": "ډاونلوډ لغوه کول",
+    "downloaded": "ډاونلوډ شوی",
+    "retry": "ډاونلوډ ناکام شو، بیا هڅه وکړئ",
+    "again": "بیا ډاونلوډ کړئ",
+    "play": "غږول",
+    "pause": "درول",
+    "next": "بل",
+    "idle": "نه غږول کېږي",
+    "goToAlbum": "البوم ته لاړ شئ",
+    "stopPlaying": "غږول بند کړئ"
+  },
+  "downloads": {
+    "empty": "هیڅ ډاونلوډ نشته",
+    "retryAll": "ټول بیا هڅه وکړئ",
+    "clearFailed": "ناکام شوي پاک کړئ",
+    "share": "شریکول",
+    "delete": "ړنګول",
+    "confirmDelete": {
+      "=1": "«{title}» ړنګ شي؟",
+      "other": "له «{title}» څخه {count} سندرې ړنګې شي؟"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} سندره ړنګه شي؟",
+      "other": "{count} سندرې ړنګې شي؟"
+    },
+    "deleteFailed": {
+      "one": "{count} سندره ړنګه نه شوه",
+      "other": "{count} سندرې ړنګې نه شوې"
+    },
+    "sort": "ترتیب کول",
+    "orders": {
+      "recent": "تازه ډاونلوډ شوي",
+      "artist": "هنرمند",
+      "size": "اندازه"
+    },
+    "cancelAll": "ټول لغوه کول",
+    "musicVideo": "د MV ویډیوګانې لا نه ملاتړ کېږي",
+    "unavailable": "ستاسو په هېواد یا سیمه کې شتون نه لري",
+    "unknown": "ناپېژندل شوې تېروتنه",
+    "exists": "مخکې ډاونلوډ شوی",
+    "missing": "{items} نشته",
+    "missingSeparator": "، ",
+    "missingKinds": {
+      "cover": "پوښ",
+      "lyrics": "د سندرې متن",
+      "tags": "ټاګونه"
+    },
+    "substitute": "د «{album}» نسخه وکارول شوه"
+  },
+  "settings": {
+    "title": "تنظیمات",
+    "quality": "د غږ کیفیت",
+    "lossless": "بې ضایع (Lossless)",
+    "high": "لوړ (256 kbps)",
+    "low": "ټیټ (128 kbps)",
+    "concurrency": "هممهاله ډاونلوډونه",
+    "concurrent": "{count}",
+    "overwrite": "په شته فایلونو بیا لیکل",
+    "lyrics": "د سندرې متن",
+    "embed": "په سندره کې ځای پر ځای کول",
+    "file": "د فایل په توګه ساتل",
+    "off": "بند",
+    "plainText": "ساده متن",
+    "wordByWord": "{format} (کلمه په کلمه)",
+    "region": "د لټون سیمه",
+    "followAccount": "د حساب په څېر",
+    "followAccountRegion": "د حساب په څېر ({region})",
+    "playback": "د سندرو غږول",
+    "language": "ژبه",
+    "followSystem": "د سیسټم په څېر",
+    "logout": "وتل",
+    "loggingOut": "وځي…",
+    "confirmLogout": "وځئ او ټول ډاونلوډونه لغوه کړئ؟",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "هر ځل وپوښتئ"
+  },
+  "errors": {
+    "launch": "پیل نه شو",
+    "engine": "ډیکریپشن پیل نه شو. بیا هڅه وکړئ.",
+    "decrypt": "ډیکریپشن ناکام شو. بیا هڅه وکړئ.",
+    "offline": "انټرنیټ نشته",
+    "timeout": "د اړیکې وخت پای ته ورسېد. بیا هڅه وکړئ.",
+    "storage": "کافي ذخیره نشته",
+    "session": "ستاسو ناسته پای ته رسېدلې ده. ووځئ او بیا ننوځئ.",
+    "tooMany": "ډېرې غوښتنې. وروسته بیا هڅه وکړئ.",
+    "busy": "د Apple سرورونه بوخت دي. وروسته بیا هڅه وکړئ.",
+    "isrc": "د دې ISRC لپاره هیڅ سمون ونه موندل شو",
+    "region": "ستاسو په سیمه کې شتون نه لري",
+    "link": "دا لینک ملاتړ نه کېږي",
+    "audio": "Apple د دې سندرې لپاره غږ نه ورکوي",
+    "device": "د میوزیک اپلیکیشن دا سندره ونه شوه غږولی. ډاډ ترلاسه کړئ چې حساب یې د Apple Music ګډون لري.",
+    "interrupted": "ډاونلوډ پرې شو. بیا هڅه وکړئ.",
+    "other": "یوه ستونزه رامنځته شوه: {message}",
+    "quality": "Apple دا غږ کیفیت نه ورکوي"
+  }
+}

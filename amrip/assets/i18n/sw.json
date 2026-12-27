@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Funga",
+    "retry": "Jaribu Tena",
+    "cancel": "Ghairi",
+    "done": "Nimemaliza",
+    "more": "Zaidi",
+    "failed": "Imeshindikana",
+    "expand": "Panua",
+    "collapse": "Kunja"
+  },
+  "tabs": {
+    "browse": "Vinjari",
+    "library": "Maktaba",
+    "downloads": "Vipakuliwa",
+    "search": "Tafuta"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Wimbo {count} Bado Unapakuliwa",
+      "other": "Nyimbo {count} Bado Zinapakuliwa"
+    },
+    "minimize": "Punguza na Endelea Kupakua",
+    "cancelAndClose": "Ghairi Vipakuliwa na Funga"
+  },
+  "login": {
+    "title": "Ingia",
+    "account": "Apple Account",
+    "password": "Nenosiri",
+    "code": "Msimbo wa Uthibitisho",
+    "wrongCredentials": "Apple Account au nenosiri si sahihi",
+    "wrongCode": "Msimbo wa uthibitisho si sahihi",
+    "refused": "Apple ilikataa kuingia huku",
+    "refusedCode": "Apple ilikataa kuingia huku ({code})",
+    "unavailable": "Haikuwezekana kuingia"
+  },
+  "browse": {
+    "new": "Mpya",
+    "recommended": "Kwa Ajili Yako",
+    "charts": "Chati"
+  },
+  "collection": {
+    "songs": {
+      "one": "Wimbo {count}",
+      "other": "Nyimbo {count}"
+    },
+    "download": {
+      "one": "Pakua Wimbo {count}",
+      "other": "Pakua Nyimbo {count}"
+    },
+    "selected": "{count} Zimechaguliwa",
+    "select": "Chagua",
+    "selectAll": "Chagua Zote",
+    "deselectAll": "Acha Kuchagua Zote",
+    "unavailable": "Haipatikani"
+  },
+  "artist": {
+    "topSongs": "Nyimbo Maarufu",
+    "albums": "Albamu",
+    "singles": "Singles na EP",
+    "live": "Albamu za Moja kwa Moja",
+    "compilations": "Mikusanyiko",
+    "allAlbums": "Albamu Zote",
+    "showAll": "Onyesha Zote",
+    "showLess": "Onyesha Chache"
+  },
+  "library": {
+    "playlists": "Orodha za Kucheza",
+    "albums": "Albamu",
+    "songs": "Nyimbo",
+    "noPlaylists": "Hakuna Orodha za Kucheza",
+    "noAlbums": "Hakuna Albamu",
+    "noSongs": "Hakuna Nyimbo"
+  },
+  "types": {
+    "artist": "Msanii",
+    "album": "Albamu",
+    "playlist": "Orodha ya Kucheza",
+    "song": "Wimbo",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Nyimbo Zote",
+    "album": "Albamu Zote",
+    "artist": "Wasanii Wote",
+    "playlist": "Orodha Zote za Kucheza",
+    "nothing": "Hakuna matokeo kwa “{term}”"
+  },
+  "media": {
+    "download": "Pakua",
+    "cancel": "Ghairi upakuaji",
+    "downloaded": "Imepakuliwa",
+    "retry": "Upakuaji umeshindikana, jaribu tena",
+    "again": "Pakua tena",
+    "play": "Cheza",
+    "pause": "Sitisha",
+    "next": "Ifuatayo",
+    "idle": "Haichezi",
+    "goToAlbum": "Nenda kwenye Albamu",
+    "stopPlaying": "Zima Uchezaji"
+  },
+  "downloads": {
+    "empty": "Hakuna Vipakuliwa",
+    "retryAll": "Jaribu Tena Zote",
+    "clearFailed": "Futa Zilizoshindikana",
+    "share": "Shiriki",
+    "delete": "Futa",
+    "confirmDelete": {
+      "=1": "Futa “{title}”?",
+      "other": "Futa nyimbo {count} kutoka “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Futa wimbo {count}?",
+      "other": "Futa nyimbo {count}?"
+    },
+    "deleteFailed": {
+      "one": "Wimbo {count} haukuweza kufutwa",
+      "other": "Nyimbo {count} hazikuweza kufutwa"
+    },
+    "sort": "Panga Kwa",
+    "orders": {
+      "recent": "Zilizopakuliwa Hivi Karibuni",
+      "artist": "Msanii",
+      "size": "Ukubwa"
+    },
+    "cancelAll": "Ghairi Zote",
+    "musicVideo": "Video za muziki hazitumiki bado",
+    "unavailable": "Haipatikani katika nchi au eneo lako",
+    "unknown": "Hitilafu isiyojulikana",
+    "exists": "Tayari imepakuliwa",
+    "missing": "Inakosa {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "jalada",
+      "lyrics": "mashairi",
+      "tags": "lebo"
+    },
+    "substitute": "Ilitumia toleo kutoka “{album}”"
+  },
+  "settings": {
+    "title": "Mipangilio",
+    "quality": "Ubora wa Sauti",
+    "lossless": "Bila Upotevu",
+    "high": "Juu (256 kbps)",
+    "low": "Chini (128 kbps)",
+    "concurrency": "Vipakuliwa vya Pamoja",
+    "concurrent": "{count}",
+    "overwrite": "Andika Juu ya Faili Zilizopo",
+    "lyrics": "Mashairi",
+    "embed": "Pachika kwenye Wimbo",
+    "file": "Hifadhi kama Faili",
+    "off": "Zima",
+    "plainText": "Maandishi ya Kawaida",
+    "wordByWord": "{format} (Neno kwa Neno)",
+    "region": "Eneo la Kuvinjari",
+    "followAccount": "Sawa na Akaunti",
+    "followAccountRegion": "Sawa na Akaunti ({region})",
+    "playback": "Cheza Nyimbo",
+    "language": "Lugha",
+    "followSystem": "Sawa na Mfumo",
+    "logout": "Ondoka",
+    "loggingOut": "Inaondoka…",
+    "confirmLogout": "Ondoka na ughairi vipakuliwa vyote?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Uliza kila wakati"
+  },
+  "errors": {
+    "launch": "Haikuwezekana Kuanza",
+    "engine": "Haikuwezekana kuanza kusimbua. Jaribu tena.",
+    "decrypt": "Usimbuaji umeshindikana. Jaribu tena.",
+    "offline": "Hakuna muunganisho wa intaneti",
+    "timeout": "Muda wa muunganisho umeisha. Jaribu tena.",
+    "storage": "Hakuna nafasi ya kutosha ya kuhifadhi",
+    "session": "Kipindi chako kimeisha muda wake. Ondoka, kisha ingia tena.",
+    "tooMany": "Maombi mengi mno. Jaribu tena baadaye.",
+    "busy": "Seva za Apple zina shughuli nyingi. Jaribu tena baadaye.",
+    "isrc": "Hakuna wimbo unaolingana na ISRC hii",
+    "region": "Haipatikani katika eneo lako",
+    "link": "Kiungo hiki hakitumiki",
+    "audio": "Apple haitoi sauti kwa wimbo huu",
+    "device": "Programu ya Music haikuweza kucheza wimbo huu. Hakikisha akaunti inayotumia ina usajili wa Apple Music.",
+    "interrupted": "Upakuaji ulikatizwa. Jaribu tena.",
+    "other": "Hitilafu imetokea: {message}",
+    "quality": "Apple haitoi ubora huu wa sauti"
+  }
+}

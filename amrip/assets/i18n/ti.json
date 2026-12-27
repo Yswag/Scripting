@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "ዕጸው",
+    "retry": "እንደገና ፈትን",
+    "cancel": "ሰርዝ",
+    "done": "ተወዲኡ",
+    "more": "ተወሳኺ",
+    "failed": "ኣይተዓወተን",
+    "expand": "ዘርግሕ",
+    "collapse": "ኣክብ"
+  },
+  "tabs": {
+    "browse": "ዳህስስ",
+    "library": "ቤተ-መጻሕፍቲ",
+    "downloads": "ዝወረዱ",
+    "search": "ድለ"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} ደርፊ ገና ትወርድ ኣላ",
+      "other": "{count} ደርፍታት ገና ይወርዳ ኣለዋ"
+    },
+    "minimize": "ኣንእስ እሞ ምውራድ ቀጽል",
+    "cancelAndClose": "ምውራድ ሰርዝ እሞ ዕጸው"
+  },
+  "login": {
+    "title": "እቶ",
+    "account": "Apple Account",
+    "password": "መሕለፊ ቃል",
+    "code": "ኮድ መረጋገጺ",
+    "wrongCredentials": "ግጉይ Apple Account ወይ መሕለፊ ቃል",
+    "wrongCode": "ግጉይ ኮድ መረጋገጺ",
+    "refused": "Apple ነዚ ምእታው ነጺግዎ",
+    "refusedCode": "Apple ነዚ ምእታው ነጺግዎ ({code})",
+    "unavailable": "ምእታው ኣይተኻእለን"
+  },
+  "browse": {
+    "new": "ሓዲሽ",
+    "recommended": "ንዓኻ",
+    "charts": "ቻርትታት"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} ደርፊ",
+      "other": "{count} ደርፍታት"
+    },
+    "download": {
+      "one": "{count} ደርፊ ኣውርድ",
+      "other": "{count} ደርፍታት ኣውርድ"
+    },
+    "selected": "{count} ተመሪጾም",
+    "select": "ምረጽ",
+    "selectAll": "ኩሉ ምረጽ",
+    "deselectAll": "ምምራጽ ኩሉ ኣልግስ",
+    "unavailable": "ኣይርከብን"
+  },
+  "artist": {
+    "topSongs": "ብሉጻት ደርፍታት",
+    "albums": "ኣልበማት",
+    "singles": "ነጠላታትን EPን",
+    "live": "ናይ ቀጥታ ኣልበማት",
+    "compilations": "እኩባት",
+    "allAlbums": "ኩሎም ኣልበማት",
+    "showAll": "ኩሉ ኣርኢ",
+    "showLess": "ውሕድ ኣርኢ"
+  },
+  "library": {
+    "playlists": "ዝርዝር ደርፍታት",
+    "albums": "ኣልበማት",
+    "songs": "ደርፍታት",
+    "noPlaylists": "ዝርዝር ደርፍታት የለን",
+    "noAlbums": "ኣልበማት የለን",
+    "noSongs": "ደርፍታት የለን"
+  },
+  "types": {
+    "artist": "ስነ-ጥበባዊ",
+    "album": "ኣልበም",
+    "playlist": "ዝርዝር ደርፍታት",
+    "song": "ደርፊ",
+    "video": "ቪድዮ"
+  },
+  "search": {
+    "song": "ኩሎም ደርፍታት",
+    "album": "ኩሎም ኣልበማት",
+    "artist": "ኩሎም ስነ-ጥበባውያን",
+    "playlist": "ኩሎም ዝርዝራት ደርፍታት",
+    "nothing": "ን“{term}” ውጽኢት ኣይተረኽበን"
+  },
+  "media": {
+    "download": "ኣውርድ",
+    "cancel": "ምውራድ ሰርዝ",
+    "downloaded": "ወሪዱ",
+    "retry": "ምውራድ ኣይተዓወተን፣ እንደገና ፈትን",
+    "again": "እንደገና ኣውርድ",
+    "play": "ኣጻውት",
+    "pause": "ንግዚኡ ኣቋርጽ",
+    "next": "ቀጻሊ",
+    "idle": "ኣይጻወትን ኣሎ",
+    "goToAlbum": "ናብ ኣልበም ኪድ",
+    "stopPlaying": "ምጽዋት ኣጥፍእ"
+  },
+  "downloads": {
+    "empty": "ዝወረደ የለን",
+    "retryAll": "ኩሉ እንደገና ፈትን",
+    "clearFailed": "ዘይተዓወቱ ኣጽሪ",
+    "share": "ኣካፍል",
+    "delete": "ሰርዝ",
+    "confirmDelete": {
+      "=1": "“{title}” ይሰረዝ?",
+      "other": "ካብ “{title}” {count} ደርፍታት ይሰረዛ?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} ደርፊ ይሰረዝ?",
+      "other": "{count} ደርፍታት ይሰረዛ?"
+    },
+    "deleteFailed": {
+      "one": "{count} ደርፊ ክትሰረዝ ኣይከኣለትን",
+      "other": "{count} ደርፍታት ክሰረዛ ኣይከኣላን"
+    },
+    "sort": "ስራዕ ብ",
+    "orders": {
+      "recent": "ኣብ ቀረባ ዝወረዱ",
+      "artist": "ስነ-ጥበባዊ",
+      "size": "ዓቐን"
+    },
+    "cancelAll": "ኩሉ ሰርዝ",
+    "musicVideo": "ቪድዮታት ሙዚቃ ገና ኣይድገፉን",
+    "unavailable": "ኣብ ሃገርካ ወይ ዞባኻ ኣይርከብን",
+    "unknown": "ዘይተፈልጠ ጌጋ",
+    "exists": "ኣቐዲሙ ወሪዱ እዩ",
+    "missing": "{items} ይጎድል",
+    "missingSeparator": "፣ ",
+    "missingKinds": {
+      "cover": "ስእሊ ገበር",
+      "lyrics": "ግጥሚ",
+      "tags": "መለለዪታት"
+    },
+    "substitute": "ቅዳሕ ካብ “{album}” ተጠቒምካ"
+  },
+  "settings": {
+    "title": "ቅጥዕታት",
+    "quality": "ጽሬት ድምጺ",
+    "lossless": "ዘይጎድል",
+    "high": "ልዑል (256 kbps)",
+    "low": "ትሑት (128 kbps)",
+    "concurrency": "ብሓንሳብ ዝወርዱ",
+    "concurrent": "{count}",
+    "overwrite": "ዘለዉ ፋይላት ተክእ",
+    "lyrics": "ግጥሚ",
+    "embed": "ኣብ ደርፊ ኣእቱ",
+    "file": "ከም ፋይል ዓቅብ",
+    "off": "ኣጥፍእ",
+    "plainText": "ቀሊል ጽሑፍ",
+    "wordByWord": "{format} (ቃል ብቃል)",
+    "region": "ዞባ ምድህሳስ",
+    "followAccount": "ከም ኣካውንት",
+    "followAccountRegion": "ከም ኣካውንት ({region})",
+    "playback": "ደርፍታት ኣጻውት",
+    "language": "ቋንቋ",
+    "followSystem": "ከም ስርዓት",
+    "logout": "ውጻእ",
+    "loggingOut": "ይወጽእ ኣሎ…",
+    "confirmLogout": "ወጺእካ ኩሎም ዝወርዱ ትሰርዞም?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "ኩሉ ግዜ ሕተት"
+  },
+  "errors": {
+    "launch": "ምጅማር ኣይተኻእለን",
+    "engine": "ምፍታሕ ሽፍራ ምጅማር ኣይተኻእለን። እንደገና ፈትን።",
+    "decrypt": "ምፍታሕ ሽፍራ ኣይተዓወተን። እንደገና ፈትን።",
+    "offline": "ምትእስሳር ኢንተርነት የለን",
+    "timeout": "ግዜ ምትእስሳር ተወዲኡ። እንደገና ፈትን።",
+    "storage": "እኹል መኽዘን ቦታ የለን",
+    "session": "ግዜኻ ተወዲኡ። ውጻእ እሞ እንደገና እቶ።",
+    "tooMany": "ኣዝዮም ብዙሓት ሕቶታት። ድሒርካ እንደገና ፈትን።",
+    "busy": "ሰርቨራት Apple ኣብ ስራሕ እዮም። ድሒርካ እንደገና ፈትን።",
+    "isrc": "ምስዚ ISRC ዝሰማማዕ የለን",
+    "region": "ኣብ ዞባኻ ኣይርከብን",
+    "link": "እዚ ሊንክ ኣይድገፍን",
+    "audio": "Apple ነዛ ደርፊ ድምጺ ኣይህብን",
+    "device": "መተግበሪ Music ነዛ ደርፊ ክጻወታ ኣይከኣለን። ዝጥቀመሉ ኣካውንት ምዝገባ Apple Music ከም ዘለዎ ኣረጋግጽ።",
+    "interrupted": "ምውራድ ተቋሪጹ። እንደገና ፈትን።",
+    "other": "ሓደ ጸገም ኣጋጢሙ: {message}",
+    "quality": "Apple ነዚ ጽሬት ድምጺ ኣይህብን"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Tutup",
+    "retry": "Cuba Lagi",
+    "cancel": "Batal",
+    "done": "Selesai",
+    "more": "Lagi",
+    "failed": "Gagal",
+    "expand": "Kembangkan",
+    "collapse": "Runtuhkan"
+  },
+  "tabs": {
+    "browse": "Layari",
+    "library": "Pustaka",
+    "downloads": "Muat Turun",
+    "search": "Cari"
+  },
+  "leave": {
+    "downloading": "{count} Lagu Masih Dimuat Turun",
+    "minimize": "Minimumkan dan Teruskan Muat Turun",
+    "cancelAndClose": "Batalkan Muat Turun dan Tutup"
+  },
+  "login": {
+    "title": "Daftar Masuk",
+    "account": "Apple Account",
+    "password": "Kata Laluan",
+    "code": "Kod Pengesahan",
+    "wrongCredentials": "Apple Account atau kata laluan salah",
+    "wrongCode": "Kod pengesahan salah",
+    "refused": "Apple menolak daftar masuk ini",
+    "refusedCode": "Apple menolak daftar masuk ini ({code})",
+    "unavailable": "Tidak dapat mendaftar masuk"
+  },
+  "browse": {
+    "new": "Baharu",
+    "recommended": "Untuk Anda",
+    "charts": "Carta"
+  },
+  "collection": {
+    "songs": "{count} Lagu",
+    "download": "Muat Turun {count} Lagu",
+    "selected": "{count} Dipilih",
+    "select": "Pilih",
+    "selectAll": "Pilih Semua",
+    "deselectAll": "Nyahpilih Semua",
+    "unavailable": "Tidak Tersedia"
+  },
+  "artist": {
+    "topSongs": "Lagu Popular",
+    "albums": "Album",
+    "singles": "Single & EP",
+    "live": "Album Langsung",
+    "compilations": "Kompilasi",
+    "allAlbums": "Semua Album",
+    "showAll": "Lihat Semua",
+    "showLess": "Tunjukkan Kurang"
+  },
+  "library": {
+    "playlists": "Senarai Main",
+    "albums": "Album",
+    "songs": "Lagu",
+    "noPlaylists": "Tiada Senarai Main",
+    "noAlbums": "Tiada Album",
+    "noSongs": "Tiada Lagu"
+  },
+  "types": {
+    "artist": "Artis",
+    "album": "Album",
+    "playlist": "Senarai Main",
+    "song": "Lagu",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Semua Lagu",
+    "album": "Semua Album",
+    "artist": "Semua Artis",
+    "playlist": "Semua Senarai Main",
+    "nothing": "Tiada hasil untuk “{term}”"
+  },
+  "media": {
+    "download": "Muat turun",
+    "cancel": "Batalkan muat turun",
+    "downloaded": "Dimuat turun",
+    "retry": "Muat turun gagal, cuba lagi",
+    "again": "Muat turun semula",
+    "play": "Main",
+    "pause": "Jeda",
+    "next": "Seterusnya",
+    "idle": "Tidak Dimainkan",
+    "goToAlbum": "Pergi ke Album",
+    "stopPlaying": "Matikan Main Semula"
+  },
+  "downloads": {
+    "empty": "Tiada Muat Turun",
+    "retryAll": "Cuba Semula Semua",
+    "clearFailed": "Kosongkan yang Gagal",
+    "share": "Kongsi",
+    "delete": "Padam",
+    "confirmDelete": {
+      "=1": "Padam “{title}”?",
+      "other": "Padam {count} lagu daripada “{title}”?"
+    },
+    "confirmDeleteSelected": "Padam {count} lagu?",
+    "deleteFailed": "{count} lagu tidak dapat dipadamkan",
+    "sort": "Isih Mengikut",
+    "orders": {
+      "recent": "Terbaharu Dimuat Turun",
+      "artist": "Artis",
+      "size": "Saiz"
+    },
+    "cancelAll": "Batalkan Semua",
+    "musicVideo": "Video muzik (MV) belum disokong",
+    "unavailable": "Tidak tersedia di negara atau rantau anda",
+    "unknown": "Ralat tidak diketahui",
+    "exists": "Sudah dimuat turun",
+    "missing": "Tiada {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kulit album",
+      "lyrics": "lirik",
+      "tags": "tag"
+    },
+    "substitute": "Menggunakan versi daripada “{album}”"
+  },
+  "settings": {
+    "title": "Tetapan",
+    "quality": "Kualiti Audio",
+    "lossless": "Tanpa Kehilangan",
+    "high": "Tinggi (256 kbps)",
+    "low": "Rendah (128 kbps)",
+    "concurrency": "Muat Turun Serentak",
+    "concurrent": "{count}",
+    "overwrite": "Tulis Ganti Fail Sedia Ada",
+    "lyrics": "Lirik",
+    "embed": "Benamkan ke dalam Lagu",
+    "file": "Simpan sebagai Fail",
+    "off": "Mati",
+    "plainText": "Teks Biasa",
+    "wordByWord": "{format} (Perkataan demi Perkataan)",
+    "region": "Rantau Pelayaran",
+    "followAccount": "Ikut Akaun",
+    "followAccountRegion": "Ikut Akaun ({region})",
+    "playback": "Main Lagu",
+    "language": "Bahasa",
+    "followSystem": "Ikut Sistem",
+    "logout": "Daftar Keluar",
+    "loggingOut": "Sedang Daftar Keluar…",
+    "confirmLogout": "Daftar keluar dan batalkan semua muat turun?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Tanya setiap kali"
+  },
+  "errors": {
+    "launch": "Tidak Dapat Dimulakan",
+    "engine": "Tidak dapat memulakan penyahsulitan. Cuba lagi.",
+    "decrypt": "Penyahsulitan gagal. Cuba lagi.",
+    "offline": "Tiada sambungan internet",
+    "timeout": "Masa sambungan tamat. Cuba lagi.",
+    "storage": "Storan tidak mencukupi",
+    "session": "Sesi anda telah tamat tempoh. Daftar keluar kemudian daftar masuk semula.",
+    "tooMany": "Terlalu banyak permintaan. Cuba lagi nanti.",
+    "busy": "Pelayan Apple sedang sibuk. Cuba lagi nanti.",
+    "isrc": "Tiada padanan untuk ISRC ini",
+    "region": "Tidak tersedia di rantau anda",
+    "link": "Pautan ini tidak disokong",
+    "audio": "Apple tidak menyediakan audio untuk lagu ini",
+    "device": "Apl Muzik tidak dapat memainkan lagu ini. Pastikan akaun yang digunakan mempunyai langganan Apple Music.",
+    "interrupted": "Muat turun terganggu. Cuba lagi.",
+    "other": "Ralat berlaku: {message}",
+    "quality": "Apple tidak menyediakan kualiti audio ini"
+  }
+}

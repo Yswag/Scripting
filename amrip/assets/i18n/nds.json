@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Tomaken",
+    "retry": "Nochmaal versöken",
+    "cancel": "Afbreken",
+    "done": "Fardig",
+    "more": "Mehr",
+    "failed": "Fehlslaan",
+    "expand": "Utklappen",
+    "collapse": "Inklappen"
+  },
+  "tabs": {
+    "browse": "Opdecken",
+    "library": "Mediathek",
+    "downloads": "Downloads",
+    "search": "Söken"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Leed warrt noch rünnerlaadt",
+      "other": "{count} Leder warrt noch rünnerlaadt"
+    },
+    "minimize": "Lütter maken un wieder rünnerladen",
+    "cancelAndClose": "Downloads afbreken un tomaken"
+  },
+  "login": {
+    "title": "Anmellen",
+    "account": "Apple Account",
+    "password": "Passwoort",
+    "code": "Bestätigenskood",
+    "wrongCredentials": "Verkehrten Apple Account oder Passwoort",
+    "wrongCode": "Verkehrten Bestätigenskood",
+    "refused": "Apple hett dit Anmellen aflehnt",
+    "refusedCode": "Apple hett dit Anmellen aflehnt ({code})",
+    "unavailable": "Kunn nich anmellen"
+  },
+  "browse": {
+    "new": "Nee",
+    "recommended": "För di",
+    "charts": "Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Leed",
+      "other": "{count} Leder"
+    },
+    "download": {
+      "one": "{count} Leed rünnerladen",
+      "other": "{count} Leder rünnerladen"
+    },
+    "selected": "{count} utsöcht",
+    "select": "Utsöken",
+    "selectAll": "Allens utsöken",
+    "deselectAll": "Utwahl opheben",
+    "unavailable": "Nich verföögbor"
+  },
+  "artist": {
+    "topSongs": "Top-Leder",
+    "albums": "Alben",
+    "singles": "Singles & EPs",
+    "live": "Live-Alben",
+    "compilations": "Sammlungen",
+    "allAlbums": "All Alben",
+    "showAll": "Allens wiesen",
+    "showLess": "Minner wiesen"
+  },
+  "library": {
+    "playlists": "Afspeellisten",
+    "albums": "Alben",
+    "songs": "Leder",
+    "noPlaylists": "Keen Afspeellisten",
+    "noAlbums": "Keen Alben",
+    "noSongs": "Keen Leder"
+  },
+  "types": {
+    "artist": "Künstler",
+    "album": "Album",
+    "playlist": "Afspeellist",
+    "song": "Leed",
+    "video": "Video"
+  },
+  "search": {
+    "song": "All Leder",
+    "album": "All Alben",
+    "artist": "All Künstlers",
+    "playlist": "All Afspeellisten",
+    "nothing": "Keen Resultaten för „{term}“"
+  },
+  "media": {
+    "download": "Rünnerladen",
+    "cancel": "Download afbreken",
+    "downloaded": "Rünnerlaadt",
+    "retry": "Download fehlslaan, nochmaal versöken",
+    "again": "Nochmaal rünnerladen",
+    "play": "Afspelen",
+    "pause": "Paus",
+    "next": "Nächst",
+    "idle": "Speelt nix af",
+    "goToAlbum": "Na’t Album",
+    "stopPlaying": "Afspelen utmaken"
+  },
+  "downloads": {
+    "empty": "Keen Downloads",
+    "retryAll": "Allens nochmaal versöken",
+    "clearFailed": "Fehlslaan wegdoon",
+    "share": "Delen",
+    "delete": "Wegdoon",
+    "confirmDelete": {
+      "=1": "„{title}“ wegdoon?",
+      "other": "{count} Leder ut „{title}“ wegdoon?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} Leed wegdoon?",
+      "other": "{count} Leder wegdoon?"
+    },
+    "deleteFailed": {
+      "one": "{count} Leed kunn nich wegdaan warrn",
+      "other": "{count} Leder kunnen nich wegdaan warrn"
+    },
+    "sort": "Sorteren na",
+    "orders": {
+      "recent": "Kürzlich rünnerlaadt",
+      "artist": "Künstler",
+      "size": "Grött"
+    },
+    "cancelAll": "Allens afbreken",
+    "musicVideo": "Musikvideos warrt noch nich ünnerstütt",
+    "unavailable": "In dien Land oder Region nich verföögbor",
+    "unknown": "Unbekannt Fehler",
+    "exists": "Al rünnerlaadt",
+    "missing": "Dat fehlt: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "Cover",
+      "lyrics": "Leedtext",
+      "tags": "Tags"
+    },
+    "substitute": "De Version vun „{album}“ bruukt"
+  },
+  "settings": {
+    "title": "Instellen",
+    "quality": "Audioqualität",
+    "lossless": "Ahn Verlust",
+    "high": "Hooch (256 kbps)",
+    "low": "Sied (128 kbps)",
+    "concurrency": "Downloads togliek",
+    "concurrent": "{count}",
+    "overwrite": "Bestahnde Dateien överschrieven",
+    "lyrics": "Leedtext",
+    "embed": "In’t Leed inbetten",
+    "file": "As Datei spiekern",
+    "off": "Ut",
+    "plainText": "Eenfachen Text",
+    "wordByWord": "{format} (Woort för Woort)",
+    "region": "Region för’t Opdecken",
+    "followAccount": "So as dat Konto",
+    "followAccountRegion": "So as dat Konto ({region})",
+    "playback": "Leder afspelen",
+    "language": "Spraak",
+    "followSystem": "So as dat System",
+    "logout": "Afmellen",
+    "loggingOut": "Warrt afmellt…",
+    "confirmLogout": "Afmellen un all Downloads afbreken?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Jümmers fragen"
+  },
+  "errors": {
+    "launch": "Kunn nich starten",
+    "engine": "Dat Entschlöteln kunn nich start warrn. Versök dat nochmaal.",
+    "decrypt": "Entschlöteln fehlslaan. Versök dat nochmaal.",
+    "offline": "Keen Internetverbinnen",
+    "timeout": "De Verbinnen is aflopen. Versök dat nochmaal.",
+    "storage": "Nich noog Spiekerplatz",
+    "session": "Dien Sitzung is aflopen. Mell di af un denn wedder an.",
+    "tooMany": "To vele Anfragen. Versök dat later nochmaal.",
+    "busy": "De Servers vun Apple hebbt to doon. Versök dat later nochmaal.",
+    "isrc": "Keen Treffer för dissen ISRC",
+    "region": "In dien Region nich verföögbor",
+    "link": "Disse Link warrt nich ünnerstütt",
+    "audio": "Apple gifft för dit Leed keen Audio ut",
+    "device": "De Musik-App kunn dit Leed nich afspelen. Kiek na, dat dat Konto en Apple Music-Abo hett.",
+    "interrupted": "De Download is ünnerbraken worrn. Versök dat nochmaal.",
+    "other": "Wat is scheefgahn: {message}",
+    "quality": "Apple büdd disse Audioqualität nich an"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Chiudi",
+    "retry": "Prova arrè",
+    "cancel": "Annulla",
+    "done": "Fattu",
+    "more": "Àutru",
+    "failed": "Fallìu",
+    "expand": "Spanzi",
+    "collapse": "Riduci"
+  },
+  "tabs": {
+    "browse": "Esplora",
+    "library": "Bibbliuteca",
+    "downloads": "Scaricamenti",
+    "search": "Cerca"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} canzuna s’à sta ancora scaricannu",
+      "other": "{count} canzuni s’à stanu ancora scaricannu"
+    },
+    "minimize": "Minimizzi e cuntinua a scaricari",
+    "cancelAndClose": "Annulla li scaricamenti e chiudi"
+  },
+  "login": {
+    "title": "Trasi",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Còdici di vìrifica",
+    "wrongCredentials": "Apple Account o password sbagliati",
+    "wrongCode": "Còdici di vìrifica sbagliatu",
+    "refused": "Apple rifiutau st’accessu",
+    "refusedCode": "Apple rifiutau st’accessu ({code})",
+    "unavailable": "Nun si potti tràsiri"
+  },
+  "browse": {
+    "new": "Nuvità",
+    "recommended": "Pi tia",
+    "charts": "Classìfichi"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} canzuna",
+      "other": "{count} canzuni"
+    },
+    "download": {
+      "one": "Scarica {count} canzuna",
+      "other": "Scarica {count} canzuni"
+    },
+    "selected": "{count} scigghiuti",
+    "select": "Scigghi",
+    "selectAll": "Scigghi tuttu",
+    "deselectAll": "Leva tuttu",
+    "unavailable": "Nun dispunìbbili"
+  },
+  "artist": {
+    "topSongs": "Canzuni cchiù beddi",
+    "albums": "Album",
+    "singles": "Sìnguli e EP",
+    "live": "Album Live",
+    "compilations": "Cumpilazzioni",
+    "allAlbums": "Tutti l’album",
+    "showAll": "Mustra tuttu",
+    "showLess": "Mustra menu"
+  },
+  "library": {
+    "playlists": "Playlist",
+    "albums": "Album",
+    "songs": "Canzuni",
+    "noPlaylists": "Nudda playlist",
+    "noAlbums": "Nudd’album",
+    "noSongs": "Nudda canzuna"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Canzuna",
+    "video": "Vidiu"
+  },
+  "search": {
+    "song": "Tutti li canzuni",
+    "album": "Tutti l’album",
+    "artist": "Tutti l’artisti",
+    "playlist": "Tutti li playlist",
+    "nothing": "Nuddu risurtatu pi «{term}»"
+  },
+  "media": {
+    "download": "Scarica",
+    "cancel": "Annulla scaricamentu",
+    "downloaded": "Scaricata",
+    "retry": "Scaricamentu fallìu, prova arrè",
+    "again": "Scarica arrè",
+    "play": "Ripruduci",
+    "pause": "Pausa",
+    "next": "Appressu",
+    "idle": "Nudda ripruduzzioni",
+    "goToAlbum": "Vai a l’album",
+    "stopPlaying": "Ferma la ripruduzzioni"
+  },
+  "downloads": {
+    "empty": "Nuddu scaricamentu",
+    "retryAll": "Prova tuttu arrè",
+    "clearFailed": "Sguassa li falliti",
+    "share": "Sparti",
+    "delete": "Cancella",
+    "confirmDelete": {
+      "=1": "Cancillari «{title}»?",
+      "other": "Cancillari {count} canzuni di «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Cancillari {count} canzuna?",
+      "other": "Cancillari {count} canzuni?"
+    },
+    "deleteFailed": {
+      "one": "{count} canzuna nun si potti cancillari",
+      "other": "{count} canzuni nun si pòttiru cancillari"
+    },
+    "sort": "Ordina pi",
+    "orders": {
+      "recent": "Scaricati di ricenti",
+      "artist": "Artista",
+      "size": "Diminzioni"
+    },
+    "cancelAll": "Annulla tuttu",
+    "musicVideo": "Li vidiu musicali nun sunnu ancora suppurtati",
+    "unavailable": "Nun dispunìbbili ntô tò paisi o riggiuni",
+    "unknown": "Erruri scanusciutu",
+    "exists": "Già scaricata",
+    "missing": "Manca: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cupirtina",
+      "lyrics": "paroli",
+      "tags": "etichetti"
+    },
+    "substitute": "Addupirata la virsioni di «{album}»"
+  },
+  "settings": {
+    "title": "Mpustazzioni",
+    "quality": "Qualità audiu",
+    "lossless": "Senza pèrdita",
+    "high": "Àuta (256 kbps)",
+    "low": "Vascia (128 kbps)",
+    "concurrency": "Scaricamenti nzèmmula",
+    "concurrent": "{count}",
+    "overwrite": "Sovrascrivi li file esistenti",
+    "lyrics": "Paroli",
+    "embed": "Mèttili ntâ canzuna",
+    "file": "Sarva comu file",
+    "off": "Stutatu",
+    "plainText": "Testu sìmplici",
+    "wordByWord": "{format} (parola pi parola)",
+    "region": "Riggiuni d’esplorazzioni",
+    "followAccount": "Uguali ô cuntu",
+    "followAccountRegion": "Uguali ô cuntu ({region})",
+    "playback": "Ripruduci canzuni",
+    "language": "Lingua",
+    "followSystem": "Uguali ô sistema",
+    "logout": "Nesci",
+    "loggingOut": "Niscennu…",
+    "confirmLogout": "Nèsciri e annullari tutti li scaricamenti?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Dumanna ogni vota"
+  },
+  "errors": {
+    "launch": "Nun si potti avviari",
+    "engine": "Nun si potti avviari la decrittazzioni. Prova arrè.",
+    "decrypt": "La decrittazzioni fallìu. Prova arrè.",
+    "offline": "Nudda cunnissioni internet",
+    "timeout": "La cunnissioni scadìu. Prova arrè.",
+    "storage": "Nun c’è abbastanza spazziu",
+    "session": "La tò sissioni scadìu. Nesci e poi trasi arrè.",
+    "tooMany": "Troppi richièsti. Prova arrè cchiù tardu.",
+    "busy": "Li server di Apple sunnu occupati. Prova arrè cchiù tardu.",
+    "isrc": "Nudda currispunnènza pi st’ISRC",
+    "region": "Nun dispunìbbili ntâ tò riggiuni",
+    "link": "Stu ligami nun è suppurtatu",
+    "audio": "Apple nun duna audiu pi sta canzuna",
+    "device": "L’app Mùsica nun potti riprudùciri sta canzuna. Assicùrati ca lu cuntu chi usa havi n’abbunamentu Apple Music.",
+    "interrupted": "Lu scaricamentu vinni ntirruttu. Prova arrè.",
+    "other": "Quarchi cosa jìu torta: {message}",
+    "quality": "Apple nun ofri sta qualità audiu"
+  }
+}

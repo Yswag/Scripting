@@ -1,0 +1,190 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>anisette</title>
+<script>
+const LIB_PATH = "./anisette";
+const PROV_PATH = "./anisette";
+
+const state = { module: null, stores: null, core: null, device: null, session: 0 };
+
+function b64(bytes) {
+  let text = "";
+  for (let index = 0; index < bytes.length; index += 1) text += String.fromCharCode(bytes[index]);
+  return btoa(text);
+}
+
+function unb64(text) {
+  const binary = atob(text);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+function ensure(name) {
+  const fn = state.module[name];
+  if (typeof fn !== "function") throw new Error(`missing export ${name}`);
+  return fn;
+}
+
+function alloc(bytes) {
+  const pointer = Number(ensure("_malloc")(bytes.length));
+  state.module.HEAPU8.set(bytes, pointer);
+  return pointer;
+}
+
+function allocStr(value) {
+  const size = state.module.lengthBytesUTF8(value) + 1;
+  const pointer = Number(ensure("_malloc")(size));
+  state.module.stringToUTF8(value, pointer, size);
+  return pointer;
+}
+
+function read(pointer, length) {
+  if (!pointer || !length) return new Uint8Array(0);
+  return state.module.HEAPU8.slice(Number(pointer), Number(pointer) + Number(length));
+}
+
+function lastError() {
+  const pointer = Number(ensure("_anisette_last_error_ptr")());
+  const length = Number(ensure("_anisette_last_error_len")());
+  return length === 0 ? "" : new TextDecoder().decode(read(pointer, length));
+}
+
+function ensureDirectories() {
+  const FS = state.module.FS;
+  try { FS.mkdirTree("/anisette"); } catch {}
+  try { FS.mount(FS.filesystems.IDBFS, {}, "/anisette"); } catch {}
+}
+
+async function module() {
+  if (state.module) return state.module;
+  state.stores = new Uint8Array(await (await fetch("./libstoreservicescore.so")).arrayBuffer());
+  state.core = new Uint8Array(await (await fetch("./libCoreADI.so")).arrayBuffer());
+  const create = (await import("./anisette_rs.js")).default;
+  state.module = await create({ noInitialRun: true });
+  return state.module;
+}
+
+function writeDevice() {
+  const bytes = new TextEncoder().encode(JSON.stringify(state.device, null, 2));
+  const pathPointer = allocStr(`${LIB_PATH}/device.json`);
+  const dataPointer = alloc(bytes);
+  const ret = Number(ensure("_anisette_fs_write_file")(pathPointer, dataPointer, bytes.length));
+  ensure("_free")(pathPointer);
+  ensure("_free")(dataPointer);
+  if (ret !== 0) throw new Error(`fs_write_file: ${lastError()}`);
+}
+
+function initFromBlobs() {
+  const storesPointer = alloc(state.stores);
+  const corePointer = alloc(state.core);
+  const libPointer = allocStr(LIB_PATH);
+  const provisionPointer = allocStr(PROV_PATH);
+  const identifierPointer = allocStr(state.device.identifier);
+  const ret = Number(ensure("_anisette_init_from_blobs")(
+    storesPointer, state.stores.length, corePointer, state.core.length,
+    libPointer, provisionPointer, identifierPointer,
+  ));
+  ensure("_free")(storesPointer);
+  ensure("_free")(corePointer);
+  ensure("_free")(libPointer);
+  ensure("_free")(provisionPointer);
+  ensure("_free")(identifierPointer);
+  if (ret !== 0) throw new Error(`init_from_blobs: ${lastError()}`);
+}
+
+function requireModule() {
+  if (!state.module) throw new Error("the module is not loaded yet");
+}
+
+window.ani = {
+  jobs: {},
+  seq: 0,
+
+  run(name, argsJson) {
+    const id = String((this.seq += 1));
+    const job = { done: false, result: "", error: "" };
+    this.jobs[id] = job;
+    Promise.resolve()
+      .then(() => this.handlers[name].apply(this, JSON.parse(argsJson)))
+      .then(value => { job.result = String(value); })
+      .catch(error => { job.error = String(error && error.message ? error.message : error); })
+      .finally(() => { job.done = true; });
+    return id;
+  },
+
+  poll(id) {
+    const job = this.jobs[id];
+    if (!job) return "ERR: no such job";
+    if (!job.done) return "";
+    delete this.jobs[id];
+    return job.error ? `ERR: ${job.error}` : job.result;
+  },
+
+  runSync(name, argsJson) {
+    try {
+      const handler = this.syncHandlers[name];
+      if (typeof handler !== "function") return `ERR: no such handler ${name}`;
+      return String(handler.apply(this, JSON.parse(argsJson)));
+    } catch (error) {
+      return `ERR: ${error && error.message ? error.message : error}`;
+    }
+  },
+
+  handlers: {
+    async boot(deviceJson, adiPbB64) {
+      state.device = JSON.parse(deviceJson);
+      await module();
+      ensureDirectories();
+      writeDevice();
+      if (adiPbB64) state.module.FS.writeFile("/anisette/adi.pb", unb64(adiPbB64));
+      initFromBlobs();
+      return JSON.stringify({ ok: true });
+    },
+  },
+
+  syncHandlers: {
+    readAdiPb() {
+      requireModule();
+      const bytes = state.module.FS.readFile("/anisette/adi.pb");
+      return JSON.stringify({ ok: true, adiPb: b64(bytes) });
+    },
+
+    start(spimB64, dsidText) {
+      requireModule();
+      const spim = unb64(spimB64);
+      const pointer = alloc(spim);
+      const ret = Number(ensure("_anisette_start_provisioning")(BigInt(dsidText), pointer, spim.length));
+      ensure("_free")(pointer);
+      if (ret !== 0) return JSON.stringify({ ok: false, error: lastError() });
+      state.session = Number(ensure("_anisette_get_session")()) >>> 0;
+      const cpim = read(Number(ensure("_anisette_get_cpim_ptr")()), Number(ensure("_anisette_get_cpim_len")()));
+      return JSON.stringify({ ok: true, cpim: b64(cpim) });
+    },
+
+    end(ptmB64, tkB64) {
+      requireModule();
+      const ptm = unb64(ptmB64);
+      const tk = unb64(tkB64);
+      const ptmPointer = alloc(ptm);
+      const tkPointer = alloc(tk);
+      const ret = Number(ensure("_anisette_end_provisioning")(state.session >>> 0, ptmPointer, ptm.length, tkPointer, tk.length));
+      ensure("_free")(ptmPointer);
+      ensure("_free")(tkPointer);
+      return JSON.stringify({ ok: ret === 0, error: ret === 0 ? "" : lastError() });
+    },
+
+    otp(dsidText) {
+      requireModule();
+      ensureDirectories();
+      writeDevice();
+      initFromBlobs();
+      const ret = Number(ensure("_anisette_request_otp")(BigInt(dsidText)));
+      if (ret !== 0) return JSON.stringify({ ok: false, error: lastError() });
+      const otp = read(Number(ensure("_anisette_get_otp_ptr")()), Number(ensure("_anisette_get_otp_len")()));
+      const mid = read(Number(ensure("_anisette_get_mid_ptr")()), Number(ensure("_anisette_get_mid_len")()));
+      return JSON.stringify({ ok: true, otp: b64(otp), mid: b64(mid), otpLength: otp.length, midLength: mid.length });
+    },
+  },
+};
+</script>

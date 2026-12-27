@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Charlie-Lima-Oscar-Sierra-Echo",
+    "retry": "Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
+    "cancel": "Charlie-Alfa-November-Charlie-Echo-Lima",
+    "done": "Delta-Oscar-November-Echo",
+    "more": "Mike-Oscar-Romeo-Echo",
+    "failed": "Foxtrot-Alfa-India-Lima-Echo-Delta",
+    "expand": "Echo-X-ray-Papa-Alfa-November-Delta",
+    "collapse": "Charlie-Oscar-Lima-Lima-Alfa-Papa-Sierra-Echo"
+  },
+  "tabs": {
+    "browse": "Bravo-Romeo-Oscar-Whiskey-Sierra-Echo",
+    "library": "Lima-India-Bravo-Romeo-Alfa-Romeo-Yankee",
+    "downloads": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Sierra",
+    "search": "Sierra-Echo-Alfa-Romeo-Charlie-Hotel"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Sierra-Oscar-November-Golf Sierra-Tango-India-Lima-Lima Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-India-November-Golf",
+      "other": "{count} Sierra-Oscar-November-Golf-Sierra Sierra-Tango-India-Lima-Lima Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-India-November-Golf"
+    },
+    "minimize": "Mike-India-November-India-Mike-India-Zulu-Echo Alfa-November-Delta Kilo-Echo-Echo-Papa Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-India-November-Golf",
+    "cancelAndClose": "Charlie-Alfa-November-Charlie-Echo-Lima Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Sierra Alfa-November-Delta Charlie-Lima-Oscar-Sierra-Echo"
+  },
+  "login": {
+    "title": "Sierra-India-Golf-November India-November",
+    "account": "Alfa-Papa-Papa-Lima-Echo Alfa-Charlie-Charlie-Oscar-Uniform-November-Tango",
+    "password": "Papa-Alfa-Sierra-Sierra-Whiskey-Oscar-Romeo-Delta",
+    "code": "Victor-Echo-Romeo-India-Foxtrot-India-Charlie-Alfa-Tango-India-Oscar-November Charlie-Oscar-Delta-Echo",
+    "wrongCredentials": "India-November-Charlie-Oscar-Romeo-Romeo-Echo-Charlie-Tango Alfa-Papa-Papa-Lima-Echo Alfa-Charlie-Charlie-Oscar-Uniform-November-Tango Oscar-Romeo Papa-Alfa-Sierra-Sierra-Whiskey-Oscar-Romeo-Delta",
+    "wrongCode": "India-November-Charlie-Oscar-Romeo-Romeo-Echo-Charlie-Tango Victor-Echo-Romeo-India-Foxtrot-India-Charlie-Alfa-Tango-India-Oscar-November Charlie-Oscar-Delta-Echo",
+    "refused": "Alfa-Papa-Papa-Lima-Echo Delta-Echo-Charlie-Lima-India-November-Echo-Delta Tango-Hotel-India-Sierra Sierra-India-Golf-November-India-November",
+    "refusedCode": "Alfa-Papa-Papa-Lima-Echo Delta-Echo-Charlie-Lima-India-November-Echo-Delta Tango-Hotel-India-Sierra Sierra-India-Golf-November-India-November{code}",
+    "unavailable": "Charlie-Oscar-Uniform-Lima-Delta-November-Tango Sierra-India-Golf-November India-November"
+  },
+  "browse": {
+    "new": "November-Echo-Whiskey",
+    "recommended": "Foxtrot-Oscar-Romeo Yankee-Oscar-Uniform",
+    "charts": "Charlie-Hotel-Alfa-Romeo-Tango-Sierra"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Sierra-Oscar-November-Golf",
+      "other": "{count} Sierra-Oscar-November-Golf-Sierra"
+    },
+    "download": {
+      "one": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta {count} Sierra-Oscar-November-Golf",
+      "other": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta {count} Sierra-Oscar-November-Golf-Sierra"
+    },
+    "selected": "{count} Sierra-Echo-Lima-Echo-Charlie-Tango-Echo-Delta",
+    "select": "Sierra-Echo-Lima-Echo-Charlie-Tango",
+    "selectAll": "Sierra-Echo-Lima-Echo-Charlie-Tango Alfa-Lima-Lima",
+    "deselectAll": "Delta-Echo-Sierra-Echo-Lima-Echo-Charlie-Tango Alfa-Lima-Lima",
+    "unavailable": "Uniform-November-Alfa-Victor-Alfa-India-Lima-Alfa-Bravo-Lima-Echo"
+  },
+  "artist": {
+    "topSongs": "Tango-Oscar-Papa Sierra-Oscar-November-Golf-Sierra",
+    "albums": "Alfa-Lima-Bravo-Uniform-Mike-Sierra",
+    "singles": "Sierra-India-November-Golf-Lima-Echo-Sierra Echo-Papa-Sierra",
+    "live": "Lima-India-Victor-Echo Alfa-Lima-Bravo-Uniform-Mike-Sierra",
+    "compilations": "Charlie-Oscar-Mike-Papa-India-Lima-Alfa-Tango-India-Oscar-November-Sierra",
+    "allAlbums": "Alfa-Lima-Lima Alfa-Lima-Bravo-Uniform-Mike-Sierra",
+    "showAll": "Sierra-Hotel-Oscar-Whiskey Alfa-Lima-Lima",
+    "showLess": "Sierra-Hotel-Oscar-Whiskey Lima-Echo-Sierra-Sierra"
+  },
+  "library": {
+    "playlists": "Papa-Lima-Alfa-Yankee-Lima-India-Sierra-Tango-Sierra",
+    "albums": "Alfa-Lima-Bravo-Uniform-Mike-Sierra",
+    "songs": "Sierra-Oscar-November-Golf-Sierra",
+    "noPlaylists": "November-Oscar Papa-Lima-Alfa-Yankee-Lima-India-Sierra-Tango-Sierra",
+    "noAlbums": "November-Oscar Alfa-Lima-Bravo-Uniform-Mike-Sierra",
+    "noSongs": "November-Oscar Sierra-Oscar-November-Golf-Sierra"
+  },
+  "types": {
+    "artist": "Alfa-Romeo-Tango-India-Sierra-Tango",
+    "album": "Alfa-Lima-Bravo-Uniform-Mike",
+    "playlist": "Papa-Lima-Alfa-Yankee-Lima-India-Sierra-Tango",
+    "song": "Sierra-Oscar-November-Golf",
+    "video": "Victor-India-Delta-Echo-Oscar"
+  },
+  "search": {
+    "song": "Alfa-Lima-Lima Sierra-Oscar-November-Golf-Sierra",
+    "album": "Alfa-Lima-Lima Alfa-Lima-Bravo-Uniform-Mike-Sierra",
+    "artist": "Alfa-Lima-Lima Alfa-Romeo-Tango-India-Sierra-Tango-Sierra",
+    "playlist": "Alfa-Lima-Lima Papa-Lima-Alfa-Yankee-Lima-India-Sierra-Tango-Sierra",
+    "nothing": "November-Oscar Romeo-Echo-Sierra-Uniform-Lima-Tango-Sierra Foxtrot-Oscar-Romeo{term}"
+  },
+  "media": {
+    "download": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta",
+    "cancel": "Charlie-Alfa-November-Charlie-Echo-Lima Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta",
+    "downloaded": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Echo-Delta",
+    "retry": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta Foxtrot-Alfa-India-Lima-Echo-Delta Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
+    "again": "Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta Alfa-Golf-Alfa-India-November",
+    "play": "Papa-Lima-Alfa-Yankee",
+    "pause": "Papa-Alfa-Uniform-Sierra-Echo",
+    "next": "November-Echo-X-ray-Tango",
+    "idle": "November-Oscar-Tango Papa-Lima-Alfa-Yankee-India-November-Golf",
+    "goToAlbum": "Golf-Oscar Tango-Oscar Alfa-Lima-Bravo-Uniform-Mike",
+    "stopPlaying": "Tango-Uniform-Romeo-November Oscar-Foxtrot-Foxtrot Papa-Lima-Alfa-Yankee-Bravo-Alfa-Charlie-Kilo"
+  },
+  "downloads": {
+    "empty": "November-Oscar Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Sierra",
+    "retryAll": "Romeo-Echo-Tango-Romeo-Yankee Alfa-Lima-Lima",
+    "clearFailed": "Charlie-Lima-Echo-Alfa-Romeo Foxtrot-Alfa-India-Lima-Echo-Delta",
+    "share": "Sierra-Hotel-Alfa-Romeo-Echo",
+    "delete": "Delta-Echo-Lima-Echo-Tango-Echo",
+    "confirmDelete": {
+      "=1": "Delta-Echo-Lima-Echo-Tango-Echo{title}",
+      "other": "Delta-Echo-Lima-Echo-Tango-Echo {count} Sierra-Oscar-November-Golf-Sierra Foxtrot-Romeo-Oscar-Mike{title}"
+    },
+    "confirmDeleteSelected": {
+      "one": "Delta-Echo-Lima-Echo-Tango-Echo {count} Sierra-Oscar-November-Golf",
+      "other": "Delta-Echo-Lima-Echo-Tango-Echo {count} Sierra-Oscar-November-Golf-Sierra"
+    },
+    "deleteFailed": {
+      "one": "{count} Sierra-Oscar-November-Golf Charlie-Oscar-Uniform-Lima-Delta-November-Tango Bravo-Echo Delta-Echo-Lima-Echo-Tango-Echo-Delta",
+      "other": "{count} Sierra-Oscar-November-Golf-Sierra Charlie-Oscar-Uniform-Lima-Delta-November-Tango Bravo-Echo Delta-Echo-Lima-Echo-Tango-Echo-Delta"
+    },
+    "sort": "Sierra-Oscar-Romeo-Tango Bravo-Yankee",
+    "orders": {
+      "recent": "Romeo-Echo-Charlie-Echo-November-Tango-Lima-Yankee Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Echo-Delta",
+      "artist": "Alfa-Romeo-Tango-India-Sierra-Tango",
+      "size": "Sierra-India-Zulu-Echo"
+    },
+    "cancelAll": "Charlie-Alfa-November-Charlie-Echo-Lima Alfa-Lima-Lima",
+    "musicVideo": "Mike-Uniform-Sierra-India-Charlie Victor-India-Delta-Echo-Oscar-Sierra Alfa-Romeo-Echo-November-Tango Sierra-Uniform-Papa-Papa-Oscar-Romeo-Tango-Echo-Delta Yankee-Echo-Tango",
+    "unavailable": "November-Oscar-Tango Alfa-Victor-Alfa-India-Lima-Alfa-Bravo-Lima-Echo India-November Yankee-Oscar-Uniform-Romeo Charlie-Oscar-Uniform-November-Tango-Romeo-Yankee Oscar-Romeo Romeo-Echo-Golf-India-Oscar-November",
+    "unknown": "Uniform-November-Kilo-November-Oscar-Whiskey-November Echo-Romeo-Romeo-Oscar-Romeo",
+    "exists": "Alfa-Lima-Romeo-Echo-Alfa-Delta-Yankee Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Echo-Delta",
+    "missing": "Mike-India-Sierra-Sierra-India-November-Golf {items}",
+    "missingSeparator": " / ",
+    "missingKinds": {
+      "cover": "Alfa-Romeo-Tango-Whiskey-Oscar-Romeo-Kilo",
+      "lyrics": "Lima-Yankee-Romeo-India-Charlie-Sierra",
+      "tags": "Tango-Alfa-Golf-Sierra"
+    },
+    "substitute": "Uniform-Sierra-Echo-Delta Tango-Hotel-Echo Victor-Echo-Romeo-Sierra-India-Oscar-November Foxtrot-Romeo-Oscar-Mike{album}"
+  },
+  "settings": {
+    "title": "Sierra-Echo-Tango-Tango-India-November-Golf-Sierra",
+    "quality": "Alfa-Uniform-Delta-India-Oscar Quebec-Uniform-Alfa-Lima-India-Tango-Yankee",
+    "lossless": "Lima-Oscar-Sierra-Sierra-Lima-Echo-Sierra-Sierra",
+    "high": "Hotel-India-Golf-Hotel (256 Kilo-Bravo-Papa-Sierra",
+    "low": "Lima-Oscar-Whiskey (128 Kilo-Bravo-Papa-Sierra",
+    "concurrency": "Sierra-India-Mike-Uniform-Lima-Tango-Alfa-November-Echo-Oscar-Uniform-Sierra Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Sierra",
+    "concurrent": "{count}",
+    "overwrite": "Oscar-Victor-Echo-Romeo-Whiskey-Romeo-India-Tango-Echo Echo-X-ray-India-Sierra-Tango-India-November-Golf Foxtrot-India-Lima-Echo-Sierra",
+    "lyrics": "Lima-Yankee-Romeo-India-Charlie-Sierra",
+    "embed": "Echo-Mike-Bravo-Echo-Delta India-November Sierra-Oscar-November-Golf",
+    "file": "Sierra-Alfa-Victor-Echo Alfa-Sierra Foxtrot-India-Lima-Echo",
+    "off": "Oscar-Foxtrot-Foxtrot",
+    "plainText": "Papa-Lima-Alfa-India-November Tango-Echo-X-ray-Tango",
+    "wordByWord": "{format} Whiskey-Oscar-Romeo-Delta Bravo-Yankee Whiskey-Oscar-Romeo-Delta",
+    "region": "Bravo-Romeo-Oscar-Whiskey-Sierra-India-November-Golf Romeo-Echo-Golf-India-Oscar-November",
+    "followAccount": "Sierra-Alfa-Mike-Echo Alfa-Sierra Alfa-Charlie-Charlie-Oscar-Uniform-November-Tango",
+    "followAccountRegion": "Sierra-Alfa-Mike-Echo Alfa-Sierra Alfa-Charlie-Charlie-Oscar-Uniform-November-Tango{region}",
+    "playback": "Papa-Lima-Alfa-Yankee Sierra-Oscar-November-Golf-Sierra",
+    "language": "Lima-Alfa-November-Golf-Uniform-Alfa-Golf-Echo",
+    "followSystem": "Sierra-Alfa-Mike-Echo Alfa-Sierra Sierra-Yankee-Sierra-Tango-Echo-Mike",
+    "logout": "Sierra-India-Golf-November Oscar-Uniform-Tango",
+    "loggingOut": "Sierra-India-Golf-November-India-November-Golf Oscar-Uniform-Tango",
+    "confirmLogout": "Sierra-India-Golf-November Oscar-Uniform-Tango Alfa-November-Delta Charlie-Alfa-November-Charlie-Echo-Lima Alfa-Lima-Lima Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Sierra",
+    "atmos": "Alfa-Tango-Mike-Oscar-Sierra (768 Kilo-Bravo-Papa-Sierra)",
+    "ask": "Alfa-Sierra-Kilo Echo-Victor-Echo-Romeo-Yankee Tango-India-Mike-Echo"
+  },
+  "errors": {
+    "launch": "Charlie-Oscar-Uniform-Lima-Delta-November-Tango Sierra-Tango-Alfa-Romeo-Tango",
+    "engine": "Charlie-Oscar-Uniform-Lima-Delta-November-Tango Sierra-Tango-Alfa-Romeo-Tango Delta-Echo-Charlie-Romeo-Yankee-Papa-Tango-India-Oscar-November Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
+    "decrypt": "Delta-Echo-Charlie-Romeo-Yankee-Papa-Tango-India-Oscar-November Foxtrot-Alfa-India-Lima-Echo-Delta Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
+    "offline": "November-Oscar India-November-Tango-Echo-Romeo-November-Echo-Tango Charlie-Oscar-November-November-Echo-Charlie-Tango-India-Oscar-November",
+    "timeout": "Tango-Hotel-Echo Charlie-Oscar-November-November-Echo-Charlie-Tango-India-Oscar-November Tango-India-Mike-Echo-Delta Oscar-Uniform-Tango Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
+    "storage": "November-Oscar-Tango Echo-November-Oscar-Uniform-Golf-Hotel Sierra-Tango-Oscar-Romeo-Alfa-Golf-Echo",
+    "session": "Yankee-Oscar-Uniform-Romeo Sierra-Echo-Sierra-Sierra-India-Oscar-November Echo-X-ray-Papa-India-Romeo-Echo-Delta Sierra-India-Golf-November Oscar-Uniform-Tango Tango-Hotel-Echo-November Sierra-India-Golf-November India-November Alfa-Golf-Alfa-India-November",
+    "tooMany": "Tango-Oscar-Oscar Mike-Alfa-November-Yankee Romeo-Echo-Quebec-Uniform-Echo-Sierra-Tango-Sierra Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November Lima-Alfa-Tango-Echo-Romeo",
+    "busy": "Alfa-Papa-Papa-Lima-Echo-Sierra Sierra-Echo-Romeo-Victor-Echo-Romeo-Sierra Alfa-Romeo-Echo Bravo-Uniform-Sierra-Yankee Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November Lima-Alfa-Tango-Echo-Romeo",
+    "isrc": "November-Oscar Mike-Alfa-Tango-Charlie-Hotel Foxtrot-Oscar-Romeo Tango-Hotel-India-Sierra India-Sierra-Romeo-Charlie",
+    "region": "November-Oscar-Tango Alfa-Victor-Alfa-India-Lima-Alfa-Bravo-Lima-Echo India-November Yankee-Oscar-Uniform-Romeo Romeo-Echo-Golf-India-Oscar-November",
+    "link": "Tango-Hotel-India-Sierra Lima-India-November-Kilo India-Sierra-November-Tango Sierra-Uniform-Papa-Papa-Oscar-Romeo-Tango-Echo-Delta",
+    "audio": "Alfa-Papa-Papa-Lima-Echo Delta-Oscar-Echo-Sierra-November-Tango Papa-Romeo-Oscar-Victor-India-Delta-Echo Alfa-Uniform-Delta-India-Oscar Foxtrot-Oscar-Romeo Tango-Hotel-India-Sierra Sierra-Oscar-November-Golf",
+    "device": "Tango-Hotel-Echo Mike-Uniform-Sierra-India-Charlie Alfa-Papa-Papa Charlie-Oscar-Uniform-Lima-Delta-November-Tango Papa-Lima-Alfa-Yankee Tango-Hotel-India-Sierra Sierra-Oscar-November-Golf Mike-Alfa-Kilo-Echo Sierra-Uniform-Romeo-Echo Tango-Hotel-Echo Alfa-Charlie-Charlie-Oscar-Uniform-November-Tango India-Tango Uniform-Sierra-Echo-Sierra Hotel-Alfa-Sierra Alfa-November Alfa-Papa-Papa-Lima-Echo Mike-Uniform-Sierra-India-Charlie Sierra-Uniform-Bravo-Sierra-Charlie-Romeo-India-Papa-Tango-India-Oscar-November",
+    "interrupted": "Tango-Hotel-Echo Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta Whiskey-Alfa-Sierra India-November-Tango-Echo-Romeo-Romeo-Uniform-Papa-Tango-Echo-Delta Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
+    "other": "Sierra-Oscar-Mike-Echo-Tango-Hotel-India-November-Golf Whiskey-Echo-November-Tango Whiskey-Romeo-Oscar-November-Golf {message}",
+    "quality": "Alfa-Papa-Papa-Lima-Echo Delta-Oscar-Echo-Sierra-November-Tango Oscar-Foxtrot-Foxtrot-Echo-Romeo Tango-Hotel-India-Sierra Alfa-Uniform-Delta-India-Oscar Quebec-Uniform-Alfa-Lima-India-Tango-Yankee"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Guānbì",
+    "retry": "Chóngshì",
+    "cancel": "Qǔxiāo",
+    "done": "Wánchéng",
+    "more": "Gèng duō",
+    "failed": "Shībài",
+    "expand": "Zhǎnkāi",
+    "collapse": "Shōuqǐ"
+  },
+  "tabs": {
+    "browse": "Liúlǎn",
+    "library": "Zīliàokù",
+    "downloads": "Xiàzài",
+    "search": "Sōusuǒ"
+  },
+  "leave": {
+    "downloading": "Hái yǒu {count} shǒu wèi xiàzài wánchéng",
+    "minimize": "Zuìxiǎohuà bìng jìxù xiàzài",
+    "cancelAndClose": "Qǔxiāo xiàzài bìng guānbì"
+  },
+  "login": {
+    "title": "Dēnglù",
+    "account": "Apple Zhànghù",
+    "password": "Mìmǎ",
+    "code": "Yànzhèngmǎ",
+    "wrongCredentials": "Apple Zhànghù huò mìmǎ bù zhèngquè",
+    "wrongCode": "Yànzhèngmǎ bù zhèngquè",
+    "refused": "Apple jùjué le zhè cì dēnglù",
+    "refusedCode": "Apple jùjué le zhè cì dēnglù ({code})",
+    "unavailable": "Wúfǎ dēnglù"
+  },
+  "browse": {
+    "new": "Zuìxīn",
+    "recommended": "Wèi nǐ tuījiàn",
+    "charts": "Páihángbǎng"
+  },
+  "collection": {
+    "songs": "{count} shǒu",
+    "download": "Xiàzài {count} shǒu",
+    "selected": "Yǐ xuǎn {count} shǒu",
+    "select": "Xuǎnzé",
+    "selectAll": "Quánxuǎn",
+    "deselectAll": "Qǔxiāo quánxuǎn",
+    "unavailable": "Wúfǎ huòqǔ"
+  },
+  "artist": {
+    "topSongs": "Rèmén gēqǔ",
+    "albums": "Zhuānjí",
+    "singles": "Dānqǔ hé EP",
+    "live": "Xiànchǎng zhuānjí",
+    "compilations": "Héjí",
+    "allAlbums": "Suǒyǒu zhuānjí",
+    "showAll": "Xiǎnshì quánbù",
+    "showLess": "Shōuqǐ"
+  },
+  "library": {
+    "playlists": "Gēdān",
+    "albums": "Zhuānjí",
+    "songs": "Gēqǔ",
+    "noPlaylists": "Méiyǒu gēdān",
+    "noAlbums": "Méiyǒu zhuānjí",
+    "noSongs": "Méiyǒu gēqǔ"
+  },
+  "types": {
+    "artist": "Yìrén",
+    "album": "Zhuānjí",
+    "playlist": "Gēdān",
+    "song": "Gēqǔ",
+    "video": "Shìpín"
+  },
+  "search": {
+    "song": "Suǒyǒu gēqǔ",
+    "album": "Suǒyǒu zhuānjí",
+    "artist": "Suǒyǒu yìrén",
+    "playlist": "Suǒyǒu gēdān",
+    "nothing": "Zhǎo bù dào “{term}”"
+  },
+  "media": {
+    "download": "Xiàzài",
+    "cancel": "Qǔxiāo xiàzài",
+    "downloaded": "Yǐ xiàzài",
+    "retry": "Xiàzài shībài, chóngshì",
+    "again": "Chóngxīn xiàzài",
+    "play": "Bōfàng",
+    "pause": "Zàntíng",
+    "next": "Xià yī shǒu",
+    "idle": "Wèi zài bōfàng",
+    "goToAlbum": "Qiánwǎng zhuānjí",
+    "stopPlaying": "Bù zài bōfàng"
+  },
+  "downloads": {
+    "empty": "Méiyǒu xiàzài xiàngmù",
+    "retryAll": "Quánbù chóngshì",
+    "clearFailed": "Qīngchú shībài xiàngmù",
+    "share": "Gòngxiǎng",
+    "delete": "Shānchú",
+    "confirmDelete": {
+      "=1": "Shānchú “{title}”?",
+      "other": "Shānchú “{title}” de {count} shǒu gēqǔ?"
+    },
+    "confirmDeleteSelected": "Shānchú {count} shǒu gēqǔ?",
+    "deleteFailed": "{count} shǒu wúfǎ shānchú",
+    "sort": "Páixù fāngshì",
+    "orders": {
+      "recent": "Zuìjìn xiàzài",
+      "artist": "Yìrén",
+      "size": "Dàxiǎo"
+    },
+    "cancelAll": "Quánbù qǔxiāo",
+    "musicVideo": "Zàn bù zhīchí MV",
+    "unavailable": "Mùqián wúfǎ zài nǐ de guójiā huò dìqū huòqǔ",
+    "unknown": "Wèizhī cuòwù",
+    "exists": "Yǐ cúnzài",
+    "missing": "Quēshǎo {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "fēngmiàn",
+      "lyrics": "gēcí",
+      "tags": "biāoqiān"
+    },
+    "substitute": "Gǎiyòng “{album}” de bǎnběn"
+  },
+  "settings": {
+    "title": "Shèzhì",
+    "quality": "Yīnzhì",
+    "lossless": "Wúsǔn",
+    "high": "Gāo (256 kbps)",
+    "low": "Dī (128 kbps)",
+    "concurrency": "Tóngshí xiàzài",
+    "concurrent": "{count} shǒu",
+    "overwrite": "Fùgài yǐ cúnzài de wénjiàn",
+    "lyrics": "Gēcí",
+    "embed": "Qiànrù gēqǔ",
+    "file": "Lìngcún wénjiàn",
+    "off": "Guānbì",
+    "plainText": "Chún wénběn",
+    "wordByWord": "{format} (Zhúzì)",
+    "region": "Liúlǎn dìqū",
+    "followAccount": "Gēnsuí zhànghù",
+    "followAccountRegion": "Gēnsuí zhànghù ({region})",
+    "playback": "Bōfàng gēqǔ",
+    "language": "Yǔyán",
+    "followSystem": "Gēnsuí xìtǒng",
+    "logout": "Tuìchū dēnglù",
+    "loggingOut": "Zhèngzài tuìchū…",
+    "confirmLogout": "Tuìchū dēnglù bìng qǔxiāo suǒyǒu xiàzài?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Měicì dōu wèn"
+  },
+  "errors": {
+    "launch": "Wúfǎ qǐdòng",
+    "engine": "Wúfǎ qǐdòng jiěmì, qǐng chóngshì",
+    "decrypt": "Jiěmì shībài, qǐng chóngshì",
+    "offline": "Méiyǒu wǎngluò liánjiē",
+    "timeout": "Liánjiē chāoshí, qǐng chóngshì",
+    "storage": "Cúnchǔ kōngjiān bùzú",
+    "session": "Dēnglù yǐ shīxiào, qǐng tuìchū hòu chóngxīn dēnglù",
+    "tooMany": "Qǐngqiú tài pínfán, qǐng shāohòu zài shì",
+    "busy": "Apple fúwùqì fánmáng, qǐng shāohòu zài shì",
+    "isrc": "Zhǎo bù dào zhège ISRC",
+    "region": "Nǐ de dìqū méiyǒu cǐ nèiróng",
+    "link": "Bù zhīchí zhège liànjiē",
+    "audio": "Apple méiyǒu tígōng zhè shǒu gē de yīnpín",
+    "device": "“Yīnyuè” wúfǎ bōfàng zhè shǒu gē, qǐng quèrèn yǐ dìngyuè Apple Music",
+    "interrupted": "Xiàzài zhōngduàn, qǐng chóngshì",
+    "other": "Fāshēng cuòwù: {message}",
+    "quality": "Apple méiyǒu tígōng zhège yīnzhì"
+  }
+}

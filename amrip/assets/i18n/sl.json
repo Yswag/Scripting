@@ -1,0 +1,199 @@
+{
+  "common": {
+    "close": "Zapri",
+    "retry": "Poskusi znova",
+    "cancel": "Prekliči",
+    "done": "Končano",
+    "more": "Več",
+    "failed": "Neuspešno",
+    "expand": "Razširi",
+    "collapse": "Strni"
+  },
+  "tabs": {
+    "browse": "Brskaj",
+    "library": "Knjižnica",
+    "downloads": "Prenosi",
+    "search": "Išči"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} skladba se še prenaša",
+      "two": "{count} skladbi se še prenašata",
+      "few": "{count} skladbe se še prenašajo",
+      "other": "{count} skladb se še prenaša"
+    },
+    "minimize": "Minimiziraj in nadaljuj prenos",
+    "cancelAndClose": "Prekliči prenose in zapri"
+  },
+  "login": {
+    "title": "Prijava",
+    "account": "Račun Apple",
+    "password": "Geslo",
+    "code": "Koda za preverjanje",
+    "wrongCredentials": "Napačen račun Apple ali geslo",
+    "wrongCode": "Napačna koda za preverjanje",
+    "refused": "Apple je zavrnil to prijavo",
+    "refusedCode": "Apple je zavrnil to prijavo ({code})",
+    "unavailable": "Prijava ni uspela"
+  },
+  "browse": {
+    "new": "Novo",
+    "recommended": "Za vas",
+    "charts": "Lestvice"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} skladba",
+      "two": "{count} skladbi",
+      "few": "{count} skladbe",
+      "other": "{count} skladb"
+    },
+    "download": {
+      "one": "Prenesi {count} skladbo",
+      "two": "Prenesi {count} skladbi",
+      "few": "Prenesi {count} skladbe",
+      "other": "Prenesi {count} skladb"
+    },
+    "selected": "Izbrano: {count}",
+    "select": "Izberi",
+    "selectAll": "Izberi vse",
+    "deselectAll": "Počisti izbor",
+    "unavailable": "Ni na voljo"
+  },
+  "artist": {
+    "topSongs": "Najboljše skladbe",
+    "albums": "Albumi",
+    "singles": "Singli in EP-ji",
+    "live": "Albumi v živo",
+    "compilations": "Kompilacije",
+    "allAlbums": "Vsi albumi",
+    "showAll": "Prikaži vse",
+    "showLess": "Prikaži manj"
+  },
+  "library": {
+    "playlists": "Seznami predvajanja",
+    "albums": "Albumi",
+    "songs": "Skladbe",
+    "noPlaylists": "Ni seznamov predvajanja",
+    "noAlbums": "Ni albumov",
+    "noSongs": "Ni skladb"
+  },
+  "types": {
+    "artist": "Izvajalec",
+    "album": "Album",
+    "playlist": "Seznam predvajanja",
+    "song": "Skladba",
+    "video": "Videoposnetek"
+  },
+  "search": {
+    "song": "Vse skladbe",
+    "album": "Vsi albumi",
+    "artist": "Vsi izvajalci",
+    "playlist": "Vsi seznami predvajanja",
+    "nothing": "Ni rezultatov za „{term}“"
+  },
+  "media": {
+    "download": "Prenesi",
+    "cancel": "Prekliči prenos",
+    "downloaded": "Preneseno",
+    "retry": "Prenos ni uspel, poskusi znova",
+    "again": "Prenesi znova",
+    "play": "Predvajaj",
+    "pause": "Zaustavi",
+    "next": "Naprej",
+    "idle": "Ni predvajanja",
+    "goToAlbum": "Pojdi na album",
+    "stopPlaying": "Izklopi predvajanje"
+  },
+  "downloads": {
+    "empty": "Ni prenosov",
+    "retryAll": "Poskusi vse znova",
+    "clearFailed": "Počisti neuspele",
+    "share": "Deli",
+    "delete": "Izbriši",
+    "confirmDelete": {
+      "=1": "Izbrisati „{title}“?",
+      "one": "Izbrisati {count} skladbo iz „{title}“?",
+      "two": "Izbrisati {count} skladbi iz „{title}“?",
+      "few": "Izbrisati {count} skladbe iz „{title}“?",
+      "other": "Izbrisati {count} skladb iz „{title}“?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Izbrisati {count} skladbo?",
+      "two": "Izbrisati {count} skladbi?",
+      "few": "Izbrisati {count} skladbe?",
+      "other": "Izbrisati {count} skladb?"
+    },
+    "deleteFailed": {
+      "one": "{count} skladbe ni bilo mogoče izbrisati",
+      "two": "{count} skladb ni bilo mogoče izbrisati",
+      "few": "{count} skladb ni bilo mogoče izbrisati",
+      "other": "{count} skladb ni bilo mogoče izbrisati"
+    },
+    "sort": "Razvrsti po",
+    "orders": {
+      "recent": "Nedavno preneseno",
+      "artist": "Izvajalec",
+      "size": "Velikost"
+    },
+    "cancelAll": "Prekliči vse",
+    "musicVideo": "Glasbeni videospoti še niso podprti",
+    "unavailable": "Ni na voljo v vaši državi ali regiji",
+    "unknown": "Neznana napaka",
+    "exists": "Že preneseno",
+    "missing": "Manjka: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "naslovnica",
+      "lyrics": "besedilo",
+      "tags": "oznake"
+    },
+    "substitute": "Uporabljena je bila različica iz „{album}“"
+  },
+  "settings": {
+    "title": "Nastavitve",
+    "quality": "Kakovost zvoka",
+    "lossless": "Brez izgub",
+    "high": "Visoka (256 kbps)",
+    "low": "Nizka (128 kbps)",
+    "concurrency": "Sočasni prenosi",
+    "concurrent": "{count}",
+    "overwrite": "Prepiši obstoječe datoteke",
+    "lyrics": "Besedila",
+    "embed": "Vdelaj v skladbo",
+    "file": "Shrani kot datoteko",
+    "off": "Izklopljeno",
+    "plainText": "Navadno besedilo",
+    "wordByWord": "{format} (besedo za besedo)",
+    "region": "Regija brskanja",
+    "followAccount": "Enako kot račun",
+    "followAccountRegion": "Enako kot račun ({region})",
+    "playback": "Predvajanje skladb",
+    "language": "Jezik",
+    "followSystem": "Enako kot sistem",
+    "logout": "Odjava",
+    "loggingOut": "Odjavljanje…",
+    "confirmLogout": "Se odjaviti in preklicati vse prenose?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Vprašaj vsakič"
+  },
+  "errors": {
+    "launch": "Zagon ni uspel",
+    "engine": "Dešifriranja ni bilo mogoče zagnati. Poskusite znova.",
+    "decrypt": "Dešifriranje ni uspelo. Poskusite znova.",
+    "offline": "Ni internetne povezave",
+    "timeout": "Čas povezave je potekel. Poskusite znova.",
+    "storage": "Premalo prostora za shranjevanje",
+    "session": "Vaša seja je potekla. Odjavite se in se nato znova prijavite.",
+    "tooMany": "Preveč zahtev. Poskusite znova pozneje.",
+    "busy": "Strežniki Apple so zasedeni. Poskusite znova pozneje.",
+    "isrc": "Ni zadetka za ta ISRC",
+    "region": "Ni na voljo v vaši regiji",
+    "link": "Ta povezava ni podprta",
+    "audio": "Apple ne ponuja zvoka za to skladbo",
+    "device": "Aplikacija Glasba ni mogla predvajati te skladbe. Prepričajte se, da ima račun, ki ga uporablja, naročnino na Apple Music.",
+    "interrupted": "Prenos je bil prekinjen. Poskusite znova.",
+    "other": "Nekaj je šlo narobe: {message}",
+    "quality": "Apple ne ponuja te kakovosti zvoka"
+  }
+}

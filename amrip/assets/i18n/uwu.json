@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Cwose",
+    "retry": "Twy Again",
+    "cancel": "Cancew",
+    "done": "Donye",
+    "more": "Mowe",
+    "failed": "Faiwed",
+    "expand": "Expand",
+    "collapse": "Cowwapse"
+  },
+  "tabs": {
+    "browse": "Bwowse",
+    "library": "Wibwawy",
+    "downloads": "Downwoads",
+    "search": "Seawch"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Song Stiww Downwoading uwu",
+      "other": "{count} Songs Stiww Downwoading uwu"
+    },
+    "minimize": "Minyimize and Keep Downwoading uwu",
+    "cancelAndClose": "Cancew Downwoads and Cwose uwu"
+  },
+  "login": {
+    "title": "Sign In",
+    "account": "Appwe Account",
+    "password": "Passwowd",
+    "code": "Vewification Code",
+    "wrongCredentials": "Incowwect Appwe Account ow passwowd uwu",
+    "wrongCode": "Incowwect vewification code uwu",
+    "refused": "Appwe decwinyed this sign-in uwu",
+    "refusedCode": "Appwe decwinyed this sign-in ({code}) uwu",
+    "unavailable": "Couwdn’t sign in"
+  },
+  "browse": {
+    "new": "Nyew",
+    "recommended": "Fow You",
+    "charts": "Chawts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Song",
+      "other": "{count} Songs"
+    },
+    "download": {
+      "one": "Downwoad {count} Song uwu",
+      "other": "Downwoad {count} Songs uwu"
+    },
+    "selected": "{count} Sewected",
+    "select": "Sewect",
+    "selectAll": "Sewect Aww",
+    "deselectAll": "Desewect Aww",
+    "unavailable": "Unyavaiwabwe"
+  },
+  "artist": {
+    "topSongs": "Top Songs",
+    "albums": "Awbums",
+    "singles": "Singwes & EPs",
+    "live": "Wive Awbums",
+    "compilations": "Compiwations",
+    "allAlbums": "Aww Awbums",
+    "showAll": "Show Aww",
+    "showLess": "Show Wess"
+  },
+  "library": {
+    "playlists": "Pwaywists",
+    "albums": "Awbums",
+    "songs": "Songs",
+    "noPlaylists": "Nyo Pwaywists",
+    "noAlbums": "Nyo Awbums",
+    "noSongs": "Nyo Songs"
+  },
+  "types": {
+    "artist": "Awtist",
+    "album": "Awbum",
+    "playlist": "Pwaywist",
+    "song": "Song",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Aww Songs",
+    "album": "Aww Awbums",
+    "artist": "Aww Awtists",
+    "playlist": "Aww Pwaywists",
+    "nothing": "Nyo wesuwts fow “{term}” uwu"
+  },
+  "media": {
+    "download": "Downwoad",
+    "cancel": "Cancew downwoad",
+    "downloaded": "Downwoaded",
+    "retry": "Downwoad faiwed, twy again uwu",
+    "again": "Downwoad again",
+    "play": "Pway",
+    "pause": "Pause",
+    "next": "Nyext",
+    "idle": "Nyot Pwaying",
+    "goToAlbum": "Go to Awbum",
+    "stopPlaying": "Tuwn Off Pwayback"
+  },
+  "downloads": {
+    "empty": "Nyo Downwoads",
+    "retryAll": "Wetwy Aww",
+    "clearFailed": "Cweaw Faiwed",
+    "share": "Shawe",
+    "delete": "Dewete",
+    "confirmDelete": {
+      "=1": "Dewete “{title}”?",
+      "other": "Dewete {count} songs fwom “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Dewete {count} song?",
+      "other": "Dewete {count} songs?"
+    },
+    "deleteFailed": {
+      "one": "{count} song couwdn’t be deweted uwu",
+      "other": "{count} songs couwdn’t be deweted uwu"
+    },
+    "sort": "Sowt By",
+    "orders": {
+      "recent": "Wecentwy Downwoaded uwu",
+      "artist": "Awtist",
+      "size": "Size"
+    },
+    "cancelAll": "Cancew Aww",
+    "musicVideo": "Music videos awen’t suppowted yet uwu",
+    "unavailable": "Nyot avaiwabwe in youw countwy ow wegion uwu",
+    "unknown": "Unknyown ewwow",
+    "exists": "Awweady downwoaded",
+    "missing": "Missing {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "awtwowk",
+      "lyrics": "wywics",
+      "tags": "tags"
+    },
+    "substitute": "Used da vewsion fwom “{album}” uwu"
+  },
+  "settings": {
+    "title": "Settings",
+    "quality": "Audio Quawity",
+    "lossless": "Wosswess",
+    "high": "High (256 kbps)",
+    "low": "Wow (128 kbps)",
+    "concurrency": "Simuwtanyeous Downwoads uwu",
+    "concurrent": "{count}",
+    "overwrite": "Ovewwwite Existing Fiwes uwu",
+    "lyrics": "Wywics",
+    "embed": "Embed in Song",
+    "file": "Save as Fiwe",
+    "off": "Off",
+    "plainText": "Pwain Text",
+    "wordByWord": "{format} (Wowd by Wowd) uwu",
+    "region": "Bwowsing Wegion",
+    "followAccount": "Same as Account",
+    "followAccountRegion": "Same as Account ({region}) uwu",
+    "playback": "Pway Songs",
+    "language": "Wanguage",
+    "followSystem": "Same as System",
+    "logout": "Sign Out",
+    "loggingOut": "Signying Out…",
+    "confirmLogout": "Sign out and cancew aww downwoads?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ask Evewy Time"
+  },
+  "errors": {
+    "launch": "Couwdn’t Stawt",
+    "engine": "Couwdn’t stawt decwyption. Twy again. uwu",
+    "decrypt": "Decwyption faiwed. Twy again. uwu",
+    "offline": "Nyo intewnyet connyection uwu",
+    "timeout": "Da connyection timed out. Twy again. uwu",
+    "storage": "Nyot enyough stowage uwu",
+    "session": "Youw session expiwed. Sign out, then sign in again. uwu",
+    "tooMany": "Too many wequests. Twy again watew. uwu",
+    "busy": "Appwe’s sewvews awe busy. Twy again watew. uwu",
+    "isrc": "Nyo match fow this ISWC uwu",
+    "region": "Nyot avaiwabwe in youw wegion uwu",
+    "link": "This wink isn’t suppowted uwu",
+    "audio": "Appwe doesn’t pwovide audio fow this song uwu",
+    "device": "Da Music app couwdn’t pway this song. Make suwe da account it uses has an Appwe Music subscwiption. uwu",
+    "interrupted": "Da downwoad was intewwupted. Twy again. uwu",
+    "other": "Something went wwong: {message} uwu",
+    "quality": "Appwe doesn’t offew this audio quawity uwu"
+  }
+}

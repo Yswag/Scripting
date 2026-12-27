@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "بند ڪريو",
+    "retry": "ٻيهر ڪوشش ڪريو",
+    "cancel": "رد ڪريو",
+    "done": "مڪمل",
+    "more": "وڌيڪ",
+    "failed": "ناڪام",
+    "expand": "وڌايو",
+    "collapse": "سڪيڙيو"
+  },
+  "tabs": {
+    "browse": "برائوز",
+    "library": "لائبريري",
+    "downloads": "ڊائون لوڊز",
+    "search": "ڳولها"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} گيت اڃا ڊائون لوڊ ٿي رهيو آهي",
+      "other": "{count} گيت اڃا ڊائون لوڊ ٿي رهيا آهن"
+    },
+    "minimize": "ننڍو ڪري ڊائون لوڊ جاري رکو",
+    "cancelAndClose": "ڊائون لوڊ رد ڪري بند ڪريو"
+  },
+  "login": {
+    "title": "سائين ان",
+    "account": "Apple Account",
+    "password": "پاسورڊ",
+    "code": "تصديقي ڪوڊ",
+    "wrongCredentials": "Apple Account يا پاسورڊ غلط آهي",
+    "wrongCode": "تصديقي ڪوڊ غلط آهي",
+    "refused": "Apple هي سائين ان رد ڪري ڇڏيو",
+    "refusedCode": "Apple هي سائين ان رد ڪري ڇڏيو ({code})",
+    "unavailable": "سائين ان نه ٿي سگهيو"
+  },
+  "browse": {
+    "new": "نئون",
+    "recommended": "توهان لاءِ",
+    "charts": "چارٽس"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} گيت",
+      "other": "{count} گيت"
+    },
+    "download": {
+      "one": "{count} گيت ڊائون لوڊ ڪريو",
+      "other": "{count} گيت ڊائون لوڊ ڪريو"
+    },
+    "selected": "{count} چونڊيل",
+    "select": "چونڊيو",
+    "selectAll": "سڀ چونڊيو",
+    "deselectAll": "سڀ غير چونڊيو",
+    "unavailable": "دسياب ناهي"
+  },
+  "artist": {
+    "topSongs": "بهترين گيت",
+    "albums": "البم",
+    "singles": "سنگلز ۽ EP",
+    "live": "لائيو البم",
+    "compilations": "مجموعا",
+    "allAlbums": "سڀ البم",
+    "showAll": "سڀ ڏيکاريو",
+    "showLess": "گهٽ ڏيکاريو"
+  },
+  "library": {
+    "playlists": "پلي لسٽون",
+    "albums": "البم",
+    "songs": "گيت",
+    "noPlaylists": "ڪا به پلي لسٽ ناهي",
+    "noAlbums": "ڪو به البم ناهي",
+    "noSongs": "ڪو به گيت ناهي"
+  },
+  "types": {
+    "artist": "فنڪار",
+    "album": "البم",
+    "playlist": "پلي لسٽ",
+    "song": "گيت",
+    "video": "وڊيو"
+  },
+  "search": {
+    "song": "سڀ گيت",
+    "album": "سڀ البم",
+    "artist": "سڀ فنڪار",
+    "playlist": "سڀ پلي لسٽون",
+    "nothing": "«{term}» لاءِ ڪو به نتيجو نه مليو"
+  },
+  "media": {
+    "download": "ڊائون لوڊ",
+    "cancel": "ڊائون لوڊ رد ڪريو",
+    "downloaded": "ڊائون لوڊ ٿيل",
+    "retry": "ڊائون لوڊ ناڪام ٿيو، ٻيهر ڪوشش ڪريو",
+    "again": "ٻيهر ڊائون لوڊ ڪريو",
+    "play": "هلايو",
+    "pause": "روڪيو",
+    "next": "اڳيون",
+    "idle": "نٿو هلي",
+    "goToAlbum": "البم ڏانهن وڃو",
+    "stopPlaying": "هلائڻ بند ڪريو"
+  },
+  "downloads": {
+    "empty": "ڪو به ڊائون لوڊ ناهي",
+    "retryAll": "سڀ ٻيهر ڪوشش ڪريو",
+    "clearFailed": "ناڪام صاف ڪريو",
+    "share": "شيئر ڪريو",
+    "delete": "ڊاهيو",
+    "confirmDelete": {
+      "=1": "ڇا «{title}» ڊاهيو وڃي؟",
+      "other": "ڇا «{title}» مان {count} گيت ڊاهيا وڃن؟"
+    },
+    "confirmDeleteSelected": {
+      "one": "ڇا {count} گيت ڊاهيو وڃي؟",
+      "other": "ڇا {count} گيت ڊاهيا وڃن؟"
+    },
+    "deleteFailed": {
+      "one": "{count} گيت نه ڊاهي سگهيو",
+      "other": "{count} گيت نه ڊاهي سگهيا"
+    },
+    "sort": "ترتيب ڏيو",
+    "orders": {
+      "recent": "تازا ڊائون لوڊ",
+      "artist": "فنڪار",
+      "size": "ماپ"
+    },
+    "cancelAll": "سڀ رد ڪريو",
+    "musicVideo": "MV وڊيوز اڃا سپورٽ ناهن",
+    "unavailable": "توهان جي ملڪ يا علائقي ۾ دسياب ناهي",
+    "unknown": "اڻڄاتل غلطي",
+    "exists": "اڳ ۾ ئي ڊائون لوڊ ٿيل آهي",
+    "missing": "{items} غائب آهن",
+    "missingSeparator": "، ",
+    "missingKinds": {
+      "cover": "ڪور",
+      "lyrics": "ٻول",
+      "tags": "ٽيگز"
+    },
+    "substitute": "«{album}» جو ورجن استعمال ڪيو ويو"
+  },
+  "settings": {
+    "title": "سيٽنگون",
+    "quality": "آواز جي معيار",
+    "lossless": "بغير نقصان (Lossless)",
+    "high": "اعليٰ (256 kbps)",
+    "low": "گهٽ (128 kbps)",
+    "concurrency": "هڪ ئي وقت ڊائون لوڊ",
+    "concurrent": "{count}",
+    "overwrite": "موجود فائلن تي ٻيهر لکو",
+    "lyrics": "گيت جا ٻول",
+    "embed": "گيت ۾ شامل ڪريو",
+    "file": "فائل طور محفوظ ڪريو",
+    "off": "بند",
+    "plainText": "سادو متن",
+    "wordByWord": "{format} (لفظ بلفظ)",
+    "region": "برائوزنگ علائقو",
+    "followAccount": "اڪائونٽ وانگر",
+    "followAccountRegion": "اڪائونٽ وانگر ({region})",
+    "playback": "گيت هلايو",
+    "language": "ٻولي",
+    "followSystem": "سسٽم وانگر",
+    "logout": "سائين آئوٽ",
+    "loggingOut": "سائين آئوٽ ٿي رهيو آهي…",
+    "confirmLogout": "سائين آئوٽ ڪري سڀ ڊائون لوڊ رد ڪريو؟",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "هر ڀيري پڇو"
+  },
+  "errors": {
+    "launch": "شروع نه ٿي سگهيو",
+    "engine": "ڊيڪرپشن شروع نه ٿي سگهيو. ٻيهر ڪوشش ڪريو.",
+    "decrypt": "ڊيڪرپشن ناڪام ٿيو. ٻيهر ڪوشش ڪريو.",
+    "offline": "انٽرنيٽ ڪنيڪشن ناهي",
+    "timeout": "ڪنيڪشن جو وقت ختم ٿي ويو. ٻيهر ڪوشش ڪريو.",
+    "storage": "ڪافي اسٽوريج ناهي",
+    "session": "توهان جو سيشن ختم ٿي ويو آهي. سائين آئوٽ ڪري ٻيهر سائين ان ڪريو.",
+    "tooMany": "تمام گهڻيون درخواستون. پوءِ ٻيهر ڪوشش ڪريو.",
+    "busy": "Apple جا سرور مصروف آهن. پوءِ ٻيهر ڪوشش ڪريو.",
+    "isrc": "هن ISRC لاءِ ڪو به ميل نه مليو",
+    "region": "توهان جي علائقي ۾ دسياب ناهي",
+    "link": "هي لنڪ سپورٽ ناهي",
+    "audio": "Apple هن گيت لاءِ آڊيو فراهم نٿو ڪري",
+    "device": "ميوزڪ ايپ هي گيت نه هلائي سگهي. پڪ ڪريو ته ان جي اڪائونٽ وٽ Apple Music جي سبسڪرپشن آهي.",
+    "interrupted": "ڊائون لوڊ روڪجي ويو. ٻيهر ڪوشش ڪريو.",
+    "other": "ڪجهه غلط ٿي ويو: {message}",
+    "quality": "Apple هي آڊيو معيار فراهم نٿو ڪري"
+  }
+}

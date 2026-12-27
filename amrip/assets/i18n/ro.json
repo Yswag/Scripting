@@ -1,0 +1,193 @@
+{
+  "common": {
+    "close": "Închide",
+    "retry": "Încearcă din nou",
+    "cancel": "Anulează",
+    "done": "Gata",
+    "more": "Mai mult",
+    "failed": "Eșuat",
+    "expand": "Extinde",
+    "collapse": "Restrânge"
+  },
+  "tabs": {
+    "browse": "Explorează",
+    "library": "Bibliotecă",
+    "downloads": "Descărcări",
+    "search": "Caută"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} melodie se descarcă încă",
+      "few": "{count} melodii se descarcă încă",
+      "other": "{count} de melodii se descarcă încă"
+    },
+    "minimize": "Minimizează și continuă descărcarea",
+    "cancelAndClose": "Anulează descărcările și închide"
+  },
+  "login": {
+    "title": "Autentificare",
+    "account": "Cont Apple",
+    "password": "Parolă",
+    "code": "Cod de verificare",
+    "wrongCredentials": "Cont Apple sau parolă incorecte",
+    "wrongCode": "Cod de verificare incorect",
+    "refused": "Apple a refuzat această autentificare",
+    "refusedCode": "Apple a refuzat această autentificare ({code})",
+    "unavailable": "Autentificarea a eșuat"
+  },
+  "browse": {
+    "new": "Noutăți",
+    "recommended": "Pentru tine",
+    "charts": "Topuri"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} melodie",
+      "few": "{count} melodii",
+      "other": "{count} de melodii"
+    },
+    "download": {
+      "one": "Descarcă {count} melodie",
+      "few": "Descarcă {count} melodii",
+      "other": "Descarcă {count} de melodii"
+    },
+    "selected": "{count} selectate",
+    "select": "Selectează",
+    "selectAll": "Selectează tot",
+    "deselectAll": "Deselectează tot",
+    "unavailable": "Indisponibil"
+  },
+  "artist": {
+    "topSongs": "Melodii de top",
+    "albums": "Albume",
+    "singles": "Single-uri și EP-uri",
+    "live": "Albume live",
+    "compilations": "Compilații",
+    "allAlbums": "Toate albumele",
+    "showAll": "Afișează tot",
+    "showLess": "Afișează mai puțin"
+  },
+  "library": {
+    "playlists": "Playlisturi",
+    "albums": "Albume",
+    "songs": "Melodii",
+    "noPlaylists": "Niciun playlist",
+    "noAlbums": "Niciun album",
+    "noSongs": "Nicio melodie"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Melodie",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Toate melodiile",
+    "album": "Toate albumele",
+    "artist": "Toți artiștii",
+    "playlist": "Toate playlisturile",
+    "nothing": "Niciun rezultat pentru „{term}”"
+  },
+  "media": {
+    "download": "Descarcă",
+    "cancel": "Anulează descărcarea",
+    "downloaded": "Descărcată",
+    "retry": "Descărcarea a eșuat, încearcă din nou",
+    "again": "Descarcă din nou",
+    "play": "Redă",
+    "pause": "Pauză",
+    "next": "Următoarea",
+    "idle": "Nimic nu se redă",
+    "goToAlbum": "Mergi la album",
+    "stopPlaying": "Oprește redarea"
+  },
+  "downloads": {
+    "empty": "Nicio descărcare",
+    "retryAll": "Reîncearcă tot",
+    "clearFailed": "Șterge eșuatele",
+    "share": "Partajează",
+    "delete": "Șterge",
+    "confirmDelete": {
+      "=1": "Ștergi „{title}”?",
+      "one": "Ștergi {count} melodie din „{title}”?",
+      "few": "Ștergi {count} melodii din „{title}”?",
+      "other": "Ștergi {count} de melodii din „{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ștergi {count} melodie?",
+      "few": "Ștergi {count} melodii?",
+      "other": "Ștergi {count} de melodii?"
+    },
+    "deleteFailed": {
+      "one": "{count} melodie nu a putut fi ștearsă",
+      "few": "{count} melodii nu au putut fi șterse",
+      "other": "{count} de melodii nu au putut fi șterse"
+    },
+    "sort": "Sortează după",
+    "orders": {
+      "recent": "Descărcate recent",
+      "artist": "Artist",
+      "size": "Dimensiune"
+    },
+    "cancelAll": "Anulează tot",
+    "musicVideo": "Videoclipurile muzicale nu sunt încă acceptate",
+    "unavailable": "Indisponibil în țara sau regiunea ta",
+    "unknown": "Eroare necunoscută",
+    "exists": "Deja descărcată",
+    "missing": "Lipsește: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "copertă",
+      "lyrics": "versuri",
+      "tags": "etichete"
+    },
+    "substitute": "S-a folosit versiunea din „{album}”"
+  },
+  "settings": {
+    "title": "Setări",
+    "quality": "Calitate audio",
+    "lossless": "Fără pierderi",
+    "high": "Ridicată (256 kbps)",
+    "low": "Scăzută (128 kbps)",
+    "concurrency": "Descărcări simultane",
+    "concurrent": "{count}",
+    "overwrite": "Suprascrie fișierele existente",
+    "lyrics": "Versuri",
+    "embed": "Încorporează în melodie",
+    "file": "Salvează ca fișier",
+    "off": "Oprit",
+    "plainText": "Text simplu",
+    "wordByWord": "{format} (cuvânt cu cuvânt)",
+    "region": "Regiune de navigare",
+    "followAccount": "La fel ca în cont",
+    "followAccountRegion": "La fel ca în cont ({region})",
+    "playback": "Redare melodii",
+    "language": "Limbă",
+    "followSystem": "La fel ca sistemul",
+    "logout": "Deconectare",
+    "loggingOut": "Se deconectează…",
+    "confirmLogout": "Te deconectezi și anulezi toate descărcările?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Întreabă de fiecare dată"
+  },
+  "errors": {
+    "launch": "Pornirea a eșuat",
+    "engine": "Decriptarea nu a putut porni. Încearcă din nou.",
+    "decrypt": "Decriptarea a eșuat. Încearcă din nou.",
+    "offline": "Fără conexiune la internet",
+    "timeout": "Conexiunea a expirat. Încearcă din nou.",
+    "storage": "Spațiu de stocare insuficient",
+    "session": "Sesiunea a expirat. Deconectează-te, apoi autentifică-te din nou.",
+    "tooMany": "Prea multe solicitări. Încearcă din nou mai târziu.",
+    "busy": "Serverele Apple sunt ocupate. Încearcă din nou mai târziu.",
+    "isrc": "Nicio potrivire pentru acest ISRC",
+    "region": "Indisponibil în regiunea ta",
+    "link": "Acest link nu este acceptat",
+    "audio": "Apple nu oferă audio pentru această melodie",
+    "device": "Aplicația Muzică nu a putut reda această melodie. Asigură-te că contul folosit are un abonament Apple Music.",
+    "interrupted": "Descărcarea a fost întreruptă. Încearcă din nou.",
+    "other": "Ceva nu a mers bine: {message}",
+    "quality": "Apple nu oferă această calitate audio"
+  }
+}

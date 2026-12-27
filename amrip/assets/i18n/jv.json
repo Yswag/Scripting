@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Tutup",
+    "retry": "Coba Maneh",
+    "cancel": "Batal",
+    "done": "Rampung",
+    "more": "Liyane",
+    "failed": "Gagal",
+    "expand": "Jembarake",
+    "collapse": "Ciyutake"
+  },
+  "tabs": {
+    "browse": "Jlajah",
+    "library": "Pustaka",
+    "downloads": "Undhuhan",
+    "search": "Golek"
+  },
+  "leave": {
+    "downloading": "{count} Tembang Isih Diundhuh",
+    "minimize": "Cilikake lan Terusake Undhuhan",
+    "cancelAndClose": "Batalake Undhuhan lan Tutup"
+  },
+  "login": {
+    "title": "Mlebu",
+    "account": "Apple Account",
+    "password": "Sandi",
+    "code": "Kode Verifikasi",
+    "wrongCredentials": "Apple Account utawa sandi salah",
+    "wrongCode": "Kode verifikasi salah",
+    "refused": "Apple nolak proses mlebu iki",
+    "refusedCode": "Apple nolak proses mlebu iki ({code})",
+    "unavailable": "Ora bisa mlebu"
+  },
+  "browse": {
+    "new": "Anyar",
+    "recommended": "Kanggo Sampeyan",
+    "charts": "Tangga Lagu"
+  },
+  "collection": {
+    "songs": "{count} Tembang",
+    "download": "Undhuh {count} Tembang",
+    "selected": "{count} Kapilih",
+    "select": "Pilih",
+    "selectAll": "Pilih Kabeh",
+    "deselectAll": "Batal Pilih Kabeh",
+    "unavailable": "Ora Kasedhiya"
+  },
+  "artist": {
+    "topSongs": "Tembang Misuwur",
+    "albums": "Album",
+    "singles": "Single & EP",
+    "live": "Album Langsung",
+    "compilations": "Kompilasi",
+    "allAlbums": "Kabeh Album",
+    "showAll": "Tampilake Kabeh",
+    "showLess": "Tampilake Sithik"
+  },
+  "library": {
+    "playlists": "Dhaptar Puter",
+    "albums": "Album",
+    "songs": "Tembang",
+    "noPlaylists": "Ora Ana Dhaptar Puter",
+    "noAlbums": "Ora Ana Album",
+    "noSongs": "Ora Ana Tembang"
+  },
+  "types": {
+    "artist": "Artis",
+    "album": "Album",
+    "playlist": "Dhaptar Puter",
+    "song": "Tembang",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Kabeh Tembang",
+    "album": "Kabeh Album",
+    "artist": "Kabeh Artis",
+    "playlist": "Kabeh Dhaptar Puter",
+    "nothing": "Ora ana asil kanggo “{term}”"
+  },
+  "media": {
+    "download": "Undhuh",
+    "cancel": "Batalake undhuhan",
+    "downloaded": "Wis diundhuh",
+    "retry": "Gagal ngundhuh, coba maneh",
+    "again": "Undhuh maneh",
+    "play": "Puter",
+    "pause": "Mandheg Sedhela",
+    "next": "Sabanjure",
+    "idle": "Ora Ana sing Diputer",
+    "goToAlbum": "Menyang Album",
+    "stopPlaying": "Pateni Pamuteran"
+  },
+  "downloads": {
+    "empty": "Ora Ana Undhuhan",
+    "retryAll": "Coba Maneh Kabeh",
+    "clearFailed": "Busak sing Gagal",
+    "share": "Bagikan",
+    "delete": "Busak",
+    "confirmDelete": {
+      "=1": "Busak “{title}”?",
+      "other": "Busak {count} tembang saka “{title}”?"
+    },
+    "confirmDeleteSelected": "Busak {count} tembang?",
+    "deleteFailed": "{count} tembang ora bisa dibusak",
+    "sort": "Urutake Miturut",
+    "orders": {
+      "recent": "Anyar Diundhuh",
+      "artist": "Artis",
+      "size": "Ukuran"
+    },
+    "cancelAll": "Batalake Kabeh",
+    "musicVideo": "Video musik (MV) durung didhukung",
+    "unavailable": "Ora kasedhiya ing negara utawa wilayah sampeyan",
+    "unknown": "Kesalahan ora dikenal",
+    "exists": "Wis tau diundhuh",
+    "missing": "Kurang {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sampul",
+      "lyrics": "lirik",
+      "tags": "tag"
+    },
+    "substitute": "Nganggo versi saka “{album}”"
+  },
+  "settings": {
+    "title": "Setelan",
+    "quality": "Kualitas Swara",
+    "lossless": "Lossless (Tanpa Kurang)",
+    "high": "Dhuwur (256 kbps)",
+    "low": "Endhek (128 kbps)",
+    "concurrency": "Undhuhan Bebarengan",
+    "concurrent": "{count}",
+    "overwrite": "Timpa File sing Ana",
+    "lyrics": "Lirik",
+    "embed": "Lebokake ing Tembang",
+    "file": "Simpen dadi File",
+    "off": "Mati",
+    "plainText": "Teks Biasa",
+    "wordByWord": "{format} (Saben Tembung)",
+    "region": "Wilayah Jlajah",
+    "followAccount": "Padha karo Akun",
+    "followAccountRegion": "Padha karo Akun ({region})",
+    "playback": "Puter Tembang",
+    "language": "Basa",
+    "followSystem": "Padha karo Sistem",
+    "logout": "Metu",
+    "loggingOut": "Lagi Metu…",
+    "confirmLogout": "Metu lan batalake kabeh undhuhan?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Takon saben wektu"
+  },
+  "errors": {
+    "launch": "Ora Bisa Miwiti",
+    "engine": "Ora bisa miwiti dekripsi. Coba maneh.",
+    "decrypt": "Dekripsi gagal. Coba maneh.",
+    "offline": "Ora ana sambungan internet",
+    "timeout": "Wektu sambungan entek. Coba maneh.",
+    "storage": "Panyimpenan ora cukup",
+    "session": "Sesi sampeyan wis entek. Metu banjur mlebu maneh.",
+    "tooMany": "Kakehan panjalukan. Coba maneh mengko.",
+    "busy": "Server Apple lagi sibuk. Coba maneh mengko.",
+    "isrc": "Ora ana sing cocog kanggo ISRC iki",
+    "region": "Ora kasedhiya ing wilayah sampeyan",
+    "link": "Pranala iki ora didhukung",
+    "audio": "Apple ora nyedhiyakake audio kanggo tembang iki",
+    "device": "Aplikasi Musik ora bisa muter tembang iki. Priksa manawa akun sing dienggo nduweni langganan Apple Music.",
+    "interrupted": "Undhuhan kapotong. Coba maneh.",
+    "other": "Ana masalah: {message}",
+    "quality": "Apple ora nyedhiyakake kualitas swara iki"
+  }
+}

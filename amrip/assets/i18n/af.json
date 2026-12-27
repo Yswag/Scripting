@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Sluit",
+    "retry": "Probeer weer",
+    "cancel": "Kanselleer",
+    "done": "Klaar",
+    "more": "Meer",
+    "failed": "Misluk",
+    "expand": "Vou oop",
+    "collapse": "Vou toe"
+  },
+  "tabs": {
+    "browse": "Blaai",
+    "library": "Biblioteek",
+    "downloads": "Aflaaie",
+    "search": "Soek"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} liedjie laai nog af",
+      "other": "{count} liedjies laai nog af"
+    },
+    "minimize": "Minimeer en hou aan aflaai",
+    "cancelAndClose": "Kanselleer aflaaie en sluit"
+  },
+  "login": {
+    "title": "Meld aan",
+    "account": "Apple Account",
+    "password": "Wagwoord",
+    "code": "Verifikasiekode",
+    "wrongCredentials": "Verkeerde Apple Account of wagwoord",
+    "wrongCode": "Verkeerde verifikasiekode",
+    "refused": "Apple het hierdie aanmelding geweier",
+    "refusedCode": "Apple het hierdie aanmelding geweier ({code})",
+    "unavailable": "Kon nie aanmeld nie"
+  },
+  "browse": {
+    "new": "Nuut",
+    "recommended": "Vir jou",
+    "charts": "Trefferlyste"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} liedjie",
+      "other": "{count} liedjies"
+    },
+    "download": {
+      "one": "Laai {count} liedjie af",
+      "other": "Laai {count} liedjies af"
+    },
+    "selected": "{count} gekies",
+    "select": "Kies",
+    "selectAll": "Kies alles",
+    "deselectAll": "Ontkies alles",
+    "unavailable": "Nie beskikbaar nie"
+  },
+  "artist": {
+    "topSongs": "Gewildste liedjies",
+    "albums": "Albums",
+    "singles": "Enkelsnitte en EP’s",
+    "live": "Regstreekse albums",
+    "compilations": "Samestellings",
+    "allAlbums": "Alle albums",
+    "showAll": "Wys alles",
+    "showLess": "Wys minder"
+  },
+  "library": {
+    "playlists": "Snitlyste",
+    "albums": "Albums",
+    "songs": "Liedjies",
+    "noPlaylists": "Geen snitlyste nie",
+    "noAlbums": "Geen albums nie",
+    "noSongs": "Geen liedjies nie"
+  },
+  "types": {
+    "artist": "Kunstenaar",
+    "album": "Album",
+    "playlist": "Snitlys",
+    "song": "Liedjie",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alle liedjies",
+    "album": "Alle albums",
+    "artist": "Alle kunstenaars",
+    "playlist": "Alle snitlyste",
+    "nothing": "Geen resultate vir “{term}” nie"
+  },
+  "media": {
+    "download": "Laai af",
+    "cancel": "Kanselleer aflaai",
+    "downloaded": "Afgelaai",
+    "retry": "Aflaai het misluk, probeer weer",
+    "again": "Laai weer af",
+    "play": "Speel",
+    "pause": "Onderbreek",
+    "next": "Volgende",
+    "idle": "Speel nie",
+    "goToAlbum": "Gaan na album",
+    "stopPlaying": "Skakel terugspeel af"
+  },
+  "downloads": {
+    "empty": "Geen aflaaie nie",
+    "retryAll": "Probeer alles weer",
+    "clearFailed": "Vee misluktes uit",
+    "share": "Deel",
+    "delete": "Skrap",
+    "confirmDelete": {
+      "=1": "Skrap “{title}”?",
+      "other": "Skrap {count} liedjies uit “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Skrap {count} liedjie?",
+      "other": "Skrap {count} liedjies?"
+    },
+    "deleteFailed": {
+      "one": "{count} liedjie kon nie geskrap word nie",
+      "other": "{count} liedjies kon nie geskrap word nie"
+    },
+    "sort": "Sorteer volgens",
+    "orders": {
+      "recent": "Onlangs afgelaai",
+      "artist": "Kunstenaar",
+      "size": "Grootte"
+    },
+    "cancelAll": "Kanselleer alles",
+    "musicVideo": "Musiekvideo’s word nog nie ondersteun nie",
+    "unavailable": "Nie in jou land of streek beskikbaar nie",
+    "unknown": "Onbekende fout",
+    "exists": "Reeds afgelaai",
+    "missing": "{items} ontbreek",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "omslag",
+      "lyrics": "lirieke",
+      "tags": "etikette"
+    },
+    "substitute": "Het die weergawe uit “{album}” gebruik"
+  },
+  "settings": {
+    "title": "Instellings",
+    "quality": "Oudiokwaliteit",
+    "lossless": "Verliesloos",
+    "high": "Hoog (256 kbps)",
+    "low": "Laag (128 kbps)",
+    "concurrency": "Gelyktydige aflaaie",
+    "concurrent": "{count}",
+    "overwrite": "Oorskryf bestaande lêers",
+    "lyrics": "Lirieke",
+    "embed": "Sluit in liedjie in",
+    "file": "Stoor as lêer",
+    "off": "Af",
+    "plainText": "Gewone teks",
+    "wordByWord": "{format} (Woord vir woord)",
+    "region": "Blaaistreek",
+    "followAccount": "Dieselfde as rekening",
+    "followAccountRegion": "Dieselfde as rekening ({region})",
+    "playback": "Speel liedjies",
+    "language": "Taal",
+    "followSystem": "Dieselfde as stelsel",
+    "logout": "Meld af",
+    "loggingOut": "Meld af…",
+    "confirmLogout": "Meld af en kanselleer alle aflaaie?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Vra elke keer"
+  },
+  "errors": {
+    "launch": "Kon nie begin nie",
+    "engine": "Kon nie dekripsie begin nie. Probeer weer.",
+    "decrypt": "Dekripsie het misluk. Probeer weer.",
+    "offline": "Geen internetverbinding nie",
+    "timeout": "Die verbinding het uitgetel. Probeer weer.",
+    "storage": "Nie genoeg stoorplek nie",
+    "session": "Jou sessie het verval. Meld af en meld weer aan.",
+    "tooMany": "Te veel versoeke. Probeer later weer.",
+    "busy": "Apple se bedieners is besig. Probeer later weer.",
+    "isrc": "Geen ooreenkoms vir hierdie ISRC nie",
+    "region": "Nie in jou streek beskikbaar nie",
+    "link": "Hierdie skakel word nie ondersteun nie",
+    "audio": "Apple verskaf nie oudio vir hierdie liedjie nie",
+    "device": "Die Musiek-toep kon nie hierdie liedjie speel nie. Maak seker die rekening wat dit gebruik het ’n Apple Music-intekening.",
+    "interrupted": "Die aflaai is onderbreek. Probeer weer.",
+    "other": "Iets het verkeerd gegaan: {message}",
+    "quality": "Apple verskaf nie hierdie oudiokwaliteit nie"
+  }
+}

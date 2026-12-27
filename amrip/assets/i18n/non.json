@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Lúk",
+    "retry": "Reyn aptr",
+    "cancel": "Hætta",
+    "done": "Búit",
+    "more": "Meira",
+    "failed": "Mistókst",
+    "expand": "Þen út",
+    "collapse": "Drag saman"
+  },
+  "tabs": {
+    "browse": "Skoða",
+    "library": "Bókasafn",
+    "downloads": "Niðurhǫl",
+    "search": "Leit"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Sǫngr hleðst enn niður",
+      "other": "{count} Sǫngvar hlaðast enn niður"
+    },
+    "minimize": "Minka ok haltu áfram",
+    "cancelAndClose": "Hætta niðurhǫlum ok lúk"
+  },
+  "login": {
+    "title": "Gakk inn",
+    "account": "Apple Account",
+    "password": "Lykilorð",
+    "code": "Sannvottunarmerki",
+    "wrongCredentials": "Rangt Apple Account eða lykilorð",
+    "wrongCode": "Rangt sannvottunarmerki",
+    "refused": "Apple hafnaði þessi inngǫngu",
+    "refusedCode": "Apple hafnaði þessi inngǫngu ({code})",
+    "unavailable": "Mátti eigi ganga inn"
+  },
+  "browse": {
+    "new": "Nýtt",
+    "recommended": "Fyrir þik",
+    "charts": "Skrár"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Sǫngr",
+      "other": "{count} Sǫngvar"
+    },
+    "download": {
+      "one": "Sǿk {count} sǫng",
+      "other": "Sǿk {count} sǫngva"
+    },
+    "selected": "{count} Valdir",
+    "select": "Vel",
+    "selectAll": "Vel allt",
+    "deselectAll": "Afvel allt",
+    "unavailable": "Eigi til"
+  },
+  "artist": {
+    "topSongs": "Bestu sǫngvar",
+    "albums": "Plǫtur",
+    "singles": "Einsǫngvar ok EP",
+    "live": "Lifandi plǫtur",
+    "compilations": "Safnplǫtur",
+    "allAlbums": "Allar plǫtur",
+    "showAll": "Sýn allt",
+    "showLess": "Sýn færra"
+  },
+  "library": {
+    "playlists": "Sǫngskrár",
+    "albums": "Plǫtur",
+    "songs": "Sǫngvar",
+    "noPlaylists": "Engar sǫngskrár",
+    "noAlbums": "Engar plǫtur",
+    "noSongs": "Engir sǫngvar"
+  },
+  "types": {
+    "artist": "Listamaðr",
+    "album": "Plata",
+    "playlist": "Sǫngskrá",
+    "song": "Sǫngr",
+    "video": "Sjónmynd"
+  },
+  "search": {
+    "song": "Allir sǫngvar",
+    "album": "Allar plǫtur",
+    "artist": "Allir listamenn",
+    "playlist": "Allar sǫngskrár",
+    "nothing": "Ekkert fannst fyrir “{term}”"
+  },
+  "media": {
+    "download": "Sǿk",
+    "cancel": "Hætta niðurhali",
+    "downloaded": "Sótt",
+    "retry": "Mistókst, reyn aptr",
+    "again": "Sǿk aptr",
+    "play": "Spila",
+    "pause": "Stǫðva",
+    "next": "Næsta",
+    "idle": "Spilar eigi",
+    "goToAlbum": "Far til plǫtu",
+    "stopPlaying": "Slǫkk á spilun"
+  },
+  "downloads": {
+    "empty": "Engin niðurhǫl",
+    "retryAll": "Reyn allt aptr",
+    "clearFailed": "Hreinsa misheppnað",
+    "share": "Miðla",
+    "delete": "Eyð",
+    "confirmDelete": {
+      "=1": "Eyða “{title}”?",
+      "other": "Eyða {count} sǫngvum ór “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Eyða {count} sǫng?",
+      "other": "Eyða {count} sǫngvum?"
+    },
+    "deleteFailed": {
+      "one": "{count} sǫng varð eigi eytt",
+      "other": "{count} sǫngvum varð eigi eytt"
+    },
+    "sort": "Raða eptir",
+    "orders": {
+      "recent": "Nýlega sótt",
+      "artist": "Listamaðr",
+      "size": "Stǿrð"
+    },
+    "cancelAll": "Hætta ǫllu",
+    "musicVideo": "Sǫngmyndir eru eigi enn studdar",
+    "unavailable": "Eigi til í þínu landi eða héraði",
+    "unknown": "Ókunn villa",
+    "exists": "Þegar sótt",
+    "missing": "Vantar {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kápa",
+      "lyrics": "sǫngorð",
+      "tags": "mǫrk"
+    },
+    "substitute": "Notaði útgáfu ór “{album}”"
+  },
+  "settings": {
+    "title": "Stillingar",
+    "quality": "Hljóðgǿði",
+    "lossless": "Taplaust",
+    "high": "Hátt (256 kbps)",
+    "low": "Lágt (128 kbps)",
+    "concurrency": "Samtíða niðurhǫl",
+    "concurrent": "{count}",
+    "overwrite": "Skrifa yfir fyrirliggjandi skrár",
+    "lyrics": "Sǫngorð",
+    "embed": "Fella í sǫng",
+    "file": "Vista sem skrá",
+    "off": "Af",
+    "plainText": "Einfaldr texti",
+    "wordByWord": "{format} (Orð fyrir orð)",
+    "region": "Skoðunarhérað",
+    "followAccount": "Sama sem reikningr",
+    "followAccountRegion": "Sama sem reikningr ({region})",
+    "playback": "Spila sǫngva",
+    "language": "Tunga",
+    "followSystem": "Sama sem kerfi",
+    "logout": "Gakk út",
+    "loggingOut": "Gengr út…",
+    "confirmLogout": "Ganga út ok hætta ǫllum niðurhǫlum?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Spyr á hverju sinni"
+  },
+  "errors": {
+    "launch": "Mátti eigi hefja",
+    "engine": "Mátti eigi hefja afrúnun. Reyn aptr.",
+    "decrypt": "Afrúnun mistókst. Reyn aptr.",
+    "offline": "Engin nettenging",
+    "timeout": "Tengingin rann út á tíma. Reyn aptr.",
+    "storage": "Eigi nóg rúm",
+    "session": "Seta þín rann út. Gakk út, síðan aptr inn.",
+    "tooMany": "Of margar beiðnir. Reyn síðar aptr.",
+    "busy": "Þjónar Apple eru uppteknir. Reyn síðar aptr.",
+    "isrc": "Engin samsvǫrun fyrir þetta ISRC",
+    "region": "Eigi til í þínu héraði",
+    "link": "Þessi hlekkur er eigi studdr",
+    "audio": "Apple býðr eigi hljóð fyrir þenna sǫng",
+    "device": "Music-forrit mátti eigi spila þenna sǫng. Gá at reikningrinn hafi Apple Music-áskrift.",
+    "interrupted": "Niðurhal rofnaði. Reyn aptr.",
+    "other": "Eitthvert fór úrskeiðis: {message}",
+    "quality": "Apple býðr eigi þessa hljóðgǿði"
+  }
+}

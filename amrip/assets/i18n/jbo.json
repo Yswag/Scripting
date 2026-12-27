@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "ganlo",
+    "retry": "za'u re'u troci",
+    "cancel": "sisti",
+    "done": "mulno",
+    "more": "zmadu",
+    "failed": "fliba",
+    "expand": "kalgau",
+    "collapse": "ga'orgau"
+  },
+  "tabs": {
+    "browse": "catlu",
+    "library": "zgikesro",
+    "downloads": "selkibycpa",
+    "search": "sisku"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} selsanga ca'o se kibycpa",
+      "other": "{count} selsanga ca'o se kibycpa"
+    },
+    "minimize": "cmalu gasnu i ranji kibycpa",
+    "cancelAndClose": "sisti lo nu kibycpa i ganlo"
+  },
+  "login": {
+    "title": "nerkla",
+    "account": "Apple Account",
+    "password": "mipryvalsi",
+    "code": "jetnamcu",
+    "wrongCredentials": "na'e drani Apple Account a mipryvalsi",
+    "wrongCode": "na'e drani jetnamcu",
+    "refused": "la .Apple. tolzanru lo nu nerkla",
+    "refusedCode": "la .Apple. tolzanru lo nu nerkla ({code})",
+    "unavailable": "na ka'e nerkla"
+  },
+  "browse": {
+    "new": "cnino",
+    "recommended": "se stidi",
+    "charts": "porsi liste"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} selsanga",
+      "other": "{count} selsanga"
+    },
+    "download": {
+      "one": "kibycpa {count} selsanga",
+      "other": "kibycpa {count} selsanga"
+    },
+    "selected": "{count} se cuxna",
+    "select": "cuxna",
+    "selectAll": "cuxna ro da",
+    "deselectAll": "tolcuxna ro da",
+    "unavailable": "na'e se cpacu"
+  },
+  "artist": {
+    "topSongs": "traji xamgu selsanga",
+    "albums": "selcmi",
+    "singles": "pa selsanga jo'u EP",
+    "live": "jmive selcmi",
+    "compilations": "jmina selcmi",
+    "allAlbums": "ro selcmi",
+    "showAll": "jarco ro da",
+    "showLess": "jarco mleca"
+  },
+  "library": {
+    "playlists": "zgikeliste",
+    "albums": "selcmi",
+    "songs": "selsanga",
+    "noPlaylists": "no zgikeliste",
+    "noAlbums": "no selcmi",
+    "noSongs": "no selsanga"
+  },
+  "types": {
+    "artist": "zgifinti",
+    "album": "selcmi",
+    "playlist": "zgikeliste",
+    "song": "selsanga",
+    "video": "skina"
+  },
+  "search": {
+    "song": "ro selsanga",
+    "album": "ro selcmi",
+    "artist": "ro zgifinti",
+    "playlist": "ro zgikeliste",
+    "nothing": "no da se facki fi «{term}»"
+  },
+  "media": {
+    "download": "kibycpa",
+    "cancel": "sisti lo nu kibycpa",
+    "downloaded": "se kibycpa",
+    "retry": "fliba kibycpa i za'u re'u troci",
+    "again": "za'u re'u kibycpa",
+    "play": "zgingau",
+    "pause": "denpa",
+    "next": "bavla'i",
+    "idle": "na zgingau",
+    "goToAlbum": "klama lo selcmi",
+    "stopPlaying": "sisti lo nu zgingau"
+  },
+  "downloads": {
+    "empty": "no selkibycpa",
+    "retryAll": "za'u re'u troci ro da",
+    "clearFailed": "vimcu lo fliba",
+    "share": "fendi",
+    "delete": "vimcu",
+    "confirmDelete": {
+      "=1": "xu vimcu «{title}»",
+      "other": "xu vimcu {count} selsanga fi «{title}»"
+    },
+    "confirmDeleteSelected": {
+      "one": "xu vimcu {count} selsanga",
+      "other": "xu vimcu {count} selsanga"
+    },
+    "deleteFailed": {
+      "one": "{count} selsanga na ka'e se vimcu",
+      "other": "{count} selsanga na ka'e se vimcu"
+    },
+    "sort": "porsygau",
+    "orders": {
+      "recent": "puzi se kibycpa",
+      "artist": "zgifinti",
+      "size": "ni barda"
+    },
+    "cancelAll": "sisti ro da",
+    "musicVideo": "lo zgike skina ca na se sidju",
+    "unavailable": "na'e se cpacu vi lo do gugde",
+    "unknown": "na'e se djuno srera",
+    "exists": "ca'o se kibycpa",
+    "missing": "claxu {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "pixra",
+      "lyrics": "selsangyvalsi",
+      "tags": "tcita"
+    },
+    "substitute": "pilno lo klesi fi «{album}»"
+  },
+  "settings": {
+    "title": "terpa'i",
+    "quality": "sance ni xamgu",
+    "lossless": "no cirko",
+    "high": "barda (256 kbps)",
+    "low": "cmalu (128 kbps)",
+    "concurrency": "cabna selkibycpa",
+    "concurrent": "{count}",
+    "overwrite": "basti ciska lo zasti datnyvei",
+    "lyrics": "selsangyvalsi",
+    "embed": "nenri punji lo selsanga",
+    "file": "sorcu fi lo datnyvei",
+    "off": "to'e akti",
+    "plainText": "sampu lerfu",
+    "wordByWord": "{format} (ro valsi)",
+    "region": "catlu gugde",
+    "followAccount": "dunli lo jaspu",
+    "followAccountRegion": "dunli lo jaspu ({region})",
+    "playback": "zgingau lo selsanga",
+    "language": "bangu",
+    "followSystem": "dunli lo ciste",
+    "logout": "barkla",
+    "loggingOut": "ca'o barkla…",
+    "confirmLogout": "xu barkla i sisti ro selkibycpa",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "ko cpedu ro nu"
+  },
+  "errors": {
+    "launch": "na ka'e cfari",
+    "engine": "na ka'e cfari lo tolmipri i za'u re'u troci",
+    "decrypt": "fliba tolmipri i za'u re'u troci",
+    "offline": "no kibro jorne",
+    "timeout": "lo temci cu mulno i za'u re'u troci",
+    "storage": "na banzu sorcu canlu",
+    "session": "lo do temci cu mulno i barkla i ba bo za'u re'u nerkla",
+    "tooMany": "dukse cpedu i ba za za'u re'u troci",
+    "busy": "lo la .Apple. skami cu tolfrili i ba za za'u re'u troci",
+    "isrc": "no mapti fe ti noi ISRC",
+    "region": "na'e se cpacu vi lo do tumla",
+    "link": "ti noi judri na se sidju",
+    "audio": "la .Apple. na dunda lo sance fi ti noi selsanga",
+    "device": "lo la Music samci'e na ka'e zgingau i ko jundi lo nu Apple Music se pleji",
+    "interrupted": "lo nu kibycpa cu se sisti i za'u re'u troci",
+    "other": "lo srera cu fasni: {message}",
+    "quality": "la .Apple. na dunda lo sance ni xamgu"
+  }
+}

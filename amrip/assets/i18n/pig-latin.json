@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Oseclay",
+    "retry": "Tryay Againway",
+    "cancel": "Ancelcay",
+    "done": "Oneday",
+    "more": "Oremay",
+    "failed": "Ailedfay",
+    "expand": "Expandway",
+    "collapse": "Ollapsecay"
+  },
+  "tabs": {
+    "browse": "Owsebray",
+    "library": "Ibrarylay",
+    "downloads": "Ownloadsday",
+    "search": "Earchsay"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Ongsay Illstay Ownloadingday",
+      "other": "{count} Ongssay Illstay Ownloadingday"
+    },
+    "minimize": "Inimizemay andway Eepkay Ownloadingday",
+    "cancelAndClose": "Ancelcay Ownloadsday andway Oseclay"
+  },
+  "login": {
+    "title": "Ignsay Inway",
+    "account": "Appleway Accountway",
+    "password": "Asswordpay",
+    "code": "Erificationvay Odecay",
+    "wrongCredentials": "Incorrectway Appleway Accountway orway asswordpay",
+    "wrongCode": "Incorrectway erificationvay odecay",
+    "refused": "Appleway eclinedday isthay ignsay-inway",
+    "refusedCode": "Appleway eclinedday isthay ignsay-inway ({code})",
+    "unavailable": "Ouldncay’tay ignsay inway"
+  },
+  "browse": {
+    "new": "Ewnay",
+    "recommended": "Orfay Ouyay",
+    "charts": "Artschay"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Ongsay",
+      "other": "{count} Ongssay"
+    },
+    "download": {
+      "one": "Ownloadday {count} Ongsay",
+      "other": "Ownloadday {count} Ongssay"
+    },
+    "selected": "{count} Electedsay",
+    "select": "Electsay",
+    "selectAll": "Electsay Allway",
+    "deselectAll": "Eselectday Allway",
+    "unavailable": "Unavailableway"
+  },
+  "artist": {
+    "topSongs": "Optay Ongssay",
+    "albums": "Albumsway",
+    "singles": "Inglessay & EPsway",
+    "live": "Ivelay Albumsway",
+    "compilations": "Ompilationscay",
+    "allAlbums": "Allway Albumsway",
+    "showAll": "Owshay Allway",
+    "showLess": "Owshay Esslay"
+  },
+  "library": {
+    "playlists": "Aylistsplay",
+    "albums": "Albumsway",
+    "songs": "Ongssay",
+    "noPlaylists": "Onay Aylistsplay",
+    "noAlbums": "Onay Albumsway",
+    "noSongs": "Onay Ongssay"
+  },
+  "types": {
+    "artist": "Artistway",
+    "album": "Albumway",
+    "playlist": "Aylistplay",
+    "song": "Ongsay",
+    "video": "Ideovay"
+  },
+  "search": {
+    "song": "Allway Ongssay",
+    "album": "Allway Albumsway",
+    "artist": "Allway Artistsway",
+    "playlist": "Allway Aylistsplay",
+    "nothing": "Onay esultsray orfay “{term}”"
+  },
+  "media": {
+    "download": "Ownloadday",
+    "cancel": "Ancelcay ownloadday",
+    "downloaded": "Ownloadedday",
+    "retry": "Ownloadday ailedfay, tryay againway",
+    "again": "Ownloadday againway",
+    "play": "Ayplay",
+    "pause": "Ausepay",
+    "next": "Extnay",
+    "idle": "Otnay Ayingplay",
+    "goToAlbum": "Ogay otay Albumway",
+    "stopPlaying": "Urntay Offway Aybackplay"
+  },
+  "downloads": {
+    "empty": "Onay Ownloadsday",
+    "retryAll": "Etryray Allway",
+    "clearFailed": "Earclay Ailedfay",
+    "share": "Areshay",
+    "delete": "Eleteday",
+    "confirmDelete": {
+      "=1": "Eleteday “{title}”?",
+      "other": "Eleteday {count} ongssay omfray “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Eleteday {count} ongsay?",
+      "other": "Eleteday {count} ongssay?"
+    },
+    "deleteFailed": {
+      "one": "{count} ongsay ouldncay’tay ebay eletedday",
+      "other": "{count} ongssay ouldncay’tay ebay eletedday"
+    },
+    "sort": "Ortsay Byay",
+    "orders": {
+      "recent": "Ecentlyray Ownloadedday",
+      "artist": "Artistway",
+      "size": "Izesay"
+    },
+    "cancelAll": "Ancelcay Allway",
+    "musicVideo": "Usicmay ideosvay arenway’tay upportedsay etyay",
+    "unavailable": "Otnay availableway inway ouryay ountrycay orway egionray",
+    "unknown": "Unknownway errorway",
+    "exists": "Alreadyway ownloadedday",
+    "missing": "Issingmay {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "artworkway",
+      "lyrics": "icslyray",
+      "tags": "agstay"
+    },
+    "substitute": "Usedway ethay ersionvay omfray “{album}”"
+  },
+  "settings": {
+    "title": "Ettingssay",
+    "quality": "Audioway Alityquay",
+    "lossless": "Osslesslay",
+    "high": "Ighhay (256 kbpsay)",
+    "low": "Owlay (128 kbpsay)",
+    "concurrency": "Imultaneoussay Ownloadsday",
+    "concurrent": "{count}",
+    "overwrite": "Overwriteway Existingway Ilesfay",
+    "lyrics": "Icslyray",
+    "embed": "Embedway inway Ongsay",
+    "file": "Avesay asway Ilefay",
+    "off": "Offway",
+    "plainText": "Ainplay Exttay",
+    "wordByWord": "{format} (Ordway byay Ordway)",
+    "region": "Owsingbray Egionray",
+    "followAccount": "Amesay asway Accountway",
+    "followAccountRegion": "Amesay asway Accountway ({region})",
+    "playback": "Ayplay Ongssay",
+    "language": "Anguagelay",
+    "followSystem": "Amesay asway Emsystay",
+    "logout": "Ignsay Outway",
+    "loggingOut": "Igningsay Outway…",
+    "confirmLogout": "Ignsay outway andway ancelcay allway ownloadsday?",
+    "atmos": "Atmosway (768 kbpsay)",
+    "ask": "Askway Everyway imeTay"
+  },
+  "errors": {
+    "launch": "Ouldncay’tay Artstay",
+    "engine": "Ouldncay’tay artstay ecryptionday. Tryay againway.",
+    "decrypt": "Ecryptionday ailedfay. Tryay againway.",
+    "offline": "Onay internetway onnectioncay",
+    "timeout": "Ethay onnectioncay imedtay outway. Tryay againway.",
+    "storage": "Otnay enoughway oragestay",
+    "session": "Ouryay essionsay expiredway. Ignsay outway, enthay ignsay inway againway.",
+    "tooMany": "Ootay anymay equestsray. Tryay againway aterlay.",
+    "busy": "Appleway’say erverssay areway usybay. Tryay againway aterlay.",
+    "isrc": "Onay atchmay orfay isthay ISRCway",
+    "region": "Otnay availableway inway ouryay egionray",
+    "link": "Isthay inklay isnway’tay upportedsay",
+    "audio": "Appleway oesnday’tay ovidepray audioway orfay isthay ongsay",
+    "device": "Ethay Usicmay appway ouldncay’tay ayplay isthay ongsay. Akemay uresay ethay accountway itway usesway ashay anway Appleway Usicmay ubscriptionsay.",
+    "interrupted": "Ethay ownloadday asway interruptedway. Tryay againway.",
+    "other": "Omethingsay entway ongwray: {message}",
+    "quality": "Appleway oesnday’tay offerway isthay audioway alityquay"
+  }
+}

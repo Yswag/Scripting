@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "اقفل",
+    "retry": "جرب تاني",
+    "cancel": "إلغاء",
+    "done": "تمام",
+    "more": "المزيد",
+    "failed": "فشل",
+    "expand": "وسّع",
+    "collapse": "اقفل العرض"
+  },
+  "tabs": {
+    "browse": "تصفح",
+    "library": "المكتبة",
+    "downloads": "التنزيلات",
+    "search": "بحث"
+  },
+  "leave": {
+    "downloading": {
+      "one": "لسه فيه أغنية واحدة ({count}) بتتحمل",
+      "other": "لسه فيه {count} أغاني بتتحمل"
+    },
+    "minimize": "صغّر وكمل تحميل",
+    "cancelAndClose": "الغي التحميل واقفل"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "account": "Apple Account",
+    "password": "كلمة السر",
+    "code": "كود التحقق",
+    "wrongCredentials": "حساب Apple Account أو كلمة السر غلط",
+    "wrongCode": "كود التحقق غلط",
+    "refused": "Apple رفضت تسجيل الدخول ده",
+    "refusedCode": "Apple رفضت تسجيل الدخول ده ({code})",
+    "unavailable": "مقدرناش نسجل الدخول"
+  },
+  "browse": {
+    "new": "جديد",
+    "recommended": "ليك",
+    "charts": "الأكثر استماعًا"
+  },
+  "collection": {
+    "songs": {
+      "one": "أغنية واحدة ({count})",
+      "other": "{count} أغاني"
+    },
+    "download": {
+      "one": "نزّل أغنية واحدة ({count})",
+      "other": "نزّل {count} أغاني"
+    },
+    "selected": "متحدد {count}",
+    "select": "تحديد",
+    "selectAll": "حدد الكل",
+    "deselectAll": "الغي تحديد الكل",
+    "unavailable": "مش متاح"
+  },
+  "artist": {
+    "topSongs": "أشهر الأغاني",
+    "albums": "الألبومات",
+    "singles": "السنجلز والـ EP",
+    "live": "ألبومات لايف",
+    "compilations": "تجميعات",
+    "allAlbums": "كل الألبومات",
+    "showAll": "اعرض الكل",
+    "showLess": "اعرض أقل"
+  },
+  "library": {
+    "playlists": "بلاي ليستس",
+    "albums": "الألبومات",
+    "songs": "الأغاني",
+    "noPlaylists": "مفيش بلاي ليستس",
+    "noAlbums": "مفيش ألبومات",
+    "noSongs": "مفيش أغاني"
+  },
+  "types": {
+    "artist": "فنان",
+    "album": "ألبوم",
+    "playlist": "بلاي ليست",
+    "song": "أغنية",
+    "video": "فيديو"
+  },
+  "search": {
+    "song": "كل الأغاني",
+    "album": "كل الألبومات",
+    "artist": "كل الفنانين",
+    "playlist": "كل البلاي ليستس",
+    "nothing": "مفيش نتائج لـ «{term}»"
+  },
+  "media": {
+    "download": "نزّل",
+    "cancel": "الغي التحميل",
+    "downloaded": "اتنزّل",
+    "retry": "التحميل فشل، جرب تاني",
+    "again": "نزّل تاني",
+    "play": "شغّل",
+    "pause": "وقف مؤقت",
+    "next": "اللي بعده",
+    "idle": "مفيش حاجة شغالة",
+    "goToAlbum": "روح للألبوم",
+    "stopPlaying": "وقف التشغيل"
+  },
+  "downloads": {
+    "empty": "مفيش تنزيلات",
+    "retryAll": "جرب الكل تاني",
+    "clearFailed": "امسح اللي فشل",
+    "share": "شارك",
+    "delete": "امسح",
+    "confirmDelete": {
+      "=1": "تمسح «{title}»؟",
+      "other": "تمسح {count} أغاني من «{title}»؟"
+    },
+    "confirmDeleteSelected": {
+      "one": "تمسح أغنية واحدة ({count})؟",
+      "other": "تمسح {count} أغاني؟"
+    },
+    "deleteFailed": {
+      "one": "معرفناش نمسح أغنية واحدة ({count})",
+      "other": "معرفناش نمسح {count} أغاني"
+    },
+    "sort": "رتّب حسب",
+    "orders": {
+      "recent": "أحدث التنزيلات",
+      "artist": "الفنان",
+      "size": "الحجم"
+    },
+    "cancelAll": "الغي الكل",
+    "musicVideo": "فيديوهات MV مش مدعومة لسه",
+    "unavailable": "مش متاح في بلدك أو منطقتك",
+    "unknown": "خطأ مش معروف",
+    "exists": "اتنزلت قبل كده",
+    "missing": "ناقص {items}",
+    "missingSeparator": "، ",
+    "missingKinds": {
+      "cover": "الغلاف",
+      "lyrics": "الكلمات",
+      "tags": "التاجز"
+    },
+    "substitute": "استخدمنا النسخة من «{album}»"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "quality": "جودة الصوت",
+    "lossless": "بلا فقدان (Lossless)",
+    "high": "عالية (256 kbps)",
+    "low": "منخفضة (128 kbps)",
+    "concurrency": "التحميلات مع بعض",
+    "concurrent": "{count}",
+    "overwrite": "اكتب فوق الملفات الموجودة",
+    "lyrics": "كلمات الأغنية",
+    "embed": "ادمجها في الأغنية",
+    "file": "احفظها كملف",
+    "off": "إيقاف",
+    "plainText": "نص عادي",
+    "wordByWord": "{format} (كلمة بكلمة)",
+    "region": "منطقة التصفح",
+    "followAccount": "زي الحساب",
+    "followAccountRegion": "زي الحساب ({region})",
+    "playback": "تشغيل الأغاني",
+    "language": "اللغة",
+    "followSystem": "زي النظام",
+    "logout": "تسجيل الخروج",
+    "loggingOut": "بنخرج…",
+    "confirmLogout": "تخرج وتلغي كل التحميلات؟",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "اسأل كل مرة"
+  },
+  "errors": {
+    "launch": "معرفناش نبدأ",
+    "engine": "معرفناش نبدأ فك التشفير. جرب تاني.",
+    "decrypt": "فك التشفير فشل. جرب تاني.",
+    "offline": "مفيش إنترنت",
+    "timeout": "الاتصال أخد وقت طويل. جرب تاني.",
+    "storage": "مفيش مساحة كفاية",
+    "session": "جلستك خلصت. اخرج وادخل تاني.",
+    "tooMany": "طلبات كتير أوي. جرب بعدين.",
+    "busy": "سيرفرات Apple مشغولة دلوقتي. جرب بعدين.",
+    "isrc": "مفيش حاجة مطابقة للـ ISRC ده",
+    "region": "مش متاح في منطقتك",
+    "link": "اللينك ده مش مدعوم",
+    "audio": "Apple مش موفرة صوت للأغنية دي",
+    "device": "تطبيق الموسيقى معرفش يشغّل الأغنية دي. اتأكد إن الحساب عليه اشتراك Apple Music.",
+    "interrupted": "التحميل اتقطع. جرب تاني.",
+    "other": "حصلت مشكلة: {message}",
+    "quality": "Apple مش موفرة جودة الصوت دي"
+  }
+}

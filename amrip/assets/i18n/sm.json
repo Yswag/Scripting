@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Tapuni",
+    "retry": "Toe taumafai",
+    "cancel": "Faʻalēaogā",
+    "done": "Ua uma",
+    "more": "Isi mea",
+    "failed": "Ua lē manuia",
+    "expand": "Faʻalautele",
+    "collapse": "Tapuni i totonu"
+  },
+  "tabs": {
+    "browse": "Suʻesuʻe",
+    "library": "Faletusi",
+    "downloads": "Laʻuina mai",
+    "search": "Suʻe"
+  },
+  "leave": {
+    "downloading": {
+      "one": "O loʻo laʻuina mai pea le {count} pese",
+      "other": "O loʻo laʻuina mai pea pese e {count}"
+    },
+    "minimize": "Faʻaitiiti ma faʻaauau le laʻuina mai",
+    "cancelAndClose": "Faʻalēaogā mea o loʻo laʻuina mai ma tapuni"
+  },
+  "login": {
+    "title": "Saini i totonu",
+    "account": "Apple Account",
+    "password": "Upu faʻalilolilo",
+    "code": "Numera faʻamaonia",
+    "wrongCredentials": "E sesē le Apple Account poʻo le upu faʻalilolilo",
+    "wrongCode": "E sesē le numera faʻamaonia",
+    "refused": "Ua teʻena e Apple lenei saini i totonu",
+    "refusedCode": "Ua teʻena e Apple lenei saini i totonu ({code})",
+    "unavailable": "E lē mafai ona saini i totonu"
+  },
+  "browse": {
+    "new": "Fou",
+    "recommended": "Mo Oe",
+    "charts": "Siata"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} pese",
+      "other": "{count} pese"
+    },
+    "download": {
+      "one": "Laʻu mai le {count} pese",
+      "other": "Laʻu mai pese e {count}"
+    },
+    "selected": "Ua filifilia le {count}",
+    "select": "Filifili",
+    "selectAll": "Filifili uma",
+    "deselectAll": "Aveʻese le filifilia uma",
+    "unavailable": "E lē o maua"
+  },
+  "artist": {
+    "topSongs": "Pese sili ona taʻutaʻua",
+    "albums": "Pusa pese",
+    "singles": "Pese taʻitasi ma EP",
+    "live": "Pusa pese tuʻusaʻo",
+    "compilations": "Tuʻufaʻatasiga",
+    "allAlbums": "Pusa pese uma",
+    "showAll": "Faʻaali uma",
+    "showLess": "Faʻaali laititi"
+  },
+  "library": {
+    "playlists": "Lisi o pese",
+    "albums": "Pusa pese",
+    "songs": "Pese",
+    "noPlaylists": "Leai ni lisi o pese",
+    "noAlbums": "Leai ni pusa pese",
+    "noSongs": "Leai ni pese"
+  },
+  "types": {
+    "artist": "Faili pese",
+    "album": "Pusa pese",
+    "playlist": "Lisi o pese",
+    "song": "Pese",
+    "video": "Vitiō"
+  },
+  "search": {
+    "song": "Pese uma",
+    "album": "Pusa pese uma",
+    "artist": "Faili pese uma",
+    "playlist": "Lisi uma o pese",
+    "nothing": "Leai ni iʻuga mo “{term}”"
+  },
+  "media": {
+    "download": "Laʻu mai",
+    "cancel": "Faʻalēaogā le laʻuina mai",
+    "downloaded": "Ua laʻuina mai",
+    "retry": "Ua lē manuia le laʻuina mai, toe taumafai",
+    "again": "Toe laʻu mai",
+    "play": "Tā",
+    "pause": "Taofi lē tumau",
+    "next": "Sosoʻo",
+    "idle": "E lē o tāina",
+    "goToAlbum": "Alu i le Pusa pese",
+    "stopPlaying": "Tape le tāina"
+  },
+  "downloads": {
+    "empty": "Leai ni mea ua laʻuina mai",
+    "retryAll": "Toe taumafai uma",
+    "clearFailed": "Aveʻese mea na lē manuia",
+    "share": "Faʻasoa",
+    "delete": "Aveʻese",
+    "confirmDelete": {
+      "=1": "Aveʻese “{title}”?",
+      "other": "Aveʻese pese e {count} mai “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Aveʻese le {count} pese?",
+      "other": "Aveʻese pese e {count}?"
+    },
+    "deleteFailed": {
+      "one": "E leʻi mafai ona aveʻese le {count} pese",
+      "other": "E leʻi mafai ona aveʻese pese e {count}"
+    },
+    "sort": "Faʻavasega e tusa ma",
+    "orders": {
+      "recent": "Faʻatoʻā laʻuina mai",
+      "artist": "Faili pese",
+      "size": "Telē"
+    },
+    "cancelAll": "Faʻalēaogā uma",
+    "musicVideo": "E leʻi lagolagoina vitiō musika i le taimi nei",
+    "unavailable": "E lē o maua i lou atunuʻu poʻo lou itulagi",
+    "unknown": "Sesē e lē iloa",
+    "exists": "Ua uma ona laʻuina mai",
+    "missing": "O loʻo misi {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "ata o le faʻavaa",
+      "lyrics": "upu o le pese",
+      "tags": "faʻailoga"
+    },
+    "substitute": "Ua faʻaaogā le lomiga mai “{album}”"
+  },
+  "settings": {
+    "title": "Faʻatulagaga",
+    "quality": "Lelei o le leo",
+    "lossless": "Leai se leiloa",
+    "high": "Maualuga (256 kbps)",
+    "low": "Maulalo (128 kbps)",
+    "concurrency": "Laʻuina mai i le taimi e tasi",
+    "concurrent": "{count}",
+    "overwrite": "Tusi i luga o faila o loʻo iai",
+    "lyrics": "Upu o le pese",
+    "embed": "Tuʻu i totonu o le pese",
+    "file": "Teu o se faila",
+    "off": "Tape",
+    "plainText": "Tusitusiga masani",
+    "wordByWord": "{format} (Upu i le upu)",
+    "region": "Itulagi e suʻesuʻe ai",
+    "followAccount": "Tutusa ma le teugatupe",
+    "followAccountRegion": "Tutusa ma le teugatupe ({region})",
+    "playback": "Tā pese",
+    "language": "Gagana",
+    "followSystem": "Tutusa ma le polokalama",
+    "logout": "Saini i fafo",
+    "loggingOut": "O loʻo saini i fafo…",
+    "confirmLogout": "Saini i fafo ma faʻalēaogā uma mea o loʻo laʻuina mai?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Fesili i taimi uma"
+  },
+  "errors": {
+    "launch": "E leʻi mafai ona amata",
+    "engine": "E leʻi mafai ona amata le tatalaina o faʻailoga. Toe taumafai.",
+    "decrypt": "Ua lē manuia le tatalaina o faʻailoga. Toe taumafai.",
+    "offline": "Leai se fesoʻotaʻiga initaneti",
+    "timeout": "Ua uma le taimi o le fesoʻotaʻiga. Toe taumafai.",
+    "storage": "E lē lava le avanoa e teu ai",
+    "session": "Ua maeʻa lau taimi. Saini i fafo, ona toe saini lea i totonu.",
+    "tooMany": "Ua tele naua talosaga. Toe taumafai mulimuli ane.",
+    "busy": "O loʻo pisi server a Apple. Toe taumafai mulimuli ane.",
+    "isrc": "Leai se mea e fetaui ma lenei ISRC",
+    "region": "E lē o maua i lou itulagi",
+    "link": "E lē o lagolagoina lenei soʻotaga",
+    "audio": "E lē o tuʻuina atu e Apple se leo mo lenei pese",
+    "device": "E leʻi mafai e le polokalama Music ona tāina lenei pese. Ia mautinoa o loʻo iai i le teugatupe o loʻo ia faʻaaogāina se lesitala Apple Music.",
+    "interrupted": "Ua faʻalavelaveina le laʻuina mai. Toe taumafai.",
+    "other": "E iai se mea ua sesē: {message}",
+    "quality": "E lē o tuʻuina atu e Apple lenei lelei o le leo"
+  }
+}

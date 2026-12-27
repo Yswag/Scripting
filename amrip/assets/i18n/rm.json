@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Serrar",
+    "retry": "Empruvar danovamain",
+    "cancel": "Interrumper",
+    "done": "Finì",
+    "more": "Dapli",
+    "failed": "Betg reussì",
+    "expand": "Extender",
+    "collapse": "Reduzir"
+  },
+  "tabs": {
+    "browse": "Scuvrir",
+    "library": "Biblioteca",
+    "downloads": "Telechargiadas",
+    "search": "Tschertgar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} chanzun vegn anc telechargiada",
+      "other": "{count} chanzuns vegnan anc telechargiadas"
+    },
+    "minimize": "Minimar e cuntinuar a telechargiar",
+    "cancelAndClose": "Interrumper las telechargiadas e serrar"
+  },
+  "login": {
+    "title": "S’annunziar",
+    "account": "Apple Account",
+    "password": "Pled-clav",
+    "code": "Code da verificaziun",
+    "wrongCredentials": "Apple Account u pled-clav nuncorrect",
+    "wrongCode": "Code da verificaziun nuncorrect",
+    "refused": "Apple ha refusà questa annunzia",
+    "refusedCode": "Apple ha refusà questa annunzia ({code})",
+    "unavailable": "Impussibel da s’annunziar"
+  },
+  "browse": {
+    "new": "Nov",
+    "recommended": "Per tai",
+    "charts": "Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} chanzun",
+      "other": "{count} chanzuns"
+    },
+    "download": {
+      "one": "Telechargiar {count} chanzun",
+      "other": "Telechargiar {count} chanzuns"
+    },
+    "selected": "{count} tschernì",
+    "select": "Tscherner",
+    "selectAll": "Tscherner tut",
+    "deselectAll": "Annullar tutta tscherna",
+    "unavailable": "Betg disponibel"
+  },
+  "artist": {
+    "topSongs": "Chanzuns popularas",
+    "albums": "Albums",
+    "singles": "Singles & EPs",
+    "live": "Albums live",
+    "compilations": "Cumpilaziuns",
+    "allAlbums": "Tuts ils albums",
+    "showAll": "Mussar tut",
+    "showLess": "Mussar pli pauc"
+  },
+  "library": {
+    "playlists": "Glistas da reproducziun",
+    "albums": "Albums",
+    "songs": "Chanzuns",
+    "noPlaylists": "Naginas glistas",
+    "noAlbums": "Nagins albums",
+    "noSongs": "Naginas chanzuns"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Album",
+    "playlist": "Glista",
+    "song": "Chanzun",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Tut las chanzuns",
+    "album": "Tuts ils albums",
+    "artist": "Tuts ils artists",
+    "playlist": "Tut las glistas",
+    "nothing": "Nagins resultats per «{term}»"
+  },
+  "media": {
+    "download": "Telechargiar",
+    "cancel": "Interrumper la telechargiada",
+    "downloaded": "Telechargià",
+    "retry": "La telechargiada n’è betg reussida, emprova danovamain",
+    "again": "Telechargiar danovamain",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "next": "Proxim",
+    "idle": "Nagina reproducziun",
+    "goToAlbum": "Ir tar l’album",
+    "stopPlaying": "Terminar la reproducziun"
+  },
+  "downloads": {
+    "empty": "Naginas telechargiadas",
+    "retryAll": "Empruvar tut danovamain",
+    "clearFailed": "Stizzar las nunreussidas",
+    "share": "Cundivider",
+    "delete": "Stizzar",
+    "confirmDelete": {
+      "=1": "Stizzar «{title}»?",
+      "other": "Stizzar {count} chanzuns da «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Stizzar {count} chanzun?",
+      "other": "Stizzar {count} chanzuns?"
+    },
+    "deleteFailed": {
+      "one": "{count} chanzun n’ha betg pudì vegnir stizzada",
+      "other": "{count} chanzuns n’han betg pudì vegnir stizzadas"
+    },
+    "sort": "Zavrar tenor",
+    "orders": {
+      "recent": "Telechargià dacurt",
+      "artist": "Artist",
+      "size": "Grondezza"
+    },
+    "cancelAll": "Interrumper tut",
+    "musicVideo": "Videos musicals na vegnan anc betg sustegnids",
+    "unavailable": "Betg disponibel en tes pajais u en tia regiun",
+    "unknown": "Errur nunenconuschenta",
+    "exists": "Gia telechargià",
+    "missing": "I manca: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cuverta",
+      "lyrics": "text",
+      "tags": "etiquettas"
+    },
+    "substitute": "Duvrà la versiun da «{album}»"
+  },
+  "settings": {
+    "title": "Parameters",
+    "quality": "Qualitad d’audio",
+    "lossless": "Senza perdita",
+    "high": "Auta (256 kbps)",
+    "low": "Bassa (128 kbps)",
+    "concurrency": "Telechargiadas simultanas",
+    "concurrent": "{count}",
+    "overwrite": "Surscriver datotecas existentas",
+    "lyrics": "Text",
+    "embed": "Integrar en la chanzun",
+    "file": "Memorisar sco datoteca",
+    "off": "Deactivà",
+    "plainText": "Text simpel",
+    "wordByWord": "{format} (pled per pled)",
+    "region": "Regiun per scuvrir",
+    "followAccount": "Sco il conto",
+    "followAccountRegion": "Sco il conto ({region})",
+    "playback": "Reproducir chanzuns",
+    "language": "Lingua",
+    "followSystem": "Sco il sistem",
+    "logout": "S’annunziar giu",
+    "loggingOut": "S’annunzia giu…",
+    "confirmLogout": "S’annunziar giu ed interrumper tut las telechargiadas?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Dumandar mintga giada"
+  },
+  "errors": {
+    "launch": "Impussibel d’aviar",
+    "engine": "Impussibel d’aviar la decodaziun. Emprova danovamain.",
+    "decrypt": "La decodaziun n’è betg reussida. Emprova danovamain.",
+    "offline": "Nagina connexiun cun l’internet",
+    "timeout": "La connexiun è scadida. Emprova danovamain.",
+    "storage": "Betg avunda plazza da memoria",
+    "session": "Tia sesida è scadida. T’annunzia giu e lura danovamain.",
+    "tooMany": "Memia bleras dumondas. Emprova pli tard.",
+    "busy": "Ils servers d’Apple èn occupads. Emprova pli tard.",
+    "isrc": "Nagina correspundenza per quest ISRC",
+    "region": "Betg disponibel en tia regiun",
+    "link": "Questa colliaziun na vegn betg sustegnida",
+    "audio": "Apple na metta betg a disposiziun audio per questa chanzun",
+    "device": "L’app Musica n’ha betg pudì reproducir questa chanzun. Controllescha ch’il conto ch’ella dovra haja in abunament d’Apple Music.",
+    "interrupted": "La telechargiada è vegnida interrutta. Emprova danovamain.",
+    "other": "Igl è capità insatge: {message}",
+    "quality": "Apple na porscha betg questa qualitad d’audio"
+  }
+}

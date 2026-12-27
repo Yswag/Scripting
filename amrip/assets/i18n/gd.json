@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Dùin",
+    "retry": "Feuch ris a-rithist",
+    "cancel": "Sguir dheth",
+    "done": "Deiseil",
+    "more": "Barrachd",
+    "failed": "Dh’fhàillig e",
+    "expand": "Leudaich",
+    "collapse": "Lùghdaich"
+  },
+  "tabs": {
+    "browse": "Rùraich",
+    "library": "Leabharlann",
+    "downloads": "Luchdaidhean a-nuas",
+    "search": "Lorg"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Tha {count} òran fhathast ga luchdadh a-nuas",
+      "other": "Tha {count} òrain fhathast gan luchdadh a-nuas"
+    },
+    "minimize": "Lùghdaich is cùm a’ luchdadh a-nuas",
+    "cancelAndClose": "Sguir dhen luchdadh a-nuas is dùin"
+  },
+  "login": {
+    "title": "Clàraich a-steach",
+    "account": "Apple Account",
+    "password": "Facal-faire",
+    "code": "Còd dearbhaidh",
+    "wrongCredentials": "Apple Account no facal-faire cearr",
+    "wrongCode": "Còd dearbhaidh cearr",
+    "refused": "Dhiùlt Apple an clàradh a-steach seo",
+    "refusedCode": "Dhiùlt Apple an clàradh a-steach seo ({code})",
+    "unavailable": "Cha b’ urrainn dhuinn clàradh a-steach"
+  },
+  "browse": {
+    "new": "Ùr",
+    "recommended": "Dhutsa",
+    "charts": "Clàran"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} òran",
+      "other": "{count} òrain"
+    },
+    "download": {
+      "one": "Luchdaich a-nuas {count} òran",
+      "other": "Luchdaich a-nuas {count} òrain"
+    },
+    "selected": "{count} air an taghadh",
+    "select": "Tagh",
+    "selectAll": "Tagh na h-uile",
+    "deselectAll": "Dì-thagh na h-uile",
+    "unavailable": "Chan eil e ri fhaighinn"
+  },
+  "artist": {
+    "topSongs": "Prìomh òrain",
+    "albums": "Clàran",
+    "singles": "Singiltean is EP",
+    "live": "Clàran beò",
+    "compilations": "Cruinneachaidhean",
+    "allAlbums": "A h-uile clàr",
+    "showAll": "Seall na h-uile",
+    "showLess": "Seall nas lugha"
+  },
+  "library": {
+    "playlists": "Liostaichean-chluiche",
+    "albums": "Clàran",
+    "songs": "Òrain",
+    "noPlaylists": "Gun liostaichean-chluiche",
+    "noAlbums": "Gun chlàran",
+    "noSongs": "Gun òrain"
+  },
+  "types": {
+    "artist": "Neach-ealain",
+    "album": "Clàr",
+    "playlist": "Liosta-chluiche",
+    "song": "Òran",
+    "video": "Bhidio"
+  },
+  "search": {
+    "song": "A h-uile òran",
+    "album": "A h-uile clàr",
+    "artist": "A h-uile neach-ealain",
+    "playlist": "A h-uile liosta-chluiche",
+    "nothing": "Gun toraidhean airson “{term}”"
+  },
+  "media": {
+    "download": "Luchdaich a-nuas",
+    "cancel": "Sguir dhen luchdadh a-nuas",
+    "downloaded": "Air a luchdadh a-nuas",
+    "retry": "Dh’fhàillig an luchdadh a-nuas, feuch ris a-rithist",
+    "again": "Luchdaich a-nuas a-rithist",
+    "play": "Cluich",
+    "pause": "Cuir na stad",
+    "next": "Air adhart",
+    "idle": "Gun chluiche",
+    "goToAlbum": "Rach dhan chlàr",
+    "stopPlaying": "Stad an cluiche"
+  },
+  "downloads": {
+    "empty": "Gun luchdaidhean a-nuas",
+    "retryAll": "Feuch na h-uile a-rithist",
+    "clearFailed": "Falamhaich na dh’fhàillig",
+    "share": "Co-roinn",
+    "delete": "Sguab às",
+    "confirmDelete": {
+      "=1": "A bheil thu airson “{title}” a sguabadh às?",
+      "other": "A bheil thu airson {count} òrain à “{title}” a sguabadh às?"
+    },
+    "confirmDeleteSelected": {
+      "one": "A bheil thu airson {count} òran a sguabadh às?",
+      "other": "A bheil thu airson {count} òrain a sguabadh às?"
+    },
+    "deleteFailed": {
+      "one": "Cha b’ urrainn {count} òran a sguabadh às",
+      "other": "Cha b’ urrainn {count} òrain a sguabadh às"
+    },
+    "sort": "Seòrsaich a rèir",
+    "orders": {
+      "recent": "Air an luchdadh a-nuas o chionn ghoirid",
+      "artist": "Neach-ealain",
+      "size": "Meud"
+    },
+    "cancelAll": "Sguir dhen a h-uile",
+    "musicVideo": "Chan eil taic ri bhideothan ciùil fhathast",
+    "unavailable": "Chan eil e ri fhaighinn nad dhùthaich no sgìre",
+    "unknown": "Mearachd neo-aithnichte",
+    "exists": "Air a luchdadh a-nuas mu thràth",
+    "missing": "{items} a dhìth",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "còmhdach",
+      "lyrics": "faclan",
+      "tags": "tagaichean"
+    },
+    "substitute": "Chaidh an dreach à “{album}” a chleachdadh"
+  },
+  "settings": {
+    "title": "Roghainnean",
+    "quality": "Càileachd fuaime",
+    "lossless": "Gun chall",
+    "high": "Àrd (256 kbps)",
+    "low": "Ìosal (128 kbps)",
+    "concurrency": "Luchdaidhean a-nuas aig an aon àm",
+    "concurrent": "{count}",
+    "overwrite": "Sgrìobh thairis air faidhlichean a tha ann",
+    "lyrics": "Faclan",
+    "embed": "Leabaich san òran",
+    "file": "Sàbhail mar fhaidhle",
+    "off": "Dheth",
+    "plainText": "Teacsa lom",
+    "wordByWord": "{format} (facal air fhacal)",
+    "region": "Sgìre rùraidh",
+    "followAccount": "Mar an aon ris a’ chunntas",
+    "followAccountRegion": "Mar an aon ris a’ chunntas ({region})",
+    "playback": "Cluich òrain",
+    "language": "Cànan",
+    "followSystem": "Mar an aon ris an t-siostam",
+    "logout": "Clàraich a-mach",
+    "loggingOut": "A’ clàradh a-mach…",
+    "confirmLogout": "A bheil thu airson clàradh a-mach agus sgur de gach luchdadh a-nuas?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Faighnich gach turas"
+  },
+  "errors": {
+    "launch": "Cha b’ urrainn tòiseachadh",
+    "engine": "Cha b’ urrainn an dì-chrioptachadh a thòiseachadh. Feuch ris a-rithist.",
+    "decrypt": "Dh’fhàillig an dì-chrioptachadh. Feuch ris a-rithist.",
+    "offline": "Gun cheangal eadar-lìon",
+    "timeout": "Chaidh an ceangal thar ùine. Feuch ris a-rithist.",
+    "storage": "Chan eil àite stòrais gu leòr ann",
+    "session": "Dh’fhalbh an ùine air an t-seisean agad. Clàraich a-mach agus clàraich a-steach a-rithist.",
+    "tooMany": "Cus iarrtasan. Feuch ris a-rithist an ceann greis.",
+    "busy": "Tha frithealaichean Apple trang. Feuch ris a-rithist an ceann greis.",
+    "isrc": "Gun mhaids airson an ISRC seo",
+    "region": "Chan eil e ri fhaighinn nad sgìre",
+    "link": "Chan eil taic ris a’ cheangal seo",
+    "audio": "Chan eil Apple a’ toirt seachad fuaim airson an òrain seo",
+    "device": "Cha b’ urrainn dhan aplacaid Ceòl an t-òran seo a chluich. Dèan cinnteach gu bheil fo-sgrìobhadh Apple Music aig a’ chunntas a tha i a’ cleachdadh.",
+    "interrupted": "Chaidh stad a chur air an luchdadh a-nuas. Feuch ris a-rithist.",
+    "other": "Chaidh rudeigin ceàrr: {message}",
+    "quality": "Chan eil Apple a’ tabhann a’ chàileachd fuaime seo"
+  }
+}

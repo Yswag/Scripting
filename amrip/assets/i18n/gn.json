@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Mboty",
+    "retry": "Ehaʼã jey",
+    "cancel": "Heja",
+    "done": "Oĩma",
+    "more": "Hetave",
+    "failed": "Ndoikói",
+    "expand": "Myasãi",
+    "collapse": "Mbotyʼi"
+  },
+  "tabs": {
+    "browse": "Ehecha",
+    "library": "Arandukaty",
+    "downloads": "Ñemboguejy",
+    "search": "Eheka"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} purahéi oguejy gueteri",
+      "other": "{count} purahéi oguejy gueteri"
+    },
+    "minimize": "Mboʼi ha emboguejy gueteri",
+    "cancelAndClose": "Heja ñemboguejy ha emboty"
+  },
+  "login": {
+    "title": "Eike",
+    "account": "Apple Account",
+    "password": "Ñeʼẽñemi",
+    "code": "Kódo ñemboajeha",
+    "wrongCredentials": "Apple Account térã ñeʼẽñemi noĩporãi",
+    "wrongCode": "Kódo ñemboajeha noĩporãi",
+    "refused": "Apple ndohejái ko jeike",
+    "refusedCode": "Apple ndohejái ko jeike ({code})",
+    "unavailable": "Ndaikatúi oike"
+  },
+  "browse": {
+    "new": "Pyahu",
+    "recommended": "Ndéve g̃uarã",
+    "charts": "Tysýi"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} purahéi",
+      "other": "{count} purahéi"
+    },
+    "download": {
+      "one": "Emboguejy {count} purahéi",
+      "other": "Emboguejy {count} purahéi"
+    },
+    "selected": "{count} jeporavo",
+    "select": "Eiporavo",
+    "selectAll": "Eiporavo opaite",
+    "deselectAll": "Eipeʼa opaite jeporavo",
+    "unavailable": "Ndojeporúi"
+  },
+  "artist": {
+    "topSongs": "Purahéi ojehenduvéva",
+    "albums": "Álbun",
+    "singles": "Sengél ha EP",
+    "live": "Álbun oikovehápe",
+    "compilations": "Ñembyaty",
+    "allAlbums": "Opaite álbun",
+    "showAll": "Ehechauka opaite",
+    "showLess": "Ehechauka mbovyve"
+  },
+  "library": {
+    "playlists": "Purahéi tysýi",
+    "albums": "Álbun",
+    "songs": "Purahéi",
+    "noPlaylists": "Ndaipóri purahéi tysýi",
+    "noAlbums": "Ndaipóri álbun",
+    "noSongs": "Ndaipóri purahéi"
+  },
+  "types": {
+    "artist": "Purahéiha",
+    "album": "Álbun",
+    "playlist": "Purahéi tysýi",
+    "song": "Purahéi",
+    "video": "Taʼangamýi"
+  },
+  "search": {
+    "song": "Opaite purahéi",
+    "album": "Opaite álbun",
+    "artist": "Opaite purahéiha",
+    "playlist": "Opaite purahéi tysýi",
+    "nothing": "Ndojejuhúi mbaʼeve “{term}”-pe g̃uarã"
+  },
+  "media": {
+    "download": "Emboguejy",
+    "cancel": "Heja ñemboguejy",
+    "downloaded": "Oguejýma",
+    "retry": "Ñemboguejy ndoikói, ehaʼã jey",
+    "again": "Emboguejy jey",
+    "play": "Mbohyapu",
+    "pause": "Mboʼopýta",
+    "next": "Oúva",
+    "idle": "Nombohyapúi",
+    "goToAlbum": "Tereho Álbun-pe",
+    "stopPlaying": "Embogue ñembohyapu"
+  },
+  "downloads": {
+    "empty": "Ndaipóri ñemboguejy",
+    "retryAll": "Ehaʼã jey opaite",
+    "clearFailed": "Emopotĩ umi ndoikóiva",
+    "share": "Ekomparti",
+    "delete": "Embogue",
+    "confirmDelete": {
+      "=1": "Embogue “{title}”?",
+      "other": "Embogue {count} purahéi “{title}”-gui?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Embogue {count} purahéi?",
+      "other": "Embogue {count} purahéi?"
+    },
+    "deleteFailed": {
+      "one": "Ndaikatúi oñembogue {count} purahéi",
+      "other": "Ndaikatúi oñembogue {count} purahéi"
+    },
+    "sort": "Emoĩporã",
+    "orders": {
+      "recent": "Oguejy ramóva",
+      "artist": "Purahéiha",
+      "size": "Tuichakue"
+    },
+    "cancelAll": "Heja opaite",
+    "musicVideo": "Purahéi taʼangamýi ndojeporúi gueteri",
+    "unavailable": "Ndojeporúi ne retã térã ne rendápe",
+    "unknown": "Jejavy ojekuaaʼỹva",
+    "exists": "Oguejýma voi",
+    "missing": "Opytaʼỹva {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "taʼanga ape",
+      "lyrics": "ñeʼẽpurahéi",
+      "tags": "teraha"
+    },
+    "substitute": "Ojeiporu “{album}” rehegua"
+  },
+  "settings": {
+    "title": "Ñemboheko",
+    "quality": "Pu porãkue",
+    "lossless": "Ñehundiʼỹre",
+    "high": "Yvate (256 kbps)",
+    "low": "Karape (128 kbps)",
+    "concurrency": "Ñemboguejy oñondive",
+    "concurrent": "{count}",
+    "overwrite": "Ehai ári marandurenda oĩmáva",
+    "lyrics": "Ñeʼẽpurahéi",
+    "embed": "Emoinge purahéipe",
+    "file": "Eñongatu marandurenda ramo",
+    "off": "Embogue",
+    "plainText": "Jehai teetéva",
+    "wordByWord": "{format} (Ñeʼẽ peteĩteĩ)",
+    "region": "Tenda jehecha",
+    "followAccount": "Mbaʼerekoichaite",
+    "followAccountRegion": "Mbaʼerekoichaite ({region})",
+    "playback": "Embohyapu purahéi",
+    "language": "Ñeʼẽ",
+    "followSystem": "Sistémaichaite",
+    "logout": "Esẽ",
+    "loggingOut": "Osẽhína…",
+    "confirmLogout": "Esẽ ha eheja opaite ñemboguejy?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Porandu jepi"
+  },
+  "errors": {
+    "launch": "Ndaikatúi oñepyrũ",
+    "engine": "Ndaikatúi oñepyrũ ñemyesakã. Ehaʼã jey.",
+    "decrypt": "Ñemyesakã ndoikói. Ehaʼã jey.",
+    "offline": "Ndaipóri internet joaju",
+    "timeout": "Joaju aravo opáma. Ehaʼã jey.",
+    "storage": "Ndaipóri renda iporãva ñongatuhápe",
+    "session": "Ne aravo opáma. Esẽ, ha upéi eike jey.",
+    "tooMany": "Hetaiterei jerure. Ehaʼã jey uperire.",
+    "busy": "Apple servidor-kuéra ombaʼapo hetaiterei. Ehaʼã jey uperire.",
+    "isrc": "Ndaipóri ojojáva ko ISRC-pe g̃uarã",
+    "region": "Ndojeporúi ne rendápe",
+    "link": "Ko joajuha ndojeporúi",
+    "audio": "Apple nomeʼẽi pu ko purahéipe g̃uarã",
+    "device": "Music app ndaikatúi ombohyapu ko purahéi. Ehechake mbaʼereko oiporúva oguerekoha Apple Music ñemboheraguapy.",
+    "interrupted": "Ñemboguejy ojejoko. Ehaʼã jey.",
+    "other": "Oiko peteĩ mbaʼe vai: {message}",
+    "quality": "Apple nomeʼẽi ko pu porãkue"
+  }
+}

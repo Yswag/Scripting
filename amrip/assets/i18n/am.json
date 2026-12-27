@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "ዝጋ",
+    "retry": "እንደገና ሞክር",
+    "cancel": "ሰርዝ",
+    "done": "ተከናውኗል",
+    "more": "ተጨማሪ",
+    "failed": "አልተሳካም",
+    "expand": "ዘርጋ",
+    "collapse": "ሰብስብ"
+  },
+  "tabs": {
+    "browse": "አስስ",
+    "library": "ቤተ-መጽሐፍት",
+    "downloads": "ውርዶች",
+    "search": "ፈልግ"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} ዘፈን አሁንም እየወረደ ነው",
+      "other": "{count} ዘፈኖች አሁንም እየወረዱ ነው"
+    },
+    "minimize": "አሳንስና ማውረድን ቀጥል",
+    "cancelAndClose": "ውርዶችን ሰርዝና ዝጋ"
+  },
+  "login": {
+    "title": "ግባ",
+    "account": "Apple Account",
+    "password": "የይለፍ ቃል",
+    "code": "የማረጋገጫ ኮድ",
+    "wrongCredentials": "የተሳሳተ Apple Account ወይም የይለፍ ቃል",
+    "wrongCode": "የተሳሳተ የማረጋገጫ ኮድ",
+    "refused": "Apple ይህን መግቢያ ውድቅ አድርጎታል",
+    "refusedCode": "Apple ይህን መግቢያ ውድቅ አድርጎታል ({code})",
+    "unavailable": "መግባት አልተቻለም"
+  },
+  "browse": {
+    "new": "አዲስ",
+    "recommended": "ለእርስዎ",
+    "charts": "ቻርቶች"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} ዘፈን",
+      "other": "{count} ዘፈኖች"
+    },
+    "download": {
+      "one": "{count} ዘፈን አውርድ",
+      "other": "{count} ዘፈኖችን አውርድ"
+    },
+    "selected": "{count} ተመርጠዋል",
+    "select": "ምረጥ",
+    "selectAll": "ሁሉንም ምረጥ",
+    "deselectAll": "ሁሉንም አትምረጥ",
+    "unavailable": "አይገኝም"
+  },
+  "artist": {
+    "topSongs": "ታዋቂ ዘፈኖች",
+    "albums": "አልበሞች",
+    "singles": "ነጠላዎች እና EP",
+    "live": "የቀጥታ አልበሞች",
+    "compilations": "ስብስቦች",
+    "allAlbums": "ሁሉም አልበሞች",
+    "showAll": "ሁሉንም አሳይ",
+    "showLess": "ያነሰ አሳይ"
+  },
+  "library": {
+    "playlists": "አጫዋች ዝርዝሮች",
+    "albums": "አልበሞች",
+    "songs": "ዘፈኖች",
+    "noPlaylists": "ምንም አጫዋች ዝርዝር የለም",
+    "noAlbums": "ምንም አልበም የለም",
+    "noSongs": "ምንም ዘፈን የለም"
+  },
+  "types": {
+    "artist": "አርቲስት",
+    "album": "አልበም",
+    "playlist": "አጫዋች ዝርዝር",
+    "song": "ዘፈን",
+    "video": "ቪዲዮ"
+  },
+  "search": {
+    "song": "ሁሉም ዘፈኖች",
+    "album": "ሁሉም አልበሞች",
+    "artist": "ሁሉም አርቲስቶች",
+    "playlist": "ሁሉም አጫዋች ዝርዝሮች",
+    "nothing": "ለ“{term}” ምንም ውጤት አልተገኘም"
+  },
+  "media": {
+    "download": "አውርድ",
+    "cancel": "ማውረድን ሰርዝ",
+    "downloaded": "ወርዷል",
+    "retry": "ማውረድ አልተሳካም፣ እንደገና ሞክር",
+    "again": "እንደገና አውርድ",
+    "play": "አጫውት",
+    "pause": "ለአፍታ አቁም",
+    "next": "ቀጣይ",
+    "idle": "እየተጫወተ አይደለም",
+    "goToAlbum": "ወደ አልበም ሂድ",
+    "stopPlaying": "ማጫወትን አጥፋ"
+  },
+  "downloads": {
+    "empty": "ምንም ውርድ የለም",
+    "retryAll": "ሁሉንም እንደገና ሞክር",
+    "clearFailed": "ያልተሳኩትን አጽዳ",
+    "share": "አጋራ",
+    "delete": "ሰርዝ",
+    "confirmDelete": {
+      "=1": "“{title}” ይሰረዝ?",
+      "other": "ከ“{title}” {count} ዘፈኖች ይሰረዙ?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} ዘፈን ይሰረዝ?",
+      "other": "{count} ዘፈኖች ይሰረዙ?"
+    },
+    "deleteFailed": {
+      "one": "{count} ዘፈን መሰረዝ አልተቻለም",
+      "other": "{count} ዘፈኖች መሰረዝ አልተቻሉም"
+    },
+    "sort": "ደርድር በ",
+    "orders": {
+      "recent": "በቅርቡ የወረዱ",
+      "artist": "አርቲስት",
+      "size": "መጠን"
+    },
+    "cancelAll": "ሁሉንም ሰርዝ",
+    "musicVideo": "የሙዚቃ ቪዲዮዎች ገና አይደገፉም",
+    "unavailable": "በእርስዎ አገር ወይም ክልል አይገኝም",
+    "unknown": "ያልታወቀ ስህተት",
+    "exists": "አስቀድሞ ወርዷል",
+    "missing": "{items} ይጎድላል",
+    "missingSeparator": "፣ ",
+    "missingKinds": {
+      "cover": "የሽፋን ምስል",
+      "lyrics": "ግጥም",
+      "tags": "መለያዎች"
+    },
+    "substitute": "የ“{album}” እትም ጥቅም ላይ ውሏል"
+  },
+  "settings": {
+    "title": "ቅንብሮች",
+    "quality": "የድምፅ ጥራት",
+    "lossless": "ኪሳራ የሌለው",
+    "high": "ከፍተኛ (256 kbps)",
+    "low": "ዝቅተኛ (128 kbps)",
+    "concurrency": "በአንድ ጊዜ የሚወርዱ",
+    "concurrent": "{count}",
+    "overwrite": "ያሉትን ፋይሎች ተካ",
+    "lyrics": "ግጥም",
+    "embed": "በዘፈን ውስጥ አካት",
+    "file": "እንደ ፋይል አስቀምጥ",
+    "off": "አጥፋ",
+    "plainText": "ቀላል ጽሑፍ",
+    "wordByWord": "{format} (ቃል በቃል)",
+    "region": "የማሰሻ ክልል",
+    "followAccount": "እንደ መለያው",
+    "followAccountRegion": "እንደ መለያው ({region})",
+    "playback": "ዘፈኖችን አጫውት",
+    "language": "ቋንቋ",
+    "followSystem": "እንደ ስርዓቱ",
+    "logout": "ውጣ",
+    "loggingOut": "እየወጣ ነው…",
+    "confirmLogout": "ወጥተው ሁሉንም ውርዶች ይሰርዙ?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "በየጊዜው ጠይቅ"
+  },
+  "errors": {
+    "launch": "መጀመር አልተቻለም",
+    "engine": "ዲክሪፕት ማድረግ መጀመር አልተቻለም። እንደገና ሞክር።",
+    "decrypt": "ዲክሪፕት ማድረግ አልተሳካም። እንደገና ሞክር።",
+    "offline": "የበይነመረብ ግንኙነት የለም",
+    "timeout": "ግንኙነቱ ጊዜው አልፏል። እንደገና ሞክር።",
+    "storage": "በቂ የማከማቻ ቦታ የለም",
+    "session": "የእርስዎ ክፍለ ጊዜ ጊዜው አልፏል። ይውጡና እንደገና ይግቡ።",
+    "tooMany": "በጣም ብዙ ጥያቄዎች። ቆይተው እንደገና ይሞክሩ።",
+    "busy": "የApple አገልጋዮች ተጨናንቀዋል። ቆይተው እንደገና ይሞክሩ።",
+    "isrc": "ለዚህ ISRC ምንም ተዛማጅ አልተገኘም",
+    "region": "በክልልዎ አይገኝም",
+    "link": "ይህ አገናኝ አይደገፍም",
+    "audio": "Apple ለዚህ ዘፈን ድምፅ አያቀርብም",
+    "device": "የMusic መተግበሪያው ይህን ዘፈን ማጫወት አልቻለም። የሚጠቀመው መለያ የApple Music ምዝገባ እንዳለው ያረጋግጡ።",
+    "interrupted": "ማውረዱ ተቋርጧል። እንደገና ሞክር።",
+    "other": "ችግር ተፈጥሯል: {message}",
+    "quality": "Apple ይህን የድምፅ ጥራት አያቀርብም"
+  }
+}

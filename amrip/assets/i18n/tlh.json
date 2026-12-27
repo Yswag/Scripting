@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "yISoQmoH",
+    "retry": "yInIDqa'",
+    "cancel": "yIqIl",
+    "done": "rIntaH",
+    "more": "latlh",
+    "failed": "luj",
+    "expand": "yIpoSmoH",
+    "collapse": "yImachmoH"
+  },
+  "tabs": {
+    "browse": "nuD",
+    "library": "QoQ polghom",
+    "downloads": "De' lI'",
+    "search": "nej"
+  },
+  "leave": {
+    "downloading": {
+      "one": "taH {count} bom lI'lu'",
+      "other": "taH {count} bom lI'lu'"
+    },
+    "minimize": "yImachmoH 'ej yIlI'taH",
+    "cancelAndClose": "yIqIl 'ej yISoQmoH"
+  },
+  "login": {
+    "title": "yI'el",
+    "account": "Apple Account",
+    "password": "mu'pegh",
+    "code": "chaw' mI'",
+    "wrongCredentials": "qarbe' Apple Account pagh mu'pegh",
+    "wrongCode": "qarbe' chaw' mI'",
+    "refused": "'elghomvam tem Apple",
+    "refusedCode": "'elghomvam tem Apple ({code})",
+    "unavailable": "'ellaHbe'"
+  },
+  "browse": {
+    "new": "chu'",
+    "recommended": "SoHvaD wIv",
+    "charts": "potlh tetlh"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} bom",
+      "other": "{count} bom"
+    },
+    "download": {
+      "one": "{count} bom yIlI'",
+      "other": "{count} bom yIlI'"
+    },
+    "selected": "{count} wIvlu'",
+    "select": "yIwIv",
+    "selectAll": "Hoch yIwIv",
+    "deselectAll": "Hoch yIwIvHa'",
+    "unavailable": "tu'lu'be'"
+  },
+  "artist": {
+    "topSongs": "bom QaQqu'",
+    "albums": "bom ghom",
+    "singles": "wa' bom & EP",
+    "live": "yIn bom ghom",
+    "compilations": "tay' bom ghom",
+    "allAlbums": "Hoch bom ghom",
+    "showAll": "Hoch yI'ang",
+    "showLess": "puS yI'ang"
+  },
+  "library": {
+    "playlists": "bom tetlh",
+    "albums": "bom ghom",
+    "songs": "bom",
+    "noPlaylists": "tu'lu'be' bom tetlh",
+    "noAlbums": "tu'lu'be' bom ghom",
+    "noSongs": "tu'lu'be' bom"
+  },
+  "types": {
+    "artist": "bomwI'",
+    "album": "bom ghom",
+    "playlist": "bom tetlh",
+    "song": "bom",
+    "video": "HaSta"
+  },
+  "search": {
+    "song": "Hoch bom",
+    "album": "Hoch bom ghom",
+    "artist": "Hoch bomwI'",
+    "playlist": "Hoch bom tetlh",
+    "nothing": "“{term}” tu'lu'be'"
+  },
+  "media": {
+    "download": "yIlI'",
+    "cancel": "lI' yIqIl",
+    "downloaded": "lI'lu'ta'",
+    "retry": "luj lI', yInIDqa'",
+    "again": "yIlI'qa'",
+    "play": "yIchu'",
+    "pause": "yIyev",
+    "next": "veb",
+    "idle": "chu'be'",
+    "goToAlbum": "bom ghomDaq yIjaH",
+    "stopPlaying": "chu' yImev"
+  },
+  "downloads": {
+    "empty": "tu'lu'be' De' lI'",
+    "retryAll": "Hoch yInIDqa'",
+    "clearFailed": "lujwI' yIteq",
+    "share": "yIwav",
+    "delete": "yIQaw'",
+    "confirmDelete": {
+      "=1": "“{title}” DaQaw''a'?",
+      "other": "“{title}” vo' {count} bom DaQaw''a'?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} bom DaQaw''a'?",
+      "other": "{count} bom DaQaw''a'?"
+    },
+    "deleteFailed": {
+      "one": "{count} bom Qaw'laHbe'",
+      "other": "{count} bom Qaw'laHbe'"
+    },
+    "sort": "ghom yIcher",
+    "orders": {
+      "recent": "chu' lI'lu'bogh",
+      "artist": "bomwI'",
+      "size": "tIn"
+    },
+    "cancelAll": "Hoch yIqIl",
+    "musicVideo": "QoQ HaSta Qutlhbe'lu' wej",
+    "unavailable": "SeprajDaq pagh yoSrajDaq tu'lu'be'",
+    "unknown": "Qagh Sovbe'bogh",
+    "exists": "lI'lu'ta'DI'",
+    "missing": "{items} Hutlh",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "nagh beQ",
+      "lyrics": "bom mu'",
+      "tags": "per"
+    },
+    "substitute": "“{album}” vo' lo'lu'"
+  },
+  "settings": {
+    "title": "SeHmeH nab",
+    "quality": "wab QaQ",
+    "lossless": "QIHbe'",
+    "high": "jen (256 kbps)",
+    "low": "'eS (128 kbps)",
+    "concurrency": "ratlh lI' law'",
+    "concurrent": "{count}",
+    "overwrite": "tu'lu'bogh De' yIghItlhqa'",
+    "lyrics": "bom mu'",
+    "embed": "bomDaq yIlan",
+    "file": "De' rur yIpol",
+    "off": "chu'Ha'",
+    "plainText": "ghItlh neH",
+    "wordByWord": "{format} (wa' mu' wa' mu')",
+    "region": "nuD yoS",
+    "followAccount": "Account rur",
+    "followAccountRegion": "Account rur ({region})",
+    "playback": "bom yIchu'",
+    "language": "Hol",
+    "followSystem": "pat rur",
+    "logout": "yImej",
+    "loggingOut": "mejtaH…",
+    "confirmLogout": "bImej 'ej Hoch lI' DaqIl'a'?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Hochlogh ghel"
+  },
+  "errors": {
+    "launch": "taghlaHbe'",
+    "engine": "peghHa'wI' taghlaHbe'. yInIDqa'.",
+    "decrypt": "peghHa' luj. yInIDqa'.",
+    "offline": "rarbe' net",
+    "timeout": "poH pItlh. yInIDqa'.",
+    "storage": "yapbe' polmeH logh",
+    "session": "poHlIj pItlh. yImej, vaj yI'elqa'.",
+    "tooMany": "tlhob law'qu'. tugh yInIDqa'.",
+    "busy": "Qapqu' Apple De'wI'. tugh yInIDqa'.",
+    "isrc": "ISRCvam rurbe' vay'",
+    "region": "yoSrajDaq tu'lu'be'",
+    "link": "rarwI'vam Qutlhbe'lu'",
+    "audio": "bomvam wab nobbe' Apple",
+    "device": "bomvam chu'laHbe' Music. Apple Music chaw' yI'ol.",
+    "interrupted": "lI' meqHa'lu'. yInIDqa'.",
+    "other": "Qagh qaS: {message}",
+    "quality": "wab QaQvam nobbe' Apple"
+  }
+}

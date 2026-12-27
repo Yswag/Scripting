@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Mechie",
+    "retry": "Nwaa ọzọ",
+    "cancel": "Kagbuo",
+    "done": "Emela",
+    "more": "Ọzọ",
+    "failed": "Adaghị",
+    "expand": "Gbasa",
+    "collapse": "Kpọchie"
+  },
+  "tabs": {
+    "browse": "Chọgharịa",
+    "library": "Ọbá egwu",
+    "downloads": "Nbudata",
+    "search": "Chọọ"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Egwu {count} ka na-ebudata",
+      "other": "Egwu {count} ka na-ebudata"
+    },
+    "minimize": "Wedata ma gaa n’ihu na-ebudata",
+    "cancelAndClose": "Kagbuo nbudata ma mechie"
+  },
+  "login": {
+    "title": "Banye",
+    "account": "Apple Account",
+    "password": "Okwuntughe",
+    "code": "Koodu nkwenye",
+    "wrongCredentials": "Apple Account ma ọ bụ okwuntughe ezighị ezi",
+    "wrongCode": "Koodu nkwenye ezighị ezi",
+    "refused": "Apple jụrụ nbanye a",
+    "refusedCode": "Apple jụrụ nbanye a ({code})",
+    "unavailable": "Enweghị ike ịbanye"
+  },
+  "browse": {
+    "new": "Ọhụrụ",
+    "recommended": "Maka Gị",
+    "charts": "Chaatị"
+  },
+  "collection": {
+    "songs": {
+      "one": "Egwu {count}",
+      "other": "Egwu {count}"
+    },
+    "download": {
+      "one": "Budata egwu {count}",
+      "other": "Budata egwu {count}"
+    },
+    "selected": "Ahọpụtara {count}",
+    "select": "Họrọ",
+    "selectAll": "Họrọ niile",
+    "deselectAll": "Wepụ nhọrọ niile",
+    "unavailable": "Adịghị"
+  },
+  "artist": {
+    "topSongs": "Egwu kachasị elu",
+    "albums": "Abọm",
+    "singles": "Otu egwu na EP",
+    "live": "Abọm nke ndụ",
+    "compilations": "Nchịkọta",
+    "allAlbums": "Abọm niile",
+    "showAll": "Gosi niile",
+    "showLess": "Gosi obere"
+  },
+  "library": {
+    "playlists": "Ndepụta egwu",
+    "albums": "Abọm",
+    "songs": "Egwu",
+    "noPlaylists": "Enweghị ndepụta egwu",
+    "noAlbums": "Enweghị abọm",
+    "noSongs": "Enweghị egwu"
+  },
+  "types": {
+    "artist": "Onye egwu",
+    "album": "Abọm",
+    "playlist": "Ndepụta egwu",
+    "song": "Egwu",
+    "video": "Vidio"
+  },
+  "search": {
+    "song": "Egwu niile",
+    "album": "Abọm niile",
+    "artist": "Ndị egwu niile",
+    "playlist": "Ndepụta egwu niile",
+    "nothing": "Enweghị nsonaazụ maka “{term}”"
+  },
+  "media": {
+    "download": "Budata",
+    "cancel": "Kagbuo nbudata",
+    "downloaded": "Ebudatala",
+    "retry": "Nbudata adaghị, nwaa ọzọ",
+    "again": "Budata ọzọ",
+    "play": "Kpọọ",
+    "pause": "Kwụsịtụ",
+    "next": "Ọzọ",
+    "idle": "Anaghị akpọ",
+    "goToAlbum": "Gaa na Abọm",
+    "stopPlaying": "Gbanyụọ ọkpụkpọ"
+  },
+  "downloads": {
+    "empty": "Enweghị nbudata",
+    "retryAll": "Nwaa niile ọzọ",
+    "clearFailed": "Hichapụ ndị dara",
+    "share": "Kekọrịta",
+    "delete": "Hichapụ",
+    "confirmDelete": {
+      "=1": "Hichapụ “{title}”?",
+      "other": "Hichapụ egwu {count} site na “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Hichapụ egwu {count}?",
+      "other": "Hichapụ egwu {count}?"
+    },
+    "deleteFailed": {
+      "one": "Enweghị ike ihichapụ egwu {count}",
+      "other": "Enweghị ike ihichapụ egwu {count}"
+    },
+    "sort": "Hazie site na",
+    "orders": {
+      "recent": "Ebudatara na nso nso a",
+      "artist": "Onye egwu",
+      "size": "Oke"
+    },
+    "cancelAll": "Kagbuo niile",
+    "musicVideo": "Akwadobeghị vidio egwu ugbu a",
+    "unavailable": "Adịghị na mba ma ọ bụ mpaghara gị",
+    "unknown": "Njehie amaghị",
+    "exists": "Ebudatala ya na mbụ",
+    "missing": "{items} na-efu",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "foto mkpuchi",
+      "lyrics": "okwu egwu",
+      "tags": "taagị"
+    },
+    "substitute": "Ejiri ụdị si na “{album}”"
+  },
+  "settings": {
+    "title": "Ntọala",
+    "quality": "Ogo ụda",
+    "lossless": "Enweghị mfu",
+    "high": "Elu (256 kbps)",
+    "low": "Ala (128 kbps)",
+    "concurrency": "Nbudata n’otu oge",
+    "concurrent": "{count}",
+    "overwrite": "Degharịa faịlụ ndị dị adị",
+    "lyrics": "Okwu egwu",
+    "embed": "Tinye n’ime egwu",
+    "file": "Chekwaa dị ka faịlụ",
+    "off": "Gbanyụọ",
+    "plainText": "Ederede nkịtị",
+    "wordByWord": "{format} (Okwu n’okwu)",
+    "region": "Mpaghara nchọgharị",
+    "followAccount": "Otu ihe ahụ ka akaụntụ",
+    "followAccountRegion": "Otu ihe ahụ ka akaụntụ ({region})",
+    "playback": "Kpọọ egwu",
+    "language": "Asụsụ",
+    "followSystem": "Otu ihe ahụ ka sistemụ",
+    "logout": "Pụọ",
+    "loggingOut": "Na-apụ…",
+    "confirmLogout": "Pụọ ma kagbuo nbudata niile?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Jụọ oge ọ bụla"
+  },
+  "errors": {
+    "launch": "Enweghị ike ịmalite",
+    "engine": "Enweghị ike ịmalite ntọghe. Nwaa ọzọ.",
+    "decrypt": "Ntọghe adaghị. Nwaa ọzọ.",
+    "offline": "Enweghị njikọ ịntanetị",
+    "timeout": "Njikọ agafeela oge. Nwaa ọzọ.",
+    "storage": "Ohere nchekwa ezughị",
+    "session": "Oge gị agwụla. Pụọ, wee banye ọzọ.",
+    "tooMany": "Arịrịọ karịrị akarị. Nwaa ọzọ ma emechaa.",
+    "busy": "Sava Apple na-arụ ọrụ nke ukwuu. Nwaa ọzọ ma emechaa.",
+    "isrc": "Enweghị ihe dabara na ISRC a",
+    "region": "Adịghị na mpaghara gị",
+    "link": "Akwadoghị njikọ a",
+    "audio": "Apple anaghị enye ụda maka egwu a",
+    "device": "Ngwa Music enweghị ike ịkpọ egwu a. Jide n’aka na akaụntụ ọ na-eji nwere ndenye aha Apple Music.",
+    "interrupted": "Nbudata akwụsịla. Nwaa ọzọ.",
+    "other": "Ihe adaghị mma: {message}",
+    "quality": "Apple anaghị enye ogo ụda a"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "閉づべし",
+    "retry": "今一度試みよ",
+    "cancel": "取止む",
+    "done": "相済み候",
+    "more": "なほ多く",
+    "failed": "首尾悪し",
+    "expand": "開く",
+    "collapse": "畳む"
+  },
+  "tabs": {
+    "browse": "閲覧",
+    "library": "楽庫",
+    "downloads": "下載",
+    "search": "探索"
+  },
+  "leave": {
+    "downloading": {
+      "one": "なほ{count}曲を下載中に候",
+      "other": "なほ{count}曲を下載中に候"
+    },
+    "minimize": "伏せて下載を続け給へ",
+    "cancelAndClose": "下載を止めて閉づ"
+  },
+  "login": {
+    "title": "参入",
+    "account": "Apple Account",
+    "password": "合言葉",
+    "code": "認証符",
+    "wrongCredentials": "Apple Account又は合言葉に誤り有り候",
+    "wrongCode": "認証符に誤り有り候",
+    "refused": "Appleこの参入を退け候",
+    "refusedCode": "Appleこの参入を退け候（{code}）",
+    "unavailable": "参入かなはず候"
+  },
+  "browse": {
+    "new": "新着",
+    "recommended": "御薦め",
+    "charts": "番付"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count}曲",
+      "other": "{count}曲"
+    },
+    "download": {
+      "one": "{count}曲を下載せよ",
+      "other": "{count}曲を下載せよ"
+    },
+    "selected": "{count}件撰択済み",
+    "select": "撰ぶ",
+    "selectAll": "悉く撰ぶ",
+    "deselectAll": "撰択を解く",
+    "unavailable": "求め難し"
+  },
+  "artist": {
+    "topSongs": "名曲",
+    "albums": "曲集",
+    "singles": "単曲及びEP",
+    "live": "公演録",
+    "compilations": "撰集",
+    "allAlbums": "総ての曲集",
+    "showAll": "悉く示す",
+    "showLess": "減らして示す"
+  },
+  "library": {
+    "playlists": "曲目録",
+    "albums": "曲集",
+    "songs": "楽曲",
+    "noPlaylists": "曲目録なし",
+    "noAlbums": "曲集なし",
+    "noSongs": "楽曲なし"
+  },
+  "types": {
+    "artist": "楽人",
+    "album": "曲集",
+    "playlist": "曲目録",
+    "song": "楽曲",
+    "video": "映像"
+  },
+  "search": {
+    "song": "総ての楽曲",
+    "album": "総ての曲集",
+    "artist": "総ての楽人",
+    "playlist": "総ての曲目録",
+    "nothing": "「{term}」に該当する品なし"
+  },
+  "media": {
+    "download": "下載",
+    "cancel": "下載を取止む",
+    "downloaded": "下載済み",
+    "retry": "下載かなはず、再試あれ",
+    "again": "再び下載せよ",
+    "play": "奏づ",
+    "pause": "暫く止む",
+    "next": "次曲",
+    "idle": "奏でず",
+    "goToAlbum": "曲集へ移る",
+    "stopPlaying": "演奏を止む"
+  },
+  "downloads": {
+    "empty": "下載の品なし",
+    "retryAll": "悉く再試せよ",
+    "clearFailed": "不首尾を払ふ",
+    "share": "頒つ",
+    "delete": "除く",
+    "confirmDelete": {
+      "=1": "「{title}」を除き申すべきや",
+      "other": "「{title}」より{count}曲を除き申すべきや"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count}曲を除き申すべきや",
+      "other": "{count}曲を除き申すべきや"
+    },
+    "deleteFailed": {
+      "one": "{count}曲を除くことかなはず候",
+      "other": "{count}曲を除くことかなはず候"
+    },
+    "sort": "並替へ",
+    "orders": {
+      "recent": "近頃下載の順",
+      "artist": "楽人",
+      "size": "容量"
+    },
+    "cancelAll": "悉く取止む",
+    "musicVideo": "音楽映像は未だ対応致さず候",
+    "unavailable": "御国の域にては求め難く候",
+    "unknown": "由なき過ちなり",
+    "exists": "已に下載済みに候",
+    "missing": "{items}を欠き候",
+    "missingSeparator": "、",
+    "missingKinds": {
+      "cover": "表紙画",
+      "lyrics": "歌詞",
+      "tags": "標記"
+    },
+    "substitute": "「{album}」の版を用ひ候"
+  },
+  "settings": {
+    "title": "定め",
+    "quality": "音質",
+    "lossless": "無損",
+    "high": "高音質（256 kbps）",
+    "low": "低音質（128 kbps）",
+    "concurrency": "同時下載数",
+    "concurrent": "{count}",
+    "overwrite": "既存の文書を上書きす",
+    "lyrics": "歌詞",
+    "embed": "楽曲に収む",
+    "file": "文書として留む",
+    "off": "休止",
+    "plainText": "平文",
+    "wordByWord": "{format}（一語毎）",
+    "region": "閲覧の域",
+    "followAccount": "勘定に倣ふ",
+    "followAccountRegion": "勘定に倣ふ（{region}）",
+    "playback": "楽曲を奏づ",
+    "language": "言葉",
+    "followSystem": "仕組に倣ふ",
+    "logout": "退出",
+    "loggingOut": "退出中に候…",
+    "confirmLogout": "退出して悉くの下載を取止め候や",
+    "atmos": "Atmos（768 kbps）",
+    "ask": "毎度問ふ"
+  },
+  "errors": {
+    "launch": "起動かなはず候",
+    "engine": "復号の始めかなはず候。今一度試み給へ。",
+    "decrypt": "復号首尾悪く候。今一度試み給へ。",
+    "offline": "通信途絶え候",
+    "timeout": "通信の刻限切れ候。今一度試み給へ。",
+    "storage": "蔵の空き足りず候",
+    "session": "御在席の期限切れ候。退出の上、再び参入あれ。",
+    "tooMany": "求め過多に候。後ほど再び試み給へ。",
+    "busy": "Appleの蔵人多忙に候。後ほど再び試み給へ。",
+    "isrc": "このISRCに合致する曲なし",
+    "region": "御地域にては求め難く候",
+    "link": "この繋ぎは対応致さず候",
+    "audio": "Appleこの曲の音を備へず候",
+    "device": "Musicにて奏づることかなはず候。Apple Musicの契約あるか検め給へ。",
+    "interrupted": "下載中絶致し候。今一度試み給へ。",
+    "other": "思はぬ障り生じ候：{message}",
+    "quality": "Appleこの音質を備へず候"
+  }
+}

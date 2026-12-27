@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Vala",
+    "retry": "Zama kwakhona",
+    "cancel": "Rhoxisa",
+    "done": "Kwenziwe",
+    "more": "Okungakumbi",
+    "failed": "Akuphumelelanga",
+    "expand": "Yandisa",
+    "collapse": "Songa"
+  },
+  "tabs": {
+    "browse": "Khangela",
+    "library": "Ithala",
+    "downloads": "Okukhutshelweyo",
+    "search": "Khangela"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Ingoma e-{count} isakhutshelwa",
+      "other": "Iingoma ezi-{count} zisakhutshelwa"
+    },
+    "minimize": "Nciphisa uze uqhubeke nokukhuphela",
+    "cancelAndClose": "Rhoxisa ukukhuphela uze uvale"
+  },
+  "login": {
+    "title": "Ngena",
+    "account": "Apple Account",
+    "password": "Igama lokugqitha",
+    "code": "Ikhowudi yokuqinisekisa",
+    "wrongCredentials": "I-Apple Account okanye igama lokugqitha alichanekanga",
+    "wrongCode": "Ikhowudi yokuqinisekisa ayichanekanga",
+    "refused": "I-Apple ilwalile olu ngeno",
+    "refusedCode": "I-Apple ilwalile olu ngeno ({code})",
+    "unavailable": "Ayikwazanga ukungena"
+  },
+  "browse": {
+    "new": "Okutsha",
+    "recommended": "Okwakho",
+    "charts": "Iitshathi"
+  },
+  "collection": {
+    "songs": {
+      "one": "Ingoma e-{count}",
+      "other": "Iingoma ezi-{count}"
+    },
+    "download": {
+      "one": "Khuphela ingoma e-{count}",
+      "other": "Khuphela iingoma ezi-{count}"
+    },
+    "selected": "Kukhethwe {count}",
+    "select": "Khetha",
+    "selectAll": "Khetha konke",
+    "deselectAll": "Yeka ukukhetha konke",
+    "unavailable": "Akufumaneki"
+  },
+  "artist": {
+    "topSongs": "Iingoma eziphambili",
+    "albums": "Ii-albham",
+    "singles": "Ii-single nee-EP",
+    "live": "Ii-albham zomculo ophezulu",
+    "compilations": "Iingqokelela",
+    "allAlbums": "Zonke ii-albham",
+    "showAll": "Bonisa konke",
+    "showLess": "Bonisa kancinci"
+  },
+  "library": {
+    "playlists": "Uluhlu lweengoma",
+    "albums": "Ii-albham",
+    "songs": "Iingoma",
+    "noPlaylists": "Akukho luhlu lweengoma",
+    "noAlbums": "Akukho zi-albham",
+    "noSongs": "Akukho zingoma"
+  },
+  "types": {
+    "artist": "Imvumi",
+    "album": "I-albham",
+    "playlist": "Uluhlu lweengoma",
+    "song": "Ingoma",
+    "video": "Ividiyo"
+  },
+  "search": {
+    "song": "Zonke iingoma",
+    "album": "Zonke ii-albham",
+    "artist": "Zonke iimvumi",
+    "playlist": "Zonke izintlu zeengoma",
+    "nothing": "Akukho ziphumo ze-“{term}”"
+  },
+  "media": {
+    "download": "Khuphela",
+    "cancel": "Rhoxisa ukukhuphela",
+    "downloaded": "Kukhutshelwe",
+    "retry": "Ukukhuphela akuphumelelanga, zama kwakhona",
+    "again": "Khuphela kwakhona",
+    "play": "Dlala",
+    "pause": "Misa kancinci",
+    "next": "Elandelayo",
+    "idle": "Akudlalwa",
+    "goToAlbum": "Yiya kwi-albham",
+    "stopPlaying": "Cima ukudlala"
+  },
+  "downloads": {
+    "empty": "Akukho kukhutshelweyo",
+    "retryAll": "Zama konke kwakhona",
+    "clearFailed": "Cima okungaphumelelanga",
+    "share": "Yabelana",
+    "delete": "Cima",
+    "confirmDelete": {
+      "=1": "Cima i-“{title}”?",
+      "other": "Cima iingoma ezi-{count} kwi-“{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Cima ingoma e-{count}?",
+      "other": "Cima iingoma ezi-{count}?"
+    },
+    "deleteFailed": {
+      "one": "Ingoma e-{count} ayikwazanga ukucinywa",
+      "other": "Iingoma ezi-{count} azikwazanga ukucinywa"
+    },
+    "sort": "Hlela nge",
+    "orders": {
+      "recent": "Okukhutshelwe kutshanje",
+      "artist": "Imvumi",
+      "size": "Ubukhulu"
+    },
+    "cancelAll": "Rhoxisa konke",
+    "musicVideo": "Iividiyo zomculo azixhaswa okwangoku",
+    "unavailable": "Akufumaneki kwilizwe okanye kummandla wakho",
+    "unknown": "Impazamo engaziwayo",
+    "exists": "Sekukhutshelwe",
+    "missing": "Kushota {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "isembozo",
+      "lyrics": "amazwi engoma",
+      "tags": "iithegi"
+    },
+    "substitute": "Kusetyenziswe inguqulelo evela kwi-“{album}”"
+  },
+  "settings": {
+    "title": "Iisetingi",
+    "quality": "Umgangatho wesandi",
+    "lossless": "Ngaphandle kokulahleka",
+    "high": "Phezulu (256 kbps)",
+    "low": "Phantsi (128 kbps)",
+    "concurrency": "Ukukhuphela ngaxeshanye",
+    "concurrent": "{count}",
+    "overwrite": "Bhala phezu kweefayile ezikhoyo",
+    "lyrics": "Amazwi engoma",
+    "embed": "Faka engomeni",
+    "file": "Gcina njengefayile",
+    "off": "Cimile",
+    "plainText": "Umbhalo oqhelekileyo",
+    "wordByWord": "{format} (Igama ngegama)",
+    "region": "Ummandla wokukhangela",
+    "followAccount": "Kufana ne-akhawunti",
+    "followAccountRegion": "Kufana ne-akhawunti ({region})",
+    "playback": "Dlala iingoma",
+    "language": "Ulwimi",
+    "followSystem": "Kufana nenkqubo",
+    "logout": "Phuma",
+    "loggingOut": "Iyaphuma…",
+    "confirmLogout": "Phuma uze urhoxise konke ukukhuphela?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Buza rhoqo"
+  },
+  "errors": {
+    "launch": "Ayikwazanga ukuqala",
+    "engine": "Ayikwazanga ukuqala ukususa ufihlo. Zama kwakhona.",
+    "decrypt": "Ukususa ufihlo akuphumelelanga. Zama kwakhona.",
+    "offline": "Akukho qhagamshelo lwe-intanethi",
+    "timeout": "Uqhakamshelwano luphelelwe lixesha. Zama kwakhona.",
+    "storage": "Indawo yokugcina ayanelanga",
+    "session": "Iseshoni yakho iphelelwe lixesha. Phuma, uze ungene kwakhona.",
+    "tooMany": "Izicelo zininzi kakhulu. Zama kwakhona kamva.",
+    "busy": "Iiseva ze-Apple zixakekile. Zama kwakhona kamva.",
+    "isrc": "Akukho nto ihambelana nale ISRC",
+    "region": "Akufumaneki kummandla wakho",
+    "link": "Eli khonkco alixhaswa",
+    "audio": "I-Apple ayinikezi isandi sale ngoma",
+    "device": "Usetyenziso lwe-Music alukwazanga ukudlala le ngoma. Qinisekisa ukuba i-akhawunti eliyisebenzisayo inobhaliso lwe-Apple Music.",
+    "interrupted": "Ukukhuphela kuphazamisekile. Zama kwakhona.",
+    "other": "Kukho into engahambanga kakuhle: {message}",
+    "quality": "I-Apple ayinikezi lo mgangatho wesandi"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "cLoSe",
+    "retry": "tRy AgAiN",
+    "cancel": "cAnCeL",
+    "done": "dOnE",
+    "more": "mOrE",
+    "failed": "fAiLeD",
+    "expand": "eXpAnD",
+    "collapse": "cOlLaPsE"
+  },
+  "tabs": {
+    "browse": "bRoWsE",
+    "library": "lIbRaRy",
+    "downloads": "dOwNlOaDs",
+    "search": "sEaRcH"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} sOnG sTiLl DoWnLoAdInG",
+      "other": "{count} sOnGs StIlL dOwNlOaDiNg"
+    },
+    "minimize": "mInImIzE aNd KeEp DoWnLoAdInG",
+    "cancelAndClose": "cAnCeL dOwNlOaDs AnD cLoSe"
+  },
+  "login": {
+    "title": "sIgN iN",
+    "account": "aPpLe AcCoUnT",
+    "password": "pAsSwOrD",
+    "code": "vErIfIcAtIoN cOdE",
+    "wrongCredentials": "iNcOrReCt ApPlE aCcOuNt Or PaSsWoRd",
+    "wrongCode": "iNcOrReCt VeRiFiCaTiOn CoDe",
+    "refused": "aPpLe DeClInEd ThIs SiGn-In",
+    "refusedCode": "aPpLe DeClInEd ThIs SiGn-In ({code})",
+    "unavailable": "cOuLdN’t SiGn In"
+  },
+  "browse": {
+    "new": "nEw",
+    "recommended": "fOr YoU",
+    "charts": "cHaRtS"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} sOnG",
+      "other": "{count} sOnGs"
+    },
+    "download": {
+      "one": "dOwNlOaD {count} sOnG",
+      "other": "dOwNlOaD {count} sOnGs"
+    },
+    "selected": "{count} sElEcTeD",
+    "select": "sElEcT",
+    "selectAll": "sElEcT aLl",
+    "deselectAll": "dEsElEcT aLl",
+    "unavailable": "uNaVaIlAbLe"
+  },
+  "artist": {
+    "topSongs": "tOp SoNgS",
+    "albums": "aLbUmS",
+    "singles": "sInGlEs & EpS",
+    "live": "lIvE aLbUmS",
+    "compilations": "cOmPiLaTiOnS",
+    "allAlbums": "aLl AlBuMs",
+    "showAll": "sHoW aLl",
+    "showLess": "sHoW lEsS"
+  },
+  "library": {
+    "playlists": "pLaYlIsTs",
+    "albums": "aLbUmS",
+    "songs": "sOnGs",
+    "noPlaylists": "nO pLaYlIsTs",
+    "noAlbums": "nO aLbUmS",
+    "noSongs": "nO sOnGs"
+  },
+  "types": {
+    "artist": "aRtIsT",
+    "album": "aLbUm",
+    "playlist": "pLaYlIsT",
+    "song": "sOnG",
+    "video": "vIdEo"
+  },
+  "search": {
+    "song": "aLl SoNgS",
+    "album": "aLl AlBuMs",
+    "artist": "aLl ArTiStS",
+    "playlist": "aLl PlAyLiStS",
+    "nothing": "nO rEsUlTs FoR “{term}”"
+  },
+  "media": {
+    "download": "dOwNlOaD",
+    "cancel": "cAnCeL dOwNlOaD",
+    "downloaded": "dOwNlOaDeD",
+    "retry": "dOwNlOaD fAiLeD, tRy AgAiN",
+    "again": "dOwNlOaD aGaIn",
+    "play": "pLaY",
+    "pause": "pAuSe",
+    "next": "nExT",
+    "idle": "nOt PlAyInG",
+    "goToAlbum": "gO tO aLbUm",
+    "stopPlaying": "tUrN oFf PlAyBaCk"
+  },
+  "downloads": {
+    "empty": "nO dOwNlOaDs",
+    "retryAll": "rEtRy AlL",
+    "clearFailed": "cLeAr FaIlEd",
+    "share": "sHaRe",
+    "delete": "dElEtE",
+    "confirmDelete": {
+      "=1": "dElEtE “{title}”?",
+      "other": "dElEtE {count} sOnGs FrOm “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "dElEtE {count} sOnG?",
+      "other": "dElEtE {count} sOnGs?"
+    },
+    "deleteFailed": {
+      "one": "{count} sOnG cOuLdN’t Be DeLeTeD",
+      "other": "{count} sOnGs CoUlDn’T bE dElEtEd"
+    },
+    "sort": "sOrT bY",
+    "orders": {
+      "recent": "rEcEnTlY dOwNlOaDeD",
+      "artist": "aRtIsT",
+      "size": "sIzE"
+    },
+    "cancelAll": "cAnCeL aLl",
+    "musicVideo": "mUsIc ViDeOs ArEn’T sUpPoRtEd YeT",
+    "unavailable": "nOt AvAiLaBlE iN yOuR cOuNtRy Or ReGiOn",
+    "unknown": "uNkNoWn ErRoR",
+    "exists": "aLrEaDy DoWnLoAdEd",
+    "missing": "mIsSiNg {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "aRtWoRk",
+      "lyrics": "lYrIcS",
+      "tags": "tAgS"
+    },
+    "substitute": "uSeD tHe VeRsIoN fRoM “{album}”"
+  },
+  "settings": {
+    "title": "sEtTiNgS",
+    "quality": "aUdIo QuAlItY",
+    "lossless": "lOsSlEsS",
+    "high": "hIgH (256 kBpS)",
+    "low": "lOw (128 KbPs)",
+    "concurrency": "sImUlTaNeOuS dOwNlOaDs",
+    "concurrent": "{count}",
+    "overwrite": "oVeRwRiTe ExIsTiNg FiLeS",
+    "lyrics": "lYrIcS",
+    "embed": "eMbEd In SoNg",
+    "file": "sAvE aS fIlE",
+    "off": "oFf",
+    "plainText": "pLaIn TeXt",
+    "wordByWord": "{format} (wOrD bY wOrD)",
+    "region": "bRoWsInG rEgIoN",
+    "followAccount": "sAmE aS aCcOuNt",
+    "followAccountRegion": "sAmE aS aCcOuNt ({region})",
+    "playback": "pLaY sOnGs",
+    "language": "lAnGuAgE",
+    "followSystem": "sAmE aS sYsTeM",
+    "logout": "sIgN oUt",
+    "loggingOut": "sIgNiNg OuT…",
+    "confirmLogout": "sIgN oUt AnD cAnCeL aLl DoWnLoAdS?",
+    "atmos": "aTmOs (768 KbPs)",
+    "ask": "aSk EvErY tImE"
+  },
+  "errors": {
+    "launch": "cOuLdN’t StArT",
+    "engine": "cOuLdN’t StArT dEcRyPtIoN. tRy AgAiN.",
+    "decrypt": "dEcRyPtIoN fAiLeD. tRy AgAiN.",
+    "offline": "nO iNtErNeT cOnNeCtIoN",
+    "timeout": "tHe CoNnEcTiOn TiMeD oUt. TrY aGaIn.",
+    "storage": "nOt EnOuGh StOrAgE",
+    "session": "yOuR sEsSiOn ExPiReD. sIgN oUt, ThEn SiGn In AgAiN.",
+    "tooMany": "tOo MaNy ReQuEsTs. TrY aGaIn LaTeR.",
+    "busy": "aPpLe’S sErVeRs ArE bUsY. tRy AgAiN lAtEr.",
+    "isrc": "nO mAtCh FoR tHiS iSrC",
+    "region": "nOt AvAiLaBlE iN yOuR rEgIoN",
+    "link": "tHiS lInK iSn’T sUpPoRtEd",
+    "audio": "aPpLe DoEsN’t PrOvIdE aUdIo FoR tHiS sOnG",
+    "device": "tHe MuSiC aPp CoUlDn’T pLaY tHiS sOnG. mAkE sUrE tHe AcCoUnT iT uSeS hAs An ApPlE mUsIc SuBsCrIpTiOn.",
+    "interrupted": "tHe DoWnLoAd WaS iNtErRuPtEd. TrY aGaIn.",
+    "other": "sOmEtHiNg WeNt WrOnG: {message}",
+    "quality": "aPpLe DoEsN’t OfFeR tHiS aUdIo QuAlItY"
+  }
+}

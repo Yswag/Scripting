@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Bigire",
+    "retry": "Dîsa Bicirbîne",
+    "cancel": "Betal bike",
+    "done": "Temam",
+    "more": "Zêdetir",
+    "failed": "Bi ser neket",
+    "expand": "Fireh bike",
+    "collapse": "Biçûk bike"
+  },
+  "tabs": {
+    "browse": "Bigere",
+    "library": "Pirtûkxane",
+    "downloads": "Daxistin",
+    "search": "Lêgerîn"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} stran hê jî tê daxistin",
+      "other": "{count} stran hê jî tên daxistin"
+    },
+    "minimize": "Biçûk bike û daxistinê bidomîne",
+    "cancelAndClose": "Daxistinan betal bike û bigire"
+  },
+  "login": {
+    "title": "Têkeve",
+    "account": "Apple Account",
+    "password": "Şîfre",
+    "code": "Koda piştrastkirinê",
+    "wrongCredentials": "Apple Account an şîfre şaş e",
+    "wrongCode": "Koda piştrastkirinê şaş e",
+    "refused": "Apple ev têketin red kir",
+    "refusedCode": "Apple ev têketin red kir ({code})",
+    "unavailable": "Nikarî têkeve"
+  },
+  "browse": {
+    "new": "Nû",
+    "recommended": "Ji Bo Te",
+    "charts": "Lîste"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Stran",
+      "other": "{count} Stran"
+    },
+    "download": {
+      "one": "{count} Stranê Daxe",
+      "other": "{count} Stranan Daxe"
+    },
+    "selected": "{count} Hat Hilbijartin",
+    "select": "Hilbijêre",
+    "selectAll": "Hemûyan Hilbijêre",
+    "deselectAll": "Hilbijartinê Rake",
+    "unavailable": "Berdest nîne"
+  },
+  "artist": {
+    "topSongs": "Stranên Herî Baş",
+    "albums": "Albûm",
+    "singles": "Single û EP",
+    "live": "Albûmên Zindî",
+    "compilations": "Berhevok",
+    "allAlbums": "Hemû Albûm",
+    "showAll": "Hemûyan Nîşan Bide",
+    "showLess": "Kêmtir Nîşan Bide"
+  },
+  "library": {
+    "playlists": "Lîsteyên lêdanê",
+    "albums": "Albûm",
+    "songs": "Stran",
+    "noPlaylists": "Lîsteya lêdanê tune",
+    "noAlbums": "Albûm tune",
+    "noSongs": "Stran tune"
+  },
+  "types": {
+    "artist": "Hunermend",
+    "album": "Albûm",
+    "playlist": "Lîsteya lêdanê",
+    "song": "Stran",
+    "video": "Vîdyo"
+  },
+  "search": {
+    "song": "Hemû Stran",
+    "album": "Hemû Albûm",
+    "artist": "Hemû Hunermend",
+    "playlist": "Hemû Lîsteyên Lêdanê",
+    "nothing": "Ji bo “{term}” tu encam tune"
+  },
+  "media": {
+    "download": "Daxe",
+    "cancel": "Daxistinê betal bike",
+    "downloaded": "Hat daxistin",
+    "retry": "Daxistin bi ser neket, dîsa bicirbîne",
+    "again": "Dîsa daxe",
+    "play": "Lêde",
+    "pause": "Rawestîne",
+    "next": "Pêşde",
+    "idle": "Tiştek nayê lêdan",
+    "goToAlbum": "Biçe Albûmê",
+    "stopPlaying": "Lêdanê bigire"
+  },
+  "downloads": {
+    "empty": "Tu daxistin tune",
+    "retryAll": "Hemûyan dîsa bicirbîne",
+    "clearFailed": "Yên bi ser neketin paqij bike",
+    "share": "Parve bike",
+    "delete": "Jê bibe",
+    "confirmDelete": {
+      "=1": "“{title}” were jêbirin?",
+      "other": "{count} stran ji “{title}” werin jêbirin?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} stran were jêbirin?",
+      "other": "{count} stran werin jêbirin?"
+    },
+    "deleteFailed": {
+      "one": "{count} stran nehat jêbirin",
+      "other": "{count} stran nehatin jêbirin"
+    },
+    "sort": "Rêz bike li gor",
+    "orders": {
+      "recent": "Yên dawî hatine daxistin",
+      "artist": "Hunermend",
+      "size": "Mezinahî"
+    },
+    "cancelAll": "Hemûyan betal bike",
+    "musicVideo": "Vîdyoyên MV hê nayên piştgirîkirin",
+    "unavailable": "Li welat an herêma te berdest nîne",
+    "unknown": "Çewtiya nenas",
+    "exists": "Jixwe hatiye daxistin",
+    "missing": "{items} kêm in",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "berg",
+      "lyrics": "gotinên stranê",
+      "tags": "etîket"
+    },
+    "substitute": "Guhertoya ji “{album}” hat bikaranîn"
+  },
+  "settings": {
+    "title": "Mîheng",
+    "quality": "Kalîteya deng",
+    "lossless": "Bêwindahî (Lossless)",
+    "high": "Bilind (256 kbps)",
+    "low": "Nizm (128 kbps)",
+    "concurrency": "Daxistinên hevdem",
+    "concurrent": "{count}",
+    "overwrite": "Li ser pelên heyî binivîse",
+    "lyrics": "Gotinên stranê",
+    "embed": "Di stranê de bi cih bike",
+    "file": "Wek pel tomar bike",
+    "off": "Girtî",
+    "plainText": "Nivîsa sade",
+    "wordByWord": "{format} (Peyv bi peyv)",
+    "region": "Herêma gerînê",
+    "followAccount": "Wek hesabê",
+    "followAccountRegion": "Wek hesabê ({region})",
+    "playback": "Stranan lêde",
+    "language": "Ziman",
+    "followSystem": "Wek pergalê",
+    "logout": "Derkeve",
+    "loggingOut": "Tê derketin…",
+    "confirmLogout": "Derkevî û hemû daxistinan betal bikî?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Her carî bipirse"
+  },
+  "errors": {
+    "launch": "Dest pê nekir",
+    "engine": "Şîfrevekirin dest pê nekir. Dîsa bicirbîne.",
+    "decrypt": "Şîfrevekirin bi ser neket. Dîsa bicirbîne.",
+    "offline": "Girêdana înternetê tune",
+    "timeout": "Dema girêdanê qediya. Dîsa bicirbîne.",
+    "storage": "Cihê hilanînê têr nake",
+    "session": "Dema danişîna te qediya. Derkeve û dîsa têkeve.",
+    "tooMany": "Zêde daxwaz hatin şandin. Paşê dîsa bicirbîne.",
+    "busy": "Pêşkêşkerên Apple mijûl in. Paşê dîsa bicirbîne.",
+    "isrc": "Ji bo vê ISRC tu hevgirtin tune",
+    "region": "Li herêma te berdest nîne",
+    "link": "Ev girêdan nayê piştgirîkirin",
+    "audio": "Apple ji bo vê stranê deng nade",
+    "device": "Sepana Muzîkê nikarî vê stranê lêde. Piştrast be ku hesabê wê abonetiya Apple Music heye.",
+    "interrupted": "Daxistin hat birîn. Dîsa bicirbîne.",
+    "other": "Tiştek çewt çû: {message}",
+    "quality": "Apple vê kalîteya deng pêşkêş nake"
+  }
+}

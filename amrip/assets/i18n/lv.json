@@ -1,0 +1,193 @@
+{
+  "common": {
+    "close": "Aizvērt",
+    "retry": "Mēģināt vēlreiz",
+    "cancel": "Atcelt",
+    "done": "Gatavs",
+    "more": "Vairāk",
+    "failed": "Neizdevās",
+    "expand": "Izvērst",
+    "collapse": "Sakļaut"
+  },
+  "tabs": {
+    "browse": "Pārlūkot",
+    "library": "Bibliotēka",
+    "downloads": "Lejupielādes",
+    "search": "Meklēt"
+  },
+  "leave": {
+    "downloading": {
+      "zero": "{count} dziesmu joprojām tiek lejupielādētas",
+      "one": "{count} dziesma joprojām tiek lejupielādēta",
+      "other": "{count} dziesmas joprojām tiek lejupielādētas"
+    },
+    "minimize": "Minimizēt un turpināt lejupielādi",
+    "cancelAndClose": "Atcelt lejupielādes un aizvērt"
+  },
+  "login": {
+    "title": "Pierakstīties",
+    "account": "Apple konts",
+    "password": "Parole",
+    "code": "Verifikācijas kods",
+    "wrongCredentials": "Nepareizs Apple konts vai parole",
+    "wrongCode": "Nepareizs verifikācijas kods",
+    "refused": "Apple noraidīja šo pierakstīšanos",
+    "refusedCode": "Apple noraidīja šo pierakstīšanos ({code})",
+    "unavailable": "Neizdevās pierakstīties"
+  },
+  "browse": {
+    "new": "Jaunumi",
+    "recommended": "Jums",
+    "charts": "Topi"
+  },
+  "collection": {
+    "songs": {
+      "zero": "{count} dziesmu",
+      "one": "{count} dziesma",
+      "other": "{count} dziesmas"
+    },
+    "download": {
+      "zero": "Lejupielādēt {count} dziesmu",
+      "one": "Lejupielādēt {count} dziesmu",
+      "other": "Lejupielādēt {count} dziesmas"
+    },
+    "selected": "Atlasītas: {count}",
+    "select": "Atlasīt",
+    "selectAll": "Atlasīt visas",
+    "deselectAll": "Noņemt atlasi",
+    "unavailable": "Nav pieejams"
+  },
+  "artist": {
+    "topSongs": "Populārākās dziesmas",
+    "albums": "Albumi",
+    "singles": "Singli un EP",
+    "live": "Koncertalbumi",
+    "compilations": "Izlases",
+    "allAlbums": "Visi albumi",
+    "showAll": "Rādīt visus",
+    "showLess": "Rādīt mazāk"
+  },
+  "library": {
+    "playlists": "Atskaņošanas saraksti",
+    "albums": "Albumi",
+    "songs": "Dziesmas",
+    "noPlaylists": "Nav atskaņošanas sarakstu",
+    "noAlbums": "Nav albumu",
+    "noSongs": "Nav dziesmu"
+  },
+  "types": {
+    "artist": "Izpildītājs",
+    "album": "Albums",
+    "playlist": "Atskaņošanas saraksts",
+    "song": "Dziesma",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Visas dziesmas",
+    "album": "Visi albumi",
+    "artist": "Visi izpildītāji",
+    "playlist": "Visi atskaņošanas saraksti",
+    "nothing": "Nav rezultātu vaicājumam “{term}”"
+  },
+  "media": {
+    "download": "Lejupielādēt",
+    "cancel": "Atcelt lejupielādi",
+    "downloaded": "Lejupielādēta",
+    "retry": "Lejupielāde neizdevās, mēģiniet vēlreiz",
+    "again": "Lejupielādēt vēlreiz",
+    "play": "Atskaņot",
+    "pause": "Pauzēt",
+    "next": "Nākamā",
+    "idle": "Netiek atskaņots",
+    "goToAlbum": "Doties uz albumu",
+    "stopPlaying": "Izslēgt atskaņošanu"
+  },
+  "downloads": {
+    "empty": "Nav lejupielāžu",
+    "retryAll": "Mēģināt visas vēlreiz",
+    "clearFailed": "Notīrīt neveiksmīgās",
+    "share": "Kopīgot",
+    "delete": "Dzēst",
+    "confirmDelete": {
+      "=1": "Dzēst “{title}”?",
+      "zero": "Dzēst {count} dziesmu no “{title}”?",
+      "one": "Dzēst {count} dziesmu no “{title}”?",
+      "other": "Dzēst {count} dziesmas no “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "zero": "Dzēst {count} dziesmu?",
+      "one": "Dzēst {count} dziesmu?",
+      "other": "Dzēst {count} dziesmas?"
+    },
+    "deleteFailed": {
+      "zero": "Neizdevās dzēst {count} dziesmu",
+      "one": "Neizdevās dzēst {count} dziesmu",
+      "other": "Neizdevās dzēst {count} dziesmas"
+    },
+    "sort": "Kārtot pēc",
+    "orders": {
+      "recent": "Nesen lejupielādētas",
+      "artist": "Izpildītājs",
+      "size": "Izmērs"
+    },
+    "cancelAll": "Atcelt visas",
+    "musicVideo": "Mūzikas video vēl netiek atbalstīti",
+    "unavailable": "Nav pieejams jūsu valstī vai reģionā",
+    "unknown": "Nezināma kļūda",
+    "exists": "Jau lejupielādēta",
+    "missing": "Trūkst: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "vāciņš",
+      "lyrics": "dziesmas vārdi",
+      "tags": "tagi"
+    },
+    "substitute": "Izmantota versija no “{album}”"
+  },
+  "settings": {
+    "title": "Iestatījumi",
+    "quality": "Audio kvalitāte",
+    "lossless": "Bezzudumu",
+    "high": "Augsta (256 kbps)",
+    "low": "Zema (128 kbps)",
+    "concurrency": "Vienlaicīgas lejupielādes",
+    "concurrent": "{count}",
+    "overwrite": "Pārrakstīt esošos failus",
+    "lyrics": "Dziesmu vārdi",
+    "embed": "Iegult dziesmā",
+    "file": "Saglabāt kā failu",
+    "off": "Izslēgti",
+    "plainText": "Vienkāršs teksts",
+    "wordByWord": "{format} (vārdu pa vārdam)",
+    "region": "Pārlūkošanas reģions",
+    "followAccount": "Tāpat kā kontā",
+    "followAccountRegion": "Tāpat kā kontā ({region})",
+    "playback": "Dziesmu atskaņošana",
+    "language": "Valoda",
+    "followSystem": "Tāpat kā sistēmā",
+    "logout": "Izrakstīties",
+    "loggingOut": "Izrakstās…",
+    "confirmLogout": "Izrakstīties un atcelt visas lejupielādes?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Jautāt katru reizi"
+  },
+  "errors": {
+    "launch": "Neizdevās palaist",
+    "engine": "Neizdevās sākt atšifrēšanu. Mēģiniet vēlreiz.",
+    "decrypt": "Atšifrēšana neizdevās. Mēģiniet vēlreiz.",
+    "offline": "Nav interneta savienojuma",
+    "timeout": "Savienojumam iestājās noildze. Mēģiniet vēlreiz.",
+    "storage": "Nepietiek krātuves vietas",
+    "session": "Jūsu sesija ir beigusies. Izrakstieties un pēc tam pierakstieties vēlreiz.",
+    "tooMany": "Pārāk daudz pieprasījumu. Mēģiniet vēlreiz vēlāk.",
+    "busy": "Apple serveri ir aizņemti. Mēģiniet vēlreiz vēlāk.",
+    "isrc": "Šim ISRC netika atrasta atbilstība",
+    "region": "Nav pieejams jūsu reģionā",
+    "link": "Šī saite netiek atbalstīta",
+    "audio": "Apple nenodrošina audio šai dziesmai",
+    "device": "Lietotne Mūzika nevarēja atskaņot šo dziesmu. Pārliecinieties, vai tajā izmantotajam kontam ir Apple Music abonements.",
+    "interrupted": "Lejupielāde tika pārtraukta. Mēģiniet vēlreiz.",
+    "other": "Kaut kas nogāja greizi: {message}",
+    "quality": "Apple nepiedāvā šo audio kvalitāti"
+  }
+}

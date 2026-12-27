@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Chjode",
+    "retry": "Pruvà torna",
+    "cancel": "Annullà",
+    "done": "Fattu",
+    "more": "Di più",
+    "failed": "Fiascu",
+    "expand": "Spandà",
+    "collapse": "Riduci"
+  },
+  "tabs": {
+    "browse": "Esplurà",
+    "library": "Bibliuteca",
+    "downloads": "Scaricamenti",
+    "search": "Circà"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} canzona si scaricheghja sempre",
+      "other": "{count} canzone si scaricheghjanu sempre"
+    },
+    "minimize": "Minimizà è cuntinuà à scaricà",
+    "cancelAndClose": "Annullà i scaricamenti è chjode"
+  },
+  "login": {
+    "title": "Cunnettasi",
+    "account": "Apple Account",
+    "password": "Parulla d’intrata",
+    "code": "Codice di verificazione",
+    "wrongCredentials": "Apple Account o parulla d’intrata sbagliati",
+    "wrongCode": "Codice di verificazione sbagliatu",
+    "refused": "Apple hà ricusatu sta cunnessione",
+    "refusedCode": "Apple hà ricusatu sta cunnessione ({code})",
+    "unavailable": "Impussibule di cunnettasi"
+  },
+  "browse": {
+    "new": "Nuvezze",
+    "recommended": "Per voi",
+    "charts": "Classifiche"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} canzona",
+      "other": "{count} canzone"
+    },
+    "download": {
+      "one": "Scaricà {count} canzona",
+      "other": "Scaricà {count} canzone"
+    },
+    "selected": "{count} scelti",
+    "select": "Sceglie",
+    "selectAll": "Sceglie tuttu",
+    "deselectAll": "Caccià tuttu",
+    "unavailable": "Micca dispunibule"
+  },
+  "artist": {
+    "topSongs": "Canzone maiò",
+    "albums": "Albumi",
+    "singles": "Sìnguli è EP",
+    "live": "Albumi in direttu",
+    "compilations": "Cumpilazioni",
+    "allAlbums": "Tutti l’albumi",
+    "showAll": "Mustrà tuttu",
+    "showLess": "Mustrà menu"
+  },
+  "library": {
+    "playlists": "Liste di lettura",
+    "albums": "Albumi",
+    "songs": "Canzone",
+    "noPlaylists": "Nisuna lista di lettura",
+    "noAlbums": "Nisun albumu",
+    "noSongs": "Nisuna canzona"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Albumu",
+    "playlist": "Lista di lettura",
+    "song": "Canzona",
+    "video": "Videu"
+  },
+  "search": {
+    "song": "Tutte e canzone",
+    "album": "Tutti l’albumi",
+    "artist": "Tutti l’artisti",
+    "playlist": "Tutte e liste di lettura",
+    "nothing": "Nisun risultatu per «{term}»"
+  },
+  "media": {
+    "download": "Scaricà",
+    "cancel": "Annullà u scaricamentu",
+    "downloaded": "Scaricata",
+    "retry": "Scaricamentu fiascatu, pruvà torna",
+    "again": "Scaricà torna",
+    "play": "Leghje",
+    "pause": "Pausa",
+    "next": "Dopu",
+    "idle": "Nisuna lettura",
+    "goToAlbum": "Andà à l’albumu",
+    "stopPlaying": "Firmà a lettura"
+  },
+  "downloads": {
+    "empty": "Nisun scaricamentu",
+    "retryAll": "Pruvà tuttu torna",
+    "clearFailed": "Caccià quelli fiascati",
+    "share": "Sparte",
+    "delete": "Sguassà",
+    "confirmDelete": {
+      "=1": "Sguassà «{title}»?",
+      "other": "Sguassà {count} canzone da «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Sguassà {count} canzona?",
+      "other": "Sguassà {count} canzone?"
+    },
+    "deleteFailed": {
+      "one": "Impussibule di sguassà {count} canzona",
+      "other": "Impussibule di sguassà {count} canzone"
+    },
+    "sort": "Urdinà per",
+    "orders": {
+      "recent": "Scaricati pocu fà",
+      "artist": "Artista",
+      "size": "Taglia"
+    },
+    "cancelAll": "Annullà tuttu",
+    "musicVideo": "I videi musicali ùn sò ancu suppurtati",
+    "unavailable": "Micca dispunibule in u vostru paese o regione",
+    "unknown": "Errore scunnisciutu",
+    "exists": "Dighjà scaricata",
+    "missing": "Manca: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cupirtina",
+      "lyrics": "parulle",
+      "tags": "etichette"
+    },
+    "substitute": "Hè stata aduprata a versione di «{album}»"
+  },
+  "settings": {
+    "title": "Regulazioni",
+    "quality": "Qualità audio",
+    "lossless": "Senza perdita",
+    "high": "Alta (256 kbps)",
+    "low": "Bassa (128 kbps)",
+    "concurrency": "Scaricamenti simultanei",
+    "concurrent": "{count}",
+    "overwrite": "Sovrascrive i schedarii esistenti",
+    "lyrics": "Parulle",
+    "embed": "Integrà in a canzona",
+    "file": "Arrighjistrà cum’è schedariu",
+    "off": "Spentu",
+    "plainText": "Testu simplice",
+    "wordByWord": "{format} (parulla per parulla)",
+    "region": "Regione di navigazione",
+    "followAccount": "Cume u contu",
+    "followAccountRegion": "Cume u contu ({region})",
+    "playback": "Leghje e canzone",
+    "language": "Lingua",
+    "followSystem": "Cume u sistema",
+    "logout": "Scunnettasi",
+    "loggingOut": "Scunnessione…",
+    "confirmLogout": "Scunnettasi è annullà tutti i scaricamenti?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Dumanda ogni volta"
+  },
+  "errors": {
+    "launch": "Impussibule di principià",
+    "engine": "Impussibule di principià a decrittazione. Pruvà torna.",
+    "decrypt": "A decrittazione hà fiascatu. Pruvà torna.",
+    "offline": "Nisuna cunnessione internet",
+    "timeout": "A cunnessione hà scadutu. Pruvà torna.",
+    "storage": "Micca abbastanza spaziu di stoccaggiu",
+    "session": "A vostra sessione hà scadutu. Scunnettatevi è cunnettatevi torna.",
+    "tooMany": "Troppu richieste. Pruvà torna più tardi.",
+    "busy": "I servitori d’Apple sò occupati. Pruvà torna più tardi.",
+    "isrc": "Nisuna currispundenza per st’ISRC",
+    "region": "Micca dispunibule in a vostra regione",
+    "link": "Stu ligame ùn hè micca suppurtatu",
+    "audio": "Apple ùn furnisce micca audio per sta canzona",
+    "device": "L’app Musica ùn hà pussutu leghje sta canzona. Assicuratevi chì u contu ch’ella adopra abbia un abbunamentu Apple Music.",
+    "interrupted": "U scaricamentu hè statu interrottu. Pruvà torna.",
+    "other": "Qualcosa ùn hà micca marchjatu: {message}",
+    "quality": "Apple ùn offre micca sta qualità audio"
+  }
+}

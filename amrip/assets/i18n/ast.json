@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Zarrar",
+    "retry": "Tentar otra vuelta",
+    "cancel": "Encaboxar",
+    "done": "Fecho",
+    "more": "Más",
+    "failed": "Falló",
+    "expand": "Espander",
+    "collapse": "Plegar"
+  },
+  "tabs": {
+    "browse": "Esplorar",
+    "library": "Biblioteca",
+    "downloads": "Descargues",
+    "search": "Guetar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} canción entá se ta descargando",
+      "other": "{count} canciones entá se tán descargando"
+    },
+    "minimize": "Minimizar y siguir descargando",
+    "cancelAndClose": "Encaboxar les descargues y zarrar"
+  },
+  "login": {
+    "title": "Aniciar sesión",
+    "account": "Apple Account",
+    "password": "Contraseña",
+    "code": "Códigu de verificación",
+    "wrongCredentials": "L’Apple Account o la contraseña nun son correutos",
+    "wrongCode": "El códigu de verificación nun ye correutu",
+    "refused": "Apple refugó esti aniciu de sesión",
+    "refusedCode": "Apple refugó esti aniciu de sesión ({code})",
+    "unavailable": "Nun se pudo aniciar sesión"
+  },
+  "browse": {
+    "new": "Novedaes",
+    "recommended": "Pa ti",
+    "charts": "Llistes d’éxitos"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} canción",
+      "other": "{count} canciones"
+    },
+    "download": {
+      "one": "Descargar {count} canción",
+      "other": "Descargar {count} canciones"
+    },
+    "selected": "{count} esbillaes",
+    "select": "Esbillar",
+    "selectAll": "Esbillar too",
+    "deselectAll": "Deseleicionar too",
+    "unavailable": "Non disponible"
+  },
+  "artist": {
+    "topSongs": "Canciones destacaes",
+    "albums": "Álbumes",
+    "singles": "Senciellos y EP",
+    "live": "Álbumes en direuto",
+    "compilations": "Recopilatorios",
+    "allAlbums": "Tolos álbumes",
+    "showAll": "Amosar too",
+    "showLess": "Amosar menos"
+  },
+  "library": {
+    "playlists": "Llistes",
+    "albums": "Álbumes",
+    "songs": "Canciones",
+    "noPlaylists": "Ensin llistes",
+    "noAlbums": "Ensin álbumes",
+    "noSongs": "Ensin canciones"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Álbum",
+    "playlist": "Llista",
+    "song": "Canción",
+    "video": "Videu"
+  },
+  "search": {
+    "song": "Toles canciones",
+    "album": "Tolos álbumes",
+    "artist": "Tolos artistes",
+    "playlist": "Toles llistes",
+    "nothing": "Ensin resultaos pa «{term}»"
+  },
+  "media": {
+    "download": "Descargar",
+    "cancel": "Encaboxar descarga",
+    "downloaded": "Descargada",
+    "retry": "Falló la descarga, inténtalo otra vuelta",
+    "again": "Descargar otra vuelta",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "next": "Siguiente",
+    "idle": "Ensin reproducción",
+    "goToAlbum": "Dir al álbum",
+    "stopPlaying": "Parar reproducción"
+  },
+  "downloads": {
+    "empty": "Ensin descargues",
+    "retryAll": "Reintentar too",
+    "clearFailed": "Llimpiar les fallíes",
+    "share": "Compartir",
+    "delete": "Desaniciar",
+    "confirmDelete": {
+      "=1": "¿Desaniciar «{title}»?",
+      "other": "¿Desaniciar {count} canciones de «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "¿Desaniciar {count} canción?",
+      "other": "¿Desaniciar {count} canciones?"
+    },
+    "deleteFailed": {
+      "one": "Nun se pudo desaniciar {count} canción",
+      "other": "Nun se pudieron desaniciar {count} canciones"
+    },
+    "sort": "Ordenar por",
+    "orders": {
+      "recent": "Descargaes apocayá",
+      "artist": "Artista",
+      "size": "Tamañu"
+    },
+    "cancelAll": "Encaboxar too",
+    "musicVideo": "Los videos musicales entá nun son compatibles",
+    "unavailable": "Non disponible nel to país o rexón",
+    "unknown": "Error desconocíu",
+    "exists": "Yá descargada",
+    "missing": "Falten: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "portada",
+      "lyrics": "lletra",
+      "tags": "etiquetes"
+    },
+    "substitute": "Usóse la versión de «{album}»"
+  },
+  "settings": {
+    "title": "Axustes",
+    "quality": "Calidá d’audiu",
+    "lossless": "Ensin perda",
+    "high": "Alta (256 kbps)",
+    "low": "Baxa (128 kbps)",
+    "concurrency": "Descargues simultánees",
+    "concurrent": "{count}",
+    "overwrite": "Sobrescribir ficheros esistentes",
+    "lyrics": "Lletra",
+    "embed": "Incrustar na canción",
+    "file": "Guardar como ficheru",
+    "off": "Desactivada",
+    "plainText": "Testu planu",
+    "wordByWord": "{format} (pallabra per pallabra)",
+    "region": "Rexón d’esploración",
+    "followAccount": "Igual que la cuenta",
+    "followAccountRegion": "Igual que la cuenta ({region})",
+    "playback": "Reproducir canciones",
+    "language": "Llingua",
+    "followSystem": "Igual que’l sistema",
+    "logout": "Zarrar sesión",
+    "loggingOut": "Zarrando sesión…",
+    "confirmLogout": "¿Zarrar sesión y encaboxar toles descargues?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Preguntar cada vegada"
+  },
+  "errors": {
+    "launch": "Nun se pudo aniciar",
+    "engine": "Nun se pudo aniciar el descifráu. Inténtalo otra vuelta.",
+    "decrypt": "Falló’l descifráu. Inténtalo otra vuelta.",
+    "offline": "Ensin conexón a internet",
+    "timeout": "Escosóse’l tiempu de conexón. Inténtalo otra vuelta.",
+    "storage": "Nun hai espaciu bastante",
+    "session": "La sesión caducó. Zarra sesión y vuelve aniciala.",
+    "tooMany": "Demasiaes solicitúes. Inténtalo más tarde.",
+    "busy": "Los sirvidores d’Apple tán ocupaos. Inténtalo más tarde.",
+    "isrc": "Ensin coincidencies pa esti ISRC",
+    "region": "Non disponible na to rexón",
+    "link": "Esti enllaz nun ye compatible",
+    "audio": "Apple nun ufre audiu pa esta canción",
+    "device": "L’app Música nun pudo reproducir esta canción. Asegúrate de que la cuenta qu’usa tenga una soscripción a Apple Music.",
+    "interrupted": "Interrumpióse la descarga. Inténtalo otra vuelta.",
+    "other": "Dalgún fallu asocedió: {message}",
+    "quality": "Apple nun ufre esta calidá d’audiu"
+  }
+}

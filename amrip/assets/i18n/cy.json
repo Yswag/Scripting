@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Cau",
+    "retry": "Rhoi cynnig arall arni",
+    "cancel": "Canslo",
+    "done": "Wedi gorffen",
+    "more": "Mwy",
+    "failed": "Methodd",
+    "expand": "Ehangu",
+    "collapse": "Crebachu"
+  },
+  "tabs": {
+    "browse": "Pori",
+    "library": "Llyfrgell",
+    "downloads": "Lawrlwythiadau",
+    "search": "Chwilio"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} cân yn dal i lawrlwytho",
+      "other": "{count} o ganeuon yn dal i lawrlwytho"
+    },
+    "minimize": "Lleihau a pharhau i lawrlwytho",
+    "cancelAndClose": "Canslo lawrlwythiadau a chau"
+  },
+  "login": {
+    "title": "Mewngofnodi",
+    "account": "Apple Account",
+    "password": "Cyfrinair",
+    "code": "Cod dilysu",
+    "wrongCredentials": "Apple Account neu gyfrinair anghywir",
+    "wrongCode": "Cod dilysu anghywir",
+    "refused": "Gwrthododd Apple y mewngofnodi hwn",
+    "refusedCode": "Gwrthododd Apple y mewngofnodi hwn ({code})",
+    "unavailable": "Methu mewngofnodi"
+  },
+  "browse": {
+    "new": "Newydd",
+    "recommended": "I Chi",
+    "charts": "Siartiau"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} cân",
+      "other": "{count} o ganeuon"
+    },
+    "download": {
+      "one": "Lawrlwytho {count} cân",
+      "other": "Lawrlwytho {count} o ganeuon"
+    },
+    "selected": "{count} wedi’u dewis",
+    "select": "Dewis",
+    "selectAll": "Dewis y cyfan",
+    "deselectAll": "Dad-ddewis y cyfan",
+    "unavailable": "Ddim ar gael"
+  },
+  "artist": {
+    "topSongs": "Caneuon Gorau",
+    "albums": "Albymau",
+    "singles": "Senglau ac EP",
+    "live": "Albymau Byw",
+    "compilations": "Casgliadau",
+    "allAlbums": "Pob Albwm",
+    "showAll": "Dangos y Cyfan",
+    "showLess": "Dangos Llai"
+  },
+  "library": {
+    "playlists": "Rhestrau Chwarae",
+    "albums": "Albymau",
+    "songs": "Caneuon",
+    "noPlaylists": "Dim Rhestrau Chwarae",
+    "noAlbums": "Dim Albymau",
+    "noSongs": "Dim Caneuon"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Albwm",
+    "playlist": "Rhestr Chwarae",
+    "song": "Cân",
+    "video": "Fideo"
+  },
+  "search": {
+    "song": "Pob Cân",
+    "album": "Pob Albwm",
+    "artist": "Pob Artist",
+    "playlist": "Pob Rhestr Chwarae",
+    "nothing": "Dim canlyniadau ar gyfer “{term}”"
+  },
+  "media": {
+    "download": "Lawrlwytho",
+    "cancel": "Canslo lawrlwytho",
+    "downloaded": "Wedi lawrlwytho",
+    "retry": "Methodd y lawrlwytho, rhowch gynnig arall arni",
+    "again": "Lawrlwytho eto",
+    "play": "Chwarae",
+    "pause": "Oedi",
+    "next": "Nesaf",
+    "idle": "Ddim yn Chwarae",
+    "goToAlbum": "Mynd i’r Albwm",
+    "stopPlaying": "Diffodd Chwarae"
+  },
+  "downloads": {
+    "empty": "Dim Lawrlwythiadau",
+    "retryAll": "Ailgynnig y Cyfan",
+    "clearFailed": "Clirio’r rhai a fethodd",
+    "share": "Rhannu",
+    "delete": "Dileu",
+    "confirmDelete": {
+      "=1": "Dileu “{title}”?",
+      "other": "Dileu {count} o ganeuon o “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Dileu {count} cân?",
+      "other": "Dileu {count} o ganeuon?"
+    },
+    "deleteFailed": {
+      "one": "Methu dileu {count} cân",
+      "other": "Methu dileu {count} o ganeuon"
+    },
+    "sort": "Trefnu yn ôl",
+    "orders": {
+      "recent": "Lawrlwythwyd yn Ddiweddar",
+      "artist": "Artist",
+      "size": "Maint"
+    },
+    "cancelAll": "Canslo’r Cyfan",
+    "musicVideo": "Nid yw fideos cerddoriaeth yn cael eu cefnogi eto",
+    "unavailable": "Ddim ar gael yn eich gwlad neu ranbarth",
+    "unknown": "Gwall anhysbys",
+    "exists": "Eisoes wedi’i lawrlwytho",
+    "missing": "Ar goll: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "clawr",
+      "lyrics": "geiriau",
+      "tags": "tagiau"
+    },
+    "substitute": "Defnyddiwyd y fersiwn o “{album}”"
+  },
+  "settings": {
+    "title": "Gosodiadau",
+    "quality": "Ansawdd Sain",
+    "lossless": "Di-golled",
+    "high": "Uchel (256 kbps)",
+    "low": "Isel (128 kbps)",
+    "concurrency": "Lawrlwythiadau ar yr un pryd",
+    "concurrent": "{count}",
+    "overwrite": "Trosysgrifo Ffeiliau Presennol",
+    "lyrics": "Geiriau",
+    "embed": "Mewnosod yn y Gân",
+    "file": "Cadw fel Ffeil",
+    "off": "I ffwrdd",
+    "plainText": "Testun Plaen",
+    "wordByWord": "{format} (gair wrth air)",
+    "region": "Rhanbarth Pori",
+    "followAccount": "Yr un fath â’r Cyfrif",
+    "followAccountRegion": "Yr un fath â’r Cyfrif ({region})",
+    "playback": "Chwarae Caneuon",
+    "language": "Iaith",
+    "followSystem": "Yr un fath â’r System",
+    "logout": "Allgofnodi",
+    "loggingOut": "Yn allgofnodi…",
+    "confirmLogout": "Allgofnodi a chanslo pob lawrlwythiad?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Gofyn bob tro"
+  },
+  "errors": {
+    "launch": "Methu Cychwyn",
+    "engine": "Methu cychwyn dadgryptio. Rhowch gynnig arall arni.",
+    "decrypt": "Methodd y dadgryptio. Rhowch gynnig arall arni.",
+    "offline": "Dim cysylltiad â’r rhyngrwyd",
+    "timeout": "Aeth y cysylltiad dros ei amser. Rhowch gynnig arall arni.",
+    "storage": "Dim digon o le storio",
+    "session": "Daeth eich sesiwn i ben. Allgofnodwch, yna mewngofnodwch eto.",
+    "tooMany": "Gormod o geisiadau. Rhowch gynnig arall arni yn nes ymlaen.",
+    "busy": "Mae gweinyddion Apple yn brysur. Rhowch gynnig arall arni yn nes ymlaen.",
+    "isrc": "Dim cyfatebiaeth ar gyfer yr ISRC hwn",
+    "region": "Ddim ar gael yn eich rhanbarth",
+    "link": "Nid yw’r ddolen hon yn cael ei chefnogi",
+    "audio": "Nid yw Apple yn darparu sain ar gyfer y gân hon",
+    "device": "Methu chwarae’r gân hon yn yr ap Cerddoriaeth. Sicrhewch fod gan y cyfrif y mae’n ei ddefnyddio danysgrifiad Apple Music.",
+    "interrupted": "Cafodd y lawrlwytho ei darfu. Rhowch gynnig arall arni.",
+    "other": "Aeth rhywbeth o’i le: {message}",
+    "quality": "Nid yw Apple yn cynnig yr ansawdd sain hwn"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Vala",
+    "retry": "Zama futhi",
+    "cancel": "Khansela",
+    "done": "Kwenziwe",
+    "more": "Okuningi",
+    "failed": "Kuhlulekile",
+    "expand": "Nweba",
+    "collapse": "Goqa"
+  },
+  "tabs": {
+    "browse": "Phequlula",
+    "library": "Umtapo",
+    "downloads": "Okulandiwe",
+    "search": "Sesha"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Ingoma engu-{count} isalandwa",
+      "other": "Izingoma ezingama-{count} zisalandwa"
+    },
+    "minimize": "Nciphisa bese uqhubeka nokulanda",
+    "cancelAndClose": "Khansela okulandwayo bese uvala"
+  },
+  "login": {
+    "title": "Ngena ngemvume",
+    "account": "Apple Account",
+    "password": "Iphasiwedi",
+    "code": "Ikhodi yokuqinisekisa",
+    "wrongCredentials": "I-Apple Account noma iphasiwedi ayilungile",
+    "wrongCode": "Ikhodi yokuqinisekisa ayilungile",
+    "refused": "I-Apple ikunqabile lokhu kungena",
+    "refusedCode": "I-Apple ikunqabile lokhu kungena ({code})",
+    "unavailable": "Ayikwazanga ukungena"
+  },
+  "browse": {
+    "new": "Okusha",
+    "recommended": "Okwakho",
+    "charts": "Amashadi"
+  },
+  "collection": {
+    "songs": {
+      "one": "Ingoma engu-{count}",
+      "other": "Izingoma ezingama-{count}"
+    },
+    "download": {
+      "one": "Landa ingoma engu-{count}",
+      "other": "Landa izingoma ezingama-{count}"
+    },
+    "selected": "Kukhethwe {count}",
+    "select": "Khetha",
+    "selectAll": "Khetha konke",
+    "deselectAll": "Yekisa ukukhetha konke",
+    "unavailable": "Akutholakali"
+  },
+  "artist": {
+    "topSongs": "Izingoma eziphambili",
+    "albums": "Ama-albhamu",
+    "singles": "Ama-single nama-EP",
+    "live": "Ama-albhamu abukhoma",
+    "compilations": "Iqoqo",
+    "allAlbums": "Wonke ama-albhamu",
+    "showAll": "Bonisa konke",
+    "showLess": "Bonisa okuncane"
+  },
+  "library": {
+    "playlists": "Uhlu lwezingoma",
+    "albums": "Ama-albhamu",
+    "songs": "Izingoma",
+    "noPlaylists": "Alukho uhlu lwezingoma",
+    "noAlbums": "Awekho ama-albhamu",
+    "noSongs": "Azikho izingoma"
+  },
+  "types": {
+    "artist": "Umculi",
+    "album": "I-albhamu",
+    "playlist": "Uhlu lwezingoma",
+    "song": "Ingoma",
+    "video": "Ividiyo"
+  },
+  "search": {
+    "song": "Zonke izingoma",
+    "album": "Wonke ama-albhamu",
+    "artist": "Bonke abaculi",
+    "playlist": "Zonke izinhlu zezingoma",
+    "nothing": "Ayikho imiphumela ye-“{term}”"
+  },
+  "media": {
+    "download": "Landa",
+    "cancel": "Khansela ukulanda",
+    "downloaded": "Kulandiwe",
+    "retry": "Ukulanda kuhlulekile, zama futhi",
+    "again": "Landa futhi",
+    "play": "Dlala",
+    "pause": "Misa isikhashana",
+    "next": "Okulandelayo",
+    "idle": "Akudlalwa",
+    "goToAlbum": "Iya ku-albhamu",
+    "stopPlaying": "Vala ukudlala"
+  },
+  "downloads": {
+    "empty": "Akukho okulandiwe",
+    "retryAll": "Zama konke futhi",
+    "clearFailed": "Sula okuhlulekile",
+    "share": "Yabelana",
+    "delete": "Susa",
+    "confirmDelete": {
+      "=1": "Susa i-“{title}”?",
+      "other": "Susa izingoma ezingu-{count} ku-“{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Susa ingoma engu-{count}?",
+      "other": "Susa izingoma ezingu-{count}?"
+    },
+    "deleteFailed": {
+      "one": "Ingoma engu-{count} ayikwazanga ukususwa",
+      "other": "Izingoma ezingu-{count} azikwazanga ukususwa"
+    },
+    "sort": "Hlela nge",
+    "orders": {
+      "recent": "Okulandiwe muva nje",
+      "artist": "Umculi",
+      "size": "Usayizi"
+    },
+    "cancelAll": "Khansela konke",
+    "musicVideo": "Amavidiyo omculo awasekelwa okwamanje",
+    "unavailable": "Akutholakali ezweni noma esifundeni sakho",
+    "unknown": "Iphutha elingaziwa",
+    "exists": "Sekulandiwe kakade",
+    "missing": "Kushoda {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "isembozo",
+      "lyrics": "amazwi engoma",
+      "tags": "amathegi"
+    },
+    "substitute": "Kusetshenziswe inguqulo evela ku-“{album}”"
+  },
+  "settings": {
+    "title": "Izilungiselelo",
+    "quality": "Ikhwalithi yomsindo",
+    "lossless": "Okungalahlekelwa yikhwalithi",
+    "high": "Phezulu (256 kbps)",
+    "low": "Phansi (128 kbps)",
+    "concurrency": "Ukulanda ngesikhathi esisodwa",
+    "concurrent": "{count}",
+    "overwrite": "Bhala phezu kwamafayela akhona",
+    "lyrics": "Amazwi engoma",
+    "embed": "Faka engomeni",
+    "file": "Londoloza njengefayela",
+    "off": "Valiwe",
+    "plainText": "Umbhalo nje",
+    "wordByWord": "{format} (Igama ngegama)",
+    "region": "Isifunda sokuphequlula",
+    "followAccount": "Kufana ne-akhawunti",
+    "followAccountRegion": "Kufana ne-akhawunti ({region})",
+    "playback": "Dlala izingoma",
+    "language": "Ulimi",
+    "followSystem": "Kufana nesistimu",
+    "logout": "Phuma",
+    "loggingOut": "Iyaphuma…",
+    "confirmLogout": "Phuma bese ukhansela konke okulandwayo?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Buza njalo"
+  },
+  "errors": {
+    "launch": "Ayikwazanga ukuqala",
+    "engine": "Ayikwazanga ukuqala ukususa ukubethela. Zama futhi.",
+    "decrypt": "Ukususa ukubethela kuhlulekile. Zama futhi.",
+    "offline": "Alukho uxhumano lwe-inthanethi",
+    "timeout": "Uxhumano luphelelwe yisikhathi. Zama futhi.",
+    "storage": "Isikhala sokugcina asenele",
+    "session": "Iseshini yakho iphelelwe yisikhathi. Phuma, bese ungena futhi.",
+    "tooMany": "Izicelo ziningi kakhulu. Zama futhi kamuva.",
+    "busy": "Amaseva e-Apple amatasa. Zama futhi kamuva.",
+    "isrc": "Akukho okufana nale ISRC",
+    "region": "Akutholakali esifundeni sakho",
+    "link": "Lesi sixhumanisi asisekelwa",
+    "audio": "I-Apple ayinikezi umsindo wale ngoma",
+    "device": "Uhlelo lokusebenza lwe-Music alukwazanga ukudlala le ngoma. Qinisekisa ukuthi i-akhawunti eliyisebenzisayo inokubhaliselwe kwe-Apple Music.",
+    "interrupted": "Ukulanda kuphazanyisiwe. Zama futhi.",
+    "other": "Kukhona okungahambanga kahle: {message}",
+    "quality": "I-Apple ayinikezi leli khwalithi yomsindo"
+  }
+}

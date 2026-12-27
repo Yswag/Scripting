@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Sulje",
+    "retry": "Yritä uudelleen",
+    "cancel": "Kumoa",
+    "done": "Valmis",
+    "more": "Lisää",
+    "failed": "Epäonnistui",
+    "expand": "Laajenna",
+    "collapse": "Pienennä"
+  },
+  "tabs": {
+    "browse": "Selaa",
+    "library": "Kirjasto",
+    "downloads": "Lataukset",
+    "search": "Etsi"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} kappale latautuu yhä",
+      "other": "{count} kappaletta latautuu yhä"
+    },
+    "minimize": "Pienennä ja jatka lataamista",
+    "cancelAndClose": "Kumoa lataukset ja sulje"
+  },
+  "login": {
+    "title": "Kirjaudu sisään",
+    "account": "Apple-tili",
+    "password": "Salasana",
+    "code": "Vahvistuskoodi",
+    "wrongCredentials": "Virheellinen Apple-tili tai salasana",
+    "wrongCode": "Virheellinen vahvistuskoodi",
+    "refused": "Apple hylkäsi tämän kirjautumisen",
+    "refusedCode": "Apple hylkäsi tämän kirjautumisen ({code})",
+    "unavailable": "Kirjautuminen ei onnistunut"
+  },
+  "browse": {
+    "new": "Uutta",
+    "recommended": "Sinulle",
+    "charts": "Listat"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} kappale",
+      "other": "{count} kappaletta"
+    },
+    "download": {
+      "one": "Lataa {count} kappale",
+      "other": "Lataa {count} kappaletta"
+    },
+    "selected": "{count} valittu",
+    "select": "Valitse",
+    "selectAll": "Valitse kaikki",
+    "deselectAll": "Poista valinnat",
+    "unavailable": "Ei saatavilla"
+  },
+  "artist": {
+    "topSongs": "Suosituimmat kappaleet",
+    "albums": "Albumit",
+    "singles": "Singlet ja EP:t",
+    "live": "Livealbumit",
+    "compilations": "Kokoelmat",
+    "allAlbums": "Kaikki albumit",
+    "showAll": "Näytä kaikki",
+    "showLess": "Näytä vähemmän"
+  },
+  "library": {
+    "playlists": "Soittolistat",
+    "albums": "Albumit",
+    "songs": "Kappaleet",
+    "noPlaylists": "Ei soittolistoja",
+    "noAlbums": "Ei albumeja",
+    "noSongs": "Ei kappaleita"
+  },
+  "types": {
+    "artist": "Artisti",
+    "album": "Albumi",
+    "playlist": "Soittolista",
+    "song": "Kappale",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Kaikki kappaleet",
+    "album": "Kaikki albumit",
+    "artist": "Kaikki artistit",
+    "playlist": "Kaikki soittolistat",
+    "nothing": "Ei tuloksia haulle ”{term}”"
+  },
+  "media": {
+    "download": "Lataa",
+    "cancel": "Kumoa lataus",
+    "downloaded": "Ladattu",
+    "retry": "Lataus epäonnistui, yritä uudelleen",
+    "again": "Lataa uudelleen",
+    "play": "Toista",
+    "pause": "Keskeytä",
+    "next": "Seuraava",
+    "idle": "Ei toisteta",
+    "goToAlbum": "Siirry albumiin",
+    "stopPlaying": "Poista toisto käytöstä"
+  },
+  "downloads": {
+    "empty": "Ei latauksia",
+    "retryAll": "Yritä kaikkia uudelleen",
+    "clearFailed": "Tyhjennä epäonnistuneet",
+    "share": "Jaa",
+    "delete": "Poista",
+    "confirmDelete": {
+      "=1": "Poistetaanko ”{title}”?",
+      "other": "Poistetaanko {count} kappaletta kohteesta ”{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Poistetaanko {count} kappale?",
+      "other": "Poistetaanko {count} kappaletta?"
+    },
+    "deleteFailed": {
+      "one": "{count} kappaletta ei voitu poistaa",
+      "other": "{count} kappaletta ei voitu poistaa"
+    },
+    "sort": "Lajittele",
+    "orders": {
+      "recent": "Viimeksi ladatut",
+      "artist": "Artisti",
+      "size": "Koko"
+    },
+    "cancelAll": "Kumoa kaikki",
+    "musicVideo": "Musiikkivideoita ei vielä tueta",
+    "unavailable": "Ei saatavilla maassasi tai alueellasi",
+    "unknown": "Tuntematon virhe",
+    "exists": "Jo ladattu",
+    "missing": "Puuttuu: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kansikuva",
+      "lyrics": "sanoitus",
+      "tags": "tunnisteet"
+    },
+    "substitute": "Käytettiin versiota albumilta ”{album}”"
+  },
+  "settings": {
+    "title": "Asetukset",
+    "quality": "Äänenlaatu",
+    "lossless": "Häviötön",
+    "high": "Korkea (256 kbps)",
+    "low": "Matala (128 kbps)",
+    "concurrency": "Samanaikaiset lataukset",
+    "concurrent": "{count}",
+    "overwrite": "Korvaa olemassa olevat tiedostot",
+    "lyrics": "Sanoitukset",
+    "embed": "Upota kappaleeseen",
+    "file": "Tallenna tiedostona",
+    "off": "Pois",
+    "plainText": "Pelkkä teksti",
+    "wordByWord": "{format} (sana sanalta)",
+    "region": "Selausalue",
+    "followAccount": "Sama kuin tilillä",
+    "followAccountRegion": "Sama kuin tilillä ({region})",
+    "playback": "Toista kappaleet",
+    "language": "Kieli",
+    "followSystem": "Sama kuin järjestelmässä",
+    "logout": "Kirjaudu ulos",
+    "loggingOut": "Kirjaudutaan ulos…",
+    "confirmLogout": "Kirjaudutaanko ulos ja kumotaanko kaikki lataukset?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Kysy joka kerta"
+  },
+  "errors": {
+    "launch": "Käynnistys epäonnistui",
+    "engine": "Salauksen purkua ei voitu käynnistää. Yritä uudelleen.",
+    "decrypt": "Salauksen purku epäonnistui. Yritä uudelleen.",
+    "offline": "Ei verkkoyhteyttä",
+    "timeout": "Yhteys aikakatkaistiin. Yritä uudelleen.",
+    "storage": "Tallennustila ei riitä",
+    "session": "Istuntosi on vanhentunut. Kirjaudu ulos ja kirjaudu sitten uudelleen sisään.",
+    "tooMany": "Liikaa pyyntöjä. Yritä myöhemmin uudelleen.",
+    "busy": "Applen palvelimet ovat ruuhkautuneet. Yritä myöhemmin uudelleen.",
+    "isrc": "Tälle ISRC-koodille ei löytynyt osumaa",
+    "region": "Ei saatavilla alueellasi",
+    "link": "Tätä linkkiä ei tueta",
+    "audio": "Apple ei tarjoa ääntä tälle kappaleelle",
+    "device": "Musiikki-appi ei voinut toistaa tätä kappaletta. Varmista, että sen käyttämällä tilillä on Apple Music -tilaus.",
+    "interrupted": "Lataus keskeytyi. Yritä uudelleen.",
+    "other": "Jokin meni pieleen: {message}",
+    "quality": "Apple ei tarjoa tätä äänenlaatua"
+  }
+}

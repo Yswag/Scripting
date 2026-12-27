@@ -1,0 +1,6 @@
+export { openM4aAssembler, type AssembledM4a, type M4aAssembler, type M4aAssemblerOptions } from "./assembler"
+export { readMp4AudioFormat, type Mp4AudioFormat } from "./audio-format"
+export { readMp4Tags, readTitleId } from "./read"
+export { retagMp4File } from "./retag"
+export { openMp4Runtime, type Mp4Runtime, type Mp4RuntimeOptions } from "./runtime"
+export type { Mp4Cover, Mp4Tags } from "./tags"

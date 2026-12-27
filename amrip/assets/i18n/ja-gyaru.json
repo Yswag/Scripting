@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "とじる〜",
+    "retry": "もっかいチャレンジ☆",
+    "cancel": "やっぱナシ",
+    "done": "かんりょー♡",
+    "more": "もっと見るっしょ",
+    "failed": "ムリぽ",
+    "expand": "ひらく",
+    "collapse": "とじる"
+  },
+  "tabs": {
+    "browse": "ディグる",
+    "library": "マイリスト",
+    "downloads": "保存したやつ",
+    "search": "ググる的な"
+  },
+  "leave": {
+    "downloading": "あと{count}曲まだ落ちてないんやけど！",
+    "minimize": "ちっちゃくして続行する〜",
+    "cancelAndClose": "全部キャンセルしてバイバイ"
+  },
+  "login": {
+    "title": "サインイン☆",
+    "account": "Apple Account",
+    "password": "パス",
+    "code": "確認コード",
+    "wrongCredentials": "アカウントかパス違くね？確認して〜",
+    "wrongCode": "コード違くね？",
+    "refused": "AppleにNG出されたんだけど",
+    "refusedCode": "AppleにNG出されたんだけど（{code}）",
+    "unavailable": "入れないんだけどぴえん"
+  },
+  "browse": {
+    "new": "激アツ新着",
+    "recommended": "あんたに推し",
+    "charts": "バズり順"
+  },
+  "collection": {
+    "songs": "{count}曲",
+    "download": "{count}曲まとめ落とし",
+    "selected": "{count}曲チョイス中",
+    "select": "えらぶ",
+    "selectAll": "全部いっちゃお",
+    "deselectAll": "全部ナシ",
+    "unavailable": "聴けないのぴえん"
+  },
+  "artist": {
+    "topSongs": "神曲たち",
+    "albums": "アルバム",
+    "singles": "シングル＆EP",
+    "live": "ライブ盤",
+    "compilations": "まとめ盤",
+    "allAlbums": "アルバム全部",
+    "showAll": "全部見せちゃって",
+    "showLess": "ちょい隠し"
+  },
+  "library": {
+    "playlists": "プレイリスト",
+    "albums": "アルバム",
+    "songs": "曲",
+    "noPlaylists": "プレイリストないし",
+    "noAlbums": "アルバムないし",
+    "noSongs": "曲ないし"
+  },
+  "types": {
+    "artist": "推し",
+    "album": "アルバム",
+    "playlist": "プレイリスト",
+    "song": "曲",
+    "video": "動画"
+  },
+  "search": {
+    "song": "曲ぜんぶ",
+    "album": "アルバムぜんぶ",
+    "artist": "アーティストぜんぶ",
+    "playlist": "プレイリストぜんぶ",
+    "nothing": "「{term}」とか出てこないんだけど〜"
+  },
+  "media": {
+    "download": "落とす☆",
+    "cancel": "落とすのやめ",
+    "downloaded": "保存ずみ♡",
+    "retry": "コケたw もっかい",
+    "again": "もっかい落とす",
+    "play": "アゲてこ♪",
+    "pause": "ちょい待ち",
+    "next": "つぎ〜",
+    "idle": "無音なんだけど",
+    "goToAlbum": "アルバム飛ぶ",
+    "stopPlaying": "再生オフる"
+  },
+  "downloads": {
+    "empty": "まだ何も落としてないっしょ",
+    "retryAll": "全部リベンジ",
+    "clearFailed": "コケたやつ消す",
+    "share": "シェアしよ",
+    "delete": "バイバイする",
+    "confirmDelete": {
+      "=1": "「{title}」マジ消す？",
+      "other": "「{title}」の{count}曲マジ消す？"
+    },
+    "confirmDeleteSelected": "{count}曲マジで消す？",
+    "deleteFailed": "{count}曲消せないんだけどウケる",
+    "sort": "ならび替え",
+    "orders": {
+      "recent": "さっき落とした順",
+      "artist": "推し順",
+      "size": "重さ順"
+    },
+    "cancelAll": "全部ストップ",
+    "musicVideo": "MVはまだムリ〜ごめんね☆",
+    "unavailable": "この国じゃ聴けないの草",
+    "unknown": "謎エラー発生",
+    "exists": "もう持ってるし",
+    "missing": "{items}ないんだけど",
+    "missingSeparator": "と",
+    "missingKinds": {
+      "cover": "ジャケ写",
+      "lyrics": "歌詞",
+      "tags": "タグ"
+    },
+    "substitute": "「{album}」のやつで代用したよ〜"
+  },
+  "settings": {
+    "title": "せってい☆",
+    "quality": "音質",
+    "lossless": "ガチ高音質（ロスレス）",
+    "high": "いい感じ（256 kbps）",
+    "low": "ギガ節約（128 kbps）",
+    "concurrency": "同時ダウンロード数",
+    "concurrent": "{count}曲",
+    "overwrite": "あるやつ上書きしちゃう",
+    "lyrics": "歌詞",
+    "embed": "曲に埋め込む",
+    "file": "ファイルで別保存",
+    "off": "オフ",
+    "plainText": "文字だけ",
+    "wordByWord": "{format}（一語ずつ）",
+    "region": "ストア地域",
+    "followAccount": "アカウントと一緒",
+    "followAccountRegion": "アカウントと一緒（{region}）",
+    "playback": "曲流す",
+    "language": "ことば",
+    "followSystem": "スマホと一緒",
+    "logout": "ログアウト",
+    "loggingOut": "バイバイ中…",
+    "confirmLogout": "ログアウトしてダウンロード全部やめる？",
+    "atmos": "Atmos（768 kbps）",
+    "ask": "毎回きくぴ"
+  },
+  "errors": {
+    "launch": "起動ムリぽ",
+    "engine": "復号のやつ起動しない〜もっかい試して",
+    "decrypt": "復号コケた、もっかい！",
+    "offline": "オフラインなんだけどWi-Fiみて〜",
+    "timeout": "待ちくたびれた（タイムアウト）もっかい！",
+    "storage": "容量パンパンすぎ！写真消そ？",
+    "session": "期限切れた〜一回ログアウトして入り直して☆",
+    "tooMany": "連打しすぎw ちょい待って",
+    "busy": "Apple激混み中〜またあとで！",
+    "isrc": "このISRC見つかんないよ〜",
+    "region": "この地域じゃムリみたい",
+    "link": "そのリンク対応してないんだけど",
+    "audio": "Appleがこの曲の音源くれないのぴえん",
+    "device": "ミュージックで流せない〜Apple Music課金してる？",
+    "interrupted": "途中で途切れた！もっかい！",
+    "other": "ヤバいエラーきた：{message}",
+    "quality": "Appleがこの音質くれないのぴえん"
+  }
+}

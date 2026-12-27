@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "ǝsoןƆ",
+    "retry": "uıɐƃ∀ ʎɹ┴",
+    "cancel": "ןǝɔuɐƆ",
+    "done": "ǝuop",
+    "more": "ǝɹoW",
+    "failed": "pǝןıɐℲ",
+    "expand": "puɐdxƎ",
+    "collapse": "ǝsdɐןןoƆ"
+  },
+  "tabs": {
+    "browse": "ǝsʍoɹq",
+    "library": "ʎɹɐɹqı˥",
+    "downloads": "spɐoןuʍop",
+    "search": "ɥɔɹɐǝS"
+  },
+  "leave": {
+    "downloading": {
+      "one": "ƃuıpɐoןuʍop ןןıʇS ƃuoS {count}",
+      "other": "ƃuıpɐoןuʍop ןןıʇS sƃuoS {count}"
+    },
+    "minimize": "ƃuıpɐoןuʍop dǝǝʞ puɐ ǝzıɯıuıW",
+    "cancelAndClose": "ǝsoןƆ puɐ spɐoןuʍop ןǝɔuɐƆ"
+  },
+  "login": {
+    "title": "uI uƃıS",
+    "account": "ʇunoɔɔ∀ ǝןdd∀",
+    "password": "pɹoʍssɐԀ",
+    "code": "ǝpoƆ uoıʇɐɔıɟıɹǝΛ",
+    "wrongCredentials": "pɹoʍssɐd ɹo ʇunoɔɔ∀ ǝןdd∀ ʇɔǝɹɹoɔuI",
+    "wrongCode": "ǝpoɔ uoıʇɐɔıɟıɹǝʌ ʇɔǝɹɹoɔuI",
+    "refused": "uı-uƃıs sıɥʇ pǝuıןɔǝp ǝןdd∀",
+    "refusedCode": "({code}) uı-uƃıs sıɥʇ pǝuıןɔǝp ǝןdd∀",
+    "unavailable": "uı uƃıs ʇ’upןnoƆ"
+  },
+  "browse": {
+    "new": "ʍǝN",
+    "recommended": "no⅄ ɹoℲ",
+    "charts": "sʇɹɐɥƆ"
+  },
+  "collection": {
+    "songs": {
+      "one": "ƃuoS {count}",
+      "other": "sƃuoS {count}"
+    },
+    "download": {
+      "one": "ƃuoS {count} pɐoןuʍop",
+      "other": "sƃuoS {count} pɐoןuʍop"
+    },
+    "selected": "pǝʇɔǝןǝS {count}",
+    "select": "ʇɔǝןǝS",
+    "selectAll": "ןן∀ ʇɔǝןǝS",
+    "deselectAll": "ןן∀ ʇɔǝןǝsǝp",
+    "unavailable": "ǝןqɐןıɐʌɐu∩"
+  },
+  "artist": {
+    "topSongs": "sƃuoS do┴",
+    "albums": "sɯnqן∀",
+    "singles": "sԀƎ ⅋ sǝןƃuıS",
+    "live": "sɯnqן∀ ǝʌı˥",
+    "compilations": "suoıʇɐןıdɯoƆ",
+    "allAlbums": "sɯnqן∀ ןן∀",
+    "showAll": "ןן∀ ʍoɥS",
+    "showLess": "ssǝ˥ ʍoɥS"
+  },
+  "library": {
+    "playlists": "sʇsıןʎɐןԀ",
+    "albums": "sɯnqן∀",
+    "songs": "sƃuoS",
+    "noPlaylists": "sʇsıןʎɐןԀ oN",
+    "noAlbums": "sɯnqן∀ oN",
+    "noSongs": "sƃuoS oN"
+  },
+  "types": {
+    "artist": "ʇsıʇɹ∀",
+    "album": "ɯnqן∀",
+    "playlist": "ʇsıןʎɐןԀ",
+    "song": "ƃuoS",
+    "video": "oǝpıΛ"
+  },
+  "search": {
+    "song": "sƃuoS ןן∀",
+    "album": "sɯnqן∀ ןן∀",
+    "artist": "sʇsıʇɹ∀ ןן∀",
+    "playlist": "sʇsıןʎɐןԀ ןן∀",
+    "nothing": "”{term}“ ɹoɟ sʇןnsǝɹ oN"
+  },
+  "media": {
+    "download": "pɐoןuʍop",
+    "cancel": "pɐoןuʍop ןǝɔuɐƆ",
+    "downloaded": "pǝpɐoןuʍop",
+    "retry": "uıɐƃɐ ʎɹʇ 'pǝןıɐɟ pɐoןuʍop",
+    "again": "uıɐƃɐ pɐoןuʍop",
+    "play": "ʎɐןԀ",
+    "pause": "ǝsnɐԀ",
+    "next": "ʇxǝN",
+    "idle": "ƃuıʎɐןԀ ʇoN",
+    "goToAlbum": "ɯnqן∀ oʇ oפ",
+    "stopPlaying": "ʞɔɐqʎɐןԀ ɟɟO uɹn┴"
+  },
+  "downloads": {
+    "empty": "spɐoןuʍop oN",
+    "retryAll": "ןן∀ ʎɹʇǝɹ",
+    "clearFailed": "pǝןıɐℲ ɹɐǝןƆ",
+    "share": "ǝɹɐɥS",
+    "delete": "ǝʇǝןǝp",
+    "confirmDelete": {
+      "=1": "¿”{title}“ ǝʇǝןǝp",
+      "other": "¿”{title}“ ɯoɹɟ sƃuos {count} ǝʇǝןǝp"
+    },
+    "confirmDeleteSelected": {
+      "one": "¿ƃuos {count} ǝʇǝןǝp",
+      "other": "¿sƃuos {count} ǝʇǝןǝp"
+    },
+    "deleteFailed": {
+      "one": "pǝʇǝןǝp ǝq ʇ’upןnoɔ ƃuos {count}",
+      "other": "pǝʇǝןǝp ǝq ʇ’upןnoɔ sƃuos {count}"
+    },
+    "sort": "ʎq ʇɹoS",
+    "orders": {
+      "recent": "pǝpɐoןuʍop ʎןʇuǝɔǝɹ",
+      "artist": "ʇsıʇɹ∀",
+      "size": "ǝzıS"
+    },
+    "cancelAll": "ןן∀ ןǝɔuɐƆ",
+    "musicVideo": "ʇǝʎ pǝʇɹoddns ʇ’uǝɹɐ soǝpıʌ ɔısnW",
+    "unavailable": "uoıƃǝɹ ɹo ʎɹʇunoɔ ɹnoʎ uı ǝןqɐןıɐʌɐ ʇoN",
+    "unknown": "ɹoɹɹǝ uʍouʞu∩",
+    "exists": "pǝpɐoןuʍop ʎpɐǝɹן∀",
+    "missing": "{items} ƃuıssıW",
+    "missingSeparator": " '",
+    "missingKinds": {
+      "cover": "ʞɹoʍʇɹɐ",
+      "lyrics": "sɔıɹʎן",
+      "tags": "sƃɐʇ"
+    },
+    "substitute": "”{album}“ ɯoɹɟ uoısɹǝʌ ǝɥʇ pǝs∩"
+  },
+  "settings": {
+    "title": "sƃuıʇʇǝS",
+    "quality": "ʎʇıןɐnQ oıpn∀",
+    "lossless": "ssǝןsso˥",
+    "high": "(sdqʞ 9ϛᄅ) ɥƃıH",
+    "low": "(sdqʞ 8ᄅƖ) ʍo˥",
+    "concurrency": "spɐoןuʍop snoǝuɐʇןnɯıS",
+    "concurrent": "{count}",
+    "overwrite": "sǝןıℲ ƃuıʇsıxƎ ǝʇıɹʍɹǝʌO",
+    "lyrics": "sɔıɹʎ˥",
+    "embed": "ƃuoS uı pǝqɯƎ",
+    "file": "ǝןıℲ sɐ ǝʌɐS",
+    "off": "ɟɟO",
+    "plainText": "ʇxǝ┴ uıɐןԀ",
+    "wordByWord": "(pɹoM ʎq pɹoM) {format}",
+    "region": "uoıƃǝɹ ƃuısʍoɹq",
+    "followAccount": "ʇunoɔɔ∀ sɐ ǝɯɐS",
+    "followAccountRegion": "({region}) ʇunoɔɔ∀ sɐ ǝɯɐS",
+    "playback": "sƃuoS ʎɐןԀ",
+    "language": "ǝƃɐnƃuɐ˥",
+    "followSystem": "ɯǝʇsʎS sɐ ǝɯɐS",
+    "logout": "ʇnO uƃıS",
+    "loggingOut": "…ʇnO ƃuıuƃıS",
+    "confirmLogout": "¿spɐoןuʍop ןןɐ ןǝɔuɐɔ puɐ ʇno uƃıS",
+    "atmos": "(sdqʞ 89ㄥ) soɯʇ∀",
+    "ask": "ǝɯı⊥ ʎɹǝʌƎ ʞs∀"
+  },
+  "errors": {
+    "launch": "ʇɹɐʇS ʇ’upןnoƆ",
+    "engine": "˙uıɐƃɐ ʎɹ┴ ˙uoıʇdʎɹɔǝp ʇɹɐʇs ʇ’upןnoƆ",
+    "decrypt": "˙uıɐƃɐ ʎɹ┴ ˙pǝןıɐɟ uoıʇdʎɹɔǝp",
+    "offline": "uoıʇɔǝuuoɔ ʇǝuɹǝʇuı oN",
+    "timeout": "˙uıɐƃɐ ʎɹ┴ ˙ʇno pǝɯıʇ uoıʇɔǝuuoɔ ǝɥ┴",
+    "storage": "ǝƃɐɹoʇs ɥƃnouǝ ʇoN",
+    "session": "˙uıɐƃɐ uı uƃıs uǝɥʇ 'ʇno uƃıS ˙pǝɹıdxǝ uoıssǝs ɹno⅄",
+    "tooMany": "˙ɹǝʇɐן uıɐƃɐ ʎɹ┴ ˙sʇsǝnbǝɹ ʎuɐɯ oo┴",
+    "busy": "˙ɹǝʇɐן uıɐƃɐ ʎɹ┴ ˙ʎsnq ǝɹɐ sɹǝʌɹǝs s’ǝןdd∀",
+    "isrc": "ƆɹSI sıɥʇ ɹoɟ ɥɔʇɐɯ oN",
+    "region": "uoıƃǝɹ ɹnoʎ uı ǝןqɐןıɐʌɐ ʇoN",
+    "link": "pǝʇɹoddns ʇ’usı ʞuıן sıɥ┴",
+    "audio": "ƃuos sıɥʇ ɹoɟ oıpnɐ ǝpıʌoɹd ʇ’usǝop ǝןdd∀",
+    "device": "˙uoıʇdıɹɔsqns ɔısnW ǝןdd∀ uɐ sɐɥ sǝsn ʇı ʇunoɔɔɐ ǝɥʇ ǝɹns ǝʞɐW ˙ƃuos sıɥʇ ʎɐןd ʇ’upןnoɔ ddɐ ɔısnW ǝɥ┴",
+    "interrupted": "˙uıɐƃɐ ʎɹ┴ ˙pǝʇdnɹɹǝʇuı sɐʍ pɐoןuʍop ǝɥ┴",
+    "other": "{message} :ƃuoɹʍ ʇuǝʍ ƃuıɥʇǝɯoS",
+    "quality": "ʎʇıןɐnb oıpnɐ sıɥʇ ɹǝɟɟo ʇ’usǝop ǝןdd∀"
+  }
+}

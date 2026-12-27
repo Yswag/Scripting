@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Isara",
+    "retry": "Subukan Ulit",
+    "cancel": "Kanselahin",
+    "done": "Tapos",
+    "more": "Higit Pa",
+    "failed": "Nabigo",
+    "expand": "Palawakin",
+    "collapse": "Itupi"
+  },
+  "tabs": {
+    "browse": "Mag-browse",
+    "library": "Library",
+    "downloads": "Mga Download",
+    "search": "Maghanap"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Kanta ang Dina-download Pa",
+      "other": "{count} Kanta ang Dina-download Pa"
+    },
+    "minimize": "I-minimize at Ituloy ang Pag-download",
+    "cancelAndClose": "Kanselahin ang mga Download at Isara"
+  },
+  "login": {
+    "title": "Mag-sign In",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Verification Code",
+    "wrongCredentials": "Mali ang Apple Account o password",
+    "wrongCode": "Mali ang verification code",
+    "refused": "Tinanggihan ng Apple ang pag-sign in na ito",
+    "refusedCode": "Tinanggihan ng Apple ang pag-sign in na ito ({code})",
+    "unavailable": "Hindi maka-sign in"
+  },
+  "browse": {
+    "new": "Bago",
+    "recommended": "Para sa Iyo",
+    "charts": "Mga Chart"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Kanta",
+      "other": "{count} na Kanta"
+    },
+    "download": {
+      "one": "I-download ang {count} Kanta",
+      "other": "I-download ang {count} na Kanta"
+    },
+    "selected": "{count} ang Napili",
+    "select": "Pumili",
+    "selectAll": "Piliin Lahat",
+    "deselectAll": "Alisin Lahat ng Napili",
+    "unavailable": "Hindi Available"
+  },
+  "artist": {
+    "topSongs": "Mga Nangungunang Kanta",
+    "albums": "Mga Album",
+    "singles": "Mga Single at EP",
+    "live": "Mga Live Album",
+    "compilations": "Mga Compilation",
+    "allAlbums": "Lahat ng Album",
+    "showAll": "Ipakita Lahat",
+    "showLess": "Ipakita Nang Mas Kaunti"
+  },
+  "library": {
+    "playlists": "Mga Playlist",
+    "albums": "Mga Album",
+    "songs": "Mga Kanta",
+    "noPlaylists": "Walang Playlist",
+    "noAlbums": "Walang Album",
+    "noSongs": "Walang Kanta"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Kanta",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Lahat ng Kanta",
+    "album": "Lahat ng Album",
+    "artist": "Lahat ng Artist",
+    "playlist": "Lahat ng Playlist",
+    "nothing": "Walang resulta para sa “{term}”"
+  },
+  "media": {
+    "download": "I-download",
+    "cancel": "Kanselahin ang download",
+    "downloaded": "Na-download na",
+    "retry": "Nabigo ang pag-download, subukan ulit",
+    "again": "I-download ulit",
+    "play": "I-play",
+    "pause": "I-pause",
+    "next": "Susunod",
+    "idle": "Walang Nagpe-play",
+    "goToAlbum": "Pumunta sa Album",
+    "stopPlaying": "Patayin ang Pag-play"
+  },
+  "downloads": {
+    "empty": "Walang Download",
+    "retryAll": "Subukan Ulit Lahat",
+    "clearFailed": "Alisin ang mga Nabigo",
+    "share": "Ibahagi",
+    "delete": "Tanggalin",
+    "confirmDelete": {
+      "=1": "Tanggalin ang “{title}”?",
+      "other": "Tanggalin ang {count} kanta mula sa “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Tanggalin ang {count} kanta?",
+      "other": "Tanggalin ang {count} na kanta?"
+    },
+    "deleteFailed": {
+      "one": "Hindi matanggal ang {count} kanta",
+      "other": "Hindi matanggal ang {count} na kanta"
+    },
+    "sort": "Ayusin Ayon sa",
+    "orders": {
+      "recent": "Kamakailang Na-download",
+      "artist": "Artist",
+      "size": "Laki"
+    },
+    "cancelAll": "Kanselahin Lahat",
+    "musicVideo": "Hindi pa suportado ang mga MV",
+    "unavailable": "Hindi available sa iyong bansa o rehiyon",
+    "unknown": "Hindi kilalang error",
+    "exists": "Na-download na",
+    "missing": "Kulang ang {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cover art",
+      "lyrics": "lyrics",
+      "tags": "mga tag"
+    },
+    "substitute": "Ginamit ang bersyon mula sa “{album}”"
+  },
+  "settings": {
+    "title": "Mga Setting",
+    "quality": "Kalidad ng Audio",
+    "lossless": "Walang Bawas (Lossless)",
+    "high": "Mataas (256 kbps)",
+    "low": "Mababa (128 kbps)",
+    "concurrency": "Sabayang Download",
+    "concurrent": "{count}",
+    "overwrite": "Palitan ang Umiiral na File",
+    "lyrics": "Lyrics",
+    "embed": "Isama sa Kanta",
+    "file": "I-save bilang File",
+    "off": "Naka-off",
+    "plainText": "Payak na Teksto",
+    "wordByWord": "{format} (Bawat Salita)",
+    "region": "Rehiyon sa Pag-browse",
+    "followAccount": "Katulad ng Account",
+    "followAccountRegion": "Katulad ng Account ({region})",
+    "playback": "Mag-play ng Kanta",
+    "language": "Wika",
+    "followSystem": "Katulad ng System",
+    "logout": "Mag-sign Out",
+    "loggingOut": "Nagsa-sign Out…",
+    "confirmLogout": "Mag-sign out at kanselahin ang lahat ng download?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Itanong bawat beses"
+  },
+  "errors": {
+    "launch": "Hindi Makapagsimula",
+    "engine": "Hindi masimulan ang pag-decrypt. Subukan ulit.",
+    "decrypt": "Nabigo ang pag-decrypt. Subukan ulit.",
+    "offline": "Walang koneksyon sa internet",
+    "timeout": "Nag-time out ang koneksyon. Subukan ulit.",
+    "storage": "Hindi sapat ang storage",
+    "session": "Nag-expire na ang iyong session. Mag-sign out at mag-sign in ulit.",
+    "tooMany": "Masyadong maraming request. Subukan ulit mamaya.",
+    "busy": "Abala ang mga server ng Apple. Subukan ulit mamaya.",
+    "isrc": "Walang tugma para sa ISRC na ito",
+    "region": "Hindi available sa iyong rehiyon",
+    "link": "Hindi suportado ang link na ito",
+    "audio": "Walang ibinibigay na audio ang Apple para sa kantang ito",
+    "device": "Hindi ma-play ng Music app ang kantang ito. Siguraduhing may subscription sa Apple Music ang ginagamit na account.",
+    "interrupted": "Naputol ang pag-download. Subukan ulit.",
+    "other": "May nangyaring mali: {message}",
+    "quality": "Walang ibinibigay na ganitong kalidad ng audio ang Apple"
+  }
+}

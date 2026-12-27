@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Betȳn",
+    "retry": "Funda Eft",
+    "cancel": "Forbūg",
+    "done": "Gedōn",
+    "more": "Māra",
+    "failed": "Ne spēow",
+    "expand": "Āþene",
+    "collapse": "Samna"
+  },
+  "tabs": {
+    "browse": "Scēawa",
+    "library": "Bōchord",
+    "downloads": "Niþerhlædunga",
+    "search": "Sēċ"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Sang gīet niþerhlædeþ",
+      "other": "{count} Sangas gīet niþerhlædaþ"
+    },
+    "minimize": "Lytla and heald niþerhlædende",
+    "cancelAndClose": "Forbūg niþerhlædunga and betȳn"
+  },
+  "login": {
+    "title": "Inġang",
+    "account": "Apple Account",
+    "password": "Diġelword",
+    "code": "Sōþfæstnes-tācen",
+    "wrongCredentials": "Unriht Apple Account oþþe diġelword",
+    "wrongCode": "Unriht sōþfæstnes-tācen",
+    "refused": "Apple wiþsōc þisne inġang",
+    "refusedCode": "Apple wiþsōc þisne inġang ({code})",
+    "unavailable": "Ne mihte ingangan"
+  },
+  "browse": {
+    "new": "Nīwe",
+    "recommended": "Þē Gecoren",
+    "charts": "Rædas"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Sang",
+      "other": "{count} Sangas"
+    },
+    "download": {
+      "one": "Niþerhlæd {count} Sang",
+      "other": "Niþerhlæd {count} Sangas"
+    },
+    "selected": "{count} Ġecoren",
+    "select": "Ċēos",
+    "selectAll": "Ċēos Ealle",
+    "deselectAll": "Unċēos Ealle",
+    "unavailable": "Unġearu"
+  },
+  "artist": {
+    "topSongs": "Bestan Sangas",
+    "albums": "Samnunga",
+    "singles": "Ānsangas & EP",
+    "live": "Līf-samnunga",
+    "compilations": "Ġegaderunga",
+    "allAlbums": "Ealle Samnunga",
+    "showAll": "Ēowa Ealle",
+    "showLess": "Ēowa Lǣs"
+  },
+  "library": {
+    "playlists": "Sanggetalu",
+    "albums": "Samnunga",
+    "songs": "Sangas",
+    "noPlaylists": "Nān sanggetæl",
+    "noAlbums": "Nān samnung",
+    "noSongs": "Nān sang"
+  },
+  "types": {
+    "artist": "Glīwman",
+    "album": "Samnung",
+    "playlist": "Sanggetæl",
+    "song": "Sang",
+    "video": "Scīrbild"
+  },
+  "search": {
+    "song": "Ealle Sangas",
+    "album": "Ealle Samnunga",
+    "artist": "Ealle Glīwmen",
+    "playlist": "Ealle Sanggetalu",
+    "nothing": "Nān þing funden for “{term}”"
+  },
+  "media": {
+    "download": "Niþerhlæd",
+    "cancel": "Forbūg niþerhlædunge",
+    "downloaded": "Niþerhlæden",
+    "retry": "Ne spēow, funda eft",
+    "again": "Niþerhlæd eft",
+    "play": "Plega",
+    "pause": "Ġestill",
+    "next": "Nīehst",
+    "idle": "Ne plegaþ",
+    "goToAlbum": "Gā tō Samnunge",
+    "stopPlaying": "Ālæt Plegan"
+  },
+  "downloads": {
+    "empty": "Nāne niþerhlædunga",
+    "retryAll": "Funda Ealle Eft",
+    "clearFailed": "Clǣnsa þā þe ne spēowon",
+    "share": "Dǣl",
+    "delete": "Ādīleġa",
+    "confirmDelete": {
+      "=1": "Ādīleġian “{title}”?",
+      "other": "Ādīleġian {count} sangas of “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ādīleġian {count} sang?",
+      "other": "Ādīleġian {count} sangas?"
+    },
+    "deleteFailed": {
+      "one": "{count} sang ne mihte bēon ādīleġod",
+      "other": "{count} sangas ne mihton bēon ādīleġode"
+    },
+    "sort": "Endebyrd æfter",
+    "orders": {
+      "recent": "Nīwlīce niþerhlæden",
+      "artist": "Glīwman",
+      "size": "Miċelnes"
+    },
+    "cancelAll": "Forbūg Ealle",
+    "musicVideo": "Sang-scīrbild ne sind gīet underþēoded",
+    "unavailable": "Ne ġearu on þīnum lande oþþe rīċe",
+    "unknown": "Uncūþ gedwola",
+    "exists": "Ær niþerhlæden",
+    "missing": "Wanaþ {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "þec-biliþ",
+      "lyrics": "sangword",
+      "tags": "mearca"
+    },
+    "substitute": "Brēac þǣre bȳsene of “{album}”"
+  },
+  "settings": {
+    "title": "Ġesetnessa",
+    "quality": "Swēg-cyst",
+    "lossless": "Unlosod",
+    "high": "Hēah (256 kbps)",
+    "low": "Lāg (128 kbps)",
+    "concurrency": "Emntīd-niþerhlædunga",
+    "concurrent": "{count}",
+    "overwrite": "Oferscrīf Wuniende Writu",
+    "lyrics": "Sangword",
+    "embed": "Sette in Sange",
+    "file": "Heald swā Writ",
+    "off": "Of",
+    "plainText": "Ēaþe Stæfrǣw",
+    "wordByWord": "{format} (Word æfter Worde)",
+    "region": "Scēawung-land",
+    "followAccount": "Self swā Rīm",
+    "followAccountRegion": "Self swā Rīm ({region})",
+    "playback": "Plega Sangas",
+    "language": "Ġeþēode",
+    "followSystem": "Self swā Endebyrdnes",
+    "logout": "Ūtgang",
+    "loggingOut": "Gāþ ūt…",
+    "confirmLogout": "Ūtgangan and forbūgan ealle niþerhlædunga?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ǣfre āxian"
+  },
+  "errors": {
+    "launch": "Ne Mihte Onġinnan",
+    "engine": "Ne mihte onrūnunge onġinnan. Funda eft.",
+    "decrypt": "Onrūnung ne spēow. Funda eft.",
+    "offline": "Nān net-ġeþēodnes",
+    "timeout": "Ġeþēodnes-tīma āgān. Funda eft.",
+    "storage": "Nis ġenōh hordstōw",
+    "session": "Þīn tīma āgān is. Gang ūt, þonne eft in.",
+    "tooMany": "Tō manega bēna. Funda eft lator.",
+    "busy": "Apple þegnas sind bysġe. Funda eft lator.",
+    "isrc": "Nān ġelīcnes for þissum ISRC",
+    "region": "Unġearu on þīnum rīċe",
+    "link": "Þis bend nis underþēoded",
+    "audio": "Apple ne selleþ swēg for þissum sange",
+    "device": "Sēo Music bōc ne mihte þisne sang plegan. Lōca þæt þīn rīm hæbbe Apple Music ġeþēodnesse.",
+    "interrupted": "Sēo niþerhlædung wearþ ābrocen. Funda eft.",
+    "other": "Sum þing misġelamp: {message}",
+    "quality": "Apple þās swēg-cyst ne selleþ"
+  }
+}

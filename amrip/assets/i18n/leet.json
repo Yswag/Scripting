@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Cl053",
+    "retry": "7ry 4941n",
+    "cancel": "C4nc3l",
+    "done": "D0n3",
+    "more": "M0r3",
+    "failed": "F41l3d",
+    "expand": "3xp4nd",
+    "collapse": "C0ll4p53"
+  },
+  "tabs": {
+    "browse": "8r0w53",
+    "library": "L18r4ry",
+    "downloads": "D0wnl04d5",
+    "search": "534rch"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} 50n9 571ll D0wnl04d1n9",
+      "other": "{count} 50n95 571ll D0wnl04d1n9"
+    },
+    "minimize": "M1n1m1z3 4nd K33p D0wnl04d1n9",
+    "cancelAndClose": "C4nc3l D0wnl04d5 4nd Cl053"
+  },
+  "login": {
+    "title": "519n 1n",
+    "account": "4ppl3 4cc0un7",
+    "password": "P455w0rd",
+    "code": "V3r1f1c4710n C0d3",
+    "wrongCredentials": "1nc0rr3c7 4ppl3 4cc0un7 0r p455w0rd",
+    "wrongCode": "1nc0rr3c7 v3r1f1c4710n c0d3",
+    "refused": "4ppl3 d3cl1n3d 7h15 519n-1n",
+    "refusedCode": "4ppl3 d3cl1n3d 7h15 519n-1n ({code})",
+    "unavailable": "C0uldn’7 519n 1n"
+  },
+  "browse": {
+    "new": "N3w",
+    "recommended": "F0r Y0u",
+    "charts": "Ch4r75"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} 50n9",
+      "other": "{count} 50n95"
+    },
+    "download": {
+      "one": "D0wnl04d {count} 50n9",
+      "other": "D0wnl04d {count} 50n95"
+    },
+    "selected": "{count} 53l3c73d",
+    "select": "53l3c7",
+    "selectAll": "53l3c7 4ll",
+    "deselectAll": "D353l3c7 4ll",
+    "unavailable": "Un4v41l48l3"
+  },
+  "artist": {
+    "topSongs": "70p 50n95",
+    "albums": "4l8um5",
+    "singles": "51n9l35 & 3P5",
+    "live": "L1v3 4l8um5",
+    "compilations": "C0mp1l4710n5",
+    "allAlbums": "4ll 4l8um5",
+    "showAll": "5h0w 4ll",
+    "showLess": "5h0w L355"
+  },
+  "library": {
+    "playlists": "Pl4yl1575",
+    "albums": "4l8um5",
+    "songs": "50n95",
+    "noPlaylists": "N0 Pl4yl1575",
+    "noAlbums": "N0 4l8um5",
+    "noSongs": "N0 50n95"
+  },
+  "types": {
+    "artist": "4r7157",
+    "album": "4l8um",
+    "playlist": "Pl4yl157",
+    "song": "50n9",
+    "video": "V1d30"
+  },
+  "search": {
+    "song": "4ll 50n95",
+    "album": "4ll 4l8um5",
+    "artist": "4ll 4r71575",
+    "playlist": "4ll Pl4yl1575",
+    "nothing": "N0 r35ul75 f0r “{term}”"
+  },
+  "media": {
+    "download": "D0wnl04d",
+    "cancel": "C4nc3l d0wnl04d",
+    "downloaded": "D0wnl04d3d",
+    "retry": "D0wnl04d f41l3d, 7ry 4941n",
+    "again": "D0wnl04d 4941n",
+    "play": "Pl4y",
+    "pause": "P4u53",
+    "next": "N3x7",
+    "idle": "N07 Pl4y1n9",
+    "goToAlbum": "90 70 4l8um",
+    "stopPlaying": "7urn 0ff Pl4y84ck"
+  },
+  "downloads": {
+    "empty": "N0 D0wnl04d5",
+    "retryAll": "R37ry 4ll",
+    "clearFailed": "Cl34r F41l3d",
+    "share": "5h4r3",
+    "delete": "D3l373",
+    "confirmDelete": {
+      "=1": "D3l373 “{title}”?",
+      "other": "D3l373 {count} 50n95 fr0m “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "D3l373 {count} 50n9?",
+      "other": "D3l373 {count} 50n95?"
+    },
+    "deleteFailed": {
+      "one": "{count} 50n9 c0uldn’7 83 d3l373d",
+      "other": "{count} 50n95 c0uldn’7 83 d3l373d"
+    },
+    "sort": "50r7 8y",
+    "orders": {
+      "recent": "R3c3n7ly D0wnl04d3d",
+      "artist": "4r7157",
+      "size": "51z3"
+    },
+    "cancelAll": "C4nc3l 4ll",
+    "musicVideo": "Mu51c v1d305 4r3n’7 5upp0r73d y37",
+    "unavailable": "N07 4v41l48l3 1n y0ur c0un7ry 0r r3910n",
+    "unknown": "Unkn0wn 3rr0r",
+    "exists": "4lr34dy d0wnl04d3d",
+    "missing": "M1551n9 {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "4r7w0rk",
+      "lyrics": "lyr1c5",
+      "tags": "7495"
+    },
+    "substitute": "U53d 7h3 v3r510n fr0m “{album}”"
+  },
+  "settings": {
+    "title": "53771n95",
+    "quality": "4ud10 Qu4l17y",
+    "lossless": "L055l355",
+    "high": "H19h (256 k8p5)",
+    "low": "L0w (128 k8p5)",
+    "concurrency": "51mul74n30u5 D0wnl04d5",
+    "concurrent": "{count}",
+    "overwrite": "0v3rwr173 3x1571n9 F1l35",
+    "lyrics": "Lyr1c5",
+    "embed": "3m83d 1n 50n9",
+    "file": "54v3 45 F1l3",
+    "off": "0ff",
+    "plainText": "Pl41n 73x7",
+    "wordByWord": "{format} (W0rd 8y W0rd)",
+    "region": "8r0w51n9 R3910n",
+    "followAccount": "54m3 45 4cc0un7",
+    "followAccountRegion": "54m3 45 4cc0un7 ({region})",
+    "playback": "Pl4y 50n95",
+    "language": "L4n9u493",
+    "followSystem": "54m3 45 5y573m",
+    "logout": "519n 0u7",
+    "loggingOut": "519n1n9 0u7…",
+    "confirmLogout": "519n 0u7 4nd c4nc3l 4ll d0wnl04d5?",
+    "atmos": "A7m05 (768 k8p5)",
+    "ask": "A5k Ev3ry T1m3"
+  },
+  "errors": {
+    "launch": "C0uldn’7 574r7",
+    "engine": "C0uldn’7 574r7 d3cryp710n. 7ry 4941n.",
+    "decrypt": "D3cryp710n f41l3d. 7ry 4941n.",
+    "offline": "N0 1n73rn37 c0nn3c710n",
+    "timeout": "7h3 c0nn3c710n 71m3d 0u7. 7ry 4941n.",
+    "storage": "N07 3n0u9h 570r493",
+    "session": "Y0ur 535510n 3xp1r3d. 519n 0u7, 7h3n 519n 1n 4941n.",
+    "tooMany": "700 m4ny r3qu3575. 7ry 4941n l473r.",
+    "busy": "4ppl3’5 53rv3r5 4r3 8u5y. 7ry 4941n l473r.",
+    "isrc": "N0 m47ch f0r 7h15 15RC",
+    "region": "N07 4v41l48l3 1n y0ur r3910n",
+    "link": "7h15 l1nk 15n’7 5upp0r73d",
+    "audio": "4ppl3 d035n’7 pr0v1d3 4ud10 f0r 7h15 50n9",
+    "device": "7h3 Mu51c 4pp c0uldn’7 pl4y 7h15 50n9. M4k3 5ur3 7h3 4cc0un7 17 u535 h45 4n 4ppl3 Mu51c 5u85cr1p710n.",
+    "interrupted": "7h3 d0wnl04d w45 1n73rrup73d. 7ry 4941n.",
+    "other": "50m37h1n9 w3n7 wr0n9: {message}",
+    "quality": "Appl3 d035n’7 0ff3r 7h15 4ud10 qu4l17y"
+  }
+}

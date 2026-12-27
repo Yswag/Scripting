@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Funga",
+    "retry": "Ongera ugerageze",
+    "cancel": "Hagarika",
+    "done": "Byakozwe",
+    "more": "Ibindi",
+    "failed": "Byanze",
+    "expand": "Agura",
+    "collapse": "Funya"
+  },
+  "tabs": {
+    "browse": "Shakisha",
+    "library": "Ububiko",
+    "downloads": "Ibyamanuwe",
+    "search": "Shaka"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Indirimbo {count} iracyamanurwa",
+      "other": "Indirimbo {count} ziracyamanurwa"
+    },
+    "minimize": "Gabanya ukomeze kumanura",
+    "cancelAndClose": "Hagarika kumanura ufunge"
+  },
+  "login": {
+    "title": "Injira",
+    "account": "Apple Account",
+    "password": "Ijambobanga",
+    "code": "Kode y’igenzura",
+    "wrongCredentials": "Apple Account cyangwa ijambobanga sibyo",
+    "wrongCode": "Kode y’igenzura siyo",
+    "refused": "Apple yanze uko kwinjira",
+    "refusedCode": "Apple yanze uko kwinjira ({code})",
+    "unavailable": "Ntibyashobotse kwinjira"
+  },
+  "browse": {
+    "new": "Ibishya",
+    "recommended": "Kuri Wowe",
+    "charts": "Imbonerahamwe"
+  },
+  "collection": {
+    "songs": {
+      "one": "Indirimbo {count}",
+      "other": "Indirimbo {count}"
+    },
+    "download": {
+      "one": "Manura indirimbo {count}",
+      "other": "Manura indirimbo {count}"
+    },
+    "selected": "Hatoranyijwe {count}",
+    "select": "Hitamo",
+    "selectAll": "Hitamo byose",
+    "deselectAll": "Kura guhitamo kuri byose",
+    "unavailable": "Ntiboneka"
+  },
+  "artist": {
+    "topSongs": "Indirimbo zikunzwe",
+    "albums": "Alubumu",
+    "singles": "Singles na EP",
+    "live": "Alubumu za live",
+    "compilations": "Ibyegeranyo",
+    "allAlbums": "Alubumu zose",
+    "showAll": "Erekana byose",
+    "showLess": "Erekana bike"
+  },
+  "library": {
+    "playlists": "Amalisiti y’indirimbo",
+    "albums": "Alubumu",
+    "songs": "Indirimbo",
+    "noPlaylists": "Nta malisiti y’indirimbo",
+    "noAlbums": "Nta alubumu",
+    "noSongs": "Nta ndirimbo"
+  },
+  "types": {
+    "artist": "Umuhanzi",
+    "album": "Alubumu",
+    "playlist": "Lisiti y’indirimbo",
+    "song": "Indirimbo",
+    "video": "Videwo"
+  },
+  "search": {
+    "song": "Indirimbo zose",
+    "album": "Alubumu zose",
+    "artist": "Abahanzi bose",
+    "playlist": "Amalisiti yose y’indirimbo",
+    "nothing": "Nta bisubizo kuri “{term}”"
+  },
+  "media": {
+    "download": "Manura",
+    "cancel": "Hagarika kumanura",
+    "downloaded": "Yamanuwe",
+    "retry": "Kumanura byanze, ongera ugerageze",
+    "again": "Ongera umanure",
+    "play": "Curanga",
+    "pause": "Hagarika gato",
+    "next": "Ikurikira",
+    "idle": "Ntiricuranga",
+    "goToAlbum": "Jya kuri Alubumu",
+    "stopPlaying": "Zimya gucuranga"
+  },
+  "downloads": {
+    "empty": "Nta byamanuwe",
+    "retryAll": "Ongera ugerageze byose",
+    "clearFailed": "Siba ibyanze",
+    "share": "Sangira",
+    "delete": "Siba",
+    "confirmDelete": {
+      "=1": "Siba “{title}”?",
+      "other": "Siba indirimbo {count} muri “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Siba indirimbo {count}?",
+      "other": "Siba indirimbo {count}?"
+    },
+    "deleteFailed": {
+      "one": "Indirimbo {count} ntibyashobotse kuyisiba",
+      "other": "Indirimbo {count} ntibyashobotse kuzisiba"
+    },
+    "sort": "Tondeka ku",
+    "orders": {
+      "recent": "Ibyamanuwe vuba",
+      "artist": "Umuhanzi",
+      "size": "Ingano"
+    },
+    "cancelAll": "Hagarika byose",
+    "musicVideo": "Videwo z’umuziki ntizirashyigikirwa",
+    "unavailable": "Ntiboneka mu gihugu cyangwa akarere kawe",
+    "unknown": "Ikosa ritazwi",
+    "exists": "Yamaze kumanurwa",
+    "missing": "Habuze {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "ifoto y’igifuniko",
+      "lyrics": "amagambo y’indirimbo",
+      "tags": "ibirango"
+    },
+    "substitute": "Hakoreshejwe iyavuye kuri “{album}”"
+  },
+  "settings": {
+    "title": "Igenamiterere",
+    "quality": "Ubwiza bw’amajwi",
+    "lossless": "Idatakaza ireme",
+    "high": "Hejuru (256 kbps)",
+    "low": "Hasi (128 kbps)",
+    "concurrency": "Kumanura icyarimwe",
+    "concurrent": "{count}",
+    "overwrite": "Simbuza dosiye zisanzwe",
+    "lyrics": "Amagambo y’indirimbo",
+    "embed": "Shyira mu ndirimbo",
+    "file": "Bika nka dosiye",
+    "off": "Zimya",
+    "plainText": "Inyandiko isanzwe",
+    "wordByWord": "{format} (Ijambo ku ijambo)",
+    "region": "Akarere ko gushakishirizamo",
+    "followAccount": "Kimwe na konti",
+    "followAccountRegion": "Kimwe na konti ({region})",
+    "playback": "Curanga indirimbo",
+    "language": "Ururimi",
+    "followSystem": "Kimwe na sisitemu",
+    "logout": "Sohoka",
+    "loggingOut": "Gusohora…",
+    "confirmLogout": "Sohoka uhagarike ibimanurwa byose?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Baza buri nshuro"
+  },
+  "errors": {
+    "launch": "Ntibyashobotse gutangira",
+    "engine": "Ntibyashobotse gutangiza gusobanura amakode. Ongera ugerageze.",
+    "decrypt": "Gusobanura amakode byanze. Ongera ugerageze.",
+    "offline": "Nta murongo wa interineti",
+    "timeout": "Igihe cy’itumanaho cyarangiye. Ongera ugerageze.",
+    "storage": "Ububiko ntibuhagije",
+    "session": "Igihe cyawe cyarangiye. Sohoka, hanyuma wongere winjire.",
+    "tooMany": "Ubusabe bwinshi cyane. Ongera ugerageze nyuma.",
+    "busy": "Seriveri za Apple zirahuze. Ongera ugerageze nyuma.",
+    "isrc": "Nta gihuye n’iyi ISRC",
+    "region": "Ntiboneka mu karere kawe",
+    "link": "Iyi link ntishyigikiwe",
+    "audio": "Apple ntitanga amajwi y’iyi ndirimbo",
+    "device": "Porogaramu ya Music ntiyashoboye gucuranga iyi ndirimbo. Emeza ko konti ikoresha ifite ifatabuguzi rya Apple Music.",
+    "interrupted": "Kumanura byahagaze. Ongera ugerageze.",
+    "other": "Hari ikitagenze neza: {message}",
+    "quality": "Apple ntitanga ubu bwiza bw’amajwi"
+  }
+}

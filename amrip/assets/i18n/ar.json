@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "إغلاق",
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "done": "تم",
+    "more": "المزيد",
+    "failed": "فشل",
+    "expand": "توسيع",
+    "collapse": "طي"
+  },
+  "tabs": {
+    "browse": "تصفح",
+    "library": "المكتبة",
+    "downloads": "التنزيلات",
+    "search": "بحث"
+  },
+  "leave": {
+    "downloading": {
+      "one": "لا تزال أغنية واحدة ({count}) قيد التنزيل",
+      "other": "لا تزال {count} أغانٍ قيد التنزيل"
+    },
+    "minimize": "تصغير ومتابعة التنزيل",
+    "cancelAndClose": "إلغاء التنزيلات والإغلاق"
+  },
+  "login": {
+    "title": "تسجيل الدخول",
+    "account": "Apple Account",
+    "password": "كلمة السر",
+    "code": "رمز التحقق",
+    "wrongCredentials": "حساب Apple Account أو كلمة السر غير صحيحة",
+    "wrongCode": "رمز التحقق غير صحيح",
+    "refused": "رفضت Apple تسجيل الدخول هذا",
+    "refusedCode": "رفضت Apple تسجيل الدخول هذا ({code})",
+    "unavailable": "تعذر تسجيل الدخول"
+  },
+  "browse": {
+    "new": "جديد",
+    "recommended": "لك",
+    "charts": "قوائم الأفضل"
+  },
+  "collection": {
+    "songs": {
+      "one": "أغنية واحدة ({count})",
+      "other": "{count} أغانٍ"
+    },
+    "download": {
+      "one": "تنزيل أغنية واحدة ({count})",
+      "other": "تنزيل {count} أغانٍ"
+    },
+    "selected": "تم تحديد {count}",
+    "select": "تحديد",
+    "selectAll": "تحديد الكل",
+    "deselectAll": "إلغاء تحديد الكل",
+    "unavailable": "غير متوفر"
+  },
+  "artist": {
+    "topSongs": "أهم الأغاني",
+    "albums": "الألبومات",
+    "singles": "الأغاني المنفردة وألبومات EP",
+    "live": "ألبومات مباشرة",
+    "compilations": "مجموعات",
+    "allAlbums": "كل الألبومات",
+    "showAll": "عرض الكل",
+    "showLess": "عرض أقل"
+  },
+  "library": {
+    "playlists": "قوائم التشغيل",
+    "albums": "الألبومات",
+    "songs": "الأغاني",
+    "noPlaylists": "لا توجد قوائم تشغيل",
+    "noAlbums": "لا توجد ألبومات",
+    "noSongs": "لا توجد أغانٍ"
+  },
+  "types": {
+    "artist": "فنان",
+    "album": "ألبوم",
+    "playlist": "قائمة تشغيل",
+    "song": "أغنية",
+    "video": "فيديو"
+  },
+  "search": {
+    "song": "كل الأغاني",
+    "album": "كل الألبومات",
+    "artist": "كل الفنانين",
+    "playlist": "كل قوائم التشغيل",
+    "nothing": "لا توجد نتائج لـ «{term}»"
+  },
+  "media": {
+    "download": "تنزيل",
+    "cancel": "إلغاء التنزيل",
+    "downloaded": "تم التنزيل",
+    "retry": "فشل التنزيل، أعد المحاولة",
+    "again": "تنزيل مرة أخرى",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "next": "التالي",
+    "idle": "لا يوجد تشغيل",
+    "goToAlbum": "الانتقال إلى الألبوم",
+    "stopPlaying": "إيقاف التشغيل"
+  },
+  "downloads": {
+    "empty": "لا توجد تنزيلات",
+    "retryAll": "إعادة محاولة الكل",
+    "clearFailed": "مسح الفاشلة",
+    "share": "مشاركة",
+    "delete": "حذف",
+    "confirmDelete": {
+      "=1": "هل تريد حذف «{title}»؟",
+      "other": "هل تريد حذف {count} أغانٍ من «{title}»؟"
+    },
+    "confirmDeleteSelected": {
+      "one": "هل تريد حذف أغنية واحدة ({count})؟",
+      "other": "هل تريد حذف {count} أغانٍ؟"
+    },
+    "deleteFailed": {
+      "one": "تعذر حذف أغنية واحدة ({count})",
+      "other": "تعذر حذف {count} أغانٍ"
+    },
+    "sort": "فرز حسب",
+    "orders": {
+      "recent": "تم تنزيلها مؤخرًا",
+      "artist": "الفنان",
+      "size": "الحجم"
+    },
+    "cancelAll": "إلغاء الكل",
+    "musicVideo": "مقاطع MV غير مدعومة بعد",
+    "unavailable": "غير متوفر في بلدك أو منطقتك",
+    "unknown": "خطأ غير معروف",
+    "exists": "تم تنزيلها مسبقًا",
+    "missing": "ينقص: {items}",
+    "missingSeparator": "، ",
+    "missingKinds": {
+      "cover": "الغلاف",
+      "lyrics": "كلمات الأغنية",
+      "tags": "البيانات الوصفية"
+    },
+    "substitute": "تم استخدام النسخة من «{album}»"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "quality": "جودة الصوت",
+    "lossless": "بلا فقدان (Lossless)",
+    "high": "عالية (256 kbps)",
+    "low": "منخفضة (128 kbps)",
+    "concurrency": "التنزيلات المتزامنة",
+    "concurrent": "{count}",
+    "overwrite": "الكتابة فوق الملفات الموجودة",
+    "lyrics": "كلمات الأغنية",
+    "embed": "تضمين في الأغنية",
+    "file": "حفظ كملف",
+    "off": "إيقاف",
+    "plainText": "نص عادي",
+    "wordByWord": "{format} (كلمة بكلمة)",
+    "region": "منطقة التصفح",
+    "followAccount": "نفس منطقة الحساب",
+    "followAccountRegion": "نفس منطقة الحساب ({region})",
+    "playback": "تشغيل الأغاني",
+    "language": "اللغة",
+    "followSystem": "نفس لغة النظام",
+    "logout": "تسجيل الخروج",
+    "loggingOut": "جارٍ تسجيل الخروج…",
+    "confirmLogout": "هل تريد تسجيل الخروج وإلغاء جميع التنزيلات؟",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "السؤال في كل مرة"
+  },
+  "errors": {
+    "launch": "تعذر البدء",
+    "engine": "تعذر بدء فك التشفير. أعد المحاولة.",
+    "decrypt": "فشل فك التشفير. أعد المحاولة.",
+    "offline": "لا يوجد اتصال بالإنترنت",
+    "timeout": "انتهت مهلة الاتصال. أعد المحاولة.",
+    "storage": "مساحة التخزين غير كافية",
+    "session": "انتهت صلاحية جلستك. سجّل الخروج ثم سجّل الدخول مرة أخرى.",
+    "tooMany": "طلبات كثيرة جدًا. أعد المحاولة لاحقًا.",
+    "busy": "خوادم Apple مشغولة حاليًا. أعد المحاولة لاحقًا.",
+    "isrc": "لا توجد مطابقة لرمز ISRC هذا",
+    "region": "غير متوفر في منطقتك",
+    "link": "هذا الرابط غير مدعوم",
+    "audio": "لا توفر Apple صوتًا لهذه الأغنية",
+    "device": "تعذر على تطبيق الموسيقى تشغيل هذه الأغنية. تأكد من أن الحساب المستخدم لديه اشتراك Apple Music.",
+    "interrupted": "تمت مقاطعة التنزيل. أعد المحاولة.",
+    "other": "حدث خطأ ما: {message}",
+    "quality": "لا توفر Apple جودة الصوت هذه"
+  }
+}

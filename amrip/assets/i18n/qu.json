@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Wichqay",
+    "retry": "Hukmanta yanay",
+    "cancel": "Chinkachiy",
+    "done": "Tukusqa",
+    "more": "Aswan",
+    "failed": "Mana atisqachu",
+    "expand": "Kichariy",
+    "collapse": "Huñuy"
+  },
+  "tabs": {
+    "browse": "Qhaway",
+    "library": "Ñawinchay wasi",
+    "downloads": "Uraykachisqakuna",
+    "search": "Maskay"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} taki uraykachkanraq",
+      "other": "{count} takikuna uraykachkanraq"
+    },
+    "minimize": "Uchuyachiy hinaspa uraykachiyta qatiy",
+    "cancelAndClose": "Uraykachiykunata chinkachiy hinaspa wichqay"
+  },
+  "login": {
+    "title": "Yaykuy",
+    "account": "Apple Account",
+    "password": "Pakasqa simi",
+    "code": "Chiqapchay tuyru",
+    "wrongCredentials": "Apple Account utaq pakasqa simi mana allinchu",
+    "wrongCode": "Chiqapchay tuyru mana allinchu",
+    "refused": "Apple kay yaykuyta mana chaskirqachu",
+    "refusedCode": "Apple kay yaykuyta mana chaskirqachu ({code})",
+    "unavailable": "Mana yaykuyta atirqachu"
+  },
+  "browse": {
+    "new": "Musuq",
+    "recommended": "Qampaq",
+    "charts": "Qillqasqa tupu"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} taki",
+      "other": "{count} takikuna"
+    },
+    "download": {
+      "one": "{count} takita uraykachiy",
+      "other": "{count} takikunata uraykachiy"
+    },
+    "selected": "{count} akllasqa",
+    "select": "Akllay",
+    "selectAll": "Llapa akllay",
+    "deselectAll": "Llapa akllasqata qichuy",
+    "unavailable": "Mana kanchu"
+  },
+  "artist": {
+    "topSongs": "Allin takikuna",
+    "albums": "Taki qillqakuna",
+    "singles": "Sapan takikuna wan EP",
+    "live": "Kawsaq taki qillqakuna",
+    "compilations": "Huñusqakuna",
+    "allAlbums": "Llapa taki qillqakuna",
+    "showAll": "Llapa rikuchiy",
+    "showLess": "Pisi rikuchiy"
+  },
+  "library": {
+    "playlists": "Taki sinrikuna",
+    "albums": "Taki qillqakuna",
+    "songs": "Takikuna",
+    "noPlaylists": "Mana taki sinrikuna kanchu",
+    "noAlbums": "Mana taki qillqakuna kanchu",
+    "noSongs": "Mana takikuna kanchu"
+  },
+  "types": {
+    "artist": "Takiq",
+    "album": "Taki qillqa",
+    "playlist": "Taki sinri",
+    "song": "Taki",
+    "video": "Kuyuq siq’i"
+  },
+  "search": {
+    "song": "Llapa takikuna",
+    "album": "Llapa taki qillqakuna",
+    "artist": "Llapa takiqkuna",
+    "playlist": "Llapa taki sinrikuna",
+    "nothing": "Mana tarikurqachu “{term}” nisqapaq"
+  },
+  "media": {
+    "download": "Uraykachiy",
+    "cancel": "Uraykachiyta chinkachiy",
+    "downloaded": "Uraykachisqa",
+    "retry": "Uraykachiy mana atisqachu, hukmanta yanay",
+    "again": "Hukmanta uraykachiy",
+    "play": "Uyariy",
+    "pause": "Sayachiy",
+    "next": "Qatiqnin",
+    "idle": "Mana takinchu",
+    "goToAlbum": "Taki qillqaman riy",
+    "stopPlaying": "Uyarichiyta wañuchiy"
+  },
+  "downloads": {
+    "empty": "Mana uraykachisqakuna kanchu",
+    "retryAll": "Llapanta hukmanta yanay",
+    "clearFailed": "Mana atisqakunata pichay",
+    "share": "Rakiy",
+    "delete": "Pichay",
+    "confirmDelete": {
+      "=1": "“{title}” pichaychu?",
+      "other": "{count} takikunata “{title}” nisqamanta pichaychu?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} takita pichaychu?",
+      "other": "{count} takikunata pichaychu?"
+    },
+    "deleteFailed": {
+      "one": "{count} taki mana pichakuyta atirqachu",
+      "other": "{count} takikuna mana pichakuyta atirqankuchu"
+    },
+    "sort": "Churay",
+    "orders": {
+      "recent": "Qhipalla uraykachisqa",
+      "artist": "Takiq",
+      "size": "Hatun kaynin"
+    },
+    "cancelAll": "Llapanta chinkachiy",
+    "musicVideo": "Taki kuyuq siq’ikuna manaraq yanapasqachu",
+    "unavailable": "Mana suyuykipi utaq llaqtaykipi kanchu",
+    "unknown": "Mana riqsisqa pantay",
+    "exists": "Ña uraykachisqaña",
+    "missing": "{items} pisi",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "tapa siq’i",
+      "lyrics": "taki simikuna",
+      "tags": "unanchakuna"
+    },
+    "substitute": "“{album}” nisqamanta rurasqa llamk’achisqa"
+  },
+  "settings": {
+    "title": "Allichaykuna",
+    "quality": "Uyarina allin kaynin",
+    "lossless": "Mana chinkachiyniyuq",
+    "high": "Hanaq (256 kbps)",
+    "low": "Uray (128 kbps)",
+    "concurrency": "Kuska uraykachiykuna",
+    "concurrent": "{count}",
+    "overwrite": "Kachkaq willañiqikunap hawanpi qillqay",
+    "lyrics": "Taki simikuna",
+    "embed": "Taki ukupi churay",
+    "file": "Willañiqi hina waqaychay",
+    "off": "Wañuchisqa",
+    "plainText": "Sapaq qillqa",
+    "wordByWord": "{format} (Simi simimanta)",
+    "region": "Qhaway suyu",
+    "followAccount": "Yupa hina",
+    "followAccountRegion": "Yupa hina ({region})",
+    "playback": "Takikunata uyarichiy",
+    "language": "Rimay",
+    "followSystem": "Llikacha hina",
+    "logout": "Lluqsiy",
+    "loggingOut": "Lluqsichkan…",
+    "confirmLogout": "Lluqsiy hinaspa llapa uraykachiykunata chinkachiy?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Tapuynin tukuy kuti"
+  },
+  "errors": {
+    "launch": "Mana qallariyta atirqachu",
+    "engine": "Pakasqa qillqa kichayta mana qallariyta atirqachu. Hukmanta yanay.",
+    "decrypt": "Pakasqa qillqa kichay mana atisqachu. Hukmanta yanay.",
+    "offline": "Mana internet tinkiy kanchu",
+    "timeout": "Tinkiy pacha tukurqan. Hukmanta yanay.",
+    "storage": "Mana hayka waqaychay pampachu",
+    "session": "Pachayki tukurqan. Lluqsiy, hinaspa hukmanta yaykuy.",
+    "tooMany": "Llumpay mañakuykuna. Qhipata hukmanta yanay.",
+    "busy": "Apple qaraqkunam llamk’achkanku. Qhipata hukmanta yanay.",
+    "isrc": "Mana kay ISRC nisqawan tupanchu",
+    "region": "Mana suyuykipi kanchu",
+    "link": "Kay t’inkiqa mana yanapasqachu",
+    "audio": "Apple mana kay takiq uyarinanta qunchu",
+    "device": "Music app mana kay takita uyarichiyta atirqachu. Llamk’achisqan yupapi Apple Music qillqayniyuq kasqanta qhaway.",
+    "interrupted": "Uraykachiy hark’asqa karqan. Hukmanta yanay.",
+    "other": "Ima mana allinchu pasarqan: {message}",
+    "quality": "Apple mana kay uyarina allin kayninta qunchu"
+  }
+}

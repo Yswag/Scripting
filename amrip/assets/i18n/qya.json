@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Á hola",
+    "retry": "Á entyasta",
+    "cancel": "Á avá",
+    "done": "Telda",
+    "more": "Ambë",
+    "failed": "Ú-vala",
+    "expand": "Á palya",
+    "collapse": "Á picina"
+  },
+  "tabs": {
+    "browse": "Cenya",
+    "library": "Lírimar",
+    "downloads": "Unducami",
+    "search": "Saca"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Lírë han unducamë",
+      "other": "{count} Líri han unducamë"
+    },
+    "minimize": "Á pitya ar á unducamë voro",
+    "cancelAndClose": "Á avá unducami ar á hola"
+  },
+  "login": {
+    "title": "Á mitta",
+    "account": "Apple Account",
+    "password": "Muilë-quetta",
+    "code": "Tengwë",
+    "wrongCredentials": "Raica Apple Account hya muilë-quetta",
+    "wrongCode": "Raica tengwë",
+    "refused": "Apple avánë sina mitta",
+    "refusedCode": "Apple avánë sina mitta ({code})",
+    "unavailable": "Ú-polnë mitta"
+  },
+  "browse": {
+    "new": "Vinya",
+    "recommended": "Len panë",
+    "charts": "Tencor"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Lírë",
+      "other": "{count} Líri"
+    },
+    "download": {
+      "one": "Á unducamë {count} lírë",
+      "other": "Á unducamë {count} líri"
+    },
+    "selected": "{count} Cilna",
+    "select": "Á cila",
+    "selectAll": "Á cila ilya",
+    "deselectAll": "Á ú-cila ilya",
+    "unavailable": "Ú-eä"
+  },
+  "artist": {
+    "topSongs": "Ancalyë líri",
+    "albums": "Lírihostar",
+    "singles": "Er-líri ar EP",
+    "live": "Cuiva hostar",
+    "compilations": "Hostar",
+    "allAlbums": "Ilyë hostar",
+    "showAll": "Á tana ilya",
+    "showLess": "Á tana píca"
+  },
+  "library": {
+    "playlists": "Líri-tier",
+    "albums": "Lírihostar",
+    "songs": "Líri",
+    "noPlaylists": "Ú-eä líri-tië",
+    "noAlbums": "Ú-eä lírihosta",
+    "noSongs": "Ú-eä lírë"
+  },
+  "types": {
+    "artist": "Lindar",
+    "album": "Lírihosta",
+    "playlist": "Líri-tië",
+    "song": "Lírë",
+    "video": "Cenilma"
+  },
+  "search": {
+    "song": "Ilyë líri",
+    "album": "Ilyë hostar",
+    "artist": "Ilyë lindari",
+    "playlist": "Ilyë líri-tier",
+    "nothing": "Munna hirna “{term}”"
+  },
+  "media": {
+    "download": "Unducamë",
+    "cancel": "Á avá unducamë",
+    "downloaded": "Unducamna",
+    "retry": "Ú-vala unducamë, á entyasta",
+    "again": "Á en-unducamë",
+    "play": "Á linna",
+    "pause": "Á pusta",
+    "next": "Hildië",
+    "idle": "Ú-linna",
+    "goToAlbum": "Á lelya lírihostanna",
+    "stopPlaying": "Á pusta lindalë"
+  },
+  "downloads": {
+    "empty": "Ú-eä unducami",
+    "retryAll": "Á entyasta ilya",
+    "clearFailed": "Á paitë ú-valar",
+    "share": "Á satya",
+    "delete": "Á racë",
+    "confirmDelete": {
+      "=1": "Ma racë “{title}”?",
+      "other": "Ma racë {count} líri “{title}”llo?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ma racë {count} lírë?",
+      "other": "Ma racë {count} líri?"
+    },
+    "deleteFailed": {
+      "one": "{count} lírë ú-polnë raca",
+      "other": "{count} líri ú-polnër raca"
+    },
+    "sort": "Á pana be",
+    "orders": {
+      "recent": "Vinyavë unducamna",
+      "artist": "Lindar",
+      "size": "Alta"
+    },
+    "cancelAll": "Á avá ilya",
+    "musicVideo": "Lindalë cenilmar ú-tultar tenna",
+    "unavailable": "Ú-eä nóresselya",
+    "unknown": "Ú-ista raicë",
+    "exists": "Yen unducamna",
+    "missing": "Falla {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "túpë",
+      "lyrics": "quettar",
+      "tags": "teccor"
+    },
+    "substitute": "Tulta i sarmë “{album}”llo"
+  },
+  "settings": {
+    "title": "Panar",
+    "quality": "Lindalë-márë",
+    "lossless": "Ú-vanyalë",
+    "high": "Halla (256 kbps)",
+    "low": "Titta (128 kbps)",
+    "concurrency": "Yúcalë unducami",
+    "concurrent": "{count}",
+    "overwrite": "Á en-teca parmar",
+    "lyrics": "Quettar",
+    "embed": "Á panya líressë",
+    "file": "Á hepa ve parma",
+    "off": "Lusta",
+    "plainText": "Sarmë néa",
+    "wordByWord": "{format} (Quetta quettanna)",
+    "region": "Cenyalë nórë",
+    "followAccount": "Ve quena-nótë",
+    "followAccountRegion": "Ve quena-nótë ({region})",
+    "playback": "Á linna líri",
+    "language": "Lambë",
+    "followSystem": "Ve i canta",
+    "logout": "Á auta",
+    "loggingOut": "Autuva…",
+    "confirmLogout": "Ma auta ar á avá ilya unducami?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Á·maquetë ilya lúmë"
+  },
+  "errors": {
+    "launch": "Ú-polnë yesta",
+    "engine": "Ú-polnë yesta en-muilë. Á entyasta.",
+    "decrypt": "En-muilë ú-valnë. Á entyasta.",
+    "offline": "Ú-eä lanta-tië",
+    "timeout": "Lúmë telnë. Á entyasta.",
+    "storage": "Ú-fara nomë",
+    "session": "Lúmelya metta. Á auta, ento á en-mitta.",
+    "tooMany": "Rimbe arcani. Á entyasta epë.",
+    "busy": "Apple sildar ú-fari. Á entyasta epë.",
+    "isrc": "Ú-eä hirna sina ISRC",
+    "region": "Ú-eä nóresselya",
+    "link": "Sina sesta ú-tulta",
+    "audio": "Apple ú-anta lamma sina lírenna",
+    "device": "Music ú-polnë linna sina lírë. Á cen Apple Music.",
+    "interrupted": "Unducamë racna. Á entyasta.",
+    "other": "Raicë martanë: {message}",
+    "quality": "Apple ú-anta sina lindalë-márë"
+  }
+}

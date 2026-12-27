@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Claude",
+    "retry": "Rursus Tempta",
+    "cancel": "Abroga",
+    "done": "Factum",
+    "more": "Plura",
+    "failed": "Irritum",
+    "expand": "Pande",
+    "collapse": "Contrahe"
+  },
+  "tabs": {
+    "browse": "Perlustrare",
+    "library": "Bibliotheca",
+    "downloads": "Recepta",
+    "search": "Quaerere"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Carmen Adhuc Recipitur",
+      "other": "{count} Carmina Adhuc Recipiuntur"
+    },
+    "minimize": "Minue et Perge Recipere",
+    "cancelAndClose": "Abroga Recepta et Claude"
+  },
+  "login": {
+    "title": "Ini",
+    "account": "Apple Account",
+    "password": "Tessera",
+    "code": "Signum Comprobationis",
+    "wrongCredentials": "Apple Account vel tessera falsa",
+    "wrongCode": "Signum comprobationis falsum",
+    "refused": "Apple hunc ingressum recusavit",
+    "refusedCode": "Apple hunc ingressum recusavit ({code})",
+    "unavailable": "Inire non potuit"
+  },
+  "browse": {
+    "new": "Nova",
+    "recommended": "Tibi Commendata",
+    "charts": "Tabulae"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Carmen",
+      "other": "{count} Carmina"
+    },
+    "download": {
+      "one": "Recipe {count} Carmen",
+      "other": "Recipe {count} Carmina"
+    },
+    "selected": "{count} Selecta",
+    "select": "Selige",
+    "selectAll": "Selige Omnia",
+    "deselectAll": "Deselige Omnia",
+    "unavailable": "Non Praesto"
+  },
+  "artist": {
+    "topSongs": "Optima Carmina",
+    "albums": "Alba",
+    "singles": "Singula et EP",
+    "live": "Alba Viva",
+    "compilations": "Compilationes",
+    "allAlbums": "Omnia Alba",
+    "showAll": "Ostende Omnia",
+    "showLess": "Ostende Pauciora"
+  },
+  "library": {
+    "playlists": "Indices Carminum",
+    "albums": "Alba",
+    "songs": "Carmina",
+    "noPlaylists": "Nulli Indices Carminum",
+    "noAlbums": "Nulla Alba",
+    "noSongs": "Nulla Carmina"
+  },
+  "types": {
+    "artist": "Artifex",
+    "album": "Album",
+    "playlist": "Index Carminum",
+    "song": "Carmen",
+    "video": "Pellicula"
+  },
+  "search": {
+    "song": "Omnia Carmina",
+    "album": "Omnia Alba",
+    "artist": "Omnes Artifices",
+    "playlist": "Omnes Indices Carminum",
+    "nothing": "Nihil inventum pro «{term}»"
+  },
+  "media": {
+    "download": "Recipe",
+    "cancel": "Abroga receptionem",
+    "downloaded": "Receptum",
+    "retry": "Receptio irrita, rursus tempta",
+    "again": "Iterum recipe",
+    "play": "Cane",
+    "pause": "Intermitte",
+    "next": "Proximum",
+    "idle": "Non Canitur",
+    "goToAlbum": "Adi ad Album",
+    "stopPlaying": "Siste Cantum"
+  },
+  "downloads": {
+    "empty": "Nulla Recepta",
+    "retryAll": "Rursus Tempta Omnia",
+    "clearFailed": "Purga Irrita",
+    "share": "Communica",
+    "delete": "Dele",
+    "confirmDelete": {
+      "=1": "Delene «{title}»?",
+      "other": "Delene {count} carmina ex «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Delene {count} carmen?",
+      "other": "Delene {count} carmina?"
+    },
+    "deleteFailed": {
+      "one": "{count} carmen deleri non potuit",
+      "other": "{count} carmina deleri non potuerunt"
+    },
+    "sort": "Ordina Secundum",
+    "orders": {
+      "recent": "Nuper Recepta",
+      "artist": "Artifex",
+      "size": "Magnitudo"
+    },
+    "cancelAll": "Abroga Omnia",
+    "musicVideo": "Pelliculae musicae nondum sustinentur",
+    "unavailable": "Non praesto in patria aut regione tua",
+    "unknown": "Error ignotus",
+    "exists": "Iam receptum",
+    "missing": "Desunt {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "imago tegminis",
+      "lyrics": "verba carminis",
+      "tags": "notae"
+    },
+    "substitute": "Exemplar ex «{album}» adhibitum est"
+  },
+  "settings": {
+    "title": "Praeferentiae",
+    "quality": "Qualitas Soni",
+    "lossless": "Sine Damno",
+    "high": "Alta (256 kbps)",
+    "low": "Humilis (128 kbps)",
+    "concurrency": "Receptiones Simultaneae",
+    "concurrent": "{count}",
+    "overwrite": "Obscribe Fasciculos Exstantes",
+    "lyrics": "Verba Carminis",
+    "embed": "Insere in Carmen",
+    "file": "Serva ut Fasciculum",
+    "off": "Inactiva",
+    "plainText": "Textus Simplex",
+    "wordByWord": "{format} (Verbum per Verbum)",
+    "region": "Regio Perlustrationis",
+    "followAccount": "Idem ac Ratio",
+    "followAccountRegion": "Idem ac Ratio ({region})",
+    "playback": "Cane Carmina",
+    "language": "Lingua",
+    "followSystem": "Idem ac Systema",
+    "logout": "Exi",
+    "loggingOut": "Exiens…",
+    "confirmLogout": "Exire et omnes receptiones abrogare?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Semper roga"
+  },
+  "errors": {
+    "launch": "Incipere Non Potuit",
+    "engine": "Resolutio incipere non potuit. Rursus tempta.",
+    "decrypt": "Resolutio irrita. Rursus tempta.",
+    "offline": "Nullus nexus retis",
+    "timeout": "Tempus nexus exiit. Rursus tempta.",
+    "storage": "Spatium memoriae non sufficit",
+    "session": "Sessio tua exspiravit. Exi, deinde iterum ini.",
+    "tooMany": "Nimiae petitiones. Postea rursus tempta.",
+    "busy": "Servi Apple occupati sunt. Postea rursus tempta.",
+    "isrc": "Nulla concordantia pro hoc ISRC",
+    "region": "Non praesto in regione tua",
+    "link": "Hoc vinculum non sustinetur",
+    "audio": "Apple sonum huius carminis non praebet",
+    "device": "Applicatio Music hoc carmen canere non potuit. Vide ut ratio eius subscriptionem Apple Music habeat.",
+    "interrupted": "Receptio interrupta est. Rursus tempta.",
+    "other": "Aliquid male cessit: {message}",
+    "quality": "Apple hanc qualitatem soni non praebet"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Sulge",
+    "retry": "Proovi uuesti",
+    "cancel": "Loobu",
+    "done": "Valmis",
+    "more": "Rohkem",
+    "failed": "Ebaõnnestus",
+    "expand": "Laienda",
+    "collapse": "Ahenda"
+  },
+  "tabs": {
+    "browse": "Sirvi",
+    "library": "Teek",
+    "downloads": "Allalaadimised",
+    "search": "Otsi"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} lugu laaditakse veel alla",
+      "other": "{count} lugu laaditakse veel alla"
+    },
+    "minimize": "Minimeeri ja jätka allalaadimist",
+    "cancelAndClose": "Tühista allalaadimised ja sulge"
+  },
+  "login": {
+    "title": "Logi sisse",
+    "account": "Apple’i konto",
+    "password": "Parool",
+    "code": "Kinnituskood",
+    "wrongCredentials": "Vale Apple’i konto või parool",
+    "wrongCode": "Vale kinnituskood",
+    "refused": "Apple keeldus sellest sisselogimisest",
+    "refusedCode": "Apple keeldus sellest sisselogimisest ({code})",
+    "unavailable": "Sisselogimine ebaõnnestus"
+  },
+  "browse": {
+    "new": "Uued",
+    "recommended": "Sulle",
+    "charts": "Edetabelid"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} lugu",
+      "other": "{count} lugu"
+    },
+    "download": {
+      "one": "Laadi alla {count} lugu",
+      "other": "Laadi alla {count} lugu"
+    },
+    "selected": "Valitud: {count}",
+    "select": "Vali",
+    "selectAll": "Vali kõik",
+    "deselectAll": "Tühista valik",
+    "unavailable": "Pole saadaval"
+  },
+  "artist": {
+    "topSongs": "Populaarseimad lood",
+    "albums": "Albumid",
+    "singles": "Singlid ja EP-d",
+    "live": "Kontsertalbumid",
+    "compilations": "Kogumikud",
+    "allAlbums": "Kõik albumid",
+    "showAll": "Kuva kõik",
+    "showLess": "Kuva vähem"
+  },
+  "library": {
+    "playlists": "Esitusloendid",
+    "albums": "Albumid",
+    "songs": "Lood",
+    "noPlaylists": "Esitusloendid puuduvad",
+    "noAlbums": "Albumid puuduvad",
+    "noSongs": "Lood puuduvad"
+  },
+  "types": {
+    "artist": "Esitaja",
+    "album": "Album",
+    "playlist": "Esitusloend",
+    "song": "Lugu",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Kõik lood",
+    "album": "Kõik albumid",
+    "artist": "Kõik esitajad",
+    "playlist": "Kõik esitusloendid",
+    "nothing": "Päringule „{term}” ei leitud tulemusi"
+  },
+  "media": {
+    "download": "Laadi alla",
+    "cancel": "Tühista allalaadimine",
+    "downloaded": "Alla laaditud",
+    "retry": "Allalaadimine ebaõnnestus, proovi uuesti",
+    "again": "Laadi uuesti alla",
+    "play": "Esita",
+    "pause": "Peata",
+    "next": "Järgmine",
+    "idle": "Ei esitata",
+    "goToAlbum": "Mine albumisse",
+    "stopPlaying": "Lülita esitamine välja"
+  },
+  "downloads": {
+    "empty": "Allalaadimised puuduvad",
+    "retryAll": "Proovi kõiki uuesti",
+    "clearFailed": "Tühjenda ebaõnnestunud",
+    "share": "Jaga",
+    "delete": "Kustuta",
+    "confirmDelete": {
+      "=1": "Kas kustutada „{title}”?",
+      "other": "Kas kustutada {count} lugu kogust „{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Kas kustutada {count} lugu?",
+      "other": "Kas kustutada {count} lugu?"
+    },
+    "deleteFailed": {
+      "one": "{count} lugu ei õnnestunud kustutada",
+      "other": "{count} lugu ei õnnestunud kustutada"
+    },
+    "sort": "Sorteeri",
+    "orders": {
+      "recent": "Hiljuti alla laaditud",
+      "artist": "Esitaja",
+      "size": "Suurus"
+    },
+    "cancelAll": "Tühista kõik",
+    "musicVideo": "Muusikavideoid veel ei toetata",
+    "unavailable": "Pole sinu riigis või piirkonnas saadaval",
+    "unknown": "Tundmatu viga",
+    "exists": "Juba alla laaditud",
+    "missing": "Puudub: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kaanepilt",
+      "lyrics": "laulusõnad",
+      "tags": "sildid"
+    },
+    "substitute": "Kasutati versiooni albumist „{album}”"
+  },
+  "settings": {
+    "title": "Seaded",
+    "quality": "Helikvaliteet",
+    "lossless": "Kadudeta",
+    "high": "Kõrge (256 kbps)",
+    "low": "Madal (128 kbps)",
+    "concurrency": "Samaaegsed allalaadimised",
+    "concurrent": "{count}",
+    "overwrite": "Kirjuta olemasolevad failid üle",
+    "lyrics": "Laulusõnad",
+    "embed": "Manusta loosse",
+    "file": "Salvesta failina",
+    "off": "Väljas",
+    "plainText": "Lihttekst",
+    "wordByWord": "{format} (sõna-sõnalt)",
+    "region": "Sirvimispiirkond",
+    "followAccount": "Sama mis kontol",
+    "followAccountRegion": "Sama mis kontol ({region})",
+    "playback": "Esita lugusid",
+    "language": "Keel",
+    "followSystem": "Sama mis süsteemis",
+    "logout": "Logi välja",
+    "loggingOut": "Väljalogimine…",
+    "confirmLogout": "Kas logida välja ja tühistada kõik allalaadimised?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Küsi iga kord"
+  },
+  "errors": {
+    "launch": "Käivitamine ebaõnnestus",
+    "engine": "Dekrüpteerimise käivitamine ebaõnnestus. Proovi uuesti.",
+    "decrypt": "Dekrüpteerimine ebaõnnestus. Proovi uuesti.",
+    "offline": "Internetiühendus puudub",
+    "timeout": "Ühendus aegus. Proovi uuesti.",
+    "storage": "Pole piisavalt salvestusruumi",
+    "session": "Sinu seanss on aegunud. Logi välja ja seejärel uuesti sisse.",
+    "tooMany": "Liiga palju päringuid. Proovi hiljem uuesti.",
+    "busy": "Apple’i serverid on hõivatud. Proovi hiljem uuesti.",
+    "isrc": "Selle ISRC jaoks ei leitud vastet",
+    "region": "Pole sinu piirkonnas saadaval",
+    "link": "Seda linki ei toetata",
+    "audio": "Apple ei paku sellele loole heli",
+    "device": "Rakendus Muusika ei saanud seda lugu esitada. Veendu, et kasutataval kontol on Apple Musicu tellimus.",
+    "interrupted": "Allalaadimine katkes. Proovi uuesti.",
+    "other": "Midagi läks valesti: {message}",
+    "quality": "Apple ei paku seda helikvaliteeti"
+  }
+}

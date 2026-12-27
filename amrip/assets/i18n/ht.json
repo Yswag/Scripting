@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Fèmen",
+    "retry": "Eseye ankò",
+    "cancel": "Anile",
+    "done": "Fini",
+    "more": "Plis",
+    "failed": "Echwe",
+    "expand": "Ouvri",
+    "collapse": "Fèmen l"
+  },
+  "tabs": {
+    "browse": "Dekouvri",
+    "library": "Bibliyotèk",
+    "downloads": "Telechajman",
+    "search": "Chèche"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} chante ap telechaje toujou",
+      "other": "{count} chante ap telechaje toujou"
+    },
+    "minimize": "Minimize epi kontinye telechaje",
+    "cancelAndClose": "Anile telechajman yo epi fèmen"
+  },
+  "login": {
+    "title": "Konekte",
+    "account": "Apple Account",
+    "password": "Modpas",
+    "code": "Kòd verifikasyon",
+    "wrongCredentials": "Apple Account oswa modpas pa kòrèk",
+    "wrongCode": "Kòd verifikasyon an pa kòrèk",
+    "refused": "Apple refize koneksyon sa a",
+    "refusedCode": "Apple refize koneksyon sa a ({code})",
+    "unavailable": "Pa t kapab konekte"
+  },
+  "browse": {
+    "new": "Nouvo",
+    "recommended": "Pou Ou",
+    "charts": "Klasman"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} chante",
+      "other": "{count} chante"
+    },
+    "download": {
+      "one": "Telechaje {count} chante",
+      "other": "Telechaje {count} chante"
+    },
+    "selected": "{count} chwazi",
+    "select": "Chwazi",
+    "selectAll": "Chwazi tout",
+    "deselectAll": "Dechwazi tout",
+    "unavailable": "Pa disponib"
+  },
+  "artist": {
+    "topSongs": "Pi bon chante",
+    "albums": "Albom",
+    "singles": "Sengèl ak EP",
+    "live": "Albom an dirèk",
+    "compilations": "Konpilasyon",
+    "allAlbums": "Tout albom",
+    "showAll": "Montre tout",
+    "showLess": "Montre mwens"
+  },
+  "library": {
+    "playlists": "Lis lekti",
+    "albums": "Albom",
+    "songs": "Chante",
+    "noPlaylists": "Pa gen lis lekti",
+    "noAlbums": "Pa gen albom",
+    "noSongs": "Pa gen chante"
+  },
+  "types": {
+    "artist": "Atis",
+    "album": "Albom",
+    "playlist": "Lis lekti",
+    "song": "Chante",
+    "video": "Videyo"
+  },
+  "search": {
+    "song": "Tout chante",
+    "album": "Tout albom",
+    "artist": "Tout atis",
+    "playlist": "Tout lis lekti",
+    "nothing": "Pa gen rezilta pou “{term}”"
+  },
+  "media": {
+    "download": "Telechaje",
+    "cancel": "Anile telechajman",
+    "downloaded": "Telechaje",
+    "retry": "Telechajman echwe, eseye ankò",
+    "again": "Telechaje ankò",
+    "play": "Jwe",
+    "pause": "Pòz",
+    "next": "Pwochèn",
+    "idle": "Pa ap jwe",
+    "goToAlbum": "Ale nan Albom",
+    "stopPlaying": "Etenn lekti"
+  },
+  "downloads": {
+    "empty": "Pa gen telechajman",
+    "retryAll": "Eseye tout ankò",
+    "clearFailed": "Efase sa ki echwe yo",
+    "share": "Pataje",
+    "delete": "Efase",
+    "confirmDelete": {
+      "=1": "Efase “{title}”?",
+      "other": "Efase {count} chante nan “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Efase {count} chante?",
+      "other": "Efase {count} chante?"
+    },
+    "deleteFailed": {
+      "one": "Pa t kapab efase {count} chante",
+      "other": "Pa t kapab efase {count} chante"
+    },
+    "sort": "Triye pa",
+    "orders": {
+      "recent": "Fèk telechaje",
+      "artist": "Atis",
+      "size": "Tay"
+    },
+    "cancelAll": "Anile tout",
+    "musicVideo": "Videyo mizik yo pa sipòte ankò",
+    "unavailable": "Pa disponib nan peyi oswa rejyon w",
+    "unknown": "Erè enkoni",
+    "exists": "Deja telechaje",
+    "missing": "{items} manke",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "pochèt",
+      "lyrics": "pawòl",
+      "tags": "etikèt"
+    },
+    "substitute": "Itilize vèsyon ki soti nan “{album}”"
+  },
+  "settings": {
+    "title": "Paramèt",
+    "quality": "Kalite odyo",
+    "lossless": "San pèt",
+    "high": "Wo (256 kbps)",
+    "low": "Ba (128 kbps)",
+    "concurrency": "Telechajman an menm tan",
+    "concurrent": "{count}",
+    "overwrite": "Ranplase fichye ki egziste deja yo",
+    "lyrics": "Pawòl chante",
+    "embed": "Mete nan chante a",
+    "file": "Anrejistre kòm fichye",
+    "off": "Fèmen",
+    "plainText": "Tèks senp",
+    "wordByWord": "{format} (Mo pa mo)",
+    "region": "Rejyon rechèch",
+    "followAccount": "Menm ak kont lan",
+    "followAccountRegion": "Menm ak kont lan ({region})",
+    "playback": "Jwe chante",
+    "language": "Lang",
+    "followSystem": "Menm ak sistèm nan",
+    "logout": "Dekonekte",
+    "loggingOut": "Ap dekonekte…",
+    "confirmLogout": "Dekonekte epi anile tout telechajman yo?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Mande chak fwa"
+  },
+  "errors": {
+    "launch": "Pa t kapab kòmanse",
+    "engine": "Pa t kapab kòmanse dekriptaj. Eseye ankò.",
+    "decrypt": "Dekriptaj echwe. Eseye ankò.",
+    "offline": "Pa gen koneksyon entènèt",
+    "timeout": "Koneksyon an pran twòp tan. Eseye ankò.",
+    "storage": "Pa gen ase espas depo",
+    "session": "Sesyon w lan ekspire. Dekonekte, epi konekte ankò.",
+    "tooMany": "Twòp demann. Eseye ankò pita.",
+    "busy": "Sèvè Apple yo okipe. Eseye ankò pita.",
+    "isrc": "Pa gen okenn korespondans pou ISRC sa a",
+    "region": "Pa disponib nan rejyon w",
+    "link": "Lyen sa a pa sipòte",
+    "audio": "Apple pa bay odyo pou chante sa a",
+    "device": "Aplikasyon Music la pa t kapab jwe chante sa a. Asire w kont li itilize a gen yon abònman Apple Music.",
+    "interrupted": "Telechajman an te entèwonp. Eseye ankò.",
+    "other": "Gen yon bagay ki mal pase: {message}",
+    "quality": "Apple pa ofri kalite odyo sa a"
+  }
+}

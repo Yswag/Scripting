@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Zuemache",
+    "retry": "Nomol probiere",
+    "cancel": "Abbreche",
+    "done": "Fertig",
+    "more": "Meh",
+    "failed": "Fählgschlage",
+    "expand": "Ufklappe",
+    "collapse": "Zueklappe"
+  },
+  "tabs": {
+    "browse": "Entdecke",
+    "library": "Mediathek",
+    "downloads": "Downloads",
+    "search": "Sueche"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Lied wird na abeglade",
+      "other": "{count} Lieder werded na abeglade"
+    },
+    "minimize": "Chliner mache und wiiterlade",
+    "cancelAndClose": "Downloads abbreche und zuemache"
+  },
+  "login": {
+    "title": "Aamelde",
+    "account": "Apple Account",
+    "password": "Passwort",
+    "code": "Bestätigungscode",
+    "wrongCredentials": "Apple Account oder Passwort stimmt nöd",
+    "wrongCode": "Falsche Bestätigungscode",
+    "refused": "Apple hät die Aameldig abglehnt",
+    "refusedCode": "Apple hät die Aameldig abglehnt ({code})",
+    "unavailable": "Chönd nöd aamelde"
+  },
+  "browse": {
+    "new": "Nöi",
+    "recommended": "Für dich",
+    "charts": "Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Lied",
+      "other": "{count} Lieder"
+    },
+    "download": {
+      "one": "{count} Lied abelade",
+      "other": "{count} Lieder abelade"
+    },
+    "selected": "{count} usgwählt",
+    "select": "Uswähle",
+    "selectAll": "Alli uswähle",
+    "deselectAll": "Alli abwähle",
+    "unavailable": "Nöd verfüegbar"
+  },
+  "artist": {
+    "topSongs": "Top-Lieder",
+    "albums": "Albe",
+    "singles": "Singles & EPs",
+    "live": "Live-Albe",
+    "compilations": "Kompilatione",
+    "allAlbums": "Alli Albe",
+    "showAll": "Alli aazeige",
+    "showLess": "Weniger aazeige"
+  },
+  "library": {
+    "playlists": "Playliste",
+    "albums": "Albe",
+    "songs": "Lieder",
+    "noPlaylists": "Kei Playliste",
+    "noAlbums": "Kei Albe",
+    "noSongs": "Kei Lieder"
+  },
+  "types": {
+    "artist": "Künstler",
+    "album": "Album",
+    "playlist": "Playliste",
+    "song": "Lied",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alli Lieder",
+    "album": "Alli Albe",
+    "artist": "Alli Künstler",
+    "playlist": "Alli Playliste",
+    "nothing": "Kei Resultat für «{term}»"
+  },
+  "media": {
+    "download": "Abelade",
+    "cancel": "Download abbreche",
+    "downloaded": "Abeglade",
+    "retry": "Download fählgschlage, nomol probiere",
+    "again": "Nomol abelade",
+    "play": "Abspiele",
+    "pause": "Pause",
+    "next": "Nächsts",
+    "idle": "Nüt am laufe",
+    "goToAlbum": "Zum Album",
+    "stopPlaying": "Wiedergab abstelle"
+  },
+  "downloads": {
+    "empty": "Kei Downloads",
+    "retryAll": "Alli nomol probiere",
+    "clearFailed": "Fählgschlagni lösche",
+    "share": "Teile",
+    "delete": "Lösche",
+    "confirmDelete": {
+      "=1": "«{title}» lösche?",
+      "other": "{count} Lieder vo «{title}» lösche?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} Lied lösche?",
+      "other": "{count} Lieder lösche?"
+    },
+    "deleteFailed": {
+      "one": "{count} Lied hät nöd chönne glöscht werde",
+      "other": "{count} Lieder händ nöd chönne glöscht werde"
+    },
+    "sort": "Sortiere nach",
+    "orders": {
+      "recent": "Zletscht abeglade",
+      "artist": "Künstler",
+      "size": "Grössi"
+    },
+    "cancelAll": "Alli abbreche",
+    "musicVideo": "Musikvideos werded na nöd unterstützt",
+    "unavailable": "I dim Land oder dinere Region nöd verfüegbar",
+    "unknown": "Unbekannte Fähler",
+    "exists": "Scho abeglade",
+    "missing": "Es fählt: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "Cover",
+      "lyrics": "Liedtext",
+      "tags": "Tags"
+    },
+    "substitute": "Version vo «{album}» gno"
+  },
+  "settings": {
+    "title": "Iistellige",
+    "quality": "Audioqualität",
+    "lossless": "Verluschtfrei",
+    "high": "Höch (256 kbps)",
+    "low": "Tüüf (128 kbps)",
+    "concurrency": "Gliichziitigi Downloads",
+    "concurrent": "{count}",
+    "overwrite": "Vorhandni Dateie überschriibe",
+    "lyrics": "Liedtext",
+    "embed": "Is Lied iibette",
+    "file": "Als Datei speichere",
+    "off": "Us",
+    "plainText": "Eifache Text",
+    "wordByWord": "{format} (Wort für Wort)",
+    "region": "Suechregion",
+    "followAccount": "Wie de Account",
+    "followAccountRegion": "Wie de Account ({region})",
+    "playback": "Lieder abspiele",
+    "language": "Sprach",
+    "followSystem": "Wie s System",
+    "logout": "Abmelde",
+    "loggingOut": "Am abmelde…",
+    "confirmLogout": "Abmelde und alli Downloads abbreche?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Jedes Mal froge"
+  },
+  "errors": {
+    "launch": "Chönd nöd starte",
+    "engine": "Entschlüsselig hät nöd chönne gstartet werde. Probier es nomol.",
+    "decrypt": "Entschlüsselig fählgschlage. Probier es nomol.",
+    "offline": "Kei Internetverbindig",
+    "timeout": "D Verbindig hät z lang bruucht. Probier es nomol.",
+    "storage": "Z wenig Speicherplatz",
+    "session": "Dini Sitzig isch abglaufe. Meld dich ab und denn wieder aa.",
+    "tooMany": "Z vill Aafraage. Probier es spöter nomol.",
+    "busy": "D Server vo Apple sind überlastet. Probier es spöter nomol.",
+    "isrc": "Kei Träffer für dä ISRC",
+    "region": "I dinere Region nöd verfüegbar",
+    "link": "Dä Link wird nöd unterstützt",
+    "audio": "Apple büütet für das Lied keis Audio aa",
+    "device": "D Musik-App hät das Lied nöd chönne abspiele. Lueg, dass de benutzt Account es Apple Music-Abo hät.",
+    "interrupted": "De Download isch unterbroche worde. Probier es nomol.",
+    "other": "Öppis isch schiifglaufe: {message}",
+    "quality": "Apple büütet die Audioqualität nid aa"
+  }
+}

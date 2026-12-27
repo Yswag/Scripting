@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Sera",
+    "retry": "Proa da novo",
+    "cancel": "Anula",
+    "done": "Fato",
+    "more": "Altro",
+    "failed": "Falìo",
+    "expand": "Slarga",
+    "collapse": "Strenzi"
+  },
+  "tabs": {
+    "browse": "Esplora",
+    "library": "Libreria",
+    "downloads": "Scaricamenti",
+    "search": "Serca"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} canson ze drio descargarse",
+      "other": "{count} canson ze drio descargarse"
+    },
+    "minimize": "Riduzi e continua a descargar",
+    "cancelAndClose": "Anula i scaricamenti e sera"
+  },
+  "login": {
+    "title": "Entra",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Còdexe de verifica",
+    "wrongCredentials": "Apple Account o password sbalià",
+    "wrongCode": "Còdexe de verifica sbalià",
+    "refused": "Apple ga refudà sto aceso",
+    "refusedCode": "Apple ga refudà sto aceso ({code})",
+    "unavailable": "Imposìbiłe entrar"
+  },
+  "browse": {
+    "new": "Novità",
+    "recommended": "Par ti",
+    "charts": "Clasìfiche"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} canson",
+      "other": "{count} canson"
+    },
+    "download": {
+      "one": "Descarga {count} canson",
+      "other": "Descarga {count} canson"
+    },
+    "selected": "{count} selesionà",
+    "select": "Selesiona",
+    "selectAll": "Selesiona tuto",
+    "deselectAll": "Deseleziona tuto",
+    "unavailable": "No disponìbiłe"
+  },
+  "artist": {
+    "topSongs": "Canson mejo",
+    "albums": "Àlbun",
+    "singles": "Sìngołi e EP",
+    "live": "Àlbun dal vivo",
+    "compilations": "Racòlte",
+    "allAlbums": "Tuti i àlbun",
+    "showAll": "Mostra tuto",
+    "showLess": "Mostra manco"
+  },
+  "library": {
+    "playlists": "Playlist",
+    "albums": "Àlbun",
+    "songs": "Canson",
+    "noPlaylists": "Nisuna playlist",
+    "noAlbums": "Nisun àlbun",
+    "noSongs": "Nisuna canson"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Àlbun",
+    "playlist": "Playlist",
+    "song": "Canson",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Tute łe canson",
+    "album": "Tuti i àlbun",
+    "artist": "Tuti i artisti",
+    "playlist": "Tute łe playlist",
+    "nothing": "Nisun rezultà par «{term}»"
+  },
+  "media": {
+    "download": "Descarga",
+    "cancel": "Anula scaricamento",
+    "downloaded": "Descargà",
+    "retry": "Scaricamento falìo, proa da novo",
+    "again": "Descarga da novo",
+    "play": "Riprodusi",
+    "pause": "Pausa",
+    "next": "Dopo",
+    "idle": "Gnente in riprodusion",
+    "goToAlbum": "Va a l’àlbun",
+    "stopPlaying": "Ferma ła riprodusion"
+  },
+  "downloads": {
+    "empty": "Nisun scaricamento",
+    "retryAll": "Proa tuto da novo",
+    "clearFailed": "Netè i falìi",
+    "share": "Condividi",
+    "delete": "Scanseła",
+    "confirmDelete": {
+      "=1": "Scansełar «{title}»?",
+      "other": "Scansełar {count} canson da «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Scansełar {count} canson?",
+      "other": "Scansełar {count} canson?"
+    },
+    "deleteFailed": {
+      "one": "Imposìbiłe scansełar {count} canson",
+      "other": "Imposìbiłe scansełar {count} canson"
+    },
+    "sort": "Órdena par",
+    "orders": {
+      "recent": "Descargà da poco",
+      "artist": "Artista",
+      "size": "Dimension"
+    },
+    "cancelAll": "Anula tuto",
+    "musicVideo": "I video musicałi no i ze oncora suportà",
+    "unavailable": "No disponìbiłe inte el to paeze o rejon",
+    "unknown": "Eror sconosùo",
+    "exists": "Za descargà",
+    "missing": "Manca: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "coertina",
+      "lyrics": "testo",
+      "tags": "etichete"
+    },
+    "substitute": "Doparà ła version de «{album}»"
+  },
+  "settings": {
+    "title": "Inpostasion",
+    "quality": "Qualità àudio",
+    "lossless": "Sensa pèrdita",
+    "high": "Alta (256 kbps)",
+    "low": "Basa (128 kbps)",
+    "concurrency": "Scaricamenti simultànei",
+    "concurrent": "{count}",
+    "overwrite": "Sorascrivi i file ezistenti",
+    "lyrics": "Testo",
+    "embed": "Integra inte ła canson",
+    "file": "Salva come file",
+    "off": "Stua",
+    "plainText": "Testo sénplise",
+    "wordByWord": "{format} (paròła par paròła)",
+    "region": "Rejon de navigasion",
+    "followAccount": "Compagno del conto",
+    "followAccountRegion": "Compagno del conto ({region})",
+    "playback": "Riprodusi canson",
+    "language": "Łéngua",
+    "followSystem": "Compagno del sistema",
+    "logout": "Và fora",
+    "loggingOut": "Nando fora…",
+    "confirmLogout": "Ndare fora e anułar tuti i scaricamenti?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Domanda ogni volta"
+  },
+  "errors": {
+    "launch": "Imposìbiłe inisiar",
+    "engine": "Imposìbiłe inisiar ła decritasion. Proa da novo.",
+    "decrypt": "Decritasion falìa. Proa da novo.",
+    "offline": "Nisuna conesion internet",
+    "timeout": "Ła conesion ła ze scadùa. Proa da novo.",
+    "storage": "No ghe ze spasio bastansa",
+    "session": "Ła to sesion ła ze scadùa. Và fora e torna entrar.",
+    "tooMany": "Trope richieste. Proa da novo pì tardi.",
+    "busy": "I server de Apple i ze ocupà. Proa da novo pì tardi.",
+    "isrc": "Nisun rezultà par sto ISRC",
+    "region": "No disponìbiłe inte ła to rejon",
+    "link": "Sto link no el ze suportà",
+    "audio": "Apple no forníse àudio par sta canson",
+    "device": "L’app Mùzica no ga podùo riprodure sta canson. Asicùrete che el conto che ła dopara gabia un abonamento Apple Music.",
+    "interrupted": "El scaricamento el ze stà interoto. Proa da novo.",
+    "other": "Calcosa no ga funsionà: {message}",
+    "quality": "Apple no ofre sta qualità àudio"
+  }
+}

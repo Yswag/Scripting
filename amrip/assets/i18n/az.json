@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Bağla",
+    "retry": "Yenidən Cəhd Et",
+    "cancel": "Ləğv Et",
+    "done": "Hazır",
+    "more": "Daha Çox",
+    "failed": "Uğursuz oldu",
+    "expand": "Genişləndir",
+    "collapse": "Yığ"
+  },
+  "tabs": {
+    "browse": "Kəşf Et",
+    "library": "Kitabxana",
+    "downloads": "Endirmələr",
+    "search": "Axtar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} mahnı hələ də endirilir",
+      "other": "{count} mahnı hələ də endirilir"
+    },
+    "minimize": "Kiçilt və Endirməyə Davam Et",
+    "cancelAndClose": "Endirmələri Ləğv Et və Bağla"
+  },
+  "login": {
+    "title": "Daxil Ol",
+    "account": "Apple Account",
+    "password": "Şifrə",
+    "code": "Təsdiq Kodu",
+    "wrongCredentials": "Apple Account və ya şifrə yanlışdır",
+    "wrongCode": "Təsdiq kodu yanlışdır",
+    "refused": "Apple bu girişi rədd etdi",
+    "refusedCode": "Apple bu girişi rədd etdi ({code})",
+    "unavailable": "Daxil olmaq mümkün olmadı"
+  },
+  "browse": {
+    "new": "Yeni",
+    "recommended": "Sizin Üçün",
+    "charts": "Hit-paradlar"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Mahnı",
+      "other": "{count} Mahnı"
+    },
+    "download": {
+      "one": "{count} Mahnını Endir",
+      "other": "{count} Mahnını Endir"
+    },
+    "selected": "{count} Seçildi",
+    "select": "Seç",
+    "selectAll": "Hamısını Seç",
+    "deselectAll": "Seçimi Ləğv Et",
+    "unavailable": "Mövcud deyil"
+  },
+  "artist": {
+    "topSongs": "Ən Yaxşı Mahnılar",
+    "albums": "Albomlar",
+    "singles": "Sinqllar və EP-lər",
+    "live": "Canlı Albomlar",
+    "compilations": "Toplular",
+    "allAlbums": "Bütün Albomlar",
+    "showAll": "Hamısını Göstər",
+    "showLess": "Daha Az Göstər"
+  },
+  "library": {
+    "playlists": "Pleylistlər",
+    "albums": "Albomlar",
+    "songs": "Mahnılar",
+    "noPlaylists": "Pleylist Yoxdur",
+    "noAlbums": "Albom Yoxdur",
+    "noSongs": "Mahnı Yoxdur"
+  },
+  "types": {
+    "artist": "İfaçı",
+    "album": "Albom",
+    "playlist": "Pleylist",
+    "song": "Mahnı",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Bütün Mahnılar",
+    "album": "Bütün Albomlar",
+    "artist": "Bütün İfaçılar",
+    "playlist": "Bütün Pleylistlər",
+    "nothing": "“{term}” üçün nəticə yoxdur"
+  },
+  "media": {
+    "download": "Endir",
+    "cancel": "Endirməni ləğv et",
+    "downloaded": "Endirildi",
+    "retry": "Endirmə uğursuz oldu, yenidən cəhd edin",
+    "again": "Yenidən endir",
+    "play": "Oxut",
+    "pause": "Fasilə",
+    "next": "Növbəti",
+    "idle": "Oxudulmur",
+    "goToAlbum": "Alboma Keç",
+    "stopPlaying": "Oxutmanı Dayandır"
+  },
+  "downloads": {
+    "empty": "Endirmə Yoxdur",
+    "retryAll": "Hamısını Yenidən Cəhd Et",
+    "clearFailed": "Uğursuzları Təmizlə",
+    "share": "Paylaş",
+    "delete": "Sil",
+    "confirmDelete": {
+      "=1": "“{title}” silinsin?",
+      "other": "“{title}” albomundan {count} mahnı silinsin?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} mahnı silinsin?",
+      "other": "{count} mahnı silinsin?"
+    },
+    "deleteFailed": {
+      "one": "{count} mahnı silinə bilmədi",
+      "other": "{count} mahnı silinə bilmədi"
+    },
+    "sort": "Sırala",
+    "orders": {
+      "recent": "Son Endirilənlər",
+      "artist": "İfaçı",
+      "size": "Ölçü"
+    },
+    "cancelAll": "Hamısını Ləğv Et",
+    "musicVideo": "MV videoları hələ dəstəklənmir",
+    "unavailable": "Ölkənizdə və ya regionunuzda mövcud deyil",
+    "unknown": "Naməlum xəta",
+    "exists": "Artıq endirilib",
+    "missing": "Çatışmır: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "üz qabığı",
+      "lyrics": "mahnı sözləri",
+      "tags": "teqlər"
+    },
+    "substitute": "“{album}” versiyasından istifadə edildi"
+  },
+  "settings": {
+    "title": "Parametrlər",
+    "quality": "Səs Keyfiyyəti",
+    "lossless": "İtkisiz (Lossless)",
+    "high": "Yüksək (256 kbps)",
+    "low": "Aşağı (128 kbps)",
+    "concurrency": "Eyni Vaxtda Endirmə",
+    "concurrent": "{count}",
+    "overwrite": "Mövcud Faylların Üzərinə Yaz",
+    "lyrics": "Mahnı Sözləri",
+    "embed": "Mahnıya Əlavə Et",
+    "file": "Fayl Kimi Saxla",
+    "off": "Qapalı",
+    "plainText": "Sadə Mətn",
+    "wordByWord": "{format} (Sözbəsöz)",
+    "region": "Baxış Regionu",
+    "followAccount": "Hesabla Eyni",
+    "followAccountRegion": "Hesabla Eyni ({region})",
+    "playback": "Mahnıları Oxut",
+    "language": "Dil",
+    "followSystem": "Sistemlə Eyni",
+    "logout": "Çıxış",
+    "loggingOut": "Çıxış edilir…",
+    "confirmLogout": "Çıxış edilib bütün endirmələr ləğv edilsin?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Hər dəfə soruş"
+  },
+  "errors": {
+    "launch": "Başladıla bilmədi",
+    "engine": "Şifrə açılması başladıla bilmədi. Yenidən cəhd edin.",
+    "decrypt": "Şifrə açılması uğursuz oldu. Yenidən cəhd edin.",
+    "offline": "İnternet bağlantısı yoxdur",
+    "timeout": "Bağlantı vaxtı bitdi. Yenidən cəhd edin.",
+    "storage": "Kifayət qədər yaddaş yoxdur",
+    "session": "Sessiyanızın müddəti bitib. Çıxış edib yenidən daxil olun.",
+    "tooMany": "Çox sayda sorğu. Daha sonra yenidən cəhd edin.",
+    "busy": "Apple serverləri məşğuldur. Daha sonra yenidən cəhd edin.",
+    "isrc": "Bu ISRC üçün uyğunluq tapılmadı",
+    "region": "Regionunuzda mövcud deyil",
+    "link": "Bu keçid dəstəklənmir",
+    "audio": "Apple bu mahnı üçün səs təqdim etmir",
+    "device": "Musiqi tətbiqi bu mahnını oxuda bilmədi. İstifadə etdiyi hesabda Apple Music abunəliyinin olduğundan əmin olun.",
+    "interrupted": "Endirmə kəsildi. Yenidən cəhd edin.",
+    "other": "Xəta baş verdi: {message}",
+    "quality": "Apple bu səs keyfiyyətini təqdim etmir"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Close, you must",
+    "retry": "Try again, or do not",
+    "cancel": "Cancel it",
+    "done": "Done, it is",
+    "more": "More, there is",
+    "failed": "Failed, it has",
+    "expand": "Expand",
+    "collapse": "Collapse"
+  },
+  "tabs": {
+    "browse": "Browse",
+    "library": "Archives",
+    "downloads": "Downloads",
+    "search": "Seek"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Still downloading, {count} song is",
+      "other": "Still downloading, {count} songs are"
+    },
+    "minimize": "Minimize and downloading keep",
+    "cancelAndClose": "Downloads cancel and close"
+  },
+  "login": {
+    "title": "Sign In, You Must",
+    "account": "Apple Account",
+    "password": "Secret Word",
+    "code": "Verification Code",
+    "wrongCredentials": "Incorrect, your Apple Account or password is",
+    "wrongCode": "Incorrect, this verification code is",
+    "refused": "Declined this sign-in, Apple has",
+    "refusedCode": "Declined this sign-in, Apple has ({code})",
+    "unavailable": "Sign in, you could not"
+  },
+  "browse": {
+    "new": "New, These Are",
+    "recommended": "For You, Chosen",
+    "charts": "High Council Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Song",
+      "other": "{count} Songs"
+    },
+    "download": {
+      "one": "Download {count} Song, You Shall",
+      "other": "Download {count} Songs, You Shall"
+    },
+    "selected": "Selected, {count} Are",
+    "select": "Choose",
+    "selectAll": "All Choose",
+    "deselectAll": "None Choose",
+    "unavailable": "Reach, Beyond Our"
+  },
+  "artist": {
+    "topSongs": "Strongest Songs",
+    "albums": "Albums",
+    "singles": "Singles & EPs",
+    "live": "Live Recordings",
+    "compilations": "Compilations",
+    "allAlbums": "All Albums",
+    "showAll": "All Reveal",
+    "showLess": "Less Reveal"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Albums",
+    "songs": "Songs",
+    "noPlaylists": "Playlists, None There Are",
+    "noAlbums": "Albums, None There Are",
+    "noSongs": "Songs, None There Are"
+  },
+  "types": {
+    "artist": "Master",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Song",
+    "video": "Holocron"
+  },
+  "search": {
+    "song": "All Songs",
+    "album": "All Albums",
+    "artist": "All Masters",
+    "playlist": "All Playlists",
+    "nothing": "For “{term}”, nothing found was"
+  },
+  "media": {
+    "download": "Download",
+    "cancel": "Download cancel",
+    "downloaded": "Downloaded, it is",
+    "retry": "Failed, download did. Try again",
+    "again": "Download again",
+    "play": "Play",
+    "pause": "Pause",
+    "next": "Next",
+    "idle": "Playing, Nothing Is",
+    "goToAlbum": "To Album Go",
+    "stopPlaying": "Playback Cease"
+  },
+  "downloads": {
+    "empty": "Downloads, None Here",
+    "retryAll": "All Retry",
+    "clearFailed": "Failures Clear",
+    "share": "Share",
+    "delete": "Erase",
+    "confirmDelete": {
+      "=1": "Erase “{title}”, shall we?",
+      "other": "From “{title}”, {count} songs erase?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} song erase?",
+      "other": "{count} songs erase?"
+    },
+    "deleteFailed": {
+      "one": "Erased, {count} song could not be",
+      "other": "Erased, {count} songs could not be"
+    },
+    "sort": "Order By",
+    "orders": {
+      "recent": "Recently Downloaded",
+      "artist": "Master",
+      "size": "Size Matters Not"
+    },
+    "cancelAll": "All Cancel",
+    "musicVideo": "Supported yet, music videos are not",
+    "unavailable": "In your galaxy sector, available this is not",
+    "unknown": "Clouded by the Dark Side, this error is",
+    "exists": "Already downloaded, it is",
+    "missing": "Missing, {items} are",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "artwork",
+      "lyrics": "lyrics",
+      "tags": "tags"
+    },
+    "substitute": "From “{album}”, the version used was"
+  },
+  "settings": {
+    "title": "Settings",
+    "quality": "Sound Purity",
+    "lossless": "Pure (Lossless)",
+    "high": "High (256 kbps)",
+    "low": "Low (128 kbps)",
+    "concurrency": "Downloads Together",
+    "concurrent": "{count}",
+    "overwrite": "Existing Files Overwrite",
+    "lyrics": "Lyrics",
+    "embed": "In Song Embed",
+    "file": "As File Save",
+    "off": "Off",
+    "plainText": "Plain Text",
+    "wordByWord": "{format} (Word by Word)",
+    "region": "Browsing Sector",
+    "followAccount": "Same as Account",
+    "followAccountRegion": "Same as Account ({region})",
+    "playback": "Songs Play",
+    "language": "Speech",
+    "followSystem": "Same as System",
+    "logout": "Sign Out",
+    "loggingOut": "Signing Out…",
+    "confirmLogout": "Sign out and all downloads cancel?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Every time, ask you must"
+  },
+  "errors": {
+    "launch": "Start, It Could Not",
+    "engine": "Start decryption, it could not. Try again.",
+    "decrypt": "Failed, decryption has. Try again.",
+    "offline": "No connection to the Force (internet), there is",
+    "timeout": "Timed out, the connection has. Try again.",
+    "storage": "Enough storage, you have not",
+    "session": "Expired, your session has. Sign out and sign in again, you must.",
+    "tooMany": "Patience, you must have. Too many requests.",
+    "busy": "Busy, Apple’s servers are. Later try again.",
+    "isrc": "No match for this ISRC, there is",
+    "region": "In your region, available not",
+    "link": "Supported, this link is not",
+    "audio": "Audio for this song, Apple provides not",
+    "device": "Play this song, the Music app could not. An Apple Music subscription, verify it has.",
+    "interrupted": "Interrupted, the download was. Try again.",
+    "other": "Wrong, something went: {message}",
+    "quality": "This audio quality, Apple offers not"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Klozar",
+    "retry": "Riprobar",
+    "cancel": "Anular",
+    "done": "Finita",
+    "more": "Plu",
+    "failed": "Faliis",
+    "expand": "Expansar",
+    "collapse": "Reduktar"
+  },
+  "tabs": {
+    "browse": "Explorar",
+    "library": "Biblioteko",
+    "downloads": "Deskargi",
+    "search": "Serchar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Kanto ankore deskargesas",
+      "other": "{count} Kanti ankore deskargesas"
+    },
+    "minimize": "Mikrigar e durigar deskargar",
+    "cancelAndClose": "Anular deskargi e klozar"
+  },
+  "login": {
+    "title": "Enirar",
+    "account": "Apple Account",
+    "password": "Pasvorto",
+    "code": "Konfirmo-kodexo",
+    "wrongCredentials": "Ne-justa Apple Account o pasvorto",
+    "wrongCode": "Ne-justa konfirmo-kodexo",
+    "refused": "Apple refuzis ca eniro",
+    "refusedCode": "Apple refuzis ca eniro ({code})",
+    "unavailable": "Ne povis enirar"
+  },
+  "browse": {
+    "new": "Nova",
+    "recommended": "Por vu",
+    "charts": "Rango-listi"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Kanto",
+      "other": "{count} Kanti"
+    },
+    "download": {
+      "one": "Deskargar {count} kanto",
+      "other": "Deskargar {count} kanti"
+    },
+    "selected": "{count} selektita",
+    "select": "Selektar",
+    "selectAll": "Selektar omno",
+    "deselectAll": "Des-selektar omno",
+    "unavailable": "Ne-dispozesebla"
+  },
+  "artist": {
+    "topSongs": "Maxim bona kanti",
+    "albums": "Albumi",
+    "singles": "Singuli ed EP",
+    "live": "Koncerta albumi",
+    "compilations": "Kompiluri",
+    "allAlbums": "Omna albumi",
+    "showAll": "Montrar omno",
+    "showLess": "Montrar min"
+  },
+  "library": {
+    "playlists": "Pleo-listi",
+    "albums": "Albumi",
+    "songs": "Kanti",
+    "noPlaylists": "Nula pleo-listi",
+    "noAlbums": "Nula albumi",
+    "noSongs": "Nula kanti"
+  },
+  "types": {
+    "artist": "Artisto",
+    "album": "Albumo",
+    "playlist": "Pleo-listo",
+    "song": "Kanto",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Omna kanti",
+    "album": "Omna albumi",
+    "artist": "Omna artisti",
+    "playlist": "Omna pleo-listi",
+    "nothing": "Nula rezultaji por «{term}»"
+  },
+  "media": {
+    "download": "Deskargar",
+    "cancel": "Anular deskargo",
+    "downloaded": "Deskargita",
+    "retry": "Deskargo faliis, riprobez",
+    "again": "Deskargar itere",
+    "play": "Plear",
+    "pause": "Pauzigar",
+    "next": "Sequanta",
+    "idle": "Ne pleanta",
+    "goToAlbum": "Irar ad albumo",
+    "stopPlaying": "Cesar pleado"
+  },
+  "downloads": {
+    "empty": "Nula deskargi",
+    "retryAll": "Riprobar omno",
+    "clearFailed": "Efaca falii",
+    "share": "Kompartar",
+    "delete": "Efacar",
+    "confirmDelete": {
+      "=1": "Ka efacar «{title}»?",
+      "other": "Ka efacar {count} kanti de «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ka efacar {count} kanto?",
+      "other": "Ka efacar {count} kanti?"
+    },
+    "deleteFailed": {
+      "one": "{count} kanto ne povis esar efacita",
+      "other": "{count} kanti ne povis esar efacita"
+    },
+    "sort": "Ordigar segun",
+    "orders": {
+      "recent": "Recente deskargita",
+      "artist": "Artisto",
+      "size": "Grandeso"
+    },
+    "cancelAll": "Anular omno",
+    "musicVideo": "Muziko-videi ankore ne suportesas",
+    "unavailable": "Ne-dispozesebla en vua lando o regiono",
+    "unknown": "Nekonocata eroro",
+    "exists": "Ja deskargita",
+    "missing": "Mankas {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kovrilo",
+      "lyrics": "kanto-texto",
+      "tags": "etiketi"
+    },
+    "substitute": "Uzis la versiono de «{album}»"
+  },
+  "settings": {
+    "title": "Konfiguri",
+    "quality": "Sono-qualeso",
+    "lossless": "Sen-perda",
+    "high": "Alta (256 kbps)",
+    "low": "Basa (128 kbps)",
+    "concurrency": "Samtempa deskargi",
+    "concurrent": "{count}",
+    "overwrite": "Surskribar existanta dosieri",
+    "lyrics": "Kanto-texto",
+    "embed": "En-korpigar en kanto",
+    "file": "Konservar kom dosiero",
+    "off": "Des-aktivigita",
+    "plainText": "Simpla texto",
+    "wordByWord": "{format} (Vorto pos vorto)",
+    "region": "Exploro-regiono",
+    "followAccount": "Sama kam konto",
+    "followAccountRegion": "Sama kam konto ({region})",
+    "playback": "Plear kanti",
+    "language": "Linguo",
+    "followSystem": "Sama kam sistemo",
+    "logout": "Ekirar",
+    "loggingOut": "Ekiranta…",
+    "confirmLogout": "Ka ekirar ed anular omna deskargi?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Questionar omnafoye"
+  },
+  "errors": {
+    "launch": "Ne povis komencar",
+    "engine": "Ne povis komencar des-chifro. Riprobez.",
+    "decrypt": "Des-chifro faliis. Riprobez.",
+    "offline": "Nula reto-konekto",
+    "timeout": "La konekto expiravis. Riprobez.",
+    "storage": "Ne-suficanta spaco",
+    "session": "Vua sesiono expiravis. Ekirez, pose enirez itere.",
+    "tooMany": "Tro multa demandi. Riprobez pose.",
+    "busy": "La serveri di Apple esas okupata. Riprobez pose.",
+    "isrc": "Nula konkordo por ca ISRC",
+    "region": "Ne-dispozesebla en vua regiono",
+    "link": "Ca ligilo ne suportesas",
+    "audio": "Apple ne provizas sono por ca kanto",
+    "device": "La Music-apo ne povis plear ca kanto. Certigez ke sua konto havas abono ad Apple Music.",
+    "interrupted": "La deskargo interrompesis. Riprobez.",
+    "other": "Ulo mis-funcionis: {message}",
+    "quality": "Apple ne provizas ca sono-qualeso"
+  }
+}

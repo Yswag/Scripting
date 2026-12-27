@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Ябу",
+    "retry": "Кабат тырышып карау",
+    "cancel": "Баш тарту",
+    "done": "Әзер",
+    "more": "Күбрәк",
+    "failed": "Уңышсыз",
+    "expand": "Җәю",
+    "collapse": "Төрү"
+  },
+  "tabs": {
+    "browse": "Күзәтү",
+    "library": "Медиатека",
+    "downloads": "Йөкләмәләр",
+    "search": "Эзләү"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} җыр һаман йөкләнә",
+      "other": "{count} җыр һаман йөкләнә"
+    },
+    "minimize": "Кечерәйтеп, йөкләүне дәвам итү",
+    "cancelAndClose": "Йөкләүләрне туктатып ябу"
+  },
+  "login": {
+    "title": "Керү",
+    "account": "Apple Account",
+    "password": "Серсүз",
+    "code": "Раслау коды",
+    "wrongCredentials": "Apple Account яки серсүз хаталы",
+    "wrongCode": "Раслау коды хаталы",
+    "refused": "Apple бу керүне кире какты",
+    "refusedCode": "Apple бу керүне кире какты ({code})",
+    "unavailable": "Кереп булмады"
+  },
+  "browse": {
+    "new": "Яңа",
+    "recommended": "Сезнең өчен",
+    "charts": "Чартлар"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} җыр",
+      "other": "{count} җыр"
+    },
+    "download": {
+      "one": "{count} җырны йөкләү",
+      "other": "{count} җырны йөкләү"
+    },
+    "selected": "{count} сайланды",
+    "select": "Сайлау",
+    "selectAll": "Барысын сайлау",
+    "deselectAll": "Сайлауны бетерү",
+    "unavailable": "Мөмкин түгел"
+  },
+  "artist": {
+    "topSongs": "Иң яхшы җырлар",
+    "albums": "Альбомнар",
+    "singles": "Сингллар һәм EP",
+    "live": "Тере альбомнар",
+    "compilations": "Җыентыклар",
+    "allAlbums": "Барлык альбомнар",
+    "showAll": "Барысын күрсәтү",
+    "showLess": "Азрак күрсәтү"
+  },
+  "library": {
+    "playlists": "Плейлистлар",
+    "albums": "Альбомнар",
+    "songs": "Җырлар",
+    "noPlaylists": "Плейлистлар юк",
+    "noAlbums": "Альбомнар юк",
+    "noSongs": "Җырлар юк"
+  },
+  "types": {
+    "artist": "Башкаручы",
+    "album": "Альбом",
+    "playlist": "Плейлист",
+    "song": "Җыр",
+    "video": "Видео"
+  },
+  "search": {
+    "song": "Барлык җырлар",
+    "album": "Барлык альбомнар",
+    "artist": "Барлык башкаручылар",
+    "playlist": "Барлык плейлистлар",
+    "nothing": "«{term}» буенча нәтиҗә юк"
+  },
+  "media": {
+    "download": "Йөкләү",
+    "cancel": "Йөкләүдән баш тарту",
+    "downloaded": "Йөкләнде",
+    "retry": "Йөкләү уңышсыз, кабат тырышыгыз",
+    "again": "Кабат йөкләү",
+    "play": "Уйнату",
+    "pause": "Пауза",
+    "next": "Киләсе",
+    "idle": "Уйнамый",
+    "goToAlbum": "Альбомга күчү",
+    "stopPlaying": "Уйнатуны сүндерү"
+  },
+  "downloads": {
+    "empty": "Йөкләмәләр юк",
+    "retryAll": "Барысын кабат тырышып карау",
+    "clearFailed": "Уңышсызларны чистарту",
+    "share": "Уртаклашу",
+    "delete": "Бетерү",
+    "confirmDelete": {
+      "=1": "«{title}» бетерелсенме?",
+      "other": "«{title}» эченнән {count} җыр бетерелсенме?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} җыр бетерелсенме?",
+      "other": "{count} җыр бетерелсенме?"
+    },
+    "deleteFailed": {
+      "one": "{count} җыр бетерелмәде",
+      "other": "{count} җыр бетерелмәде"
+    },
+    "sort": "Тәртипләү",
+    "orders": {
+      "recent": "Соңгы йөкләнгәннәр",
+      "artist": "Башкаручы",
+      "size": "Зурлыгы"
+    },
+    "cancelAll": "Барысын туктату",
+    "musicVideo": "MV видеолар әлегә хупланмый",
+    "unavailable": "Илегездә яки төбәгегездә мөмкин түгел",
+    "unknown": "Билгесез хата",
+    "exists": "Инде йөкләнгән",
+    "missing": "Җитми: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "тышлык",
+      "lyrics": "җыр сүзләре",
+      "tags": "теглар"
+    },
+    "substitute": "«{album}» версиясеннән файдаланылды"
+  },
+  "settings": {
+    "title": "Көйләүләр",
+    "quality": "Тавыш сыйфаты",
+    "lossless": "Югалтусыз (Lossless)",
+    "high": "Югары (256 kbps)",
+    "low": "Түбән (128 kbps)",
+    "concurrency": "Бер үк вакытта йөкләүләр",
+    "concurrent": "{count}",
+    "overwrite": "Булган файллар өстенә язу",
+    "lyrics": "Җыр сүзләре",
+    "embed": "Җырга кертү",
+    "file": "Файл итеп саклау",
+    "off": "Сүнгән",
+    "plainText": "Гади текст",
+    "wordByWord": "{format} (Сүзмә-сүз)",
+    "region": "Күзәтү төбәге",
+    "followAccount": "Хисап кебек",
+    "followAccountRegion": "Хисап кебек ({region})",
+    "playback": "Җырларны уйнату",
+    "language": "Тел",
+    "followSystem": "Система кебек",
+    "logout": "Чыгу",
+    "loggingOut": "Чыга…",
+    "confirmLogout": "Чыгып, барлык йөкләүләрдән баш тартыргамы?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Һәрвакыт сорау"
+  },
+  "errors": {
+    "launch": "Башлап булмады",
+    "engine": "Шифрны чишү башланмады. Кабат тырышыгыз.",
+    "decrypt": "Шифрны чишү уңышсыз. Кабат тырышыгыз.",
+    "offline": "Интернет элемтәсе юк",
+    "timeout": "Элемтә вакыты чыкты. Кабат тырышыгыз.",
+    "storage": "Саклау урыны җитми",
+    "session": "Сессиягезнең вакыты чыкты. Чыгып, кабат керегез.",
+    "tooMany": "Артык күп сорау. Соңрак кабат тырышыгыз.",
+    "busy": "Apple серверлары буш түгел. Соңрак кабат тырышыгыз.",
+    "isrc": "Бу ISRC өчен туры килү табылмады",
+    "region": "Төбәгегездә мөмкин түгел",
+    "link": "Бу сылтама хупланмый",
+    "audio": "Apple бу җыр өчен тавыш бирми",
+    "device": "Музыка кушымтасы бу җырны уйната алмады. Аның хисабында Apple Music язылуы барлыгын тикшерегез.",
+    "interrupted": "Йөкләү өзелде. Кабат тырышыгыз.",
+    "other": "Ниндидер хата чыкты: {message}",
+    "quality": "Apple бу тавыш сыйфатын тәкъдим итми"
+  }
+}

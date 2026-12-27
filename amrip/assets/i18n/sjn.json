@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Sollo",
+    "retry": "Ad-cesto",
+    "cancel": "Avo",
+    "done": "Telnen",
+    "more": "Am",
+    "failed": "Ú-telnen",
+    "expand": "Panno",
+    "collapse": "Níbino"
+  },
+  "tabs": {
+    "browse": "Tiro",
+    "library": "Glir-parf",
+    "downloads": "Dadgav",
+    "search": "Cesto"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Glîr en dadgav",
+      "other": "{count} Glîr en dadgav"
+    },
+    "minimize": "Níbino a dadgav boe",
+    "cancelAndClose": "Avo dadgav a sollo"
+  },
+  "login": {
+    "title": "Minno",
+    "account": "Apple Account",
+    "password": "Dolen-beth",
+    "code": "Certh",
+    "wrongCredentials": "Raeg Apple Account egor dolen-beth",
+    "wrongCode": "Raeg certh",
+    "refused": "Apple ú-gav i minnad hen",
+    "refusedCode": "Apple ú-gav i minnad hen ({code})",
+    "unavailable": "Ú-pôl minno"
+  },
+  "browse": {
+    "new": "Eden",
+    "recommended": "An gin",
+    "charts": "Teithar"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Glîr",
+      "other": "{count} Glîr"
+    },
+    "download": {
+      "one": "Dadgav {count} glîr",
+      "other": "Dadgav {count} glîr"
+    },
+    "selected": "{count} Cilnen",
+    "select": "Cilo",
+    "selectAll": "Cilo pain",
+    "deselectAll": "Ú-cilo pain",
+    "unavailable": "Ú-eved"
+  },
+  "artist": {
+    "topSongs": "Maer glîr",
+    "albums": "Glirhost",
+    "singles": "Er-glîr a EP",
+    "live": "Cuil host",
+    "compilations": "Hostad",
+    "allAlbums": "Pain host",
+    "showAll": "Tano pain",
+    "showLess": "Tano tîth"
+  },
+  "library": {
+    "playlists": "Glir-teith",
+    "albums": "Glirhost",
+    "songs": "Glîr",
+    "noPlaylists": "Uireb glir-teith",
+    "noAlbums": "Uireb glirhost",
+    "noSongs": "Uireb glîr"
+  },
+  "types": {
+    "artist": "Glirion",
+    "album": "Glirhost",
+    "playlist": "Glir-teith",
+    "song": "Glîr",
+    "video": "Tirnad"
+  },
+  "search": {
+    "song": "Pain glîr",
+    "album": "Pain host",
+    "artist": "Pain glirion",
+    "playlist": "Pain glir-teith",
+    "nothing": "Ú-hirnen an “{term}”"
+  },
+  "media": {
+    "download": "Dadgav",
+    "cancel": "Avo dadgav",
+    "downloaded": "Dadgavnen",
+    "retry": "Ú-telnen, ad-cesto",
+    "again": "Ad-dadgav",
+    "play": "Linno",
+    "pause": "Daro",
+    "next": "Eb",
+    "idle": "Ú-linna",
+    "goToAlbum": "Bado na host",
+    "stopPlaying": "Daro lind"
+  },
+  "downloads": {
+    "empty": "Uireb dadgav",
+    "retryAll": "Ad-cesto pain",
+    "clearFailed": "Poeno ú-telnen",
+    "share": "Anno",
+    "delete": "Narcho",
+    "confirmDelete": {
+      "=1": "Ma narcho “{title}”?",
+      "other": "Ma narcho {count} glîr o “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ma narcho {count} glîr?",
+      "other": "Ma narcho {count} glîr?"
+    },
+    "deleteFailed": {
+      "one": "{count} glîr ú-pôl narcho",
+      "other": "{count} glîr ú-pôl narcho"
+    },
+    "sort": "Panad be",
+    "orders": {
+      "recent": "Eden dadgavnen",
+      "artist": "Glirion",
+      "size": "Beleg"
+    },
+    "cancelAll": "Avo pain",
+    "musicVideo": "Lind tirnad ú-tulu boe",
+    "unavailable": "Ú-eved vi dor lín",
+    "unknown": "Raegad ú-ist",
+    "exists": "En dadgavnen",
+    "missing": "Ú-benn {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "esgal",
+      "lyrics": "pethad",
+      "tags": "teithar"
+    },
+    "substitute": "Gav i teith o “{album}”"
+  },
+  "settings": {
+    "title": "Pand",
+    "quality": "Lind-mâr",
+    "lossless": "Ú-wân",
+    "high": "Bain (256 kbps)",
+    "low": "Tîth (128 kbps)",
+    "concurrency": "Dadgav ab-ar",
+    "concurrent": "{count}",
+    "overwrite": "Ad-teitho parf",
+    "lyrics": "Pethad",
+    "embed": "Pano mi glîr",
+    "file": "Hebo sui parf",
+    "off": "Lorn",
+    "plainText": "Teith pân",
+    "wordByWord": "{format} (Peth na peth)",
+    "region": "Tir-dor",
+    "followAccount": "Sui i gûn",
+    "followAccountRegion": "Sui i gûn ({region})",
+    "playback": "Linno glîr",
+    "language": "Lam",
+    "followSystem": "Sui i gand",
+    "logout": "Gwanno",
+    "loggingOut": "Gwannol…",
+    "confirmLogout": "Ma gwanno a avo pain dadgav?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Maetho bain"
+  },
+  "errors": {
+    "launch": "Ú-pôl herio",
+    "engine": "Ú-pôl herio ad-dolen. Ad-cesto.",
+    "decrypt": "Ad-dolen ú-telnen. Ad-cesto.",
+    "offline": "Uireb gwaedh-lond",
+    "timeout": "Lû telnen. Ad-cesto.",
+    "storage": "Ú-benn sad",
+    "session": "Lû lín telnen. Gwanno, ad-minno.",
+    "tooMany": "Rim arcad. Ad-cesto ab.",
+    "busy": "Apple bain ú-gell. Ad-cesto ab.",
+    "isrc": "Ú-hirnen an ISRC hen",
+    "region": "Ú-eved vi dor lín",
+    "link": "Gwaedh hen ú-tulu",
+    "audio": "Apple ú-anna lam an glîr hen",
+    "device": "Music ú-pôl linno glîr hen. Tiro Apple Music.",
+    "interrupted": "Dadgav narchnen. Ad-cesto.",
+    "other": "Raegad ad-dîn: {message}",
+    "quality": "Apple ú-anna lind-mâr hen"
+  }
+}

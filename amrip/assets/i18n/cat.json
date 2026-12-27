@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "喵（關）",
+    "retry": "再喵一次",
+    "cancel": "不要喵",
+    "done": "喵完惹",
+    "more": "更多喵",
+    "failed": "哈氣失敗",
+    "expand": "伸懶腰展開",
+    "collapse": "縮成一團"
+  },
+  "tabs": {
+    "browse": "巡地盤",
+    "library": "貓窩庫",
+    "downloads": "叼回來",
+    "search": "聞一聞"
+  },
+  "leave": {
+    "downloading": "還有 {count} 條小魚乾在叼喵",
+    "minimize": "趴著繼續叼喵",
+    "cancelAndClose": "不叼了去睡覺喵"
+  },
+  "login": {
+    "title": "按肉球登入",
+    "account": "奴才 Apple 帳號",
+    "password": "罐罐密碼",
+    "code": "驗證碼喵",
+    "wrongCredentials": "哈氣！帳號或密碼不對喵",
+    "wrongCode": "驗證碼錯了喵",
+    "refused": "Apple 把門關上了喵",
+    "refusedCode": "Apple 把門關上了喵（{code}）",
+    "unavailable": "進不去喵"
+  },
+  "browse": {
+    "new": "新鮮罐罐",
+    "recommended": "本喵推你",
+    "charts": "人氣榜喵"
+  },
+  "collection": {
+    "songs": "{count} 首喵",
+    "download": "叼走 {count} 首喵",
+    "selected": "踩了 {count} 首喵",
+    "select": "挑罐罐",
+    "selectAll": "全部都要喵",
+    "deselectAll": "都不要喵",
+    "unavailable": "抓不到喵"
+  },
+  "artist": {
+    "topSongs": "最愛聽喵",
+    "albums": "貓抓板專輯",
+    "singles": "單曲與 EP",
+    "live": "現場喵叫",
+    "compilations": "綜合罐頭",
+    "allAlbums": "全部專輯喵",
+    "showAll": "全部露出來",
+    "showLess": "藏起來"
+  },
+  "library": {
+    "playlists": "歌單喵",
+    "albums": "專輯喵",
+    "songs": "歌曲喵",
+    "noPlaylists": "沒有歌單喵",
+    "noAlbums": "沒有專輯喵",
+    "noSongs": "一首都沒有喵"
+  },
+  "types": {
+    "artist": "貓歌手",
+    "album": "專輯",
+    "playlist": "歌單",
+    "song": "歌曲",
+    "video": "逗貓影片"
+  },
+  "search": {
+    "song": "所有歌曲喵",
+    "album": "所有專輯喵",
+    "artist": "所有歌手喵",
+    "playlist": "所有歌單喵",
+    "nothing": "聞不到「{term}」喵"
+  },
+  "media": {
+    "download": "叼走",
+    "cancel": "鬆口不叼",
+    "downloaded": "已藏進貓窩",
+    "retry": "掉地上惹，再叼一次",
+    "again": "再叼一次",
+    "play": "呼嚕播放",
+    "pause": "定格",
+    "next": "下一首喵",
+    "idle": "睡午覺中",
+    "goToAlbum": "跳去專輯",
+    "stopPlaying": "別吵本喵睡覺"
+  },
+  "downloads": {
+    "empty": "貓窩空空的喵",
+    "retryAll": "全部再叼一次",
+    "clearFailed": "掃掉失敗喵",
+    "share": "叼給奴才看",
+    "delete": "撥下桌子",
+    "confirmDelete": {
+      "=1": "把「{title}」撥下桌子喵？",
+      "other": "把「{title}」的 {count} 首撥下桌子喵？"
+    },
+    "confirmDeleteSelected": "把 {count} 首撥下桌子喵？",
+    "deleteFailed": "{count} 首撥不下去喵",
+    "sort": "排排坐",
+    "orders": {
+      "recent": "剛剛叼的",
+      "artist": "貓歌手",
+      "size": "有多胖"
+    },
+    "cancelAll": "全部放生喵",
+    "musicVideo": "本喵還不會叼 MV 喵",
+    "unavailable": "這區沒開罐罐喵",
+    "unknown": "謎之哈氣錯誤",
+    "exists": "早就在貓窩裡了喵",
+    "missing": "少了{items}喵",
+    "missingSeparator": "、",
+    "missingKinds": {
+      "cover": "封面圖",
+      "lyrics": "歌詞",
+      "tags": "項圈標籤"
+    },
+    "substitute": "改叼《{album}》那盤的喵"
+  },
+  "settings": {
+    "title": "貓皇設定",
+    "quality": "音質喵",
+    "lossless": "頂級無損鮮食",
+    "high": "高級罐罐（256 kbps）",
+    "low": "乾飼料（128 kbps）",
+    "concurrency": "一次叼幾條",
+    "concurrent": "{count} 條",
+    "overwrite": "蓋掉舊的喵",
+    "lyrics": "歌詞喵",
+    "embed": "埋進歌裡",
+    "file": "另外放旁邊",
+    "off": "不要喵",
+    "plainText": "純文字",
+    "wordByWord": "{format}（一字一喵）",
+    "region": "巡邏地盤",
+    "followAccount": "跟奴才帳號",
+    "followAccountRegion": "跟奴才帳號（{region}）",
+    "playback": "放歌給本喵聽",
+    "language": "喵語言",
+    "followSystem": "跟手機一樣",
+    "logout": "溜出門",
+    "loggingOut": "正在開門溜走…",
+    "confirmLogout": "溜出門並把叼到一半的都丟掉喵？",
+    "atmos": "全景聲罐罐（768 kbps）",
+    "ask": "每次都問喵"
+  },
+  "errors": {
+    "launch": "醒不過來喵",
+    "engine": "解密器罷工惹，拍拍再試喵",
+    "decrypt": "解密失敗哈氣，再試一次喵",
+    "offline": "網線被本喵咬斷了喵",
+    "timeout": "等太久睡著了，再試一次喵",
+    "storage": "貓砂盆滿了（空間不足）喵",
+    "session": "過期了喵，出去再進來一次",
+    "tooMany": "摸太多次會咬人喔，等一下再試喵",
+    "busy": "Apple 正在午睡，晚點再試喵",
+    "isrc": "找不到這個 ISRC 喵",
+    "region": "這塊地盤沒有這首喵",
+    "link": "這條線不能咬（不支援連結）喵",
+    "audio": "Apple 藏起來不給音訊喵",
+    "device": "「音樂」播不了，奴才快確認有沒有訂 Apple Music 喵",
+    "interrupted": "半路分心看鳥了，再試一次喵",
+    "other": "出事啦奴才：{message}",
+    "quality": "Apple 藏起來不給這個音質喵"
+  }
+}

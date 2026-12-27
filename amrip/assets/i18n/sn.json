@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Vhara",
+    "retry": "Edza zvakare",
+    "cancel": "Kanzura",
+    "done": "Zvaita",
+    "more": "Zvimwe",
+    "failed": "Zvakundikana",
+    "expand": "Wedzera",
+    "collapse": "Peta"
+  },
+  "tabs": {
+    "browse": "Ongorora",
+    "library": "Raibhurari",
+    "downloads": "Zvakadhawunirodhwa",
+    "search": "Tsvaga"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Rwiyo {count} ruchiri kudhawunirodhwa",
+      "other": "Nziyo {count} dzichiri kudhawunirodhwa"
+    },
+    "minimize": "Deredza uenderere kudhawunirodha",
+    "cancelAndClose": "Kanzura kudhawunirodha uvhare"
+  },
+  "login": {
+    "title": "Pinda",
+    "account": "Apple Account",
+    "password": "Pasiwedhi",
+    "code": "Khodhi yekusimbisa",
+    "wrongCredentials": "Apple Account kana pasiwedhi haina kururama",
+    "wrongCode": "Khodhi yekusimbisa haina kururama",
+    "refused": "Apple yaramba kupinda uku",
+    "refusedCode": "Apple yaramba kupinda uku ({code})",
+    "unavailable": "Hazvina kukwanisa kupinda"
+  },
+  "browse": {
+    "new": "Zvitsva",
+    "recommended": "Zvewako",
+    "charts": "Machati"
+  },
+  "collection": {
+    "songs": {
+      "one": "Rwiyo {count}",
+      "other": "Nziyo {count}"
+    },
+    "download": {
+      "one": "Dhawunirodha rwiyo {count}",
+      "other": "Dhawunirodha nziyo {count}"
+    },
+    "selected": "{count} zvasarudzwa",
+    "select": "Sarudza",
+    "selectAll": "Sarudza zvese",
+    "deselectAll": "Bvisa sarudzo yezvese",
+    "unavailable": "Hazviwanikwe"
+  },
+  "artist": {
+    "topSongs": "Nziyo dzepamusoro",
+    "albums": "Maabhamu",
+    "singles": "Singles neEP",
+    "live": "Maabhamu epamoyo",
+    "compilations": "Zviunganidzwa",
+    "allAlbums": "Maabhamu ese",
+    "showAll": "Ratidza zvese",
+    "showLess": "Ratidza zvishoma"
+  },
+  "library": {
+    "playlists": "Malisiti enziyo",
+    "albums": "Maabhamu",
+    "songs": "Nziyo",
+    "noPlaylists": "Hapana malisiti enziyo",
+    "noAlbums": "Hapana maabhamu",
+    "noSongs": "Hapana nziyo"
+  },
+  "types": {
+    "artist": "Muimbi",
+    "album": "Abhamu",
+    "playlist": "Lisiti renziyo",
+    "song": "Rwiyo",
+    "video": "Vhidhiyo"
+  },
+  "search": {
+    "song": "Nziyo dzese",
+    "album": "Maabhamu ese",
+    "artist": "Vaimbi vese",
+    "playlist": "Malisiti ese enziyo",
+    "nothing": "Hapana zvakawanikwa zve“{term}”"
+  },
+  "media": {
+    "download": "Dhawunirodha",
+    "cancel": "Kanzura kudhawunirodha",
+    "downloaded": "Kwadhawunirodhwa",
+    "retry": "Kudhawunirodha kwakundikana, edza zvakare",
+    "again": "Dhawunirodha zvakare",
+    "play": "Ridza",
+    "pause": "Misa zvishoma",
+    "next": "Inotevera",
+    "idle": "Hazvisi kuridza",
+    "goToAlbum": "Enda kuAbhamu",
+    "stopPlaying": "Dzima kuridza"
+  },
+  "downloads": {
+    "empty": "Hapana zvakadhawunirodhwa",
+    "retryAll": "Edza zvese zvakare",
+    "clearFailed": "Bvisa zvakakundikana",
+    "share": "Goverana",
+    "delete": "Dzima",
+    "confirmDelete": {
+      "=1": "Dzima “{title}”?",
+      "other": "Dzima nziyo {count} kubva pa“{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Dzima rwiyo {count}?",
+      "other": "Dzima nziyo {count}?"
+    },
+    "deleteFailed": {
+      "one": "Rwiyo {count} haruna kukwanisa kudzimwa",
+      "other": "Nziyo {count} hadzina kukwanisa kudzimwa"
+    },
+    "sort": "Ronga ne",
+    "orders": {
+      "recent": "Zvichangodhawunirodhwa",
+      "artist": "Muimbi",
+      "size": "Saizi"
+    },
+    "cancelAll": "Kanzura zvese",
+    "musicVideo": "Mavhidhiyo emimhanzi haasati atsigirwa",
+    "unavailable": "Hazviwanikwe munyika kana mudunhu rako",
+    "unknown": "Kukanganisa kusingazivikanwe",
+    "exists": "Zvatodhawunirodhwa kare",
+    "missing": "Kushaya {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "mufananidzo webutiro",
+      "lyrics": "mazwi erwiyo",
+      "tags": "mateki"
+    },
+    "substitute": "Kwashandiswa shanduro kubva pa“{album}”"
+  },
+  "settings": {
+    "title": "Marongero",
+    "quality": "Hunhu hweruzha",
+    "lossless": "Pasina kurasikirwa",
+    "high": "Pamusoro (256 kbps)",
+    "low": "Pasi (128 kbps)",
+    "concurrency": "Kudhawunirodha panguva imwe",
+    "concurrent": "{count}",
+    "overwrite": "Nyora pamusoro pemafaira aripo",
+    "lyrics": "Mazwi erwiyo",
+    "embed": "Isa mukati merwiyo",
+    "file": "Chengetedza sefaira",
+    "off": "Dzima",
+    "plainText": "Rugwaro chete",
+    "wordByWord": "{format} (Izwi neizwi)",
+    "region": "Dunhu rekutsvaga",
+    "followAccount": "Zvakafanana neakaundi",
+    "followAccountRegion": "Zvakafanana neakaundi ({region})",
+    "playback": "Ridza nziyo",
+    "language": "Mutauro",
+    "followSystem": "Zvakafanana nesistimu",
+    "logout": "Buda",
+    "loggingOut": "Kuri kubuda…",
+    "confirmLogout": "Buda ukanzure zvese zviri kudhawunirodhwa?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Bvunza nguva dzose"
+  },
+  "errors": {
+    "launch": "Hazvina kukwanisa kutanga",
+    "engine": "Hazvina kukwanisa kutanga kudzikisira kodhi. Edza zvakare.",
+    "decrypt": "Kudzikisira kodhi kwakundikana. Edza zvakare.",
+    "offline": "Hapana kubatana kweintaneti",
+    "timeout": "Nguva yekubatana yapera. Edza zvakare.",
+    "storage": "Nzvimbo yekuchengetera haina kukwana",
+    "session": "Nguva yako yapera. Buda, wozopinda zvakare.",
+    "tooMany": "Zvikumbiro zvakawandisa. Edza zvakare gare gare.",
+    "busy": "Maseva eApple akabatikana. Edza zvakare gare gare.",
+    "isrc": "Hapana chinoenderana neISRC iyi",
+    "region": "Hazviwanikwe mudunhu rako",
+    "link": "Rinki iyi haitsigirwe",
+    "audio": "Apple haipi ruzha rwerwiyo urwu",
+    "device": "App yeMusic haina kukwanisa kuridza rwiyo urwu. Iva nechokwadi chekuti akaundi yairi kushandisa ine kunyoresa kweApple Music.",
+    "interrupted": "Kudhawunirodha kwakakanganiswa. Edza zvakare.",
+    "other": "Pane zvisina kufamba zvakanaka: {message}",
+    "quality": "Apple haipi hunhu hweruzha uhu"
+  }
+}

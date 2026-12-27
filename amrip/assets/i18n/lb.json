@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Zoumaachen",
+    "retry": "Nach eng Kéier probéieren",
+    "cancel": "Ofbriechen",
+    "done": "Fäerdeg",
+    "more": "Méi",
+    "failed": "Feelgeschloen",
+    "expand": "Opklappen",
+    "collapse": "Zouklappen"
+  },
+  "tabs": {
+    "browse": "Entdecken",
+    "library": "Mediatheik",
+    "downloads": "Downloads",
+    "search": "Sichen"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Lidd gëtt nach erofgelueden",
+      "other": "{count} Lidder ginn nach erofgelueden"
+    },
+    "minimize": "Miniméieren a weider eroflueden",
+    "cancelAndClose": "Downloads ofbriechen an zoumaachen"
+  },
+  "login": {
+    "title": "Umellen",
+    "account": "Apple Account",
+    "password": "Passwuert",
+    "code": "Verifikatiounscode",
+    "wrongCredentials": "Falschen Apple Account oder Passwuert",
+    "wrongCode": "Falsche Verifikatiounscode",
+    "refused": "Apple huet dës Umeldung ofgeleent",
+    "refusedCode": "Apple huet dës Umeldung ofgeleent ({code})",
+    "unavailable": "Konnt sech net umellen"
+  },
+  "browse": {
+    "new": "Nei",
+    "recommended": "Fir dech",
+    "charts": "Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Lidd",
+      "other": "{count} Lidder"
+    },
+    "download": {
+      "one": "{count} Lidd eroflueden",
+      "other": "{count} Lidder eroflueden"
+    },
+    "selected": "{count} ausgewielt",
+    "select": "Auswielen",
+    "selectAll": "Alles auswielen",
+    "deselectAll": "Auswiel ophiewen",
+    "unavailable": "Net verfügbar"
+  },
+  "artist": {
+    "topSongs": "Top-Lidder",
+    "albums": "Alben",
+    "singles": "Singelen & EPen",
+    "live": "Live-Alben",
+    "compilations": "Kompilatiounen",
+    "allAlbums": "All Alben",
+    "showAll": "Alles weisen",
+    "showLess": "Manner weisen"
+  },
+  "library": {
+    "playlists": "Playlëschten",
+    "albums": "Alben",
+    "songs": "Lidder",
+    "noPlaylists": "Keng Playlëschten",
+    "noAlbums": "Keng Alben",
+    "noSongs": "Keng Lidder"
+  },
+  "types": {
+    "artist": "Kënschtler",
+    "album": "Album",
+    "playlist": "Playlëscht",
+    "song": "Lidd",
+    "video": "Video"
+  },
+  "search": {
+    "song": "All Lidder",
+    "album": "All Alben",
+    "artist": "All Kënschtler",
+    "playlist": "All Playlëschten",
+    "nothing": "Keng Resultater fir „{term}“"
+  },
+  "media": {
+    "download": "Eroflueden",
+    "cancel": "Download ofbriechen",
+    "downloaded": "Erofgelueden",
+    "retry": "Download feelgeschloen, nach eng Kéier probéieren",
+    "again": "Nach eng Kéier eroflueden",
+    "play": "Ofspillen",
+    "pause": "Paus",
+    "next": "Nächst",
+    "idle": "Näischt gëtt ofgespillt",
+    "goToAlbum": "Op den Album goen",
+    "stopPlaying": "Ofspillen stoppen"
+  },
+  "downloads": {
+    "empty": "Keng Downloads",
+    "retryAll": "Alles nach eng Kéier probéieren",
+    "clearFailed": "Feelgeschloener läschen",
+    "share": "Deelen",
+    "delete": "Läschen",
+    "confirmDelete": {
+      "=1": "„{title}“ läschen?",
+      "other": "{count} Lidder aus „{title}“ läschen?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} Lidd läschen?",
+      "other": "{count} Lidder läschen?"
+    },
+    "deleteFailed": {
+      "one": "{count} Lidd konnt net geläscht ginn",
+      "other": "{count} Lidder konnten net geläscht ginn"
+    },
+    "sort": "Sortéieren no",
+    "orders": {
+      "recent": "Kierzlech erofgelueden",
+      "artist": "Kënschtler",
+      "size": "Gréisst"
+    },
+    "cancelAll": "Alles ofbriechen",
+    "musicVideo": "Museksvideoe ginn nach net ënnerstëtzt",
+    "unavailable": "Net an dengem Land oder denger Regioun verfügbar",
+    "unknown": "Onbekannte Feeler",
+    "exists": "Schonns erofgelueden",
+    "missing": "Et feelt: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "Cover",
+      "lyrics": "Liddtext",
+      "tags": "Tags"
+    },
+    "substitute": "D’Versioun vun „{album}“ gouf benotzt"
+  },
+  "settings": {
+    "title": "Astellungen",
+    "quality": "Audioqualitéit",
+    "lossless": "Verloschtfräi",
+    "high": "Héich (256 kbps)",
+    "low": "Niddereg (128 kbps)",
+    "concurrency": "Gläichzäiteg Downloads",
+    "concurrent": "{count}",
+    "overwrite": "Bestehend Dateie iwwerschreiwen",
+    "lyrics": "Liddtext",
+    "embed": "An d’Lidd abetten",
+    "file": "Als Datei späicheren",
+    "off": "Aus",
+    "plainText": "Einfachen Text",
+    "wordByWord": "{format} (Wuert fir Wuert)",
+    "region": "Regioun zum Entdecken",
+    "followAccount": "Wéi de Kont",
+    "followAccountRegion": "Wéi de Kont ({region})",
+    "playback": "Lidder ofspillen",
+    "language": "Sprooch",
+    "followSystem": "Wéi de System",
+    "logout": "Ofmellen",
+    "loggingOut": "Gëtt ofgemellt…",
+    "confirmLogout": "Ofmellen an all Downloads ofbriechen?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Allkéier froen"
+  },
+  "errors": {
+    "launch": "Konnt net starten",
+    "engine": "Entschlësselung konnt net gestart ginn. Probéier et nach eng Kéier.",
+    "decrypt": "Entschlësselung feelgeschloen. Probéier et nach eng Kéier.",
+    "offline": "Keng Internetverbindung",
+    "timeout": "D’Verbindung huet ze laang gedauert. Probéier et nach eng Kéier.",
+    "storage": "Net genuch Späicherplaz",
+    "session": "Deng Sessioun ass ofgelaf. Mell dech of an dann nees un.",
+    "tooMany": "Ze vill Ufroen. Probéier et méi spéit nach eng Kéier.",
+    "busy": "D’Servere vun Apple si beschäftegt. Probéier et méi spéit nach eng Kéier.",
+    "isrc": "Keen Treffer fir dësen ISRC",
+    "region": "Net an denger Regioun verfügbar",
+    "link": "Dëse Link gëtt net ënnerstëtzt",
+    "audio": "Apple liwwert keen Audio fir dëst Lidd",
+    "device": "D’Musek-App konnt dëst Lidd net ofspillen. Kuck no, ob de Kont, deen se benotzt, en Apple Music-Abo huet.",
+    "interrupted": "Den Download gouf ënnerbrach. Probéier et nach eng Kéier.",
+    "other": "Eppes ass schif gaangen: {message}",
+    "quality": "Apple bitt dës Audioqualitéit net un"
+  }
+}

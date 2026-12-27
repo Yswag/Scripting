@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Serriñ",
+    "retry": "Klask en-dro",
+    "cancel": "Nullañ",
+    "done": "Echu",
+    "more": "Muioc’h",
+    "failed": "C’hwitet",
+    "expand": "Astenn",
+    "collapse": "Bihanaat"
+  },
+  "tabs": {
+    "browse": "Furchal",
+    "library": "Levraoueg",
+    "downloads": "Pellgargadennoù",
+    "search": "Klask"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} kanaouenn o pellgargañ c’hoazh",
+      "other": "{count} kanaouenn o pellgargañ c’hoazh"
+    },
+    "minimize": "Bihanaat ha kenderc’hel da bellgargañ",
+    "cancelAndClose": "Nullañ ar pellgargadennoù ha serriñ"
+  },
+  "login": {
+    "title": "Kevreañ",
+    "account": "Apple Account",
+    "password": "Ger-tremen",
+    "code": "Kod gwiriañ",
+    "wrongCredentials": "Apple Account pe ger-tremen direizh",
+    "wrongCode": "Kod gwiriañ direizh",
+    "refused": "Nac’het eo bet ar c’hevreañ-mañ gant Apple",
+    "refusedCode": "Nac’het eo bet ar c’hevreañ-mañ gant Apple ({code})",
+    "unavailable": "N’haller ket kevreañ"
+  },
+  "browse": {
+    "new": "Nevez",
+    "recommended": "Evidoc’h",
+    "charts": "Renkadurioù"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} kanaouenn",
+      "other": "{count} kanaouenn"
+    },
+    "download": {
+      "one": "Pellgargañ {count} kanaouenn",
+      "other": "Pellgargañ {count} kanaouenn"
+    },
+    "selected": "{count} diuzet",
+    "select": "Diuzañ",
+    "selectAll": "Diuzañ pep tra",
+    "deselectAll": "Diziuzañ pep tra",
+    "unavailable": "Dihegerz"
+  },
+  "artist": {
+    "topSongs": "Kanaouennoù gwellañ",
+    "albums": "Albomoù",
+    "singles": "Singleoù hag EP",
+    "live": "Albomoù war al leurenn",
+    "compilations": "Dastumadoù",
+    "allAlbums": "An holl albomoù",
+    "showAll": "Diskouez pep tra",
+    "showLess": "Diskouez nebeutoc’h"
+  },
+  "library": {
+    "playlists": "Rolloù-lenn",
+    "albums": "Albomoù",
+    "songs": "Kanaouennoù",
+    "noPlaylists": "Roll-lenn ebet",
+    "noAlbums": "Albom ebet",
+    "noSongs": "Kanaouenn ebet"
+  },
+  "types": {
+    "artist": "Arzour",
+    "album": "Albom",
+    "playlist": "Roll-lenn",
+    "song": "Kanaouenn",
+    "video": "Video"
+  },
+  "search": {
+    "song": "An holl ganaouennoù",
+    "album": "An holl albomoù",
+    "artist": "An holl arzourien",
+    "playlist": "An holl rolloù-lenn",
+    "nothing": "Disoc’h ebet evit «{term}»"
+  },
+  "media": {
+    "download": "Pellgargañ",
+    "cancel": "Nullañ ar pellgargañ",
+    "downloaded": "Pellgarget",
+    "retry": "C’hwitet ar pellgargañ, klaskit en-dro",
+    "again": "Pellgargañ en-dro",
+    "play": "Lenn",
+    "pause": "Ehan",
+    "next": "War-lerc’h",
+    "idle": "Netra o lenn",
+    "goToAlbum": "Mont d’an albom",
+    "stopPlaying": "Paouez gant al lenn"
+  },
+  "downloads": {
+    "empty": "Pellgargadenn ebet",
+    "retryAll": "Klask pep tra en-dro",
+    "clearFailed": "Skarzhañ ar re c’hwitet",
+    "share": "Rannañ",
+    "delete": "Dilemel",
+    "confirmDelete": {
+      "=1": "Dilemel «{title}»?",
+      "other": "Dilemel {count} kanaouenn eus «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Dilemel {count} kanaouenn?",
+      "other": "Dilemel {count} kanaouenn?"
+    },
+    "deleteFailed": {
+      "one": "N’haller ket dilemel {count} kanaouenn",
+      "other": "N’haller ket dilemel {count} kanaouenn"
+    },
+    "sort": "Urzhiañ hervez",
+    "orders": {
+      "recent": "Pellgarget nevez zo",
+      "artist": "Arzour",
+      "size": "Ment"
+    },
+    "cancelAll": "Nullañ pep tra",
+    "musicVideo": "Ne vez ket skoret ar videoioù sonerezh c’hoazh",
+    "unavailable": "Dihegerz en ho pro pe en ho rannvro",
+    "unknown": "Fazi dianav",
+    "exists": "Pellgarget dija",
+    "missing": "Mankout a ra : {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "golo",
+      "lyrics": "komzoù",
+      "tags": "balizennoù"
+    },
+    "substitute": "Implijet eo bet stumm «{album}»"
+  },
+  "settings": {
+    "title": "Arventennoù",
+    "quality": "Perzhded ar son",
+    "lossless": "Hep koll",
+    "high": "Uhel (256 kbps)",
+    "low": "Izel (128 kbps)",
+    "concurrency": "Pellgargadennoù war un dro",
+    "concurrent": "{count}",
+    "overwrite": "Flastrañ ar restroù zo anezho",
+    "lyrics": "Komzoù",
+    "embed": "Enframmañ er ganaouenn",
+    "file": "Enrollañ evel restr",
+    "off": "Diweredekaet",
+    "plainText": "Testenn blaen",
+    "wordByWord": "{format} (ger-ha-ger)",
+    "region": "Rannvro furchal",
+    "followAccount": "Heñvel ouzh ar gont",
+    "followAccountRegion": "Heñvel ouzh ar gont ({region})",
+    "playback": "Lenn kanaouennoù",
+    "language": "Yezh",
+    "followSystem": "Heñvel ouzh ar reizhiad",
+    "logout": "Digevreañ",
+    "loggingOut": "O tigevreañ…",
+    "confirmLogout": "Digevreañ ha nullañ an holl bellgargadennoù?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Goulenn bep gwech"
+  },
+  "errors": {
+    "launch": "N’haller ket loc’hañ",
+    "engine": "N’haller ket loc’hañ an dizifrañ. Klaskit en-dro.",
+    "decrypt": "C’hwitet eo an dizifrañ. Klaskit en-dro.",
+    "offline": "Kennask internet ebet",
+    "timeout": "Aet eo ar c’hennask dreist d’an amzer. Klaskit en-dro.",
+    "storage": "N’eus ket a-walc’h a blas kadaviñ",
+    "session": "Echu eo gant ho talc’h. Digevreit ha kevreit en-dro.",
+    "tooMany": "Re a azgoulennoù. Klaskit en-dro diwezhatoc’h.",
+    "busy": "Ac’hubet eo servijerioù Apple. Klaskit en-dro diwezhatoc’h.",
+    "isrc": "Disoc’h ebet evit an ISRC-mañ",
+    "region": "Dihegerz en ho rannvro",
+    "link": "Ne vez ket skoret al liamm-mañ",
+    "audio": "Ne vez ket pourchaset son gant Apple evit ar ganaouenn-mañ",
+    "device": "N’hall ket an arload Sonerezh lenn ar ganaouenn-mañ. Gwiriekait he deus ar gont implijet ur c’houmanant Apple Music.",
+    "interrupted": "Torret eo bet ar pellgargañ. Klaskit en-dro.",
+    "other": "Ur fazi zo c’hoarvezet : {message}",
+    "quality": "Ne ginn ket Apple ar perzhded son-mañ"
+  }
+}

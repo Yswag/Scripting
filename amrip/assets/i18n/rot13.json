@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Pybfr",
+    "retry": "Gel Ntnva",
+    "cancel": "Pnapry",
+    "done": "Qbar",
+    "more": "Zber",
+    "failed": "Snvyrq",
+    "expand": "Rkcnaq",
+    "collapse": "Pbyyncfr"
+  },
+  "tabs": {
+    "browse": "Oebjfr",
+    "library": "Yvoenel",
+    "downloads": "Qbjaybnqf",
+    "search": "Frnepu"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Fbat Fgvyy Qbjaybnqvat",
+      "other": "{count} Fbatf Fgvyy Qbjaybnqvat"
+    },
+    "minimize": "Zvavzvmr naq Xrrc Qbjaybnqvat",
+    "cancelAndClose": "Pnapry Qbjaybnqf naq Pybfr"
+  },
+  "login": {
+    "title": "Fvta Va",
+    "account": "Nccyr Nppbhag",
+    "password": "Cnffjbeq",
+    "code": "Irevsvpngvba Pbqr",
+    "wrongCredentials": "Vapbeerpg Nccyr Nppbhag be cnffjbeq",
+    "wrongCode": "Vapbeerpg irevsvpngvba pbqr",
+    "refused": "Nccyr qrpyvarq guvf fvta-va",
+    "refusedCode": "Nccyr qrpyvarq guvf fvta-va ({code})",
+    "unavailable": "Pbhyqa’g fvta va"
+  },
+  "browse": {
+    "new": "Arj",
+    "recommended": "Sbe Lbh",
+    "charts": "Punegf"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Fbat",
+      "other": "{count} Fbatf"
+    },
+    "download": {
+      "one": "Qbjaybnq {count} Fbat",
+      "other": "Qbjaybnq {count} Fbatf"
+    },
+    "selected": "{count} Fryrpgrq",
+    "select": "Fryrpg",
+    "selectAll": "Fryrpg Nyy",
+    "deselectAll": "Qrfryrpg Nyy",
+    "unavailable": "Haninvynoyr"
+  },
+  "artist": {
+    "topSongs": "Gbc Fbatf",
+    "albums": "Nyohzf",
+    "singles": "Fvatyrf & RCf",
+    "live": "Yvir Nyohzf",
+    "compilations": "Pbzcvyngvbaf",
+    "allAlbums": "Nyy Nyohzf",
+    "showAll": "Fubj Nyy",
+    "showLess": "Fubj Yrff"
+  },
+  "library": {
+    "playlists": "Cynlyvfgf",
+    "albums": "Nyohzf",
+    "songs": "Fbatf",
+    "noPlaylists": "Ab Cynlyvfgf",
+    "noAlbums": "Ab Nyohzf",
+    "noSongs": "Ab Fbatf"
+  },
+  "types": {
+    "artist": "Negvfg",
+    "album": "Nyohz",
+    "playlist": "Cynlyvfg",
+    "song": "Fbat",
+    "video": "Ivqrb"
+  },
+  "search": {
+    "song": "Nyy Fbatf",
+    "album": "Nyy Nyohzf",
+    "artist": "Nyy Negvfgf",
+    "playlist": "Nyy Cynlyvfgf",
+    "nothing": "Ab erfhygf sbe “{term}”"
+  },
+  "media": {
+    "download": "Qbjaybnq",
+    "cancel": "Pnapry qbjaybnq",
+    "downloaded": "Qbjaybnqrq",
+    "retry": "Qbjaybnq snvyrq, gel ntnva",
+    "again": "Qbjaybnq ntnva",
+    "play": "Cynl",
+    "pause": "Cnhfr",
+    "next": "Arkg",
+    "idle": "Abg Cynlvat",
+    "goToAlbum": "Tb gb Nyohz",
+    "stopPlaying": "Ghea Bss Cynlonpx"
+  },
+  "downloads": {
+    "empty": "Ab Qbjaybnqf",
+    "retryAll": "Ergel Nyy",
+    "clearFailed": "Pyrne Snvyrq",
+    "share": "Funer",
+    "delete": "Qryrgr",
+    "confirmDelete": {
+      "=1": "Qryrgr “{title}”?",
+      "other": "Qryrgr {count} fbatf sebz “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Qryrgr {count} fbat?",
+      "other": "Qryrgr {count} fbatf?"
+    },
+    "deleteFailed": {
+      "one": "{count} fbat pbhyqa’g or qryrgrq",
+      "other": "{count} fbatf pbhyqa’g or qryrgrq"
+    },
+    "sort": "Fbeg Ol",
+    "orders": {
+      "recent": "Erpragyl Qbjaybnqrq",
+      "artist": "Negvfg",
+      "size": "Fvmr"
+    },
+    "cancelAll": "Pnapry Nyy",
+    "musicVideo": "Zhfvp ivqrbf nera’g fhccbegrq lrg",
+    "unavailable": "Abg ninvynoyr va lbhe pbhagel be ertvba",
+    "unknown": "Haxabja reebe",
+    "exists": "Nyernql qbjaybnqrq",
+    "missing": "Zvffvat {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "negjbex",
+      "lyrics": "ylevpf",
+      "tags": "gntf"
+    },
+    "substitute": "Hfrq gur irefvba sebz “{album}”"
+  },
+  "settings": {
+    "title": "Frggvatf",
+    "quality": "Nhqvb Dhnyvgl",
+    "lossless": "Ybffyrff",
+    "high": "Uvtu (256 xocf)",
+    "low": "Ybj (128 xocf)",
+    "concurrency": "Fvzhygnarbhf Qbjaybnqf",
+    "concurrent": "{count}",
+    "overwrite": "Birejevgr Rkvfgvat Svyrf",
+    "lyrics": "Ylevpf",
+    "embed": "Rzorq va Fbat",
+    "file": "Fnir nf Svyr",
+    "off": "Bss",
+    "plainText": "Cynva Grkg",
+    "wordByWord": "{format} (Jbeq ol Jbeq)",
+    "region": "Oebjfvat Ertvba",
+    "followAccount": "Fnzr nf Nppbhag",
+    "followAccountRegion": "Fnzr nf Nppbhag ({region})",
+    "playback": "Cynl Fbatf",
+    "language": "Ynathntr",
+    "followSystem": "Fnzr nf Flfgrz",
+    "logout": "Fvta Bhg",
+    "loggingOut": "Fvtavat Bhg…",
+    "confirmLogout": "Fvta bhg naq pnapry nyy qbjaybnqf?",
+    "atmos": "Ngzbf (768 xocf)",
+    "ask": "Nfx Rirel Gvzr"
+  },
+  "errors": {
+    "launch": "Pbhyqa’g Fgneg",
+    "engine": "Pbhyqa’g fgneg qrpelcgvba. Gel ntnva.",
+    "decrypt": "Qrpelcgvba snvyrq. Gel ntnva.",
+    "offline": "Ab vagrearg pbaarpgvba",
+    "timeout": "Gur pbaarpgvba gvzrq bhg. Gel ntnva.",
+    "storage": "Abg rabhtu fgbentr",
+    "session": "Lbhe frffvba rkcverq. Fvta bhg, gura fvta va ntnva.",
+    "tooMany": "Gbb znal erdhrfgf. Gel ntnva yngre.",
+    "busy": "Nccyr’f freiref ner ohfl. Gel ntnva yngre.",
+    "isrc": "Ab zngpu sbe guvf VFEP",
+    "region": "Abg ninvynoyr va lbhe ertvba",
+    "link": "Guvf yvax vfa’g fhccbegrq",
+    "audio": "Nccyr qbrfa’g cebivqr nhqvb sbe guvf fbat",
+    "device": "Gur Zhfvp ncc pbhyqa’g cynl guvf fbat. Znxr fher gur nppbhag vg hfrf unf na Nccyr Zhfvp fhofpevcgvba.",
+    "interrupted": "Gur qbjaybnq jnf vagreehcgrq. Gel ntnva.",
+    "other": "Fbzrguvat jrag jebat: {message}",
+    "quality": "Nccyr qbrfa’g bssre guvf nhqvb dhnyvgl"
+  }
+}

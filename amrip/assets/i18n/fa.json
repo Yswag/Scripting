@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "بستن",
+    "retry": "تلاش مجدد",
+    "cancel": "لغو",
+    "done": "تأیید",
+    "more": "بیشتر",
+    "failed": "ناموفق",
+    "expand": "باز کردن",
+    "collapse": "بستن نما"
+  },
+  "tabs": {
+    "browse": "مرور",
+    "library": "کتابخانه",
+    "downloads": "دانلودها",
+    "search": "جستجو"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} آهنگ هنوز در حال دانلود است",
+      "other": "{count} آهنگ هنوز در حال دانلود است"
+    },
+    "minimize": "کوچک‌کردن و ادامه دانلود",
+    "cancelAndClose": "لغو دانلودها و بستن"
+  },
+  "login": {
+    "title": "ورود",
+    "account": "Apple Account",
+    "password": "رمز عبور",
+    "code": "کد تأیید",
+    "wrongCredentials": "حساب Apple Account یا رمز عبور نادرست است",
+    "wrongCode": "کد تأیید نادرست است",
+    "refused": "Apple این ورود را رد کرد",
+    "refusedCode": "Apple این ورود را رد کرد ({code})",
+    "unavailable": "ورود انجام نشد"
+  },
+  "browse": {
+    "new": "جدید",
+    "recommended": "برای شما",
+    "charts": "برترین‌ها"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} آهنگ",
+      "other": "{count} آهنگ"
+    },
+    "download": {
+      "one": "دانلود {count} آهنگ",
+      "other": "دانلود {count} آهنگ"
+    },
+    "selected": "{count} انتخاب شده",
+    "select": "انتخاب",
+    "selectAll": "انتخاب همه",
+    "deselectAll": "لغو انتخاب همه",
+    "unavailable": "در دسترس نیست"
+  },
+  "artist": {
+    "topSongs": "آهنگ‌های برتر",
+    "albums": "آلبوم‌ها",
+    "singles": "تک‌آهنگ‌ها و EPها",
+    "live": "آلبوم‌های زنده",
+    "compilations": "گردآوری‌ها",
+    "allAlbums": "همه آلبوم‌ها",
+    "showAll": "نمایش همه",
+    "showLess": "نمایش کمتر"
+  },
+  "library": {
+    "playlists": "پلی‌لیست‌ها",
+    "albums": "آلبوم‌ها",
+    "songs": "آهنگ‌ها",
+    "noPlaylists": "پلی‌لیستی وجود ندارد",
+    "noAlbums": "آلبومی وجود ندارد",
+    "noSongs": "آهنگی وجود ندارد"
+  },
+  "types": {
+    "artist": "هنرمند",
+    "album": "آلبوم",
+    "playlist": "پلی‌لیست",
+    "song": "آهنگ",
+    "video": "ویدیو"
+  },
+  "search": {
+    "song": "همه آهنگ‌ها",
+    "album": "همه آلبوم‌ها",
+    "artist": "همه هنرمندان",
+    "playlist": "همه پلی‌لیست‌ها",
+    "nothing": "نتیجه‌ای برای «{term}» یافت نشد"
+  },
+  "media": {
+    "download": "دانلود",
+    "cancel": "لغو دانلود",
+    "downloaded": "دانلود شده",
+    "retry": "دانلود ناموفق بود، دوباره تلاش کنید",
+    "again": "دانلود دوباره",
+    "play": "پخش",
+    "pause": "مکث",
+    "next": "بعدی",
+    "idle": "در حال پخش نیست",
+    "goToAlbum": "رفتن به آلبوم",
+    "stopPlaying": "خاموش کردن پخش"
+  },
+  "downloads": {
+    "empty": "دانلودی وجود ندارد",
+    "retryAll": "تلاش مجدد همه",
+    "clearFailed": "پاک کردن ناموفق‌ها",
+    "share": "اشتراک‌گذاری",
+    "delete": "حذف",
+    "confirmDelete": {
+      "=1": "«{title}» حذف شود؟",
+      "other": "{count} آهنگ از «{title}» حذف شود؟"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} آهنگ حذف شود؟",
+      "other": "{count} آهنگ حذف شود؟"
+    },
+    "deleteFailed": {
+      "one": "{count} آهنگ حذف نشد",
+      "other": "{count} آهنگ حذف نشد"
+    },
+    "sort": "مرتب‌سازی بر اساس",
+    "orders": {
+      "recent": "تازه‌ترین دانلودها",
+      "artist": "هنرمند",
+      "size": "حجم"
+    },
+    "cancelAll": "لغو همه",
+    "musicVideo": "ویدیوهای MV هنوز پشتیبانی نمی‌شوند",
+    "unavailable": "در کشور یا منطقه شما در دسترس نیست",
+    "unknown": "خطای ناشناخته",
+    "exists": "قبلاً دانلود شده",
+    "missing": "فاقد {items}",
+    "missingSeparator": "، ",
+    "missingKinds": {
+      "cover": "کاور",
+      "lyrics": "متن آهنگ",
+      "tags": "برچسب‌ها"
+    },
+    "substitute": "از نسخه «{album}» استفاده شد"
+  },
+  "settings": {
+    "title": "تنظیمات",
+    "quality": "کیفیت صدا",
+    "lossless": "بدون افت کیفیت (Lossless)",
+    "high": "بالا (256 kbps)",
+    "low": "پایین (128 kbps)",
+    "concurrency": "دانلودهای هم‌زمان",
+    "concurrent": "{count}",
+    "overwrite": "بازنویسی فایل‌های موجود",
+    "lyrics": "متن آهنگ",
+    "embed": "درج در آهنگ",
+    "file": "ذخیره به‌عنوان فایل",
+    "off": "خاموش",
+    "plainText": "متن ساده",
+    "wordByWord": "{format} (کلمه به کلمه)",
+    "region": "منطقه مرور",
+    "followAccount": "همانند حساب",
+    "followAccountRegion": "همانند حساب ({region})",
+    "playback": "پخش آهنگ‌ها",
+    "language": "زبان",
+    "followSystem": "همانند سیستم",
+    "logout": "خروج",
+    "loggingOut": "در حال خروج…",
+    "confirmLogout": "خارج شوید و همه دانلودها لغو شوند؟",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "هر بار بپرسید"
+  },
+  "errors": {
+    "launch": "شروع نشد",
+    "engine": "رمزگشایی آغاز نشد. دوباره تلاش کنید.",
+    "decrypt": "رمزگشایی ناموفق بود. دوباره تلاش کنید.",
+    "offline": "اتصال اینترنت برقرار نیست",
+    "timeout": "زمان اتصال به پایان رسید. دوباره تلاش کنید.",
+    "storage": "فضای ذخیره‌سازی کافی نیست",
+    "session": "نشست شما منقضی شده است. خارج شوید و دوباره وارد شوید.",
+    "tooMany": "درخواست‌های بیش از حد. بعداً دوباره تلاش کنید.",
+    "busy": "سرورهای Apple شلوغ هستند. بعداً دوباره تلاش کنید.",
+    "isrc": "موردی برای این ISRC یافت نشد",
+    "region": "در منطقه شما در دسترس نیست",
+    "link": "این پیوند پشتیبانی نمی‌شود",
+    "audio": "Apple صدایی برای این آهنگ ارائه نمی‌دهد",
+    "device": "برنامه موسیقی نتوانست این آهنگ را پخش کند. مطمئن شوید حساب آن اشتراک Apple Music دارد.",
+    "interrupted": "دانلود قطع شد. دوباره تلاش کنید.",
+    "other": "مشکلی پیش آمد: {message}",
+    "quality": "Apple این کیفیت صدا را ارائه نمی‌دهد"
+  }
+}

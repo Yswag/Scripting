@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "熄咗佢",
+    "retry": "再試一次",
+    "cancel": "取消",
+    "done": "搞掂",
+    "more": "更多",
+    "failed": "失敗咗",
+    "expand": "展開",
+    "collapse": "收埋"
+  },
+  "tabs": {
+    "browse": "睇下",
+    "library": "音樂庫",
+    "downloads": "下載",
+    "search": "搵嘢"
+  },
+  "leave": {
+    "downloading": "仲有 {count} 首歌下載緊",
+    "minimize": "縮細並繼續下載",
+    "cancelAndClose": "取消下載並關閉"
+  },
+  "login": {
+    "title": "登入",
+    "account": "Apple Account",
+    "password": "密碼",
+    "code": "驗證碼",
+    "wrongCredentials": "Apple Account 或者密碼唔啱",
+    "wrongCode": "驗證碼唔啱",
+    "refused": "Apple 拒絕咗呢次登入",
+    "refusedCode": "Apple 拒絕咗呢次登入（{code}）",
+    "unavailable": "而家登入唔到"
+  },
+  "browse": {
+    "new": "最新",
+    "recommended": "推介俾你",
+    "charts": "排行榜"
+  },
+  "collection": {
+    "songs": "{count} 首歌",
+    "download": "下載呢 {count} 首歌",
+    "selected": "揀咗 {count} 首",
+    "select": "揀選",
+    "selectAll": "全揀",
+    "deselectAll": "全部唔揀",
+    "unavailable": "冇得用"
+  },
+  "artist": {
+    "topSongs": "熱門歌曲",
+    "albums": "專輯",
+    "singles": "單曲同 EP",
+    "live": "現場專輯",
+    "compilations": "精選輯",
+    "allAlbums": "全部專輯",
+    "showAll": "睇晒全部",
+    "showLess": "收埋啲"
+  },
+  "library": {
+    "playlists": "歌單",
+    "albums": "專輯",
+    "songs": "歌曲",
+    "noPlaylists": "冇歌單",
+    "noAlbums": "冇專輯",
+    "noSongs": "冇歌曲"
+  },
+  "types": {
+    "artist": "歌手",
+    "album": "專輯",
+    "playlist": "歌單",
+    "song": "歌曲",
+    "video": "影片"
+  },
+  "search": {
+    "song": "全部歌曲",
+    "album": "全部專輯",
+    "artist": "全部歌手",
+    "playlist": "全部歌單",
+    "nothing": "搵唔到同「{term}」有關嘅結果"
+  },
+  "media": {
+    "download": "下載",
+    "cancel": "取消下載",
+    "downloaded": "下載咗",
+    "retry": "下載失敗，再試一次",
+    "again": "再下載一次",
+    "play": "播",
+    "pause": "暫停",
+    "next": "下一首",
+    "idle": "冇播緊歌",
+    "goToAlbum": "去專輯",
+    "stopPlaying": "熄咗播歌"
+  },
+  "downloads": {
+    "empty": "冇下載紀錄",
+    "retryAll": "全部再試",
+    "clearFailed": "清走失敗項目",
+    "share": "分享",
+    "delete": "刪除",
+    "confirmDelete": {
+      "=1": "要刪除「{title}」？",
+      "other": "要刪除「{title}」入面嘅 {count} 首歌？"
+    },
+    "confirmDeleteSelected": "要刪除呢 {count} 首歌？",
+    "deleteFailed": "有 {count} 首歌刪除唔到",
+    "sort": "排序方式",
+    "orders": {
+      "recent": "最近下載",
+      "artist": "歌手",
+      "size": "檔案大細"
+    },
+    "cancelAll": "全部取消",
+    "musicVideo": "暫時未支援下載 MV",
+    "unavailable": "你嘅國家或地區用唔到",
+    "unknown": "未知錯誤",
+    "exists": "之前下載咗",
+    "missing": "少咗{items}",
+    "missingSeparator": "、",
+    "missingKinds": {
+      "cover": "封面",
+      "lyrics": "歌詞",
+      "tags": "標籤"
+    },
+    "substitute": "用咗「{album}」嘅版本"
+  },
+  "settings": {
+    "title": "設定",
+    "quality": "音質",
+    "lossless": "無損",
+    "high": "高音質（256 kbps）",
+    "low": "低音質（128 kbps）",
+    "concurrency": "同時下載數量",
+    "concurrent": "{count}",
+    "overwrite": "覆蓋現有檔案",
+    "lyrics": "歌詞",
+    "embed": "嵌入歌曲入面",
+    "file": "另外存做檔案",
+    "off": "熄",
+    "plainText": "純文字",
+    "wordByWord": "{format}（逐隻字）",
+    "region": "瀏覽地區",
+    "followAccount": "跟返帳號",
+    "followAccountRegion": "跟返帳號（{region}）",
+    "playback": "播歌功能",
+    "language": "語言",
+    "followSystem": "跟返系統",
+    "logout": "登出",
+    "loggingOut": "登出緊…",
+    "confirmLogout": "要登出並取消全部下載？",
+    "atmos": "Atmos（768 kbps）",
+    "ask": "次次都問"
+  },
+  "errors": {
+    "launch": "開唔到",
+    "engine": "開唔到解密引擎，再試一次。",
+    "decrypt": "解密失敗，再試一次。",
+    "offline": "冇連上網",
+    "timeout": "連線超時，再試一次。",
+    "storage": "儲存空間唔夠",
+    "session": "登入過咗期，請先登出再登入過。",
+    "tooMany": "請求太密，陣間再試。",
+    "busy": "Apple 伺服器忙緊，陣間再試。",
+    "isrc": "搵唔到呢個 ISRC 嘅歌曲",
+    "region": "你嘅地區用唔到",
+    "link": "唔支援呢條連結",
+    "audio": "Apple 冇提供呢首歌嘅音訊",
+    "device": "音樂 App 播唔到呢首歌，睇下入面個帳號係咪有訂閱 Apple Music。",
+    "interrupted": "下載斷咗線，再試一次。",
+    "other": "出咗問題：{message}",
+    "quality": "Apple 冇提供呢個音質"
+  }
+}

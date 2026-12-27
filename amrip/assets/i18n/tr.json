@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Kapat",
+    "retry": "Tekrar Dene",
+    "cancel": "Vazgeç",
+    "done": "Bitti",
+    "more": "Daha Fazla",
+    "failed": "Başarısız",
+    "expand": "Genişlet",
+    "collapse": "Daralt"
+  },
+  "tabs": {
+    "browse": "Göz At",
+    "library": "Arşiv",
+    "downloads": "İndirilenler",
+    "search": "Ara"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} şarkı hâlâ indiriliyor",
+      "other": "{count} şarkı hâlâ indiriliyor"
+    },
+    "minimize": "Küçült ve İndirmeye Devam Et",
+    "cancelAndClose": "İndirmeleri İptal Et ve Kapat"
+  },
+  "login": {
+    "title": "Giriş Yap",
+    "account": "Apple Account",
+    "password": "Parola",
+    "code": "Doğrulama Kodu",
+    "wrongCredentials": "Apple Account veya parola yanlış",
+    "wrongCode": "Doğrulama kodu yanlış",
+    "refused": "Apple bu girişi reddetti",
+    "refusedCode": "Apple bu girişi reddetti ({code})",
+    "unavailable": "Giriş yapılamadı"
+  },
+  "browse": {
+    "new": "Yeni",
+    "recommended": "Sizin İçin",
+    "charts": "Listeler"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Şarkı",
+      "other": "{count} Şarkı"
+    },
+    "download": {
+      "one": "{count} Şarkıyı İndir",
+      "other": "{count} Şarkıyı İndir"
+    },
+    "selected": "{count} Seçildi",
+    "select": "Seç",
+    "selectAll": "Tümünü Seç",
+    "deselectAll": "Seçimi Kaldır",
+    "unavailable": "Kullanılamıyor"
+  },
+  "artist": {
+    "topSongs": "En İyi Şarkılar",
+    "albums": "Albümler",
+    "singles": "Single'lar ve EP'ler",
+    "live": "Konser Albümleri",
+    "compilations": "Derlemeler",
+    "allAlbums": "Tüm Albümler",
+    "showAll": "Tümünü Göster",
+    "showLess": "Daha Az Göster"
+  },
+  "library": {
+    "playlists": "Listeler",
+    "albums": "Albümler",
+    "songs": "Şarkılar",
+    "noPlaylists": "Liste Yok",
+    "noAlbums": "Albüm Yok",
+    "noSongs": "Şarkı Yok"
+  },
+  "types": {
+    "artist": "Sanatçı",
+    "album": "Albüm",
+    "playlist": "Liste",
+    "song": "Şarkı",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Tüm Şarkılar",
+    "album": "Tüm Albümler",
+    "artist": "Tüm Sanatçılar",
+    "playlist": "Tüm Listeler",
+    "nothing": "“{term}” için sonuç yok"
+  },
+  "media": {
+    "download": "İndir",
+    "cancel": "İndirmeyi iptal et",
+    "downloaded": "İndirildi",
+    "retry": "İndirme başarısız, tekrar dene",
+    "again": "Tekrar indir",
+    "play": "Çal",
+    "pause": "Duraklat",
+    "next": "Sonraki",
+    "idle": "Çalmıyor",
+    "goToAlbum": "Albüme Git",
+    "stopPlaying": "Oynatmayı Kapat"
+  },
+  "downloads": {
+    "empty": "İndirme Yok",
+    "retryAll": "Tümünü Yeniden Dene",
+    "clearFailed": "Başarısızları Temizle",
+    "share": "Paylaş",
+    "delete": "Sil",
+    "confirmDelete": {
+      "=1": "“{title}” silinsin mi?",
+      "other": "“{title}” içindeki {count} şarkı silinsin mi?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} şarkı silinsin mi?",
+      "other": "{count} şarkı silinsin mi?"
+    },
+    "deleteFailed": {
+      "one": "{count} şarkı silinemedi",
+      "other": "{count} şarkı silinemedi"
+    },
+    "sort": "Sırala",
+    "orders": {
+      "recent": "Son İndirilenler",
+      "artist": "Sanatçı",
+      "size": "Boyut"
+    },
+    "cancelAll": "Tümünü İptal Et",
+    "musicVideo": "MV videoları henüz desteklenmiyor",
+    "unavailable": "Ülkenizde veya bölgenizde kullanılamıyor",
+    "unknown": "Bilinmeyen hata",
+    "exists": "Zaten indirildi",
+    "missing": "Eksik: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kapak",
+      "lyrics": "şarkı sözleri",
+      "tags": "etiketler"
+    },
+    "substitute": "“{album}” albümündeki sürüm kullanıldı"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "quality": "Ses Kalitesi",
+    "lossless": "Kayıpsız (Lossless)",
+    "high": "Yüksek (256 kbps)",
+    "low": "Düşük (128 kbps)",
+    "concurrency": "Eşzamanlı İndirme",
+    "concurrent": "{count}",
+    "overwrite": "Mevcut Dosyaların Üzerine Yaz",
+    "lyrics": "Şarkı Sözleri",
+    "embed": "Şarkıya Göm",
+    "file": "Dosya Olarak Kaydet",
+    "off": "Kapalı",
+    "plainText": "Düz Metin",
+    "wordByWord": "{format} (Kelime Kelime)",
+    "region": "Göz Atma Bölgesi",
+    "followAccount": "Hesapla Aynı",
+    "followAccountRegion": "Hesapla Aynı ({region})",
+    "playback": "Şarkıları Çal",
+    "language": "Dil",
+    "followSystem": "Sistemle Aynı",
+    "logout": "Çıkış Yap",
+    "loggingOut": "Çıkış Yapılıyor…",
+    "confirmLogout": "Çıkış yapılıp tüm indirmeler iptal edilsin mi?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Her seferinde sor"
+  },
+  "errors": {
+    "launch": "Başlatılamadı",
+    "engine": "Şifre çözme başlatılamadı. Tekrar deneyin.",
+    "decrypt": "Şifre çözme başarısız. Tekrar deneyin.",
+    "offline": "İnternet bağlantısı yok",
+    "timeout": "Bağlantı zaman aşımına uğradı. Tekrar deneyin.",
+    "storage": "Yeterli depolama alanı yok",
+    "session": "Oturumunuzun süresi doldu. Çıkış yapıp tekrar giriş yapın.",
+    "tooMany": "Çok fazla istek. Daha sonra tekrar deneyin.",
+    "busy": "Apple sunucuları meşgul. Daha sonra tekrar deneyin.",
+    "isrc": "Bu ISRC için eşleşme yok",
+    "region": "Bölgenizde kullanılamıyor",
+    "link": "Bu bağlantı desteklenmiyor",
+    "audio": "Apple bu şarkı için ses sağlamıyor",
+    "device": "Müzik uygulaması bu şarkıyı çalamadı. Kullandığı hesapta Apple Music aboneliği olduğundan emin olun.",
+    "interrupted": "İndirme kesintiye uğradı. Tekrar deneyin.",
+    "other": "Bir sorun oluştu: {message}",
+    "quality": "Apple bu ses kalitesini sunmuyor"
+  }
+}

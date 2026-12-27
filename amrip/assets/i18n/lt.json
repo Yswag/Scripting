@@ -1,0 +1,199 @@
+{
+  "common": {
+    "close": "Uždaryti",
+    "retry": "Bandyti dar kartą",
+    "cancel": "Atšaukti",
+    "done": "Atlikta",
+    "more": "Daugiau",
+    "failed": "Nepavyko",
+    "expand": "Išskleisti",
+    "collapse": "Sutraukti"
+  },
+  "tabs": {
+    "browse": "Naršyti",
+    "library": "Biblioteka",
+    "downloads": "Atsisiuntimai",
+    "search": "Ieškoti"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} daina vis dar atsisiunčiama",
+      "few": "{count} dainos vis dar atsisiunčiamos",
+      "many": "{count} dainos vis dar atsisiunčiama",
+      "other": "{count} dainų vis dar atsisiunčiama"
+    },
+    "minimize": "Sumažinti ir tęsti atsisiuntimą",
+    "cancelAndClose": "Atšaukti atsisiuntimus ir uždaryti"
+  },
+  "login": {
+    "title": "Prisijungti",
+    "account": "Apple paskyra",
+    "password": "Slaptažodis",
+    "code": "Patvirtinimo kodas",
+    "wrongCredentials": "Neteisinga Apple paskyra arba slaptažodis",
+    "wrongCode": "Neteisingas patvirtinimo kodas",
+    "refused": "Apple atmetė šį prisijungimą",
+    "refusedCode": "Apple atmetė šį prisijungimą ({code})",
+    "unavailable": "Nepavyko prisijungti"
+  },
+  "browse": {
+    "new": "Nauja",
+    "recommended": "Jums",
+    "charts": "Topai"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} daina",
+      "few": "{count} dainos",
+      "many": "{count} dainos",
+      "other": "{count} dainų"
+    },
+    "download": {
+      "one": "Atsisiųsti {count} dainą",
+      "few": "Atsisiųsti {count} dainas",
+      "many": "Atsisiųsti {count} dainos",
+      "other": "Atsisiųsti {count} dainų"
+    },
+    "selected": "Pasirinkta: {count}",
+    "select": "Pasirinkti",
+    "selectAll": "Pasirinkti viską",
+    "deselectAll": "Atžymėti viską",
+    "unavailable": "Nepasiekiama"
+  },
+  "artist": {
+    "topSongs": "Populiariausios dainos",
+    "albums": "Albumai",
+    "singles": "Singlai ir EP",
+    "live": "Gyvo garso albumai",
+    "compilations": "Rinkiniai",
+    "allAlbums": "Visi albumai",
+    "showAll": "Rodyti viską",
+    "showLess": "Rodyti mažiau"
+  },
+  "library": {
+    "playlists": "Grojaraščiai",
+    "albums": "Albumai",
+    "songs": "Dainos",
+    "noPlaylists": "Nėra grojaraščių",
+    "noAlbums": "Nėra albumų",
+    "noSongs": "Nėra dainų"
+  },
+  "types": {
+    "artist": "Atlikėjas",
+    "album": "Albumas",
+    "playlist": "Grojaraštis",
+    "song": "Daina",
+    "video": "Vaizdo įrašas"
+  },
+  "search": {
+    "song": "Visos dainos",
+    "album": "Visi albumai",
+    "artist": "Visi atlikėjai",
+    "playlist": "Visi grojaraščiai",
+    "nothing": "Nėra rezultatų pagal „{term}“"
+  },
+  "media": {
+    "download": "Atsisiųsti",
+    "cancel": "Atšaukti atsisiuntimą",
+    "downloaded": "Atsisiųsta",
+    "retry": "Atsisiųsti nepavyko, bandyti dar kartą",
+    "again": "Atsisiųsti dar kartą",
+    "play": "Leisti",
+    "pause": "Pristabdyti",
+    "next": "Kitas",
+    "idle": "Nieko neleidžiama",
+    "goToAlbum": "Eiti į albumą",
+    "stopPlaying": "Išjungti atkūrimą"
+  },
+  "downloads": {
+    "empty": "Nėra atsisiuntimų",
+    "retryAll": "Bandyti viską iš naujo",
+    "clearFailed": "Išvalyti nepavykusius",
+    "share": "Bendrinti",
+    "delete": "Ištrinti",
+    "confirmDelete": {
+      "=1": "Ištrinti „{title}“?",
+      "one": "Ištrinti {count} dainą iš „{title}“?",
+      "few": "Ištrinti {count} dainas iš „{title}“?",
+      "many": "Ištrinti {count} dainos iš „{title}“?",
+      "other": "Ištrinti {count} dainų iš „{title}“?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ištrinti {count} dainą?",
+      "few": "Ištrinti {count} dainas?",
+      "many": "Ištrinti {count} dainos?",
+      "other": "Ištrinti {count} dainų?"
+    },
+    "deleteFailed": {
+      "one": "Nepavyko ištrinti {count} dainos",
+      "few": "Nepavyko ištrinti {count} dainų",
+      "many": "Nepavyko ištrinti {count} dainos",
+      "other": "Nepavyko ištrinti {count} dainų"
+    },
+    "sort": "Rūšiuoti pagal",
+    "orders": {
+      "recent": "Neseniai atsisiųsta",
+      "artist": "Atlikėjas",
+      "size": "Dydis"
+    },
+    "cancelAll": "Atšaukti viską",
+    "musicVideo": "Muzikiniai vaizdo klipai dar nepalaikomi",
+    "unavailable": "Nepasiekiama jūsų šalyje ar regione",
+    "unknown": "Nežinoma klaida",
+    "exists": "Jau atsisiųsta",
+    "missing": "Trūksta: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "viršelis",
+      "lyrics": "žodžiai",
+      "tags": "žymės"
+    },
+    "substitute": "Panaudota versija iš „{album}“"
+  },
+  "settings": {
+    "title": "Nustatymai",
+    "quality": "Garso kokybė",
+    "lossless": "Be nuostolių",
+    "high": "Aukšta (256 kbps)",
+    "low": "Žema (128 kbps)",
+    "concurrency": "Atsisiuntimai vienu metu",
+    "concurrent": "{count}",
+    "overwrite": "Perrašyti esamus failus",
+    "lyrics": "Dainų žodžiai",
+    "embed": "Įterpti į dainą",
+    "file": "Išsaugoti kaip failą",
+    "off": "Išjungta",
+    "plainText": "Paprastas tekstas",
+    "wordByWord": "{format} (žodis po žodžio)",
+    "region": "Naršymo regionas",
+    "followAccount": "Kaip paskyroje",
+    "followAccountRegion": "Kaip paskyroje ({region})",
+    "playback": "Dainų atkūrimas",
+    "language": "Kalba",
+    "followSystem": "Kaip sistemoje",
+    "logout": "Atsijungti",
+    "loggingOut": "Atsijungiama…",
+    "confirmLogout": "Atsijungti ir atšaukti visus atsisiuntimus?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Klausti kiekvieną kartą"
+  },
+  "errors": {
+    "launch": "Nepavyko paleisti",
+    "engine": "Nepavyko paleisti iššifravimo. Bandykite dar kartą.",
+    "decrypt": "Iššifravimas nepavyko. Bandykite dar kartą.",
+    "offline": "Nėra interneto ryšio",
+    "timeout": "Baigėsi ryšio laukimo laikas. Bandykite dar kartą.",
+    "storage": "Nepakanka vietos saugykloje",
+    "session": "Jūsų seansas baigėsi. Atsijunkite, tada vėl prisijunkite.",
+    "tooMany": "Per daug užklausų. Bandykite vėliau.",
+    "busy": "Apple serveriai užimti. Bandykite vėliau.",
+    "isrc": "Nerasta atitikmenų šiam ISRC",
+    "region": "Nepasiekiama jūsų regione",
+    "link": "Ši nuoroda nepalaikoma",
+    "audio": "Apple neteikia garso šiai dainai",
+    "device": "Programai „Muzika“ nepavyko leisti šios dainos. Įsitikinkite, kad naudojama paskyra turi „Apple Music“ prenumeratą.",
+    "interrupted": "Atsisiuntimas nutrūko. Bandykite dar kartą.",
+    "other": "Kažkas nutiko ne taip: {message}",
+    "quality": "Apple nesiūlo šios garso kokybės"
+  }
+}

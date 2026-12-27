@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Đóng",
+    "retry": "Thử lại",
+    "cancel": "Hủy",
+    "done": "Xong",
+    "more": "Thêm",
+    "failed": "Thất bại",
+    "expand": "Mở rộng",
+    "collapse": "Thu gọn"
+  },
+  "tabs": {
+    "browse": "Khám phá",
+    "library": "Thư viện",
+    "downloads": "Tải về",
+    "search": "Tìm kiếm"
+  },
+  "leave": {
+    "downloading": "Còn {count} bài hát đang tải về",
+    "minimize": "Thu nhỏ và tiếp tục tải",
+    "cancelAndClose": "Hủy tải về và đóng"
+  },
+  "login": {
+    "title": "Đăng nhập",
+    "account": "Tài khoản Apple",
+    "password": "Mật khẩu",
+    "code": "Mã xác minh",
+    "wrongCredentials": "Tài khoản Apple hoặc mật khẩu không đúng",
+    "wrongCode": "Mã xác minh không đúng",
+    "refused": "Apple đã từ chối lần đăng nhập này",
+    "refusedCode": "Apple đã từ chối lần đăng nhập này ({code})",
+    "unavailable": "Không thể đăng nhập"
+  },
+  "browse": {
+    "new": "Mới",
+    "recommended": "Dành cho bạn",
+    "charts": "Bảng xếp hạng"
+  },
+  "collection": {
+    "songs": "{count} bài hát",
+    "download": "Tải về {count} bài hát",
+    "selected": "Đã chọn {count}",
+    "select": "Chọn",
+    "selectAll": "Chọn tất cả",
+    "deselectAll": "Bỏ chọn tất cả",
+    "unavailable": "Không khả dụng"
+  },
+  "artist": {
+    "topSongs": "Bài hát hàng đầu",
+    "albums": "Album",
+    "singles": "Đĩa đơn & EP",
+    "live": "Album trực tiếp",
+    "compilations": "Album tuyển tập",
+    "allAlbums": "Tất cả album",
+    "showAll": "Xem tất cả",
+    "showLess": "Thu gọn"
+  },
+  "library": {
+    "playlists": "Playlist",
+    "albums": "Album",
+    "songs": "Bài hát",
+    "noPlaylists": "Không có playlist",
+    "noAlbums": "Không có album",
+    "noSongs": "Không có bài hát"
+  },
+  "types": {
+    "artist": "Nghệ sĩ",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Bài hát",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Tất cả bài hát",
+    "album": "Tất cả album",
+    "artist": "Tất cả nghệ sĩ",
+    "playlist": "Tất cả playlist",
+    "nothing": "Không có kết quả cho “{term}”"
+  },
+  "media": {
+    "download": "Tải về",
+    "cancel": "Hủy tải về",
+    "downloaded": "Đã tải về",
+    "retry": "Tải thất bại, thử lại",
+    "again": "Tải lại",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "next": "Tiếp theo",
+    "idle": "Đang không phát",
+    "goToAlbum": "Đi tới album",
+    "stopPlaying": "Tắt phát nhạc"
+  },
+  "downloads": {
+    "empty": "Không có mục tải về",
+    "retryAll": "Thử lại tất cả",
+    "clearFailed": "Xóa mục lỗi",
+    "share": "Chia sẻ",
+    "delete": "Xóa",
+    "confirmDelete": {
+      "=1": "Xóa “{title}”?",
+      "other": "Xóa {count} bài hát khỏi “{title}”?"
+    },
+    "confirmDeleteSelected": "Xóa {count} bài hát?",
+    "deleteFailed": "Không thể xóa {count} bài hát",
+    "sort": "Sắp xếp theo",
+    "orders": {
+      "recent": "Tải gần đây",
+      "artist": "Nghệ sĩ",
+      "size": "Dung lượng"
+    },
+    "cancelAll": "Hủy tất cả",
+    "musicVideo": "Chưa hỗ trợ tải MV",
+    "unavailable": "Không khả dụng ở quốc gia hoặc vùng của bạn",
+    "unknown": "Lỗi không xác định",
+    "exists": "Đã tải về trước đó",
+    "missing": "Thiếu {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "ảnh bìa",
+      "lyrics": "lời bài hát",
+      "tags": "thẻ thông tin"
+    },
+    "substitute": "Đã dùng phiên bản từ “{album}”"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "quality": "Chất lượng âm thanh",
+    "lossless": "Không mất dữ liệu",
+    "high": "Cao (256 kbps)",
+    "low": "Thấp (128 kbps)",
+    "concurrency": "Tải về đồng thời",
+    "concurrent": "{count}",
+    "overwrite": "Ghi đè tệp hiện có",
+    "lyrics": "Lời bài hát",
+    "embed": "Nhúng vào bài hát",
+    "file": "Lưu thành tệp",
+    "off": "Tắt",
+    "plainText": "Văn bản thuần túy",
+    "wordByWord": "{format} (từng chữ)",
+    "region": "Vùng duyệt",
+    "followAccount": "Theo tài khoản",
+    "followAccountRegion": "Theo tài khoản ({region})",
+    "playback": "Phát bài hát",
+    "language": "Ngôn ngữ",
+    "followSystem": "Theo hệ thống",
+    "logout": "Đăng xuất",
+    "loggingOut": "Đang đăng xuất…",
+    "confirmLogout": "Đăng xuất và hủy tất cả mục đang tải về?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Hỏi mỗi lần"
+  },
+  "errors": {
+    "launch": "Không thể khởi động",
+    "engine": "Không thể khởi động trình giải mã. Vui lòng thử lại.",
+    "decrypt": "Giải mã thất bại. Vui lòng thử lại.",
+    "offline": "Không có kết nối Internet",
+    "timeout": "Kết nối đã hết thời gian chờ. Vui lòng thử lại.",
+    "storage": "Không đủ dung lượng lưu trữ",
+    "session": "Phiên đăng nhập đã hết hạn. Vui lòng đăng xuất rồi đăng nhập lại.",
+    "tooMany": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
+    "busy": "Máy chủ Apple đang bận. Vui lòng thử lại sau.",
+    "isrc": "Không tìm thấy bài hát cho ISRC này",
+    "region": "Không khả dụng ở vùng của bạn",
+    "link": "Liên kết này không được hỗ trợ",
+    "audio": "Apple không cung cấp âm thanh cho bài hát này",
+    "device": "Ứng dụng Nhạc không thể phát bài hát này. Hãy đảm bảo tài khoản đang dùng có đăng ký Apple Music.",
+    "interrupted": "Quá trình tải bị gián đoạn. Vui lòng thử lại.",
+    "other": "Đã xảy ra lỗi: {message}",
+    "quality": "Apple không cung cấp chất lượng âm thanh này"
+  }
+}

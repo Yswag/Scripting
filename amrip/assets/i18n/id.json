@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Tutup",
+    "retry": "Coba Lagi",
+    "cancel": "Batal",
+    "done": "Selesai",
+    "more": "Lainnya",
+    "failed": "Gagal",
+    "expand": "Bentangkan",
+    "collapse": "Ciutkan"
+  },
+  "tabs": {
+    "browse": "Jelajahi",
+    "library": "Perpustakaan",
+    "downloads": "Unduhan",
+    "search": "Cari"
+  },
+  "leave": {
+    "downloading": "{count} Lagu Masih Diunduh",
+    "minimize": "Perkecil dan Lanjutkan Unduhan",
+    "cancelAndClose": "Batalkan Unduhan dan Tutup"
+  },
+  "login": {
+    "title": "Masuk",
+    "account": "Apple Account",
+    "password": "Kata Sandi",
+    "code": "Kode Verifikasi",
+    "wrongCredentials": "Apple Account atau kata sandi salah",
+    "wrongCode": "Kode verifikasi salah",
+    "refused": "Apple menolak proses masuk ini",
+    "refusedCode": "Apple menolak proses masuk ini ({code})",
+    "unavailable": "Tidak dapat masuk"
+  },
+  "browse": {
+    "new": "Terbaru",
+    "recommended": "Untuk Anda",
+    "charts": "Tangga Lagu"
+  },
+  "collection": {
+    "songs": "{count} Lagu",
+    "download": "Unduh {count} Lagu",
+    "selected": "{count} Dipilih",
+    "select": "Pilih",
+    "selectAll": "Pilih Semua",
+    "deselectAll": "Batal Pilih Semua",
+    "unavailable": "Tidak Tersedia"
+  },
+  "artist": {
+    "topSongs": "Lagu Teratas",
+    "albums": "Album",
+    "singles": "Singel & EP",
+    "live": "Album Live",
+    "compilations": "Kompilasi",
+    "allAlbums": "Semua Album",
+    "showAll": "Lihat Semua",
+    "showLess": "Tampilkan Lebih Sedikit"
+  },
+  "library": {
+    "playlists": "Daftar Putar",
+    "albums": "Album",
+    "songs": "Lagu",
+    "noPlaylists": "Tidak Ada Daftar Putar",
+    "noAlbums": "Tidak Ada Album",
+    "noSongs": "Tidak Ada Lagu"
+  },
+  "types": {
+    "artist": "Artis",
+    "album": "Album",
+    "playlist": "Daftar Putar",
+    "song": "Lagu",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Semua Lagu",
+    "album": "Semua Album",
+    "artist": "Semua Artis",
+    "playlist": "Semua Daftar Putar",
+    "nothing": "Tidak ada hasil untuk “{term}”"
+  },
+  "media": {
+    "download": "Unduh",
+    "cancel": "Batalkan unduhan",
+    "downloaded": "Diunduh",
+    "retry": "Unduhan gagal, coba lagi",
+    "again": "Unduh lagi",
+    "play": "Putar",
+    "pause": "Jeda",
+    "next": "Berikutnya",
+    "idle": "Tidak Memutar",
+    "goToAlbum": "Buka Album",
+    "stopPlaying": "Matikan Pemutaran"
+  },
+  "downloads": {
+    "empty": "Tidak Ada Unduhan",
+    "retryAll": "Coba Ulang Semua",
+    "clearFailed": "Hapus yang Gagal",
+    "share": "Bagikan",
+    "delete": "Hapus",
+    "confirmDelete": {
+      "=1": "Hapus “{title}”?",
+      "other": "Hapus {count} lagu dari “{title}”?"
+    },
+    "confirmDeleteSelected": "Hapus {count} lagu?",
+    "deleteFailed": "{count} lagu tidak dapat dihapus",
+    "sort": "Urutkan Berdasarkan",
+    "orders": {
+      "recent": "Baru Diunduh",
+      "artist": "Artis",
+      "size": "Ukuran"
+    },
+    "cancelAll": "Batalkan Semua",
+    "musicVideo": "Video musik (MV) belum didukung",
+    "unavailable": "Tidak tersedia di negara atau wilayah Anda",
+    "unknown": "Kesalahan tidak dikenal",
+    "exists": "Sudah diunduh",
+    "missing": "{items} tidak ada",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sampul",
+      "lyrics": "lirik",
+      "tags": "tag"
+    },
+    "substitute": "Menggunakan versi dari “{album}”"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "quality": "Kualitas Audio",
+    "lossless": "Lossless (Tanpa Kehilangan)",
+    "high": "Tinggi (256 kbps)",
+    "low": "Rendah (128 kbps)",
+    "concurrency": "Unduhan Bersamaan",
+    "concurrent": "{count}",
+    "overwrite": "Timpa File yang Ada",
+    "lyrics": "Lirik",
+    "embed": "Sematkan ke Lagu",
+    "file": "Simpan sebagai File",
+    "off": "Mati",
+    "plainText": "Teks Biasa",
+    "wordByWord": "{format} (Per Kata)",
+    "region": "Wilayah Jelajah",
+    "followAccount": "Ikuti Akun",
+    "followAccountRegion": "Ikuti Akun ({region})",
+    "playback": "Putar Lagu",
+    "language": "Bahasa",
+    "followSystem": "Ikuti Sistem",
+    "logout": "Keluar",
+    "loggingOut": "Sedang Keluar…",
+    "confirmLogout": "Keluar dan batalkan semua unduhan?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Tanya setiap kali"
+  },
+  "errors": {
+    "launch": "Tidak Dapat Memulai",
+    "engine": "Tidak dapat memulai dekripsi. Coba lagi.",
+    "decrypt": "Dekripsi gagal. Coba lagi.",
+    "offline": "Tidak ada koneksi internet",
+    "timeout": "Waktu koneksi habis. Coba lagi.",
+    "storage": "Penyimpanan tidak cukup",
+    "session": "Sesi Anda telah berakhir. Keluar lalu masuk kembali.",
+    "tooMany": "Terlalu banyak permintaan. Coba lagi nanti.",
+    "busy": "Server Apple sedang sibuk. Coba lagi nanti.",
+    "isrc": "Tidak ada hasil yang cocok untuk ISRC ini",
+    "region": "Tidak tersedia di wilayah Anda",
+    "link": "Tautan ini tidak didukung",
+    "audio": "Apple tidak menyediakan audio untuk lagu ini",
+    "device": "Aplikasi Musik tidak dapat memutar lagu ini. Pastikan akun yang digunakan memiliki langganan Apple Music.",
+    "interrupted": "Unduhan terputus. Coba lagi.",
+    "other": "Terjadi kesalahan: {message}",
+    "quality": "Apple tidak menyediakan kualitas audio ini"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Close, If You Please",
+    "retry": "Have Another Bash",
+    "cancel": "Never Mind",
+    "done": "Splendid",
+    "more": "Further Particulars",
+    "failed": "Gone Pear-Shaped",
+    "expand": "Unfurl",
+    "collapse": "Tuck Away"
+  },
+  "tabs": {
+    "browse": "Peruse",
+    "library": "Collection",
+    "downloads": "Acquisitions",
+    "search": "Enquire"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Track Still Being Acquired",
+      "other": "{count} Tracks Still Being Acquired"
+    },
+    "minimize": "Minimise and Carry On",
+    "cancelAndClose": "Abandon Acquisitions and Close"
+  },
+  "login": {
+    "title": "Sign In",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Verification Code",
+    "wrongCredentials": "Terribly sorry, that Apple Account or password isn’t quite right",
+    "wrongCode": "That verification code appears to be incorrect",
+    "refused": "Apple most regrettably declined this sign-in",
+    "refusedCode": "Apple most regrettably declined this sign-in ({code})",
+    "unavailable": "Unable to sign in at present"
+  },
+  "browse": {
+    "new": "Fresh Arrivals",
+    "recommended": "Curated for You",
+    "charts": "Hit Parade"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Track",
+      "other": "{count} Tracks"
+    },
+    "download": {
+      "one": "Acquire {count} Track",
+      "other": "Acquire {count} Tracks"
+    },
+    "selected": "{count} Selected",
+    "select": "Select",
+    "selectAll": "Select the Lot",
+    "deselectAll": "Deselect All",
+    "unavailable": "Unavailable"
+  },
+  "artist": {
+    "topSongs": "Most Celebrated Tracks",
+    "albums": "Long-Play Records",
+    "singles": "Singles & EPs",
+    "live": "Live Performances",
+    "compilations": "Compilations",
+    "allAlbums": "All Records",
+    "showAll": "Show Everything",
+    "showLess": "Show Rather Less"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Records",
+    "songs": "Tracks",
+    "noPlaylists": "No Playlists Whatsoever",
+    "noAlbums": "No Records Whatsoever",
+    "noSongs": "No Tracks Whatsoever"
+  },
+  "types": {
+    "artist": "Artiste",
+    "album": "Record",
+    "playlist": "Playlist",
+    "song": "Track",
+    "video": "Moving Picture"
+  },
+  "search": {
+    "song": "All Tracks",
+    "album": "All Records",
+    "artist": "All Artistes",
+    "playlist": "All Playlists",
+    "nothing": "Nothing turned up for “{term}”, I’m afraid"
+  },
+  "media": {
+    "download": "Acquire",
+    "cancel": "Cancel acquisition",
+    "downloaded": "Acquired",
+    "retry": "Acquisition faltered, try again",
+    "again": "Acquire anew",
+    "play": "Play",
+    "pause": "Pause",
+    "next": "Next",
+    "idle": "At Rest",
+    "goToAlbum": "Proceed to Record",
+    "stopPlaying": "Cease Playback"
+  },
+  "downloads": {
+    "empty": "No Acquisitions Yet",
+    "retryAll": "Retry the Lot",
+    "clearFailed": "Tidy Up Failures",
+    "share": "Share",
+    "delete": "Bin",
+    "confirmDelete": {
+      "=1": "Consign “{title}” to the bin?",
+      "other": "Consign {count} tracks from “{title}” to the bin?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Bin {count} track?",
+      "other": "Bin {count} tracks?"
+    },
+    "deleteFailed": {
+      "one": "{count} track refused to be binned",
+      "other": "{count} tracks refused to be binned"
+    },
+    "sort": "Arrange By",
+    "orders": {
+      "recent": "Recently Acquired",
+      "artist": "Artiste",
+      "size": "File Size"
+    },
+    "cancelAll": "Cancel Everything",
+    "musicVideo": "Music videos aren’t supported just yet, frightfully sorry",
+    "unavailable": "Not available in your country or region, I’m afraid",
+    "unknown": "An altogether mysterious mishap",
+    "exists": "Already in your possession",
+    "missing": "Lacking {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sleeve artwork",
+      "lyrics": "lyrics",
+      "tags": "tags"
+    },
+    "substitute": "Substituted the pressing from “{album}”"
+  },
+  "settings": {
+    "title": "Preferences",
+    "quality": "Audio Fidelity",
+    "lossless": "Lossless",
+    "high": "High (256 kbps)",
+    "low": "Modest (128 kbps)",
+    "concurrency": "Simultaneous Acquisitions",
+    "concurrent": "{count}",
+    "overwrite": "Overwrite Existing Files",
+    "lyrics": "Lyrics",
+    "embed": "Embed Within Track",
+    "file": "Save as Separate File",
+    "off": "Off",
+    "plainText": "Plain Text",
+    "wordByWord": "{format} (Word by Word)",
+    "region": "Browsing Region",
+    "followAccount": "Same as Account",
+    "followAccountRegion": "Same as Account ({region})",
+    "playback": "Play Tracks",
+    "language": "Language",
+    "followSystem": "Same as System",
+    "logout": "Sign Out",
+    "loggingOut": "Signing Out…",
+    "confirmLogout": "Sign out and abandon all acquisitions?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ask Each Time"
+  },
+  "errors": {
+    "launch": "Failed to Commence",
+    "engine": "Couldn’t start decryption, awfully sorry. Do try again.",
+    "decrypt": "Decryption came a cropper. Do try again.",
+    "offline": "No internet connection, I’m afraid",
+    "timeout": "The connection timed out. Put the kettle on and try again.",
+    "storage": "Insufficient storage remaining",
+    "session": "Your session has lapsed. Kindly sign out and sign in once more.",
+    "tooMany": "Steady on — too many requests. Do try later.",
+    "busy": "Apple’s servers are rather swamped. Try again shortly.",
+    "isrc": "No match for this ISRC",
+    "region": "Not available in your region",
+    "link": "That link isn’t supported",
+    "audio": "Apple doesn’t supply audio for this track",
+    "device": "The Music app couldn’t play this track. Do ensure the account holds an Apple Music subscription.",
+    "interrupted": "The acquisition was interrupted. Do try again.",
+    "other": "Something went rather awry: {message}",
+    "quality": "Apple doesn’t supply this audio quality for this track"
+  }
+}

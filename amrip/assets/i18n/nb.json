@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Lukk",
+    "retry": "Prøv igjen",
+    "cancel": "Avbryt",
+    "done": "Ferdig",
+    "more": "Mer",
+    "failed": "Mislyktes",
+    "expand": "Utvid",
+    "collapse": "Skjul"
+  },
+  "tabs": {
+    "browse": "Utforsk",
+    "library": "Bibliotek",
+    "downloads": "Nedlastinger",
+    "search": "Søk"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} sang lastes fortsatt ned",
+      "other": "{count} sanger lastes fortsatt ned"
+    },
+    "minimize": "Minimer og fortsett nedlastingen",
+    "cancelAndClose": "Avbryt nedlastinger og lukk"
+  },
+  "login": {
+    "title": "Logg på",
+    "account": "Apple-konto",
+    "password": "Passord",
+    "code": "Bekreftelseskode",
+    "wrongCredentials": "Feil Apple-konto eller passord",
+    "wrongCode": "Feil bekreftelseskode",
+    "refused": "Apple avslo denne påloggingen",
+    "refusedCode": "Apple avslo denne påloggingen ({code})",
+    "unavailable": "Kunne ikke logge på"
+  },
+  "browse": {
+    "new": "Nytt",
+    "recommended": "For deg",
+    "charts": "Topplister"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} sang",
+      "other": "{count} sanger"
+    },
+    "download": {
+      "one": "Last ned {count} sang",
+      "other": "Last ned {count} sanger"
+    },
+    "selected": "{count} valgt",
+    "select": "Velg",
+    "selectAll": "Velg alle",
+    "deselectAll": "Opphev alle valg",
+    "unavailable": "Ikke tilgjengelig"
+  },
+  "artist": {
+    "topSongs": "Toppsanger",
+    "albums": "Albumer",
+    "singles": "Singler og EP-er",
+    "live": "Konsertalbumer",
+    "compilations": "Samlealbumer",
+    "allAlbums": "Alle albumer",
+    "showAll": "Vis alle",
+    "showLess": "Vis færre"
+  },
+  "library": {
+    "playlists": "Spillelister",
+    "albums": "Albumer",
+    "songs": "Sanger",
+    "noPlaylists": "Ingen spillelister",
+    "noAlbums": "Ingen albumer",
+    "noSongs": "Ingen sanger"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Album",
+    "playlist": "Spilleliste",
+    "song": "Sang",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alle sanger",
+    "album": "Alle albumer",
+    "artist": "Alle artister",
+    "playlist": "Alle spillelister",
+    "nothing": "Ingen resultater for «{term}»"
+  },
+  "media": {
+    "download": "Last ned",
+    "cancel": "Avbryt nedlasting",
+    "downloaded": "Nedlastet",
+    "retry": "Nedlasting mislyktes, prøv igjen",
+    "again": "Last ned på nytt",
+    "play": "Spill av",
+    "pause": "Pause",
+    "next": "Neste",
+    "idle": "Spiller ikke",
+    "goToAlbum": "Gå til album",
+    "stopPlaying": "Slå av avspilling"
+  },
+  "downloads": {
+    "empty": "Ingen nedlastinger",
+    "retryAll": "Prøv alle på nytt",
+    "clearFailed": "Tøm mislykkede",
+    "share": "Del",
+    "delete": "Slett",
+    "confirmDelete": {
+      "=1": "Slette «{title}»?",
+      "other": "Slette {count} sanger fra «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Slette {count} sang?",
+      "other": "Slette {count} sanger?"
+    },
+    "deleteFailed": {
+      "one": "{count} sang kunne ikke slettes",
+      "other": "{count} sanger kunne ikke slettes"
+    },
+    "sort": "Sorter etter",
+    "orders": {
+      "recent": "Nylig nedlastet",
+      "artist": "Artist",
+      "size": "Størrelse"
+    },
+    "cancelAll": "Avbryt alle",
+    "musicVideo": "Musikkvideoer støttes ikke ennå",
+    "unavailable": "Ikke tilgjengelig i landet eller regionen din",
+    "unknown": "Ukjent feil",
+    "exists": "Allerede nedlastet",
+    "missing": "Mangler {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "omslag",
+      "lyrics": "sangtekst",
+      "tags": "tagger"
+    },
+    "substitute": "Brukte versjonen fra «{album}»"
+  },
+  "settings": {
+    "title": "Innstillinger",
+    "quality": "Lydkvalitet",
+    "lossless": "Tapsfri",
+    "high": "Høy (256 kbps)",
+    "low": "Lav (128 kbps)",
+    "concurrency": "Samtidige nedlastinger",
+    "concurrent": "{count}",
+    "overwrite": "Overskriv eksisterende filer",
+    "lyrics": "Sangtekster",
+    "embed": "Bygg inn i sang",
+    "file": "Lagre som fil",
+    "off": "Av",
+    "plainText": "Ren tekst",
+    "wordByWord": "{format} (ord for ord)",
+    "region": "Bla gjennom region",
+    "followAccount": "Samme som konto",
+    "followAccountRegion": "Samme som konto ({region})",
+    "playback": "Spill av sanger",
+    "language": "Språk",
+    "followSystem": "Samme som systemet",
+    "logout": "Logg ut",
+    "loggingOut": "Logger ut…",
+    "confirmLogout": "Logge ut og avbryte alle nedlastinger?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Spør hver gang"
+  },
+  "errors": {
+    "launch": "Kunne ikke starte",
+    "engine": "Kunne ikke starte dekryptering. Prøv igjen.",
+    "decrypt": "Dekryptering mislyktes. Prøv igjen.",
+    "offline": "Ingen internettforbindelse",
+    "timeout": "Tilkoblingen fikk tidsavbrudd. Prøv igjen.",
+    "storage": "Ikke nok lagringsplass",
+    "session": "Økten din har utløpt. Logg ut og logg deretter på igjen.",
+    "tooMany": "For mange forespørsler. Prøv igjen senere.",
+    "busy": "Apples servere er opptatt. Prøv igjen senere.",
+    "isrc": "Ingen treff for denne ISRC-koden",
+    "region": "Ikke tilgjengelig i regionen din",
+    "link": "Denne lenken støttes ikke",
+    "audio": "Apple tilbyr ikke lyd for denne sangen",
+    "device": "Musikk-appen kunne ikke spille av denne sangen. Kontroller at kontoen den bruker har et Apple Music-abonnement.",
+    "interrupted": "Nedlastingen ble avbrutt. Prøv igjen.",
+    "other": "Noe gikk galt: {message}",
+    "quality": "Apple tilbyr ikke denne lydkvaliteten"
+  }
+}

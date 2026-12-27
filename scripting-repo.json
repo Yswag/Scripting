@@ -66,6 +66,15 @@
         "save",
         "utility"
       ]
+    },
+    {
+      "slug": "amrip",
+      "path": "amrip",
+      "tags": [
+        "apple-music",
+        "music",
+        "downloader"
+      ]
     }
   ]
 }

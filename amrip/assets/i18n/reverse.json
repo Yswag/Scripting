@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "esolC",
+    "retry": "niagA yrT",
+    "cancel": "lecnaC",
+    "done": "enoD",
+    "more": "eroM",
+    "failed": "deliaF",
+    "expand": "dnapxE",
+    "collapse": "espalloC"
+  },
+  "tabs": {
+    "browse": "esworB",
+    "library": "yrarbiL",
+    "downloads": "sdaolnwoD",
+    "search": "hcraeS"
+  },
+  "leave": {
+    "downloading": {
+      "one": "gnidaolnwoD llitS gnoS {count}",
+      "other": "gnidaolnwoD llitS sgnoS {count}"
+    },
+    "minimize": "gnidaolnwoD peeK dna eziminiM",
+    "cancelAndClose": "esolC dna sdaolnwoD lecnaC"
+  },
+  "login": {
+    "title": "nI ngiS",
+    "account": "tnuoccA elppA",
+    "password": "drowssaP",
+    "code": "edoC noitacifireV",
+    "wrongCredentials": "drowssap ro tnuoccA elppA tcerrocnI",
+    "wrongCode": "edoc noitacifirev tcerrocnI",
+    "refused": "ni-ngis siht denilced elppA",
+    "refusedCode": "){code}( ni-ngis siht denilced elppA",
+    "unavailable": "ni ngis t’ndluoC"
+  },
+  "browse": {
+    "new": "weN",
+    "recommended": "uoY roF",
+    "charts": "strahC"
+  },
+  "collection": {
+    "songs": {
+      "one": "gnoS {count}",
+      "other": "sgnoS {count}"
+    },
+    "download": {
+      "one": "gnoS {count} daolnwoD",
+      "other": "sgnoS {count} daolnwoD"
+    },
+    "selected": "detceleS {count}",
+    "select": "tceleS",
+    "selectAll": "llA tceleS",
+    "deselectAll": "llA tceleseD",
+    "unavailable": "elbaliavanU"
+  },
+  "artist": {
+    "topSongs": "sgnoS poT",
+    "albums": "smublA",
+    "singles": "sPE & selgniS",
+    "live": "smublA eviL",
+    "compilations": "snoitalipmoC",
+    "allAlbums": "smublA llA",
+    "showAll": "llA wohS",
+    "showLess": "sseL wohS"
+  },
+  "library": {
+    "playlists": "stsilyalP",
+    "albums": "smublA",
+    "songs": "sgnoS",
+    "noPlaylists": "stsilyalP oN",
+    "noAlbums": "smublA oN",
+    "noSongs": "sgnoS oN"
+  },
+  "types": {
+    "artist": "tsitrA",
+    "album": "mublA",
+    "playlist": "tsilyalP",
+    "song": "gnoS",
+    "video": "oediV"
+  },
+  "search": {
+    "song": "sgnoS llA",
+    "album": "smublA llA",
+    "artist": "stsitrA llA",
+    "playlist": "stsilyalP llA",
+    "nothing": "”{term}“ rof stluser oN"
+  },
+  "media": {
+    "download": "daolnwoD",
+    "cancel": "daolnwod lecnaC",
+    "downloaded": "dedaolnwoD",
+    "retry": "niaga yrt ,deliaf daolnwoD",
+    "again": "niaga daolnwoD",
+    "play": "yalP",
+    "pause": "esuaP",
+    "next": "txeN",
+    "idle": "gniyalP toN",
+    "goToAlbum": "mublA ot oG",
+    "stopPlaying": "kcabyalP ffO nruT"
+  },
+  "downloads": {
+    "empty": "sdaolnwoD oN",
+    "retryAll": "llA yrteR",
+    "clearFailed": "deliaF raelC",
+    "share": "erahS",
+    "delete": "eteleD",
+    "confirmDelete": {
+      "=1": "?”{title}“ eteleD",
+      "other": "?”{title}“ morf sgnos {count} eteleD"
+    },
+    "confirmDeleteSelected": {
+      "one": "?gnos {count} eteleD",
+      "other": "?sgnos {count} eteleD"
+    },
+    "deleteFailed": {
+      "one": "deteled eb t’ndluoc gnos {count}",
+      "other": "deteled eb t’ndluoc sgnos {count}"
+    },
+    "sort": "yB troS",
+    "orders": {
+      "recent": "dedaolnwoD yltneceR",
+      "artist": "tsitrA",
+      "size": "eziS"
+    },
+    "cancelAll": "llA lecnaC",
+    "musicVideo": "tey detroppus t’nera soediv cisuM",
+    "unavailable": "noiger ro yrtnuoc ruoy ni elbaliava toN",
+    "unknown": "rorre nwonknU",
+    "exists": "dedaolnwod ydaerlA",
+    "missing": "{items} gnissiM",
+    "missingSeparator": " ,",
+    "missingKinds": {
+      "cover": "krowtra",
+      "lyrics": "sciryl",
+      "tags": "sgat"
+    },
+    "substitute": "”{album}“ morf noisrev eht desU"
+  },
+  "settings": {
+    "title": "sgnitteS",
+    "quality": "ytilauQ oiduA",
+    "lossless": "sselssoL",
+    "high": ")spbk 652( hgiH",
+    "low": ")spbk 821( woL",
+    "concurrency": "sdaolnwoD suoenatlumiS",
+    "concurrent": "{count}",
+    "overwrite": "seliF gnitsixE etirwrevO",
+    "lyrics": "sciryL",
+    "embed": "gnoS ni debmE",
+    "file": "eliF sa evaS",
+    "off": "ffO",
+    "plainText": "txeT nialP",
+    "wordByWord": ")droW yb droW( {format}",
+    "region": "noigeR gnisworB",
+    "followAccount": "tnuoccA sa emaS",
+    "followAccountRegion": "){region}( tnuoccA sa emaS",
+    "playback": "sgnoS yalP",
+    "language": "egaugnaL",
+    "followSystem": "metsyS sa emaS",
+    "logout": "tuO ngiS",
+    "loggingOut": "…tuO gningiS",
+    "confirmLogout": "?sdaolnwod lla lecnac dna tuo ngiS",
+    "atmos": ")spbk 867( somtA",
+    "ask": "emiT yrevE ksA"
+  },
+  "errors": {
+    "launch": "tratS t’ndluoC",
+    "engine": ".niaga yrT .noitpyrced trats t’ndluoC",
+    "decrypt": ".niaga yrT .deliaf noitpyrceD",
+    "offline": "noitcennoc tenretni oN",
+    "timeout": ".niaga yrT .tuo demit noitcennoc ehT",
+    "storage": "egarots hguone toN",
+    "session": ".niaga ni ngis neht ,tuo ngiS .deripxe noisses ruoY",
+    "tooMany": ".retal niaga yrT .stseuqer ynam ooT",
+    "busy": ".retal niaga yrT .ysub era srevres s’elppA",
+    "isrc": "CRSI siht rof hctam oN",
+    "region": "noiger ruoy ni elbaliava toN",
+    "link": "detroppus t’nsi knil sihT",
+    "audio": "gnos siht rof oidua edivorp t’nseod elppA",
+    "device": ".noitpircsbus cisuM elppA na sah sesu ti tnuocca eht erus ekaM .gnos siht yalp t’ndluoc ppa cisuM ehT",
+    "interrupted": ".niaga yrT .detpurretni saw daolnwod ehT",
+    "other": "{message} :gnorw tnew gnihtemoS",
+    "quality": "ytilauq oidua siht reffo t’nseod elppA"
+  }
+}

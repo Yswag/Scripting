@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Chuck It Shut",
+    "retry": "Have Another Crack",
+    "cancel": "Nah Yeah Cancel",
+    "done": "Sweet As",
+    "more": "Heaps More",
+    "failed": "Gone Bung",
+    "expand": "Open ’Er Up",
+    "collapse": "Fold It Away"
+  },
+  "tabs": {
+    "browse": "Have a Dekko",
+    "library": "Me Stash",
+    "downloads": "Grabbed",
+    "search": "Suss Out"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Track Still Comin’ Down, Mate",
+      "other": "{count} Tracks Still Comin’ Down, Mate"
+    },
+    "minimize": "Tuck Away & Keep Grabbin’",
+    "cancelAndClose": "Bin the Downloads & Bail"
+  },
+  "login": {
+    "title": "Chuck In Yer Details",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Check Code",
+    "wrongCredentials": "Crikey, wrong Apple Account or password",
+    "wrongCode": "That code’s a dud, mate",
+    "refused": "Apple knocked back this sign-in",
+    "refusedCode": "Apple knocked back this sign-in ({code})",
+    "unavailable": "Couldn’t get in, mate"
+  },
+  "browse": {
+    "new": "Fresh Drops",
+    "recommended": "Reckon You’ll Like",
+    "charts": "Top Bangers"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Banger",
+      "other": "{count} Bangers"
+    },
+    "download": {
+      "one": "Grab {count} Banger",
+      "other": "Grab {count} Bangers"
+    },
+    "selected": "{count} Picked",
+    "select": "Pick",
+    "selectAll": "Grab the Lot",
+    "deselectAll": "Unpick All",
+    "unavailable": "No Dice"
+  },
+  "artist": {
+    "topSongs": "Biggest Bangers",
+    "albums": "Albums",
+    "singles": "Singles & EPs",
+    "live": "Live Gigs",
+    "compilations": "Mixed Bags",
+    "allAlbums": "All the Albums",
+    "showAll": "Show the Lot",
+    "showLess": "Less of It"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Albums",
+    "songs": "Tunes",
+    "noPlaylists": "No Playlists, Mate",
+    "noAlbums": "No Albums, Mate",
+    "noSongs": "No Tunes, Mate"
+  },
+  "types": {
+    "artist": "Muso",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Tune",
+    "video": "Vid"
+  },
+  "search": {
+    "song": "All Tunes",
+    "album": "All Albums",
+    "artist": "All Musos",
+    "playlist": "All Playlists",
+    "nothing": "Bugger all found for “{term}”"
+  },
+  "media": {
+    "download": "Grab",
+    "cancel": "Stop grabbin’",
+    "downloaded": "Got It",
+    "retry": "Went pear-shaped, try again",
+    "again": "Grab again",
+    "play": "Crank It",
+    "pause": "Hold Up",
+    "next": "Next One",
+    "idle": "Quiet as a Mouse",
+    "goToAlbum": "Head to Album",
+    "stopPlaying": "Switch Off Tunes"
+  },
+  "downloads": {
+    "empty": "Nothin’ Grabbed Yet",
+    "retryAll": "Have Another Go at All",
+    "clearFailed": "Bin the Duds",
+    "share": "Pass Around",
+    "delete": "Chuck Out",
+    "confirmDelete": {
+      "=1": "Chuck out “{title}”?",
+      "other": "Chuck out {count} tunes from “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Chuck out {count} tune?",
+      "other": "Chuck out {count} tunes?"
+    },
+    "deleteFailed": {
+      "one": "{count} tune wouldn’t budge",
+      "other": "{count} tunes wouldn’t budge"
+    },
+    "sort": "Sort By",
+    "orders": {
+      "recent": "Freshly Grabbed",
+      "artist": "Muso",
+      "size": "Heft"
+    },
+    "cancelAll": "Bin the Lot",
+    "musicVideo": "No music vids yet, sorry mate",
+    "unavailable": "Not up for grabs in yer neck of the woods",
+    "unknown": "No bloody idea what happened",
+    "exists": "Already got it",
+    "missing": "Missin’ {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cover art",
+      "lyrics": "lyrics",
+      "tags": "tags"
+    },
+    "substitute": "Grabbed the version from “{album}” instead"
+  },
+  "settings": {
+    "title": "Settings",
+    "quality": "Sound Quality",
+    "lossless": "Mint (Lossless)",
+    "high": "Decent (256 kbps)",
+    "low": "Light (128 kbps)",
+    "concurrency": "Downloads at Once",
+    "concurrent": "{count}",
+    "overwrite": "Clobber Existing Files",
+    "lyrics": "Lyrics",
+    "embed": "Chuck in the Song",
+    "file": "Save Separate File",
+    "off": "Off",
+    "plainText": "Plain Text",
+    "wordByWord": "{format} (Word by Word)",
+    "region": "Browsing Region",
+    "followAccount": "Same as Account",
+    "followAccountRegion": "Same as Account ({region})",
+    "playback": "Play Tunes",
+    "language": "Lingo",
+    "followSystem": "Same as Phone",
+    "logout": "Sign Out",
+    "loggingOut": "Headin’ Out…",
+    "confirmLogout": "Sign out and bin all downloads?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ask every time"
+  },
+  "errors": {
+    "launch": "Wouldn’t Fire Up",
+    "engine": "Decryption wouldn’t kick over. Have another crack.",
+    "decrypt": "Decryption went cactus. Have another crack.",
+    "offline": "No net, mate",
+    "timeout": "Timed out waitin’. Have another crack.",
+    "storage": "Chock-a-block, no storage left",
+    "session": "Session’s cactus. Sign out and back in.",
+    "tooMany": "Steady on, too many requests. Try later.",
+    "busy": "Apple’s servers are flat out. Try later.",
+    "isrc": "Nothin’ matches that ISRC",
+    "region": "Not available in yer region",
+    "link": "That link’s a dud",
+    "audio": "Apple’s got no audio for this tune",
+    "device": "The Music app couldn’t crank this tune. Make sure it’s got an Apple Music sub.",
+    "interrupted": "Download dropped out. Have another crack.",
+    "other": "Somethin’ went pear-shaped: {message}",
+    "quality": "Apple’s got no such audio quality for this tune"
+  }
+}

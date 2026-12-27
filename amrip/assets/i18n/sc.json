@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Serra",
+    "retry": "Torra a proare",
+    "cancel": "Annulla",
+    "done": "Fatu",
+    "more": "Àteru",
+    "failed": "Fallidu",
+    "expand": "Ispraghe",
+    "collapse": "Istrìnghere"
+  },
+  "tabs": {
+    "browse": "Esplora",
+    "library": "Biblioteca",
+    "downloads": "Iscarrigamentos",
+    "search": "Chirca"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} cantzone est galu iscarrighende",
+      "other": "{count} cantzones sunt galu iscarrighende"
+    },
+    "minimize": "Mìnima e sighi a iscarrigare",
+    "cancelAndClose": "Annulla iscarrigamentos e serra"
+  },
+  "login": {
+    "title": "Intra",
+    "account": "Apple Account",
+    "password": "Crae",
+    "code": "Còdighe de verìfica",
+    "wrongCredentials": "Apple Account o crae isballiados",
+    "wrongCode": "Còdighe de verìfica isballiadu",
+    "refused": "Apple at refudadu custu atzessu",
+    "refusedCode": "Apple at refudadu custu atzessu ({code})",
+    "unavailable": "Impossìbile intrare"
+  },
+  "browse": {
+    "new": "Novidades",
+    "recommended": "Pro tene",
+    "charts": "Classìficas"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} cantzone",
+      "other": "{count} cantzones"
+    },
+    "download": {
+      "one": "Iscàrriga {count} cantzone",
+      "other": "Iscàrriga {count} cantzones"
+    },
+    "selected": "{count} seberadas",
+    "select": "Sebera",
+    "selectAll": "Sebera totu",
+    "deselectAll": "Boga totu su séberu",
+    "unavailable": "Non disponìbile"
+  },
+  "artist": {
+    "topSongs": "Cantzones prus famosas",
+    "albums": "Album",
+    "singles": "Sìngulos e EP",
+    "live": "Album in diretu",
+    "compilations": "Cumpilatziones",
+    "allAlbums": "Totu sos album",
+    "showAll": "Ammustra totu",
+    "showLess": "Ammustra prus pagu"
+  },
+  "library": {
+    "playlists": "Listas de riprodutzione",
+    "albums": "Album",
+    "songs": "Cantzones",
+    "noPlaylists": "Peruna lista",
+    "noAlbums": "Perunu album",
+    "noSongs": "Peruna cantzone"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Album",
+    "playlist": "Lista",
+    "song": "Cantzone",
+    "video": "Vìdeu"
+  },
+  "search": {
+    "song": "Totu sas cantzones",
+    "album": "Totu sos album",
+    "artist": "Totu sos artistas",
+    "playlist": "Totu sas listas",
+    "nothing": "Perunu resurtadu pro «{term}»"
+  },
+  "media": {
+    "download": "Iscàrriga",
+    "cancel": "Annulla iscarrigamentu",
+    "downloaded": "Iscarrigada",
+    "retry": "Iscarrigamentu fallidu, torra a proare",
+    "again": "Iscàrriga torra",
+    "play": "Riprodui",
+    "pause": "Pàusa",
+    "next": "Imbeniente",
+    "idle": "Nudda in riprodutzione",
+    "goToAlbum": "Bae a s’album",
+    "stopPlaying": "Firma sa riprodutzione"
+  },
+  "downloads": {
+    "empty": "Perunu iscarrigamentu",
+    "retryAll": "Torra a proare totu",
+    "clearFailed": "Iscantzella sos fallidos",
+    "share": "Cumpartzi",
+    "delete": "Iscantzella",
+    "confirmDelete": {
+      "=1": "Iscantzellare «{title}»?",
+      "other": "Iscantzellare {count} cantzones dae «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Iscantzellare {count} cantzone?",
+      "other": "Iscantzellare {count} cantzones?"
+    },
+    "deleteFailed": {
+      "one": "Impossìbile iscantzellare {count} cantzone",
+      "other": "Impossìbile iscantzellare {count} cantzones"
+    },
+    "sort": "Òrdina pro",
+    "orders": {
+      "recent": "Iscarrigados de reghente",
+      "artist": "Artista",
+      "size": "Mannària"
+    },
+    "cancelAll": "Annulla totu",
+    "musicVideo": "Sos vìdeos musicales non sunt galu suportados",
+    "unavailable": "Non disponìbile in su paisu o regione tuo",
+    "unknown": "Errore disconnotu",
+    "exists": "Giai iscarrigada",
+    "missing": "Mancat: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cobertina",
+      "lyrics": "testu",
+      "tags": "etichetas"
+    },
+    "substitute": "Impreada sa versione de «{album}»"
+  },
+  "settings": {
+    "title": "Impostatziones",
+    "quality": "Calidade àudio",
+    "lossless": "Sena pèrdida",
+    "high": "Arta (256 kbps)",
+    "low": "Bassa (128 kbps)",
+    "concurrency": "Iscarrigamentos simultàneos",
+    "concurrent": "{count}",
+    "overwrite": "Sovrascrie sos documentos chi b’at",
+    "lyrics": "Testu",
+    "embed": "Incorpora in sa cantzone",
+    "file": "Sarva che documentu",
+    "off": "Istudadu",
+    "plainText": "Testu sìmplitze",
+    "wordByWord": "{format} (paràula pro paràula)",
+    "region": "Regione de esploratzione",
+    "followAccount": "Uguale a su contu",
+    "followAccountRegion": "Uguale a su contu ({region})",
+    "playback": "Riprodui cantzones",
+    "language": "Limba",
+    "followSystem": "Uguale a su sistema",
+    "logout": "Essi",
+    "loggingOut": "Essende…",
+    "confirmLogout": "Essire e annullare totu sos iscarrigamentos?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Domanda cada borta"
+  },
+  "errors": {
+    "launch": "Impossìbile aviare",
+    "engine": "Impossìbile aviare sa decritatzione. Torra a proare.",
+    "decrypt": "Decritatzione fallida. Torra a proare.",
+    "offline": "Peruna connessione a internet",
+    "timeout": "Connessione iscadida. Torra a proare.",
+    "storage": "Ispàtziu insufitziente",
+    "session": "Sa sessione tua est iscadida. Essi e torra a intrare.",
+    "tooMany": "Tropu rechestas. Torra a proare prus tardu.",
+    "busy": "Sos server de Apple sunt ocupados. Torra a proare prus tardu.",
+    "isrc": "Peruna currispondèntzia pro custu ISRC",
+    "region": "Non disponìbile in sa regione tua",
+    "link": "Custu ligàmene non est suportadu",
+    "audio": "Apple non frunit àudio pro custa cantzone",
+    "device": "S’aplicatzione Mùsica non at pòdidu riprodùere custa cantzone. Assegura chi su contu chi impreat tèngiat un’abbonamentu a Apple Music.",
+    "interrupted": "Iscarrigamentu firmadu. Torra a proare.",
+    "other": "Calicuna cosa est andada male: {message}",
+    "quality": "Apple non oferit custa calidade àudio"
+  }
+}

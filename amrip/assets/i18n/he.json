@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "סגור",
+    "retry": "נסה שוב",
+    "cancel": "ביטול",
+    "done": "סיום",
+    "more": "עוד",
+    "failed": "נכשל",
+    "expand": "הרחב",
+    "collapse": "כווץ"
+  },
+  "tabs": {
+    "browse": "עיון",
+    "library": "ספרייה",
+    "downloads": "הורדות",
+    "search": "חיפוש"
+  },
+  "leave": {
+    "downloading": {
+      "one": "שיר אחד ({count}) עדיין יורד",
+      "other": "{count} שירים עדיין יורדים"
+    },
+    "minimize": "מזער והמשך להוריד",
+    "cancelAndClose": "בטל הורדות וסגור"
+  },
+  "login": {
+    "title": "התחברות",
+    "account": "Apple Account",
+    "password": "סיסמה",
+    "code": "קוד אימות",
+    "wrongCredentials": "חשבון Apple Account או סיסמה שגויים",
+    "wrongCode": "קוד אימות שגוי",
+    "refused": "Apple דחתה את ההתחברות",
+    "refusedCode": "Apple דחתה את ההתחברות ({code})",
+    "unavailable": "לא ניתן להתחבר"
+  },
+  "browse": {
+    "new": "חדש",
+    "recommended": "בשבילך",
+    "charts": "מצעדים"
+  },
+  "collection": {
+    "songs": {
+      "one": "שיר {count}",
+      "other": "{count} שירים"
+    },
+    "download": {
+      "one": "הורד שיר {count}",
+      "other": "הורד {count} שירים"
+    },
+    "selected": "{count} נבחרו",
+    "select": "בחירה",
+    "selectAll": "בחר הכל",
+    "deselectAll": "בטל בחירת הכל",
+    "unavailable": "לא זמין"
+  },
+  "artist": {
+    "topSongs": "שירים מובילים",
+    "albums": "אלבומים",
+    "singles": "סינגלים ו-EP",
+    "live": "אלבומי הופעה חיה",
+    "compilations": "אוספים",
+    "allAlbums": "כל האלבומים",
+    "showAll": "הצג הכל",
+    "showLess": "הצג פחות"
+  },
+  "library": {
+    "playlists": "פלייליסטים",
+    "albums": "אלבומים",
+    "songs": "שירים",
+    "noPlaylists": "אין פלייליסטים",
+    "noAlbums": "אין אלבומים",
+    "noSongs": "אין שירים"
+  },
+  "types": {
+    "artist": "אמן",
+    "album": "אלבום",
+    "playlist": "פלייליסט",
+    "song": "שיר",
+    "video": "וידאו"
+  },
+  "search": {
+    "song": "כל השירים",
+    "album": "כל האלבומים",
+    "artist": "כל האמנים",
+    "playlist": "כל הפלייליסטים",
+    "nothing": "אין תוצאות עבור ״{term}״"
+  },
+  "media": {
+    "download": "הורד",
+    "cancel": "בטל הורדה",
+    "downloaded": "הורד",
+    "retry": "ההורדה נכשלה, נסה שוב",
+    "again": "הורד שוב",
+    "play": "נגן",
+    "pause": "השהה",
+    "next": "הבא",
+    "idle": "לא מתנגן",
+    "goToAlbum": "עבור לאלבום",
+    "stopPlaying": "כבה השמעה"
+  },
+  "downloads": {
+    "empty": "אין הורדות",
+    "retryAll": "נסה הכל שוב",
+    "clearFailed": "נקה שנכשלו",
+    "share": "שתף",
+    "delete": "מחק",
+    "confirmDelete": {
+      "=1": "למחוק את ״{title}״?",
+      "other": "למחוק {count} שירים מתוך ״{title}״?"
+    },
+    "confirmDeleteSelected": {
+      "one": "למחוק שיר {count}?",
+      "other": "למחוק {count} שירים?"
+    },
+    "deleteFailed": {
+      "one": "לא ניתן היה למחוק שיר {count}",
+      "other": "לא ניתן היה למחוק {count} שירים"
+    },
+    "sort": "מיין לפי",
+    "orders": {
+      "recent": "הורדו לאחרונה",
+      "artist": "אמן",
+      "size": "גודל"
+    },
+    "cancelAll": "בטל הכל",
+    "musicVideo": "סרטוני MV עדיין לא נתמכים",
+    "unavailable": "לא זמין במדינה או באזור שלך",
+    "unknown": "שגיאה לא ידועה",
+    "exists": "כבר הורד",
+    "missing": "חסר: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "עטיפה",
+      "lyrics": "מילים",
+      "tags": "תגיות"
+    },
+    "substitute": "נעשה שימוש בגרסה מתוך ״{album}״"
+  },
+  "settings": {
+    "title": "הגדרות",
+    "quality": "איכות שמע",
+    "lossless": "ללא אובדן איכות (Lossless)",
+    "high": "גבוהה (256 kbps)",
+    "low": "נמוכה (128 kbps)",
+    "concurrency": "הורדות בו-זמנית",
+    "concurrent": "{count}",
+    "overwrite": "דרוס קבצים קיימים",
+    "lyrics": "מילות שיר",
+    "embed": "הטמע בשיר",
+    "file": "שמור כקובץ",
+    "off": "כבוי",
+    "plainText": "טקסט רגיל",
+    "wordByWord": "{format} (מילה במילה)",
+    "region": "אזור עיון",
+    "followAccount": "זהה לחשבון",
+    "followAccountRegion": "זהה לחשבון ({region})",
+    "playback": "השמעת שירים",
+    "language": "שפה",
+    "followSystem": "זהה למערכת",
+    "logout": "התנתק",
+    "loggingOut": "מתנתק…",
+    "confirmLogout": "להתנתק ולבטל את כל ההורדות?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "לשאול בכל פעם"
+  },
+  "errors": {
+    "launch": "לא ניתן להפעיל",
+    "engine": "לא ניתן להתחיל פענוח. נסה שוב.",
+    "decrypt": "הפענוח נכשל. נסה שוב.",
+    "offline": "אין חיבור לאינטרנט",
+    "timeout": "הזמן הקצוב לחיבור פג. נסה שוב.",
+    "storage": "אין מספיק שטח אחסון",
+    "session": "פג תוקף ההתחברות. התנתק והתחבר מחדש.",
+    "tooMany": "יותר מדי בקשות. נסה שוב מאוחר יותר.",
+    "busy": "השרתים של Apple עמוסים. נסה שוב מאוחר יותר.",
+    "isrc": "לא נמצאה התאמה ל-ISRC זה",
+    "region": "לא זמין באזור שלך",
+    "link": "קישור זה אינו נתמך",
+    "audio": "Apple אינה מספקת שמע לשיר זה",
+    "device": "יישום המוזיקה לא הצליח לנגן את השיר. ודא שלחשבון שלו יש מנוי Apple Music.",
+    "interrupted": "ההורדה הופסקה. נסה שוב.",
+    "other": "משהו השתבש: {message}",
+    "quality": "Apple אינה מספקת איכות שמע זו"
+  }
+}

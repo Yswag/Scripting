@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Ýap",
+    "retry": "Gaýtadan synanyş",
+    "cancel": "Ýatyr",
+    "done": "Taýýar",
+    "more": "Köpräk",
+    "failed": "Başartmady",
+    "expand": "Giňelt",
+    "collapse": "Ýygna"
+  },
+  "tabs": {
+    "browse": "Göz aýla",
+    "library": "Kitaphana",
+    "downloads": "Göçürmeler",
+    "search": "Gözleg"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} aýdym henizem göçürilýär",
+      "other": "{count} aýdym henizem göçürilýär"
+    },
+    "minimize": "Kiçelt we göçürmegi dowam et",
+    "cancelAndClose": "Göçürmeleri ýatyr we ýap"
+  },
+  "login": {
+    "title": "Giriş",
+    "account": "Apple Account",
+    "password": "Parol",
+    "code": "Tassyklama kody",
+    "wrongCredentials": "Apple Account ýa-da parol nädogry",
+    "wrongCode": "Tassyklama kody nädogry",
+    "refused": "Apple bu girişi ret etdi",
+    "refusedCode": "Apple bu girişi ret etdi ({code})",
+    "unavailable": "Girip bolmady"
+  },
+  "browse": {
+    "new": "Täze",
+    "recommended": "Siziň üçin",
+    "charts": "Çartlar"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} aýdym",
+      "other": "{count} aýdym"
+    },
+    "download": {
+      "one": "{count} aýdymy göçürip al",
+      "other": "{count} aýdymy göçürip al"
+    },
+    "selected": "{count} saýlandy",
+    "select": "Saýla",
+    "selectAll": "Ählisini saýla",
+    "deselectAll": "Saýlawy aýyr",
+    "unavailable": "Elýeterli däl"
+  },
+  "artist": {
+    "topSongs": "Iň gowy aýdymlar",
+    "albums": "Albomlar",
+    "singles": "Singllar we EP-ler",
+    "live": "Janly albomlar",
+    "compilations": "Ýygyndylar",
+    "allAlbums": "Ähli albomlar",
+    "showAll": "Ählisini görkez",
+    "showLess": "Azrak görkez"
+  },
+  "library": {
+    "playlists": "Pleýlistler",
+    "albums": "Albomlar",
+    "songs": "Aýdymlar",
+    "noPlaylists": "Pleýlist ýok",
+    "noAlbums": "Albom ýok",
+    "noSongs": "Aýdym ýok"
+  },
+  "types": {
+    "artist": "Ýerine ýetiriji",
+    "album": "Albom",
+    "playlist": "Pleýlist",
+    "song": "Aýdym",
+    "video": "Wideo"
+  },
+  "search": {
+    "song": "Ähli aýdymlar",
+    "album": "Ähli albomlar",
+    "artist": "Ähli ýerine ýetirijiler",
+    "playlist": "Ähli pleýlistler",
+    "nothing": "“{term}” boýunça netije ýok"
+  },
+  "media": {
+    "download": "Göçürip al",
+    "cancel": "Göçürmegi ýatyr",
+    "downloaded": "Göçürilip alyndy",
+    "retry": "Göçürmek başartmady, gaýtadan synanyşyň",
+    "again": "Gaýtadan göçürip al",
+    "play": "Oýnat",
+    "pause": "Sägin",
+    "next": "Indiki",
+    "idle": "Oýnalmaýar",
+    "goToAlbum": "Alboma git",
+    "stopPlaying": "Oýnatmagy öçür"
+  },
+  "downloads": {
+    "empty": "Göçürme ýok",
+    "retryAll": "Ählisini gaýtadan synanyş",
+    "clearFailed": "Şowsuzlary arassala",
+    "share": "Paýlaş",
+    "delete": "Poz",
+    "confirmDelete": {
+      "=1": "“{title}” pozulsynmy?",
+      "other": "“{title}” içinden {count} aýdym pozulsynmy?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} aýdym pozulsynmy?",
+      "other": "{count} aýdym pozulsynmy?"
+    },
+    "deleteFailed": {
+      "one": "{count} aýdym pozulyp bilmedi",
+      "other": "{count} aýdym pozulyp bilmedi"
+    },
+    "sort": "Tertiple",
+    "orders": {
+      "recent": "Soňky göçürilenler",
+      "artist": "Ýerine ýetiriji",
+      "size": "Ölçegi"
+    },
+    "cancelAll": "Ählisini ýatyr",
+    "musicVideo": "MV wideolar heniz goldanylmaýar",
+    "unavailable": "Ýurduňyzda ýa-da sebitiňizde elýeterli däl",
+    "unknown": "Näbelli ýalňyşlyk",
+    "exists": "Eýýäm göçürilip alnan",
+    "missing": "Ýetmezçilik edýär: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "daşky surat",
+      "lyrics": "sözler",
+      "tags": "tegler"
+    },
+    "substitute": "“{album}” wersiýasy ulanyldy"
+  },
+  "settings": {
+    "title": "Sazlamalar",
+    "quality": "Ses hili",
+    "lossless": "Ýitgisiz (Lossless)",
+    "high": "Ýokary (256 kbps)",
+    "low": "Pes (128 kbps)",
+    "concurrency": "Bir wagtda göçürmeler",
+    "concurrent": "{count}",
+    "overwrite": "Bar bolan faýllaryň üstüne ýaz",
+    "lyrics": "Aýdymyň sözleri",
+    "embed": "Aýdyma ýerleşdir",
+    "file": "Faýl hökmünde ýatda sakla",
+    "off": "Öçük",
+    "plainText": "Ýönekeý tekst",
+    "wordByWord": "{format} (Sözme-söz)",
+    "region": "Göz aýlamak sebiti",
+    "followAccount": "Hasap bilen deň",
+    "followAccountRegion": "Hasap bilen deň ({region})",
+    "playback": "Aýdymlary oýnat",
+    "language": "Dil",
+    "followSystem": "Ulgam bilen deň",
+    "logout": "Çyk",
+    "loggingOut": "Çykylýar…",
+    "confirmLogout": "Çykyp, ähli göçürmeleri ýatyrmalymy?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Her gezek sora"
+  },
+  "errors": {
+    "launch": "Başladyp bolmady",
+    "engine": "Şifr açmak başlap bilmedi. Gaýtadan synanyşyň.",
+    "decrypt": "Şifr açmak başartmady. Gaýtadan synanyşyň.",
+    "offline": "Internet baglanyşygy ýok",
+    "timeout": "Baglanyşyk wagty gutardy. Gaýtadan synanyşyň.",
+    "storage": "Ýeterlik ýat ýok",
+    "session": "Sessiýaňyzyň möhleti gutardy. Çykyp, gaýtadan giriň.",
+    "tooMany": "Örän köp haýyş. Soňrak gaýtadan synanyşyň.",
+    "busy": "Apple serwerleri işli. Soňrak gaýtadan synanyşyň.",
+    "isrc": "Bu ISRC üçin gabat gelýän zat tapylmady",
+    "region": "Sebitiňizde elýeterli däl",
+    "link": "Bu baglanyşyk goldanylmaýar",
+    "audio": "Apple bu aýdym üçin ses bermeýär",
+    "device": "Saz programmasy bu aýdymy oýnadyp bilmedi. Ulanylýan hasapda Apple Music abunasynyň bardygyna göz ýetiriň.",
+    "interrupted": "Göçürmek kesildi. Gaýtadan synanyşyň.",
+    "other": "Bir säwlik ýüze çykdy: {message}",
+    "quality": "Apple bu ses hilini hödürlemeýär"
+  }
+}

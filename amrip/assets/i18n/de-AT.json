@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Schließen",
+    "retry": "Noch einmal versuchen",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "more": "Mehr",
+    "failed": "Fehlgeschlagen",
+    "expand": "Aufklappen",
+    "collapse": "Zuklappen"
+  },
+  "tabs": {
+    "browse": "Entdecken",
+    "library": "Mediathek",
+    "downloads": "Downloads",
+    "search": "Suchen"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Titel wird noch heruntergeladen",
+      "other": "{count} Titel werden noch heruntergeladen"
+    },
+    "minimize": "Minimieren und weiterladen",
+    "cancelAndClose": "Downloads abbrechen und schließen"
+  },
+  "login": {
+    "title": "Anmelden",
+    "account": "Apple Account",
+    "password": "Passwort",
+    "code": "Bestätigungscode",
+    "wrongCredentials": "Apple Account oder Passwort stimmt nicht",
+    "wrongCode": "Falscher Bestätigungscode",
+    "refused": "Apple hat diese Anmeldung abgelehnt",
+    "refusedCode": "Apple hat diese Anmeldung abgelehnt ({code})",
+    "unavailable": "Anmeldung nicht möglich"
+  },
+  "browse": {
+    "new": "Neu",
+    "recommended": "Für dich",
+    "charts": "Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Titel",
+      "other": "{count} Titel"
+    },
+    "download": {
+      "one": "{count} Titel herunterladen",
+      "other": "{count} Titel herunterladen"
+    },
+    "selected": "{count} ausgewählt",
+    "select": "Auswählen",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Auswahl aufheben",
+    "unavailable": "Nicht verfügbar"
+  },
+  "artist": {
+    "topSongs": "Top-Titel",
+    "albums": "Alben",
+    "singles": "Singles & EPs",
+    "live": "Live-Alben",
+    "compilations": "Kompilationen",
+    "allAlbums": "Alle Alben",
+    "showAll": "Alle anzeigen",
+    "showLess": "Weniger anzeigen"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Alben",
+    "songs": "Titel",
+    "noPlaylists": "Keine Playlists",
+    "noAlbums": "Keine Alben",
+    "noSongs": "Keine Titel"
+  },
+  "types": {
+    "artist": "Künstler",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Titel",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alle Titel",
+    "album": "Alle Alben",
+    "artist": "Alle Künstler",
+    "playlist": "Alle Playlists",
+    "nothing": "Keine Treffer für „{term}“"
+  },
+  "media": {
+    "download": "Herunterladen",
+    "cancel": "Download abbrechen",
+    "downloaded": "Heruntergeladen",
+    "retry": "Download fehlgeschlagen, noch einmal versuchen",
+    "again": "Noch einmal herunterladen",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "next": "Weiter",
+    "idle": "Keine Wiedergabe",
+    "goToAlbum": "Zum Album",
+    "stopPlaying": "Wiedergabe beenden"
+  },
+  "downloads": {
+    "empty": "Keine Downloads",
+    "retryAll": "Alle wiederholen",
+    "clearFailed": "Fehlgeschlagene löschen",
+    "share": "Teilen",
+    "delete": "Löschen",
+    "confirmDelete": {
+      "=1": "„{title}“ löschen?",
+      "other": "{count} Titel aus „{title}“ löschen?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} Titel löschen?",
+      "other": "{count} Titel löschen?"
+    },
+    "deleteFailed": {
+      "one": "{count} Titel konnte nicht gelöscht werden",
+      "other": "{count} Titel konnten nicht gelöscht werden"
+    },
+    "sort": "Sortieren nach",
+    "orders": {
+      "recent": "Zuletzt geladen",
+      "artist": "Künstler",
+      "size": "Größe"
+    },
+    "cancelAll": "Alle abbrechen",
+    "musicVideo": "Musikvideos werden noch nicht unterstützt",
+    "unavailable": "In deinem Land oder deiner Region nicht verfügbar",
+    "unknown": "Unbekannter Fehler",
+    "exists": "Bereits heruntergeladen",
+    "missing": "Es fehlt: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "Cover",
+      "lyrics": "Liedtext",
+      "tags": "Tags"
+    },
+    "substitute": "Version aus „{album}“ verwendet"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "quality": "Audioqualität",
+    "lossless": "Verlustfrei",
+    "high": "Hoch (256 kbps)",
+    "low": "Niedrig (128 kbps)",
+    "concurrency": "Gleichzeitige Downloads",
+    "concurrent": "{count}",
+    "overwrite": "Vorhandene Dateien überschreiben",
+    "lyrics": "Liedtexte",
+    "embed": "In Titel einbetten",
+    "file": "Als Datei speichern",
+    "off": "Aus",
+    "plainText": "Reiner Text",
+    "wordByWord": "{format} (Wort für Wort)",
+    "region": "Suchregion",
+    "followAccount": "Wie Account",
+    "followAccountRegion": "Wie Account ({region})",
+    "playback": "Titel abspielen",
+    "language": "Sprache",
+    "followSystem": "Wie System",
+    "logout": "Abmelden",
+    "loggingOut": "Wird abgemeldet…",
+    "confirmLogout": "Abmelden und alle Downloads abbrechen?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Jedes Mal fragen"
+  },
+  "errors": {
+    "launch": "Start nicht möglich",
+    "engine": "Entschlüsselung konnte nicht gestartet werden. Versuch es noch einmal.",
+    "decrypt": "Entschlüsselung fehlgeschlagen. Versuch es noch einmal.",
+    "offline": "Keine Internetverbindung",
+    "timeout": "Zeitüberschreitung der Verbindung. Versuch es noch einmal.",
+    "storage": "Nicht genug Speicherplatz",
+    "session": "Deine Sitzung ist abgelaufen. Melde dich ab und dann wieder an.",
+    "tooMany": "Zu viele Anfragen. Versuch es später noch einmal.",
+    "busy": "Die Server von Apple sind ausgelastet. Versuch es später noch einmal.",
+    "isrc": "Kein Treffer für diesen ISRC",
+    "region": "In deiner Region nicht verfügbar",
+    "link": "Dieser Link wird nicht unterstützt",
+    "audio": "Apple stellt für diesen Titel kein Audio bereit",
+    "device": "Die Musik-App konnte diesen Titel nicht abspielen. Schau nach, ob der verwendete Account ein Apple Music-Abo hat.",
+    "interrupted": "Der Download wurde unterbrochen. Versuch es noch einmal.",
+    "other": "Da ist etwas schiefgegangen: {message}",
+    "quality": "Apple bietet diese Audioqualität nicht an"
+  }
+}

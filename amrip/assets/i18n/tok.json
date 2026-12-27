@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "o pini",
+    "retry": "o pali sin",
+    "cancel": "o weka",
+    "done": "pini pona",
+    "more": "namako",
+    "failed": "pakala",
+    "expand": "o suli",
+    "collapse": "o lili"
+  },
+  "tabs": {
+    "browse": "lukin",
+    "library": "kulupu",
+    "downloads": "kama jo",
+    "search": "alasa"
+  },
+  "leave": {
+    "downloading": {
+      "one": "kalama musi {count} li awen kama jo",
+      "other": "kalama musi {count} li awen kama jo"
+    },
+    "minimize": "o lili, o awen kama jo",
+    "cancelAndClose": "o pini e kama jo, o pini"
+  },
+  "login": {
+    "title": "o kama insa",
+    "account": "Apple Account",
+    "password": "nimi len",
+    "code": "nanpa sona",
+    "wrongCredentials": "Apple Account anu nimi len li lon ala",
+    "wrongCode": "nanpa sona li lon ala",
+    "refused": "Apple li wile ala e kama ni",
+    "refusedCode": "Apple li wile ala e kama ni ({code})",
+    "unavailable": "mi ken ala kama insa"
+  },
+  "browse": {
+    "new": "sin",
+    "recommended": "pona tawa sina",
+    "charts": "nanpa pona"
+  },
+  "collection": {
+    "songs": {
+      "one": "kalama musi {count}",
+      "other": "kalama musi {count}"
+    },
+    "download": {
+      "one": "o kama jo e kalama musi {count}",
+      "other": "o kama jo e kalama musi {count}"
+    },
+    "selected": "mi wile e {count}",
+    "select": "o wile",
+    "selectAll": "o wile e ale",
+    "deselectAll": "o weka e wile ale",
+    "unavailable": "ni li lon ala"
+  },
+  "artist": {
+    "topSongs": "kalama pona mute",
+    "albums": "kulupu kalama",
+    "singles": "kalama wan en EP",
+    "live": "kulupu pi tenpo lon",
+    "compilations": "kulupu ante",
+    "allAlbums": "kulupu kalama ale",
+    "showAll": "o lukin e ale",
+    "showLess": "o lukin e lili"
+  },
+  "library": {
+    "playlists": "lipu kalama",
+    "albums": "kulupu kalama",
+    "songs": "kalama musi",
+    "noPlaylists": "lipu kalama li lon ala",
+    "noAlbums": "kulupu kalama li lon ala",
+    "noSongs": "kalama musi li lon ala"
+  },
+  "types": {
+    "artist": "jan kalama",
+    "album": "kulupu kalama",
+    "playlist": "lipu kalama",
+    "song": "kalama musi",
+    "video": "sitelen tawa"
+  },
+  "search": {
+    "song": "kalama musi ale",
+    "album": "kulupu kalama ale",
+    "artist": "jan kalama ale",
+    "playlist": "lipu kalama ale",
+    "nothing": "ijo li lon ala tawa «{term}»"
+  },
+  "media": {
+    "download": "o kama jo",
+    "cancel": "o pini e kama jo",
+    "downloaded": "jo lon",
+    "retry": "kama jo li pakala, o pali sin",
+    "again": "o kama jo sin",
+    "play": "o kalama",
+    "pause": "o awen",
+    "next": "kalama kama",
+    "idle": "kalama ala",
+    "goToAlbum": "o tawa kulupu kalama",
+    "stopPlaying": "o pini e kalama"
+  },
+  "downloads": {
+    "empty": "kama jo li lon ala",
+    "retryAll": "o pali sin e ale",
+    "clearFailed": "o weka e pakala",
+    "share": "o pana",
+    "delete": "o weka",
+    "confirmDelete": {
+      "=1": "sina wile ala wile weka e «{title}»?",
+      "other": "sina wile ala wile weka e kalama {count} tan «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "sina wile ala wile weka e kalama {count}?",
+      "other": "sina wile ala wile weka e kalama {count}?"
+    },
+    "deleteFailed": {
+      "one": "mi ken ala weka e kalama {count}",
+      "other": "mi ken ala weka e kalama {count}"
+    },
+    "sort": "nasin pi kulupu",
+    "orders": {
+      "recent": "tenpo sin",
+      "artist": "jan kalama",
+      "size": "suli"
+    },
+    "cancelAll": "o pini e ale",
+    "musicVideo": "sitelen tawa kalama li ken ala lon tenpo ni",
+    "unavailable": "ni li lon ala lon ma sina",
+    "unknown": "pakala pi sona ala",
+    "exists": "sina jo e ni lon tenpo pini",
+    "missing": "{items} li lon ala",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sitelen",
+      "lyrics": "nimi kalama",
+      "tags": "sona lili"
+    },
+    "substitute": "mi kepeken nasin tan «{album}»"
+  },
+  "settings": {
+    "title": "nasin ilo",
+    "quality": "pona kalama",
+    "lossless": "pakala ala",
+    "high": "suli (256 kbps)",
+    "low": "lili (128 kbps)",
+    "concurrency": "kama jo lon tenpo wan",
+    "concurrent": "{count}",
+    "overwrite": "o sitelen sin lon lipu lon",
+    "lyrics": "nimi kalama",
+    "embed": "o pana insa kalama",
+    "file": "o awen sama lipu",
+    "off": "pini",
+    "plainText": "nimi taso",
+    "wordByWord": "{format} (nimi wan wan)",
+    "region": "ma lukin",
+    "followAccount": "sama lipu sona",
+    "followAccountRegion": "sama lipu sona ({region})",
+    "playback": "o kalama e kalama musi",
+    "language": "toki",
+    "followSystem": "sama ilo",
+    "logout": "o tawa weka",
+    "loggingOut": "mi tawa weka…",
+    "confirmLogout": "o tawa weka, o pini e kama jo ale?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "o toki tenpo ale"
+  },
+  "errors": {
+    "launch": "mi ken ala open",
+    "engine": "ilo pi open len li ken ala open. o pali sin.",
+    "decrypt": "open len li pakala. o pali sin.",
+    "offline": "linja ilo li lon ala",
+    "timeout": "tenpo linja li pini. o pali sin.",
+    "storage": "poki sona li suli ala",
+    "session": "tenpo sina li pini. o tawa weka, o kama insa sin.",
+    "tooMany": "wile mute ike. o pali sin lon tenpo kama.",
+    "busy": "ilo Apple li pali mute. o pali sin lon tenpo kama.",
+    "isrc": "ijo li lon ala tawa ISRC ni",
+    "region": "ni li lon ala lon ma sina",
+    "link": "linja ni li ken ala",
+    "audio": "Apple li pana ala e kalama tawa ni",
+    "device": "ilo Music li ken ala kalama e ni. o lukin e ni: Apple Music li lon.",
+    "interrupted": "kama jo li pini ike. o pali sin.",
+    "other": "pakala li kama: {message}",
+    "quality": "Apple li pana ala e pona kalama ni"
+  }
+}

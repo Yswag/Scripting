@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Q2xvc2U=",
+    "retry": "VHJ5IEFnYWlu",
+    "cancel": "Q2FuY2Vs",
+    "done": "RG9uZQ==",
+    "more": "TW9yZQ==",
+    "failed": "RmFpbGVk",
+    "expand": "RXhwYW5k",
+    "collapse": "Q29sbGFwc2U="
+  },
+  "tabs": {
+    "browse": "QnJvd3Nl",
+    "library": "TGlicmFyeQ==",
+    "downloads": "RG93bmxvYWRz",
+    "search": "U2VhcmNo"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} U29uZyBTdGlsbCBEb3dubG9hZGluZw==",
+      "other": "{count} U29uZ3MgU3RpbGwgRG93bmxvYWRpbmc="
+    },
+    "minimize": "TWluaW1pemUgYW5kIEtlZXAgRG93bmxvYWRpbmc=",
+    "cancelAndClose": "Q2FuY2VsIERvd25sb2FkcyBhbmQgQ2xvc2U="
+  },
+  "login": {
+    "title": "U2lnbiBJbg==",
+    "account": "QXBwbGUgQWNjb3VudA==",
+    "password": "UGFzc3dvcmQ=",
+    "code": "VmVyaWZpY2F0aW9uIENvZGU=",
+    "wrongCredentials": "SW5jb3JyZWN0IEFwcGxlIEFjY291bnQgb3IgcGFzc3dvcmQ=",
+    "wrongCode": "SW5jb3JyZWN0IHZlcmlmaWNhdGlvbiBjb2Rl",
+    "refused": "QXBwbGUgZGVjbGluZWQgdGhpcyBzaWduLWlu",
+    "refusedCode": "QXBwbGUgZGVjbGluZWQgdGhpcyBzaWduLWluICg={code}KQ==",
+    "unavailable": "Q291bGRu4oCZdCBzaWduIGlu"
+  },
+  "browse": {
+    "new": "TmV3",
+    "recommended": "Rm9yIFlvdQ==",
+    "charts": "Q2hhcnRz"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} U29uZw==",
+      "other": "{count} U29uZ3M="
+    },
+    "download": {
+      "one": "RG93bmxvYWQ= {count} U29uZw==",
+      "other": "RG93bmxvYWQ= {count} U29uZ3M="
+    },
+    "selected": "{count} U2VsZWN0ZWQ=",
+    "select": "U2VsZWN0",
+    "selectAll": "U2VsZWN0IEFsbA==",
+    "deselectAll": "RGVzZWxlY3QgQWxs",
+    "unavailable": "VW5hdmFpbGFibGU="
+  },
+  "artist": {
+    "topSongs": "VG9wIFNvbmdz",
+    "albums": "QWxidW1z",
+    "singles": "U2luZ2xlcyAmIEVQcw==",
+    "live": "TGl2ZSBBbGJ1bXM=",
+    "compilations": "Q29tcGlsYXRpb25z",
+    "allAlbums": "QWxsIEFsYnVtcw==",
+    "showAll": "U2hvdyBBbGw=",
+    "showLess": "U2hvdyBMZXNz"
+  },
+  "library": {
+    "playlists": "UGxheWxpc3Rz",
+    "albums": "QWxidW1z",
+    "songs": "U29uZ3M=",
+    "noPlaylists": "Tm8gUGxheWxpc3Rz",
+    "noAlbums": "Tm8gQWxidW1z",
+    "noSongs": "Tm8gU29uZ3M="
+  },
+  "types": {
+    "artist": "QXJ0aXN0",
+    "album": "QWxidW0=",
+    "playlist": "UGxheWxpc3Q=",
+    "song": "U29uZw==",
+    "video": "VmlkZW8="
+  },
+  "search": {
+    "song": "QWxsIFNvbmdz",
+    "album": "QWxsIEFsYnVtcw==",
+    "artist": "QWxsIEFydGlzdHM=",
+    "playlist": "QWxsIFBsYXlsaXN0cw==",
+    "nothing": "Tm8gcmVzdWx0cyBmb3Ig4oCc{term}4oCd"
+  },
+  "media": {
+    "download": "RG93bmxvYWQ=",
+    "cancel": "Q2FuY2VsIGRvd25sb2Fk",
+    "downloaded": "RG93bmxvYWRlZA==",
+    "retry": "RG93bmxvYWQgZmFpbGVkLCB0cnkgYWdhaW4=",
+    "again": "RG93bmxvYWQgYWdhaW4=",
+    "play": "UGxheQ==",
+    "pause": "UGF1c2U=",
+    "next": "TmV4dA==",
+    "idle": "Tm90IFBsYXlpbmc=",
+    "goToAlbum": "R28gdG8gQWxidW0=",
+    "stopPlaying": "VHVybiBPZmYgUGxheWJhY2s="
+  },
+  "downloads": {
+    "empty": "Tm8gRG93bmxvYWRz",
+    "retryAll": "UmV0cnkgQWxs",
+    "clearFailed": "Q2xlYXIgRmFpbGVk",
+    "share": "U2hhcmU=",
+    "delete": "RGVsZXRl",
+    "confirmDelete": {
+      "=1": "RGVsZXRlIOKAnA=={title}4oCdPw==",
+      "other": "RGVsZXRl {count} c29uZ3MgZnJvbSDigJw={title}4oCdPw=="
+    },
+    "confirmDeleteSelected": {
+      "one": "RGVsZXRl {count} c29uZz8=",
+      "other": "RGVsZXRl {count} c29uZ3M/"
+    },
+    "deleteFailed": {
+      "one": "{count} c29uZyBjb3VsZG7igJl0IGJlIGRlbGV0ZWQ=",
+      "other": "{count} c29uZ3MgY291bGRu4oCZdCBiZSBkZWxldGVk"
+    },
+    "sort": "U29ydCBCeQ==",
+    "orders": {
+      "recent": "UmVjZW50bHkgRG93bmxvYWRlZA==",
+      "artist": "QXJ0aXN0",
+      "size": "U2l6ZQ=="
+    },
+    "cancelAll": "Q2FuY2VsIEFsbA==",
+    "musicVideo": "TXVzaWMgdmlkZW9zIGFyZW7igJl0IHN1cHBvcnRlZCB5ZXQ=",
+    "unavailable": "Tm90IGF2YWlsYWJsZSBpbiB5b3VyIGNvdW50cnkgb3IgcmVnaW9u",
+    "unknown": "VW5rbm93biBlcnJvcg==",
+    "exists": "QWxyZWFkeSBkb3dubG9hZGVk",
+    "missing": "TWlzc2luZw== {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "YXJ0d29yaw==",
+      "lyrics": "bHlyaWNz",
+      "tags": "dGFncw=="
+    },
+    "substitute": "VXNlZCB0aGUgdmVyc2lvbiBmcm9tIOKAnA=={album}4oCd"
+  },
+  "settings": {
+    "title": "U2V0dGluZ3M=",
+    "quality": "QXVkaW8gUXVhbGl0eQ==",
+    "lossless": "TG9zc2xlc3M=",
+    "high": "SGlnaCAoMjU2IGticHMp",
+    "low": "TG93ICgxMjgga2Jwcyk=",
+    "concurrency": "U2ltdWx0YW5lb3VzIERvd25sb2Fkcw==",
+    "concurrent": "{count}",
+    "overwrite": "T3ZlcndyaXRlIEV4aXN0aW5nIEZpbGVz",
+    "lyrics": "THlyaWNz",
+    "embed": "RW1iZWQgaW4gU29uZw==",
+    "file": "U2F2ZSBhcyBGaWxl",
+    "off": "T2Zm",
+    "plainText": "UGxhaW4gVGV4dA==",
+    "wordByWord": "{format} KFdvcmQgYnkgV29yZCk=",
+    "region": "QnJvd3NpbmcgUmVnaW9u",
+    "followAccount": "U2FtZSBhcyBBY2NvdW50",
+    "followAccountRegion": "U2FtZSBhcyBBY2NvdW50ICg={region}KQ==",
+    "playback": "UGxheSBTb25ncw==",
+    "language": "TGFuZ3VhZ2U=",
+    "followSystem": "U2FtZSBhcyBTeXN0ZW0=",
+    "logout": "U2lnbiBPdXQ=",
+    "loggingOut": "U2lnbmluZyBPdXTigKY=",
+    "confirmLogout": "U2lnbiBvdXQgYW5kIGNhbmNlbCBhbGwgZG93bmxvYWRzPw==",
+    "atmos": "QXRtb3MgKDc2OCBrYnBzKQ==",
+    "ask": "QXNrIEV2ZXJ5IFRpbWU="
+  },
+  "errors": {
+    "launch": "Q291bGRu4oCZdCBTdGFydA==",
+    "engine": "Q291bGRu4oCZdCBzdGFydCBkZWNyeXB0aW9uLiBUcnkgYWdhaW4u",
+    "decrypt": "RGVjcnlwdGlvbiBmYWlsZWQuIFRyeSBhZ2Fpbi4=",
+    "offline": "Tm8gaW50ZXJuZXQgY29ubmVjdGlvbg==",
+    "timeout": "VGhlIGNvbm5lY3Rpb24gdGltZWQgb3V0LiBUcnkgYWdhaW4u",
+    "storage": "Tm90IGVub3VnaCBzdG9yYWdl",
+    "session": "WW91ciBzZXNzaW9uIGV4cGlyZWQuIFNpZ24gb3V0LCB0aGVuIHNpZ24gaW4gYWdhaW4u",
+    "tooMany": "VG9vIG1hbnkgcmVxdWVzdHMuIFRyeSBhZ2FpbiBsYXRlci4=",
+    "busy": "QXBwbGXigJlzIHNlcnZlcnMgYXJlIGJ1c3kuIFRyeSBhZ2FpbiBsYXRlci4=",
+    "isrc": "Tm8gbWF0Y2ggZm9yIHRoaXMgSVNSQw==",
+    "region": "Tm90IGF2YWlsYWJsZSBpbiB5b3VyIHJlZ2lvbg==",
+    "link": "VGhpcyBsaW5rIGlzbuKAmXQgc3VwcG9ydGVk",
+    "audio": "QXBwbGUgZG9lc27igJl0IHByb3ZpZGUgYXVkaW8gZm9yIHRoaXMgc29uZw==",
+    "device": "VGhlIE11c2ljIGFwcCBjb3VsZG7igJl0IHBsYXkgdGhpcyBzb25nLiBNYWtlIHN1cmUgdGhlIGFjY291bnQgaXQgdXNlcyBoYXMgYW4gQXBwbGUgTXVzaWMgc3Vic2NyaXB0aW9uLg==",
+    "interrupted": "VGhlIGRvd25sb2FkIHdhcyBpbnRlcnJ1cHRlZC4gVHJ5IGFnYWluLg==",
+    "other": "U29tZXRoaW5nIHdlbnQgd3Jvbmc6 {message}",
+    "quality": "QXBwbGUgZG9lc27igJl0IG9mZmVyIHRoaXMgYXVkaW8gcXVhbGl0eQ=="
+  }
+}

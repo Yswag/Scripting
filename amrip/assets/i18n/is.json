@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Loka",
+    "retry": "Reyna aftur",
+    "cancel": "Hætta við",
+    "done": "Lokið",
+    "more": "Meira",
+    "failed": "Mistókst",
+    "expand": "Opna",
+    "collapse": "Fella saman"
+  },
+  "tabs": {
+    "browse": "Skoða",
+    "library": "Safn",
+    "downloads": "Niðurhal",
+    "search": "Leita"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} lag er enn í niðurhali",
+      "other": "{count} lög eru enn í niðurhali"
+    },
+    "minimize": "Minnka og halda áfram að sækja",
+    "cancelAndClose": "Hætta við niðurhal og loka"
+  },
+  "login": {
+    "title": "Skrá inn",
+    "account": "Apple-reikningur",
+    "password": "Lykilorð",
+    "code": "Staðfestingarkóði",
+    "wrongCredentials": "Rangur Apple-reikningur eða lykilorð",
+    "wrongCode": "Rangur staðfestingarkóði",
+    "refused": "Apple hafnaði þessari innskráningu",
+    "refusedCode": "Apple hafnaði þessari innskráningu ({code})",
+    "unavailable": "Ekki tókst að skrá inn"
+  },
+  "browse": {
+    "new": "Nýtt",
+    "recommended": "Fyrir þig",
+    "charts": "Vinsældalistar"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} lag",
+      "other": "{count} lög"
+    },
+    "download": {
+      "one": "Sækja {count} lag",
+      "other": "Sækja {count} lög"
+    },
+    "selected": "{count} valin",
+    "select": "Velja",
+    "selectAll": "Velja allt",
+    "deselectAll": "Afvelja allt",
+    "unavailable": "Ekki í boði"
+  },
+  "artist": {
+    "topSongs": "Vinsælustu lögin",
+    "albums": "Plötur",
+    "singles": "Smáskífur og EP",
+    "live": "Tónleikaplötur",
+    "compilations": "Safnplötur",
+    "allAlbums": "Allar plötur",
+    "showAll": "Sýna allt",
+    "showLess": "Sýna minna"
+  },
+  "library": {
+    "playlists": "Lagalistar",
+    "albums": "Plötur",
+    "songs": "Lög",
+    "noPlaylists": "Engir lagalistar",
+    "noAlbums": "Engar plötur",
+    "noSongs": "Engin lög"
+  },
+  "types": {
+    "artist": "Listamaður",
+    "album": "Plata",
+    "playlist": "Lagalisti",
+    "song": "Lag",
+    "video": "Myndband"
+  },
+  "search": {
+    "song": "Öll lög",
+    "album": "Allar plötur",
+    "artist": "Allir listamenn",
+    "playlist": "Allir lagalistar",
+    "nothing": "Engar niðurstöður fyrir „{term}“"
+  },
+  "media": {
+    "download": "Sækja",
+    "cancel": "Hætta við niðurhal",
+    "downloaded": "Sótt",
+    "retry": "Niðurhal mistókst, reyna aftur",
+    "again": "Sækja aftur",
+    "play": "Spila",
+    "pause": "Hlé",
+    "next": "Næsta",
+    "idle": "Ekkert í spilun",
+    "goToAlbum": "Fara á plötu",
+    "stopPlaying": "Slökkva á spilun"
+  },
+  "downloads": {
+    "empty": "Ekkert niðurhal",
+    "retryAll": "Reyna allt aftur",
+    "clearFailed": "Hreinsa mistök",
+    "share": "Deila",
+    "delete": "Eyða",
+    "confirmDelete": {
+      "=1": "Eyða „{title}“?",
+      "other": "Eyða {count} lögum af „{title}“?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Eyða {count} lagi?",
+      "other": "Eyða {count} lögum?"
+    },
+    "deleteFailed": {
+      "one": "Ekki tókst að eyða {count} lagi",
+      "other": "Ekki tókst að eyða {count} lögum"
+    },
+    "sort": "Raða eftir",
+    "orders": {
+      "recent": "Nýlega sótt",
+      "artist": "Listamaður",
+      "size": "Stærð"
+    },
+    "cancelAll": "Hætta við allt",
+    "musicVideo": "Tónlistarmyndbönd eru ekki studd enn",
+    "unavailable": "Ekki í boði í þínu landi eða svæði",
+    "unknown": "Óþekkt villa",
+    "exists": "Þegar sótt",
+    "missing": "Vantar: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "myndskreyting",
+      "lyrics": "lagatexti",
+      "tags": "merki"
+    },
+    "substitute": "Notaði útgáfuna af „{album}“"
+  },
+  "settings": {
+    "title": "Stillingar",
+    "quality": "Hljóðgæði",
+    "lossless": "Taplaust",
+    "high": "Há (256 kbps)",
+    "low": "Lág (128 kbps)",
+    "concurrency": "Samtímis niðurhal",
+    "concurrent": "{count}",
+    "overwrite": "Skrifa yfir skrár sem fyrir eru",
+    "lyrics": "Lagatextar",
+    "embed": "Fella inn í lag",
+    "file": "Vista sem skrá",
+    "off": "Slökkt",
+    "plainText": "Hreinn texti",
+    "wordByWord": "{format} (orð fyrir orð)",
+    "region": "Svæði til að skoða",
+    "followAccount": "Sama og reikningur",
+    "followAccountRegion": "Sama og reikningur ({region})",
+    "playback": "Spila lög",
+    "language": "Tungumál",
+    "followSystem": "Sama og kerfi",
+    "logout": "Skrá út",
+    "loggingOut": "Skrái út…",
+    "confirmLogout": "Skrá út og hætta við allt niðurhal?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Spyrja í hvert skipti"
+  },
+  "errors": {
+    "launch": "Ekki tókst að ræsa",
+    "engine": "Ekki tókst að hefja afkóðun. Reyndu aftur.",
+    "decrypt": "Afkóðun mistókst. Reyndu aftur.",
+    "offline": "Engin nettenging",
+    "timeout": "Tengingin rann út á tíma. Reyndu aftur.",
+    "storage": "Ekki nóg geymslupláss",
+    "session": "Lotan þín er útrunnin. Skráðu þig út og skráðu þig svo aftur inn.",
+    "tooMany": "Of margar beiðnir. Reyndu aftur síðar.",
+    "busy": "Netþjónar Apple eru uppteknir. Reyndu aftur síðar.",
+    "isrc": "Engin samsvörun fyrir þetta ISRC",
+    "region": "Ekki í boði á þínu svæði",
+    "link": "Þessi hlekkur er ekki studdur",
+    "audio": "Apple býður ekki upp á hljóð fyrir þetta lag",
+    "device": "Tónlistarforritið gat ekki spilað þetta lag. Gakktu úr skugga um að reikningurinn sem það notar sé með Apple Music-áskrift.",
+    "interrupted": "Niðurhalið var rofið. Reyndu aftur.",
+    "other": "Eitthvað fór úrskeiðis: {message}",
+    "quality": "Apple býður ekki upp á þessi hljóðgæði"
+  }
+}

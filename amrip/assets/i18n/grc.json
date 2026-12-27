@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Κλεῖσον",
+    "retry": "Πάλιν πείρασον",
+    "cancel": "Ἄκυρον ποίησον",
+    "done": "Τέλος",
+    "more": "Πλείω",
+    "failed": "Ἀπέτυχεν",
+    "expand": "Ἀνάπτυξον",
+    "collapse": "Σύστειλον"
+  },
+  "tabs": {
+    "browse": "Περιήγησις",
+    "library": "Βιβλιοθήκη",
+    "downloads": "Λήψεις",
+    "search": "Ζήτησις"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} ᾆσμα ἔτι λαμβάνεται",
+      "other": "{count} ᾄσματα ἔτι λαμβάνεται"
+    },
+    "minimize": "Σμίκρυνον καὶ λάμβανε",
+    "cancelAndClose": "Ἄκυρον καὶ κλεῖσον"
+  },
+  "login": {
+    "title": "Εἴσελθε",
+    "account": "Apple Account",
+    "password": "Σύνθημα",
+    "code": "Τεκμήριον ἐλέγχου",
+    "wrongCredentials": "Ψευδὲς Apple Account ἢ σύνθημα",
+    "wrongCode": "Ψευδὲς τεκμήριον ἐλέγχου",
+    "refused": "Ὁ Apple ἀπέρριψε τὴν εἴσοδον",
+    "refusedCode": "Ὁ Apple ἀπέρριψε τὴν εἴσοδον ({code})",
+    "unavailable": "Οὐκ οἷόν τε εἰσελθεῖν"
+  },
+  "browse": {
+    "new": "Νέα",
+    "recommended": "Σοὶ προταθέντα",
+    "charts": "Πίνακες"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} ᾆσμα",
+      "other": "{count} ᾄσματα"
+    },
+    "download": {
+      "one": "Λάβε {count} ᾆσμα",
+      "other": "Λάβε {count} ᾄσματα"
+    },
+    "selected": "{count} ἐκλεκτά",
+    "select": "Ἐκλέξαι",
+    "selectAll": "Ἐκλέξαι πάντα",
+    "deselectAll": "Ἀπολέξαι πάντα",
+    "unavailable": "Οὐ πάρεστιν"
+  },
+  "artist": {
+    "topSongs": "Ἄριστα ᾄσματα",
+    "albums": "Δίσκοι",
+    "singles": "Μονόφθογγοι καὶ EP",
+    "live": "Ζῶντες δίσκοι",
+    "compilations": "Συλλογαί",
+    "allAlbums": "Πάντες δίσκοι",
+    "showAll": "Δεῖξον πάντα",
+    "showLess": "Δεῖξον ὀλίγα"
+  },
+  "library": {
+    "playlists": "Κατάλογοι ᾀσμάτων",
+    "albums": "Δίσκοι",
+    "songs": "ᾌσματα",
+    "noPlaylists": "Οὐδεὶς κατάλογος ᾀσμάτων",
+    "noAlbums": "Οὐδεὶς δίσκος",
+    "noSongs": "Οὐδὲν ᾆσμα"
+  },
+  "types": {
+    "artist": "Τεχνίτης",
+    "album": "Δίσκος",
+    "playlist": "Κατάλογος",
+    "song": "ᾎσμα",
+    "video": "Εἰκών"
+  },
+  "search": {
+    "song": "Πάντα ᾄσματα",
+    "album": "Πάντες δίσκοι",
+    "artist": "Πάντες τεχνῖται",
+    "playlist": "Πάντες κατάλογοι",
+    "nothing": "Οὐδὲν εὑρέθη περὶ «{term}»"
+  },
+  "media": {
+    "download": "Λάβε",
+    "cancel": "Ἄκυρον λήψεως",
+    "downloaded": "Ἐλήφθη",
+    "retry": "Ἀπέτυχεν, πάλιν πείρασον",
+    "again": "Λάβε πάλιν",
+    "play": "Παῖσον",
+    "pause": "Παῦσον",
+    "next": "Ἑπόμενον",
+    "idle": "Οὐ παίζεται",
+    "goToAlbum": "Ἴθι εἰς δίσκον",
+    "stopPlaying": "Παῦσον ἀκρόασιν"
+  },
+  "downloads": {
+    "empty": "Οὐδεμία λῆψις",
+    "retryAll": "Πάλιν πείρασον πάντα",
+    "clearFailed": "Κάθαρον ἀποτυχόντα",
+    "share": "Μετάδος",
+    "delete": "Διάγραψον",
+    "confirmDelete": {
+      "=1": "Διαγράψαι «{title}»;",
+      "other": "Διαγράψαι {count} ᾄσματα ἐκ «{title}»;"
+    },
+    "confirmDeleteSelected": {
+      "one": "Διαγράψαι {count} ᾆσμα;",
+      "other": "Διαγράψαι {count} ᾄσματα;"
+    },
+    "deleteFailed": {
+      "one": "{count} ᾆσμα οὐκ ἠδυνήθη διαγραφῆναι",
+      "other": "{count} ᾄσματα οὐκ ἠδυνήθη διαγραφῆναι"
+    },
+    "sort": "Τάξον κατά",
+    "orders": {
+      "recent": "Νεωστὶ ληφθέντα",
+      "artist": "Τεχνίτης",
+      "size": "Μέγεθος"
+    },
+    "cancelAll": "Ἄκυρον πάντων",
+    "musicVideo": "Εἰκόνες μουσικαὶ οὔπω στηρίζονται",
+    "unavailable": "Οὐ πάρεστιν ἐν τῇ χώρᾳ σου",
+    "unknown": "Ἄγνωστον σφάλμα",
+    "exists": "Ἤδη ἐλήφθη",
+    "missing": "Λείπει {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "εἰκὼν καλύμματος",
+      "lyrics": "ῥήματα",
+      "tags": "σήματα"
+    },
+    "substitute": "Ἐχρήσατο τῇ ἐκδόσει ἐκ «{album}»"
+  },
+  "settings": {
+    "title": "Ῥυθμίσεις",
+    "quality": "Ποιότης ἤχου",
+    "lossless": "Ἀβλαβής",
+    "high": "Ὑψηλή (256 kbps)",
+    "low": "Ταπεινή (128 kbps)",
+    "concurrency": "Ἅμα λήψεις",
+    "concurrent": "{count}",
+    "overwrite": "Ἐπικάλυψον ὑπάρχοντα ἀρχεῖα",
+    "lyrics": "Ῥήματα",
+    "embed": "Ἔνθεσον εἰς ᾆσμα",
+    "file": "Σῷσον ὡς ἀρχεῖον",
+    "off": "Ἄπρακτον",
+    "plainText": "Ἁπλοῦν κείμενον",
+    "wordByWord": "{format} (Λέξιν καθ’ ἑκάστην)",
+    "region": "Χώρα περιηγήσεως",
+    "followAccount": "Ὡς ὁ λογαριασμός",
+    "followAccountRegion": "Ὡς ὁ λογαριασμός ({region})",
+    "playback": "Παῖσον ᾄσματα",
+    "language": "Γλῶσσα",
+    "followSystem": "Ὡς τὸ σύστημα",
+    "logout": "Ἔξελθε",
+    "loggingOut": "Ἐξέρχεται…",
+    "confirmLogout": "Ἐξελθεῖν καὶ πάσας λήψεις ἀκυρῶσαι;",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ἑκάστοτε ἐρώτα"
+  },
+  "errors": {
+    "launch": "Οὐκ ἠδυνήθη ἄρξασθαι",
+    "engine": "Ἡ ἀποκρυπτογράφησις οὐκ ἤρξατο. Πάλιν πείρασον.",
+    "decrypt": "Ἡ ἀποκρυπτογράφησις ἀπέτυχεν. Πάλιν πείρασον.",
+    "offline": "Οὐδεμία σύνδεσις δικτύου",
+    "timeout": "Ὁ χρόνος συνδέσεως ἐξέλιπεν. Πάλιν πείρασον.",
+    "storage": "Οὐκ ἀρκεῖ χῶρος μνήμης",
+    "session": "Ἡ συνεδρία ἔληξεν. Ἔξελθε, εἶτα πάλιν εἴσελθε.",
+    "tooMany": "Πολλὰ αἰτήματα. Ὕστερον πάλιν πείρασον.",
+    "busy": "Οἱ ὑπηρέται Apple ἀπασχολοῦνται. Ὕστερον πάλιν πείρασον.",
+    "isrc": "Οὐδὲν εὑρέθη διὰ τοῦτο ISRC",
+    "region": "Οὐ πάρεστιν ἐν τῇ χώρᾳ σου",
+    "link": "Οὗτος ὁ δεσμὸς οὐ στηρίζεται",
+    "audio": "Ὁ Apple οὐ παρέχει ἦχον τούτῳ τῷ ᾄσματι",
+    "device": "Ἡ Music οὐκ ἠδυνήθη παῖξαι τοῦτο. Βεβαίωσον ὅτι ἔχει συνδρομὴν Apple Music.",
+    "interrupted": "Ἡ λῆψις διεκόπη. Πάλιν πείρασον.",
+    "other": "Σφάλμα τι ἐγένετο: {message}",
+    "quality": "Ὁ Apple ταύτην τὴν ποιότητα ἤχου οὐ παρέχει"
+  }
+}

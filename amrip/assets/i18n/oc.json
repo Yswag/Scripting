@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Tampar",
+    "retry": "Tornar ensajar",
+    "cancel": "Anullar",
+    "done": "Fach",
+    "more": "Mai",
+    "failed": "Fracàs",
+    "expand": "Desplegar",
+    "collapse": "Replegar"
+  },
+  "tabs": {
+    "browse": "Explorar",
+    "library": "Bibliotèca",
+    "downloads": "Telecargaments",
+    "search": "Recercar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} cançon es encara a se telecargar",
+      "other": "{count} cançons son encara a se telecargar"
+    },
+    "minimize": "Redusir e contunhar de telecargar",
+    "cancelAndClose": "Anullar los telecargaments e tampar"
+  },
+  "login": {
+    "title": "Se connectar",
+    "account": "Apple Account",
+    "password": "Senhal",
+    "code": "Còdi de verificacion",
+    "wrongCredentials": "Apple Account o senhal incorrècte",
+    "wrongCode": "Còdi de verificacion incorrècte",
+    "refused": "Apple a refusat aquesta connexion",
+    "refusedCode": "Apple a refusat aquesta connexion ({code})",
+    "unavailable": "Impossible de se connectar"
+  },
+  "browse": {
+    "new": "Novetats",
+    "recommended": "Per vos",
+    "charts": "Classaments"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} cançon",
+      "other": "{count} cançons"
+    },
+    "download": {
+      "one": "Telecargar {count} cançon",
+      "other": "Telecargar {count} cançons"
+    },
+    "selected": "{count} seleccionadas",
+    "select": "Seleccionar",
+    "selectAll": "O seleccionar tot",
+    "deselectAll": "O deseleccionar tot",
+    "unavailable": "Pas disponible"
+  },
+  "artist": {
+    "topSongs": "Cançons principalas",
+    "albums": "Albums",
+    "singles": "Singles e EP",
+    "live": "Albums en dirècte",
+    "compilations": "Compilacions",
+    "allAlbums": "Totes los albums",
+    "showAll": "Tot mostrar",
+    "showLess": "Mostrar mens"
+  },
+  "library": {
+    "playlists": "Listas de lectura",
+    "albums": "Albums",
+    "songs": "Cançons",
+    "noPlaylists": "Cap de lista",
+    "noAlbums": "Cap d’album",
+    "noSongs": "Cap de cançon"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Album",
+    "playlist": "Lista de lectura",
+    "song": "Cançon",
+    "video": "Vidèo"
+  },
+  "search": {
+    "song": "Totas las cançons",
+    "album": "Totes los albums",
+    "artist": "Totes los artistas",
+    "playlist": "Totas las listas",
+    "nothing": "Cap de resultat per «{term}»"
+  },
+  "media": {
+    "download": "Telecargar",
+    "cancel": "Anullar lo telecargament",
+    "downloaded": "Telecargada",
+    "retry": "Lo telecargament a fracassat, tornatz ensajar",
+    "again": "Tornar telecargar",
+    "play": "Legir",
+    "pause": "Pausa",
+    "next": "Seguent",
+    "idle": "Cap de lectura",
+    "goToAlbum": "Anar a l’album",
+    "stopPlaying": "Arrestar la lectura"
+  },
+  "downloads": {
+    "empty": "Cap de telecargament",
+    "retryAll": "Tot tornar ensajar",
+    "clearFailed": "Escafar los fracasses",
+    "share": "Partejar",
+    "delete": "Suprimir",
+    "confirmDelete": {
+      "=1": "Suprimir «{title}» ?",
+      "other": "Suprimir {count} cançons de «{title}» ?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Suprimir {count} cançon ?",
+      "other": "Suprimir {count} cançons ?"
+    },
+    "deleteFailed": {
+      "one": "Impossible de suprimir {count} cançon",
+      "other": "Impossible de suprimir {count} cançons"
+    },
+    "sort": "Triar per",
+    "orders": {
+      "recent": "Telecargats recentament",
+      "artist": "Artista",
+      "size": "Talha"
+    },
+    "cancelAll": "Tot anullar",
+    "musicVideo": "Las vidèos musicalas son pas encara presas en carga",
+    "unavailable": "Pas disponible dins vòstre país o region",
+    "unknown": "Error desconeguda",
+    "exists": "Ja telecargada",
+    "missing": "Manca : {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "coberta",
+      "lyrics": "paraulas",
+      "tags": "etiquetas"
+    },
+    "substitute": "Utilizèt la version de «{album}»"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "quality": "Qualitat àudio",
+    "lossless": "Sens pèrda",
+    "high": "Nauta (256 kbps)",
+    "low": "Bassa (128 kbps)",
+    "concurrency": "Telecargaments simultanèus",
+    "concurrent": "{count}",
+    "overwrite": "Remplaçar los fichièrs existents",
+    "lyrics": "Paraulas",
+    "embed": "Integrar dins la cançon",
+    "file": "Enregistrar coma fichièr",
+    "off": "Desactivat",
+    "plainText": "Tèxt brut",
+    "wordByWord": "{format} (mot per mot)",
+    "region": "Region d’exploracion",
+    "followAccount": "Parièr al compte",
+    "followAccountRegion": "Parièr al compte ({region})",
+    "playback": "Legir las cançons",
+    "language": "Lenga",
+    "followSystem": "Parièr al sistèma",
+    "logout": "Se desconnectar",
+    "loggingOut": "Desconnexion…",
+    "confirmLogout": "Se desconnectar e anullar totes los telecargaments ?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Demandar cada vegada"
+  },
+  "errors": {
+    "launch": "Impossible d’aviar",
+    "engine": "Impossible d’aviar lo deschiframent. Tornatz ensajar.",
+    "decrypt": "Lo deschiframent a fracassat. Tornatz ensajar.",
+    "offline": "Cap de connexion internet",
+    "timeout": "Lo relambi de connexion a expirat. Tornatz ensajar.",
+    "storage": "Pas pro d’espaci d’emmagazinatge",
+    "session": "Vòstra session a expirat. Desconnectatz-vos puèi tornatz-vos connectar.",
+    "tooMany": "Tròp de requèstas. Tornatz ensajar mai tard.",
+    "busy": "Los servidors d’Apple son ocupats. Tornatz ensajar mai tard.",
+    "isrc": "Cap de correspondéncia per aqueste ISRC",
+    "region": "Pas disponible dins vòstra region",
+    "link": "Aqueste ligam es pas pres en carga",
+    "audio": "Apple provesís pas d’àudio per aquesta cançon",
+    "device": "L’aplicacion Musica a pas pogut legir aquesta cançon. Asseguratz-vos que lo compte utilizat a un abonament Apple Music.",
+    "interrupted": "Lo telecargament es estat interromput. Tornatz ensajar.",
+    "other": "Quicòm a anat malament : {message}",
+    "quality": "Apple prepausa pas aquesta qualitat àudio"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Pechar",
+    "retry": "Tentar de novo",
+    "cancel": "Cancelar",
+    "done": "Feito",
+    "more": "Máis",
+    "failed": "Fallou",
+    "expand": "Expandir",
+    "collapse": "Contraer"
+  },
+  "tabs": {
+    "browse": "Explorar",
+    "library": "Biblioteca",
+    "downloads": "Descargas",
+    "search": "Buscar"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} canción aínda se está descargando",
+      "other": "{count} cancións aínda se están descargando"
+    },
+    "minimize": "Minimizar e seguir descargando",
+    "cancelAndClose": "Cancelar descargas e pechar"
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "account": "Apple Account",
+    "password": "Contrasinal",
+    "code": "Código de verificación",
+    "wrongCredentials": "A Apple Account ou o contrasinal non son correctos",
+    "wrongCode": "O código de verificación non é correcto",
+    "refused": "Apple rexeitou este inicio de sesión",
+    "refusedCode": "Apple rexeitou este inicio de sesión ({code})",
+    "unavailable": "Non se puido iniciar sesión"
+  },
+  "browse": {
+    "new": "Novidades",
+    "recommended": "Para ti",
+    "charts": "Listas de éxitos"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} canción",
+      "other": "{count} cancións"
+    },
+    "download": {
+      "one": "Descargar {count} canción",
+      "other": "Descargar {count} cancións"
+    },
+    "selected": "{count} seleccionadas",
+    "select": "Seleccionar",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Desmarcar todo",
+    "unavailable": "Non dispoñible"
+  },
+  "artist": {
+    "topSongs": "Cancións destacadas",
+    "albums": "Álbums",
+    "singles": "Sinxelos e EP",
+    "live": "Álbums en directo",
+    "compilations": "Recompilatorios",
+    "allAlbums": "Todos os álbums",
+    "showAll": "Mostrar todo",
+    "showLess": "Mostrar menos"
+  },
+  "library": {
+    "playlists": "Listas",
+    "albums": "Álbums",
+    "songs": "Cancións",
+    "noPlaylists": "Sen listas",
+    "noAlbums": "Sen álbums",
+    "noSongs": "Sen cancións"
+  },
+  "types": {
+    "artist": "Artista",
+    "album": "Álbum",
+    "playlist": "Lista",
+    "song": "Canción",
+    "video": "Vídeo"
+  },
+  "search": {
+    "song": "Todas as cancións",
+    "album": "Todos os álbums",
+    "artist": "Todos os artistas",
+    "playlist": "Todas as listas",
+    "nothing": "Sen resultados para «{term}»"
+  },
+  "media": {
+    "download": "Descargar",
+    "cancel": "Cancelar descarga",
+    "downloaded": "Descargada",
+    "retry": "Fallou a descarga, téntao de novo",
+    "again": "Descargar de novo",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "next": "Seguinte",
+    "idle": "Sen reprodución",
+    "goToAlbum": "Ir ao álbum",
+    "stopPlaying": "Deter reprodución"
+  },
+  "downloads": {
+    "empty": "Sen descargas",
+    "retryAll": "Reintentar todo",
+    "clearFailed": "Limpar as fallidas",
+    "share": "Compartir",
+    "delete": "Eliminar",
+    "confirmDelete": {
+      "=1": "Queres eliminar «{title}»?",
+      "other": "Queres eliminar {count} cancións de «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Queres eliminar {count} canción?",
+      "other": "Queres eliminar {count} cancións?"
+    },
+    "deleteFailed": {
+      "one": "Non se puido eliminar {count} canción",
+      "other": "Non se puideron eliminar {count} cancións"
+    },
+    "sort": "Ordenar por",
+    "orders": {
+      "recent": "Descargadas recentemente",
+      "artist": "Artista",
+      "size": "Tamaño"
+    },
+    "cancelAll": "Cancelar todo",
+    "musicVideo": "Os vídeos musicais aínda non son compatibles",
+    "unavailable": "Non dispoñible no teu país ou rexión",
+    "unknown": "Erro descoñecido",
+    "exists": "Xa descargada",
+    "missing": "Faltan: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "portada",
+      "lyrics": "letra",
+      "tags": "etiquetas"
+    },
+    "substitute": "Empregouse a versión de «{album}»"
+  },
+  "settings": {
+    "title": "Axustes",
+    "quality": "Calidade de son",
+    "lossless": "Sen perda",
+    "high": "Alta (256 kbps)",
+    "low": "Baixa (128 kbps)",
+    "concurrency": "Descargas simultáneas",
+    "concurrent": "{count}",
+    "overwrite": "Sobrescribir ficheiros existentes",
+    "lyrics": "Letra",
+    "embed": "Incrustar na canción",
+    "file": "Gardar como ficheiro",
+    "off": "Desactivada",
+    "plainText": "Texto plano",
+    "wordByWord": "{format} (palabra por palabra)",
+    "region": "Rexión de exploración",
+    "followAccount": "Igual que a conta",
+    "followAccountRegion": "Igual que a conta ({region})",
+    "playback": "Reproducir cancións",
+    "language": "Idioma",
+    "followSystem": "Igual que o sistema",
+    "logout": "Pechar sesión",
+    "loggingOut": "Pechando sesión…",
+    "confirmLogout": "Queres pechar sesión e cancelar todas as descargas?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Preguntar cada vez"
+  },
+  "errors": {
+    "launch": "Non se puido iniciar",
+    "engine": "Non se puido iniciar o descifrado. Téntao de novo.",
+    "decrypt": "Fallou o descifrado. Téntao de novo.",
+    "offline": "Sen conexión a internet",
+    "timeout": "Esgotouse o tempo de conexión. Téntao de novo.",
+    "storage": "Non hai espazo abondo",
+    "session": "A sesión caducou. Pecha sesión e volve iniciala.",
+    "tooMany": "Demasiadas solicitudes. Téntao máis tarde.",
+    "busy": "Os servidores de Apple están ocupados. Téntao máis tarde.",
+    "isrc": "Ningunha coincidencia para este ISRC",
+    "region": "Non dispoñible na túa rexión",
+    "link": "Esta ligazón non é compatible",
+    "audio": "Apple non ofrece son para esta canción",
+    "device": "A app Música non puido reproducir esta canción. Asegúrate de que a conta que usa teña unha subscrición a Apple Music.",
+    "interrupted": "Interrompeuse a descarga. Téntao de novo.",
+    "other": "Algo foi mal: {message}",
+    "quality": "Apple non ofrece esta calidade de son"
+  }
+}

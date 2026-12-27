@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "CLOSE!",
+    "retry": "TRY AGAIN!",
+    "cancel": "CANCEL!",
+    "done": "DONE!",
+    "more": "MORE!",
+    "failed": "FAILED!",
+    "expand": "EXPAND!",
+    "collapse": "COLLAPSE!"
+  },
+  "tabs": {
+    "browse": "BROWSE!",
+    "library": "LIBRARY!",
+    "downloads": "DOWNLOADS!",
+    "search": "SEARCH!"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} SONG STILL DOWNLOADING!",
+      "other": "{count} SONGS STILL DOWNLOADING!"
+    },
+    "minimize": "MINIMIZE AND KEEP DOWNLOADING!",
+    "cancelAndClose": "CANCEL DOWNLOADS AND CLOSE!"
+  },
+  "login": {
+    "title": "SIGN IN!",
+    "account": "APPLE ACCOUNT!",
+    "password": "PASSWORD!",
+    "code": "VERIFICATION CODE!",
+    "wrongCredentials": "INCORRECT APPLE ACCOUNT OR PASSWORD!",
+    "wrongCode": "INCORRECT VERIFICATION CODE!",
+    "refused": "APPLE DECLINED THIS SIGN-IN!",
+    "refusedCode": "APPLE DECLINED THIS SIGN-IN ({code})!",
+    "unavailable": "COULDN’T SIGN IN!"
+  },
+  "browse": {
+    "new": "NEW!",
+    "recommended": "FOR YOU!",
+    "charts": "CHARTS!"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} SONG!",
+      "other": "{count} SONGS!"
+    },
+    "download": {
+      "one": "DOWNLOAD {count} SONG!",
+      "other": "DOWNLOAD {count} SONGS!"
+    },
+    "selected": "{count} SELECTED!",
+    "select": "SELECT!",
+    "selectAll": "SELECT ALL!",
+    "deselectAll": "DESELECT ALL!",
+    "unavailable": "UNAVAILABLE!"
+  },
+  "artist": {
+    "topSongs": "TOP SONGS!",
+    "albums": "ALBUMS!",
+    "singles": "SINGLES & EPS!",
+    "live": "LIVE ALBUMS!",
+    "compilations": "COMPILATIONS!",
+    "allAlbums": "ALL ALBUMS!",
+    "showAll": "SHOW ALL!",
+    "showLess": "SHOW LESS!"
+  },
+  "library": {
+    "playlists": "PLAYLISTS!",
+    "albums": "ALBUMS!",
+    "songs": "SONGS!",
+    "noPlaylists": "NO PLAYLISTS!",
+    "noAlbums": "NO ALBUMS!",
+    "noSongs": "NO SONGS!"
+  },
+  "types": {
+    "artist": "ARTIST!",
+    "album": "ALBUM!",
+    "playlist": "PLAYLIST!",
+    "song": "SONG!",
+    "video": "VIDEO!"
+  },
+  "search": {
+    "song": "ALL SONGS!",
+    "album": "ALL ALBUMS!",
+    "artist": "ALL ARTISTS!",
+    "playlist": "ALL PLAYLISTS!",
+    "nothing": "NO RESULTS FOR “{term}”!"
+  },
+  "media": {
+    "download": "DOWNLOAD!",
+    "cancel": "CANCEL DOWNLOAD!",
+    "downloaded": "DOWNLOADED!",
+    "retry": "DOWNLOAD FAILED, TRY AGAIN!",
+    "again": "DOWNLOAD AGAIN!",
+    "play": "PLAY!",
+    "pause": "PAUSE!",
+    "next": "NEXT!",
+    "idle": "NOT PLAYING!",
+    "goToAlbum": "GO TO ALBUM!",
+    "stopPlaying": "TURN OFF PLAYBACK!"
+  },
+  "downloads": {
+    "empty": "NO DOWNLOADS!",
+    "retryAll": "RETRY ALL!",
+    "clearFailed": "CLEAR FAILED!",
+    "share": "SHARE!",
+    "delete": "DELETE!",
+    "confirmDelete": {
+      "=1": "DELETE “{title}”?",
+      "other": "DELETE {count} SONGS FROM “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "DELETE {count} SONG?",
+      "other": "DELETE {count} SONGS?"
+    },
+    "deleteFailed": {
+      "one": "{count} SONG COULDN’T BE DELETED!",
+      "other": "{count} SONGS COULDN’T BE DELETED!"
+    },
+    "sort": "SORT BY!",
+    "orders": {
+      "recent": "RECENTLY DOWNLOADED!",
+      "artist": "ARTIST!",
+      "size": "SIZE!"
+    },
+    "cancelAll": "CANCEL ALL!",
+    "musicVideo": "MUSIC VIDEOS AREN’T SUPPORTED YET!",
+    "unavailable": "NOT AVAILABLE IN YOUR COUNTRY OR REGION!",
+    "unknown": "UNKNOWN ERROR!",
+    "exists": "ALREADY DOWNLOADED!",
+    "missing": "MISSING {items}!",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "ARTWORK!",
+      "lyrics": "LYRICS!",
+      "tags": "TAGS!"
+    },
+    "substitute": "USED THE VERSION FROM “{album}”!"
+  },
+  "settings": {
+    "title": "SETTINGS!",
+    "quality": "AUDIO QUALITY!",
+    "lossless": "LOSSLESS!",
+    "high": "HIGH (256 KBPS)!",
+    "low": "LOW (128 KBPS)!",
+    "concurrency": "SIMULTANEOUS DOWNLOADS!",
+    "concurrent": "{count}!",
+    "overwrite": "OVERWRITE EXISTING FILES!",
+    "lyrics": "LYRICS!",
+    "embed": "EMBED IN SONG!",
+    "file": "SAVE AS FILE!",
+    "off": "OFF!",
+    "plainText": "PLAIN TEXT!",
+    "wordByWord": "{format} (WORD BY WORD)!",
+    "region": "BROWSING REGION!",
+    "followAccount": "SAME AS ACCOUNT!",
+    "followAccountRegion": "SAME AS ACCOUNT ({region})!",
+    "playback": "PLAY SONGS!",
+    "language": "LANGUAGE!",
+    "followSystem": "SAME AS SYSTEM!",
+    "logout": "SIGN OUT!",
+    "loggingOut": "SIGNING OUT…",
+    "confirmLogout": "SIGN OUT AND CANCEL ALL DOWNLOADS?",
+    "atmos": "ATMOS (768 KBPS)!",
+    "ask": "ASK EVERY TIME!"
+  },
+  "errors": {
+    "launch": "COULDN’T START!",
+    "engine": "COULDN’T START DECRYPTION. TRY AGAIN.!",
+    "decrypt": "DECRYPTION FAILED. TRY AGAIN.!",
+    "offline": "NO INTERNET CONNECTION!",
+    "timeout": "THE CONNECTION TIMED OUT. TRY AGAIN.!",
+    "storage": "NOT ENOUGH STORAGE!",
+    "session": "YOUR SESSION EXPIRED. SIGN OUT, THEN SIGN IN AGAIN.!",
+    "tooMany": "TOO MANY REQUESTS. TRY AGAIN LATER.!",
+    "busy": "APPLE’S SERVERS ARE BUSY. TRY AGAIN LATER.!",
+    "isrc": "NO MATCH FOR THIS ISRC!",
+    "region": "NOT AVAILABLE IN YOUR REGION!",
+    "link": "THIS LINK ISN’T SUPPORTED!",
+    "audio": "APPLE DOESN’T PROVIDE AUDIO FOR THIS SONG!",
+    "device": "THE MUSIC APP COULDN’T PLAY THIS SONG. MAKE SURE THE ACCOUNT IT USES HAS AN APPLE MUSIC SUBSCRIPTION.!",
+    "interrupted": "THE DOWNLOAD WAS INTERRUPTED. TRY AGAIN.!",
+    "other": "SOMETHING WENT WRONG: {message}!",
+    "quality": "APPLE DOESN’T OFFER THIS AUDIO QUALITY!"
+  }
+}

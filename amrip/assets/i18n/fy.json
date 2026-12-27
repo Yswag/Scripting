@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Slute",
+    "retry": "Besykje it nochris",
+    "cancel": "Annulearje",
+    "done": "Klear",
+    "more": "Mear",
+    "failed": "Mislearre",
+    "expand": "Utklappe",
+    "collapse": "Ynklappe"
+  },
+  "tabs": {
+    "browse": "Untdekke",
+    "library": "Biblioteek",
+    "downloads": "Downloads",
+    "search": "Sykje"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} nûmer wurdt noch downloaden",
+      "other": "{count} nûmers wurde noch downloaden"
+    },
+    "minimize": "Minimalisearje en trochgean mei downloaden",
+    "cancelAndClose": "Downloads annulearje en slute"
+  },
+  "login": {
+    "title": "Oanmelde",
+    "account": "Apple Account",
+    "password": "Wachtwurd",
+    "code": "Ferifikaasjekoade",
+    "wrongCredentials": "Ferkeard Apple Account of wachtwurd",
+    "wrongCode": "Ferkearde ferifikaasjekoade",
+    "refused": "Apple hat dit oanmelden wegere",
+    "refusedCode": "Apple hat dit oanmelden wegere ({code})",
+    "unavailable": "Koe net oanmelde"
+  },
+  "browse": {
+    "new": "Nij",
+    "recommended": "Foar dy",
+    "charts": "Hitlisten"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} nûmer",
+      "other": "{count} nûmers"
+    },
+    "download": {
+      "one": "{count} nûmer downloade",
+      "other": "{count} nûmers downloade"
+    },
+    "selected": "{count} selektearre",
+    "select": "Selektearje",
+    "selectAll": "Alles selektearje",
+    "deselectAll": "Alles deselektearje",
+    "unavailable": "Net beskikber"
+  },
+  "artist": {
+    "topSongs": "Topnûmers",
+    "albums": "Albums",
+    "singles": "Singles & EP’s",
+    "live": "Live-albums",
+    "compilations": "Samlingen",
+    "allAlbums": "Alle albums",
+    "showAll": "Alles sjen litte",
+    "showLess": "Minder sjen litte"
+  },
+  "library": {
+    "playlists": "Ofspyllisten",
+    "albums": "Albums",
+    "songs": "Nûmers",
+    "noPlaylists": "Gjin ofspyllisten",
+    "noAlbums": "Gjin albums",
+    "noSongs": "Gjin nûmers"
+  },
+  "types": {
+    "artist": "Artyst",
+    "album": "Album",
+    "playlist": "Ofspyllist",
+    "song": "Nûmer",
+    "video": "Fideo"
+  },
+  "search": {
+    "song": "Alle nûmers",
+    "album": "Alle albums",
+    "artist": "Alle artysten",
+    "playlist": "Alle ofspyllisten",
+    "nothing": "Gjin resultaten foar “{term}”"
+  },
+  "media": {
+    "download": "Downloade",
+    "cancel": "Download annulearje",
+    "downloaded": "Downloaden",
+    "retry": "Download mislearre, besykje it nochris",
+    "again": "Nochris downloade",
+    "play": "Ofspylje",
+    "pause": "Pauze",
+    "next": "Folgjende",
+    "idle": "Spylket net",
+    "goToAlbum": "Nei it album",
+    "stopPlaying": "Ofspyljen stopje"
+  },
+  "downloads": {
+    "empty": "Gjin downloads",
+    "retryAll": "Alles nochris besykje",
+    "clearFailed": "Mislearre wiskje",
+    "share": "Diele",
+    "delete": "Fuortsmite",
+    "confirmDelete": {
+      "=1": "“{title}” fuortsmite?",
+      "other": "{count} nûmers út “{title}” fuortsmite?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} nûmer fuortsmite?",
+      "other": "{count} nûmers fuortsmite?"
+    },
+    "deleteFailed": {
+      "one": "{count} nûmer koe net fuortsmiten wurde",
+      "other": "{count} nûmers koene net fuortsmiten wurde"
+    },
+    "sort": "Sortearje op",
+    "orders": {
+      "recent": "Koartlyn downloaden",
+      "artist": "Artyst",
+      "size": "Grutte"
+    },
+    "cancelAll": "Alles annulearje",
+    "musicVideo": "Muzykfideo’s wurde noch net stipe",
+    "unavailable": "Net beskikber yn dyn lân of regio",
+    "unknown": "Unbekende flater",
+    "exists": "Al downloaden",
+    "missing": "{items} ûntbrekt",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "omslach",
+      "lyrics": "liettekst",
+      "tags": "tags"
+    },
+    "substitute": "De ferzje út “{album}” is brûkt"
+  },
+  "settings": {
+    "title": "Ynstellingen",
+    "quality": "Audiokwaliteit",
+    "lossless": "Sûnder ferlies",
+    "high": "Heech (256 kbps)",
+    "low": "Leech (128 kbps)",
+    "concurrency": "Tagelyk downloade",
+    "concurrent": "{count}",
+    "overwrite": "Besteande bestannen oerskriuwe",
+    "lyrics": "Liettekst",
+    "embed": "Yn it nûmer ynbêdzje",
+    "file": "Bewarje as bestân",
+    "off": "Ut",
+    "plainText": "Gewoane tekst",
+    "wordByWord": "{format} (wurd foar wurd)",
+    "region": "Untdekregio",
+    "followAccount": "Itselde as akkount",
+    "followAccountRegion": "Itselde as akkount ({region})",
+    "playback": "Nûmers ôfspylje",
+    "language": "Taal",
+    "followSystem": "Itselde as systeem",
+    "logout": "Ofmelde",
+    "loggingOut": "Oan it ôfmelden…",
+    "confirmLogout": "Ofmelde en alle downloads annulearje?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Elke kear freegje"
+  },
+  "errors": {
+    "launch": "Koe net starte",
+    "engine": "Koe ûntsifering net starte. Besykje it nochris.",
+    "decrypt": "Untsifering mislearre. Besykje it nochris.",
+    "offline": "Gjin ynternetferbining",
+    "timeout": "De ferbining is ferrûn. Besykje it nochris.",
+    "storage": "Net genôch opslachromte",
+    "session": "Dyn sesje is ferrûn. Meld dy ôf en meld dy dan wer oan.",
+    "tooMany": "Te folle oanfragen. Besykje it letter nochris.",
+    "busy": "De servers fan Apple binne drok. Besykje it letter nochris.",
+    "isrc": "Gjin oerienkomst foar dizze ISRC",
+    "region": "Net beskikber yn dyn regio",
+    "link": "Dizze keppeling wurdt net stipe",
+    "audio": "Apple leveret gjin audio foar dit nûmer",
+    "device": "De app Muzyk koe dit nûmer net ôfspylje. Soargje derfoar dat it akkount dat brûkt wurdt in Apple Music-abonnemint hat.",
+    "interrupted": "De download is ûnderbrutsen. Besykje it nochris.",
+    "other": "Der gie wat mis: {message}",
+    "quality": "Apple biedt dizze audiokwaliteit net oan"
+  }
+}

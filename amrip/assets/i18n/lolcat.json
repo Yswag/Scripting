@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "KTHXBAI",
+    "retry": "TRYZ AGEN",
+    "cancel": "NOES",
+    "done": "IZ DUN",
+    "more": "MOAR",
+    "failed": "EPIC FAIL",
+    "expand": "BIGGEN",
+    "collapse": "SMOLEN"
+  },
+  "tabs": {
+    "browse": "LOOKZ",
+    "library": "MAH STUF",
+    "downloads": "GETZ",
+    "search": "FINDZ"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} TUNE STILL GETTIN",
+      "other": "{count} TUNEZ STILL GETTIN"
+    },
+    "minimize": "HIDE N KEEP GETTIN",
+    "cancelAndClose": "STAHP GETTIN N BAI"
+  },
+  "login": {
+    "title": "LET ME IN",
+    "account": "APPL ACCOUNT",
+    "password": "SEKRET WORD",
+    "code": "MAJIK NUMBRZ",
+    "wrongCredentials": "NOES! WRONK APPL ACCOUNT OR SEKRET WORD",
+    "wrongCode": "DAT CODE IZ WRONK",
+    "refused": "APPL SED NO U",
+    "refusedCode": "APPL SED NO U ({code})",
+    "unavailable": "CAN HAZ NO LOGIN"
+  },
+  "browse": {
+    "new": "FRESH",
+    "recommended": "4 U",
+    "charts": "TOP CATZ"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} TUNE",
+      "other": "{count} TUNEZ"
+    },
+    "download": {
+      "one": "I CAN HAZ {count} TUNE",
+      "other": "I CAN HAZ {count} TUNEZ"
+    },
+    "selected": "{count} PIKD",
+    "select": "PIK",
+    "selectAll": "PIK ALL TEH THINGZ",
+    "deselectAll": "UNPIK ALL",
+    "unavailable": "NO CAN HAZ"
+  },
+  "artist": {
+    "topSongs": "BESTEST TUNEZ",
+    "albums": "ALBUMZ",
+    "singles": "SINGLZ N EPZ",
+    "live": "LIVE SHOWZ",
+    "compilations": "MIX TAPEZ",
+    "allAlbums": "ALL TEH ALBUMZ",
+    "showAll": "SHOW ALL TEH THINGZ",
+    "showLess": "SHOW LEZZ"
+  },
+  "library": {
+    "playlists": "PLAYLISTZ",
+    "albums": "ALBUMZ",
+    "songs": "TUNEZ",
+    "noPlaylists": "NO PLAYLISTZ :(",
+    "noAlbums": "NO ALBUMZ :(",
+    "noSongs": "NO TUNEZ :("
+  },
+  "types": {
+    "artist": "SINGR CAT",
+    "album": "ALBUM",
+    "playlist": "PLAYLIST",
+    "song": "TUNE",
+    "video": "MOOVEE"
+  },
+  "search": {
+    "song": "ALL TUNEZ",
+    "album": "ALL ALBUMZ",
+    "artist": "ALL SINGR CATZ",
+    "playlist": "ALL PLAYLISTZ",
+    "nothing": "CANT FIND “{term}” ANYWHEREZ"
+  },
+  "media": {
+    "download": "GET",
+    "cancel": "STAHP GETTIN",
+    "downloaded": "HAZ IT",
+    "retry": "FAILZ, TRYZ AGEN",
+    "again": "GET AGEN",
+    "play": "PLAYZ",
+    "pause": "PAWS",
+    "next": "NEXT PLZ",
+    "idle": "DOIN A NAP",
+    "goToAlbum": "GO 2 ALBUM",
+    "stopPlaying": "STAHP MUZIK"
+  },
+  "downloads": {
+    "empty": "NO GETZ YET",
+    "retryAll": "TRYZ ALL AGEN",
+    "clearFailed": "SWEEP FAILZ",
+    "share": "SHAREZ",
+    "delete": "NOM NOM",
+    "confirmDelete": {
+      "=1": "EAT “{title}” 4EVR?",
+      "other": "EAT {count} TUNEZ FROM “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "EAT {count} TUNE?",
+      "other": "EAT {count} TUNEZ?"
+    },
+    "deleteFailed": {
+      "one": "{count} TUNE WUDNT GO AWAY",
+      "other": "{count} TUNEZ WUDNT GO AWAY"
+    },
+    "sort": "SORT BY",
+    "orders": {
+      "recent": "NEWEST GETZ",
+      "artist": "SINGR CAT",
+      "size": "CHONKINESS"
+    },
+    "cancelAll": "STAHP EVRYTHING",
+    "musicVideo": "NO MOOVEEZ YET, SRY",
+    "unavailable": "NOT IN UR COUNTRYZ",
+    "unknown": "MYSTERY FAIL",
+    "exists": "ALREDY HAZ IT",
+    "missing": "MISSING {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "PIKTUR",
+      "lyrics": "WORDZ",
+      "tags": "TAGZ"
+    },
+    "substitute": "USED TEH ONE FROM “{album}”"
+  },
+  "settings": {
+    "title": "SETTINZ",
+    "quality": "SOUNDZ QUALITEE",
+    "lossless": "MAX CHONK (LOSSLESS)",
+    "high": "GUD (256 kbps)",
+    "low": "SMOL (128 kbps)",
+    "concurrency": "GETZ AT ONCE",
+    "concurrent": "{count}",
+    "overwrite": "SMASH OLD FILEZ",
+    "lyrics": "WORDZ",
+    "embed": "STUFF IN TUNE",
+    "file": "SAVE AZ FILE",
+    "off": "NOPE",
+    "plainText": "PLAIN WORDZ",
+    "wordByWord": "{format} (WORD BY WORD)",
+    "region": "WORLD AREA",
+    "followAccount": "SAME AZ ACCOUNT",
+    "followAccountRegion": "SAME AZ ACCOUNT ({region})",
+    "playback": "PLAY TUNEZ",
+    "language": "SPEEK",
+    "followSystem": "SAME AZ PUTER",
+    "logout": "BAI BAI",
+    "loggingOut": "LEAVIN…",
+    "confirmLogout": "LEAVE N STAHP ALL GETZ?",
+    "atmos": "ATMOS (768 kbps)",
+    "ask": "ASK EBRY TIME"
+  },
+  "errors": {
+    "launch": "NO STARTZ :(",
+    "engine": "DECRYPT BROKED. TRYZ AGEN.",
+    "decrypt": "DECRYPT FAILZ. TRYZ AGEN.",
+    "offline": "NO INTERWEBZ",
+    "timeout": "TOOK 2 LONG. TRYZ AGEN.",
+    "storage": "DISK IZ FULL OV CHEEZBURGERZ",
+    "session": "LOGIN EXPIRED. BAI N COME BAK.",
+    "tooMany": "WHOA 2 MANY ASKZ. WAIT A BIT.",
+    "busy": "APPL SERVERZ R TAKIN A NAP. TRY LATR.",
+    "isrc": "NO MATCH 4 DIS ISRC",
+    "region": "NOT IN UR REGIONZ",
+    "link": "DIS LINK IZ BROKED",
+    "audio": "APPL HAZ NO SOUNDZ 4 DIS TUNE",
+    "device": "MUZIK APP CUDNT PLAY DIS. CHECK UR APPL MUZIK SUB.",
+    "interrupted": "GETTIN GOT STAHPED. TRYZ AGEN.",
+    "other": "OH NOES: {message}",
+    "quality": "APPL HAZ NO DIS SOUNDZ QUALITEE"
+  }
+}

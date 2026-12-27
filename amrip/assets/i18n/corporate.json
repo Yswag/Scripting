@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Circle Back Later",
+    "retry": "Re-Engage",
+    "cancel": "Deprioritize",
+    "done": "Actioned",
+    "more": "Deep Dive",
+    "failed": "Misaligned",
+    "expand": "Unpack",
+    "collapse": "Table This"
+  },
+  "tabs": {
+    "browse": "Discovery",
+    "library": "Asset Repository",
+    "downloads": "Deliverables",
+    "search": "Stakeholder Query"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Deliverable Still In Flight",
+      "other": "{count} Deliverables Still In Flight"
+    },
+    "minimize": "Minimize and Maintain Bandwidth",
+    "cancelAndClose": "Sunset Deliverables and Exit"
+  },
+  "login": {
+    "title": "Onboard",
+    "account": "Apple Stakeholder ID",
+    "password": "Access Key",
+    "code": "Compliance Token",
+    "wrongCredentials": "Credentials out of alignment with Apple",
+    "wrongCode": "Non-compliant verification token",
+    "refused": "Apple declined alignment on this onboarding",
+    "refusedCode": "Apple declined alignment ({code})",
+    "unavailable": "Onboarding blocked at this time"
+  },
+  "browse": {
+    "new": "Net-New Releases",
+    "recommended": "Curated Synergies",
+    "charts": "Top KPIs"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Audio Asset",
+      "other": "{count} Audio Assets"
+    },
+    "download": {
+      "one": "Acquire {count} Asset",
+      "other": "Acquire {count} Assets"
+    },
+    "selected": "{count} Scoped",
+    "select": "Scope",
+    "selectAll": "Scope Full Pipeline",
+    "deselectAll": "Clear Scope",
+    "unavailable": "Out of Scope"
+  },
+  "artist": {
+    "topSongs": "High-Impact Assets",
+    "albums": "Initiatives",
+    "singles": "Quick Wins & EPs",
+    "live": "Town Halls",
+    "compilations": "Roll-Ups",
+    "allAlbums": "Full Portfolio",
+    "showAll": "View Full Deck",
+    "showLess": "Executive Summary"
+  },
+  "library": {
+    "playlists": "Curated Decks",
+    "albums": "Initiatives",
+    "songs": "Assets",
+    "noPlaylists": "Zero Decks On File",
+    "noAlbums": "Zero Initiatives On File",
+    "noSongs": "Zero Assets On File"
+  },
+  "types": {
+    "artist": "Thought Leader",
+    "album": "Initiative",
+    "playlist": "Deck",
+    "song": "Asset",
+    "video": "Media Deck"
+  },
+  "search": {
+    "song": "All Assets",
+    "album": "All Initiatives",
+    "artist": "All Thought Leaders",
+    "playlist": "All Decks",
+    "nothing": "Zero actionable matches for “{term}”"
+  },
+  "media": {
+    "download": "Acquire",
+    "cancel": "Deprioritize",
+    "downloaded": "Delivered",
+    "retry": "Blocked — re-engage",
+    "again": "Re-acquire",
+    "play": "Kick Off",
+    "pause": "Put a Pin In It",
+    "next": "Move the Needle",
+    "idle": "No Active Synergy",
+    "goToAlbum": "Drill Into Initiative",
+    "stopPlaying": "Sunset Playback"
+  },
+  "downloads": {
+    "empty": "Pipeline Currently Empty",
+    "retryAll": "Re-Engage All",
+    "clearFailed": "Archive Blockers",
+    "share": "Socialize",
+    "delete": "Sunset",
+    "confirmDelete": {
+      "=1": "Sunset “{title}”?",
+      "other": "Sunset {count} assets from “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Sunset {count} asset?",
+      "other": "Sunset {count} assets?"
+    },
+    "deleteFailed": {
+      "one": "{count} asset resisted sunsetting",
+      "other": "{count} assets resisted sunsetting"
+    },
+    "sort": "Prioritize By",
+    "orders": {
+      "recent": "Latest Deliverables",
+      "artist": "Thought Leader",
+      "size": "Footprint"
+    },
+    "cancelAll": "Halt Pipeline",
+    "musicVideo": "Video assets are currently on the Q4 roadmap",
+    "unavailable": "Not compliant in your operating region",
+    "unknown": "Unattributed escalation",
+    "exists": "Already delivered",
+    "missing": "Gap analysis: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "visuals",
+      "lyrics": "copy",
+      "tags": "metadata"
+    },
+    "substitute": "Leveraged equivalent SKU from “{album}”"
+  },
+  "settings": {
+    "title": "Governance",
+    "quality": "Audio Fidelity Tier",
+    "lossless": "Enterprise (Lossless)",
+    "high": "Standard (256 kbps)",
+    "low": "Lean (128 kbps)",
+    "concurrency": "Parallel Workstreams",
+    "concurrent": "{count}",
+    "overwrite": "Supersede Existing Deliverables",
+    "lyrics": "Transcript Copy",
+    "embed": "Bundle In-Asset",
+    "file": "Export Standalone Doc",
+    "off": "Disabled",
+    "plainText": "Unformatted Copy",
+    "wordByWord": "{format} (Granular)",
+    "region": "Market Territory",
+    "followAccount": "Align With Account",
+    "followAccountRegion": "Align With Account ({region})",
+    "playback": "Enable Audio Preview",
+    "language": "Localization",
+    "followSystem": "Align With OS",
+    "logout": "Offboard",
+    "loggingOut": "Offboarding…",
+    "confirmLogout": "Offboard and halt all in-flight deliverables?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Confirm on Each Request"
+  },
+  "errors": {
+    "launch": "Kickoff Blocked",
+    "engine": "Decryption workstream failed to initialize. Re-engage.",
+    "decrypt": "Decryption fell short of SLA. Re-engage.",
+    "offline": "No connectivity bandwidth available",
+    "timeout": "Request exceeded SLA window. Re-engage.",
+    "storage": "Storage runway depleted",
+    "session": "Session sunsetted. Please offboard and re-onboard.",
+    "tooMany": "Rate limits exceeded. Circle back shortly.",
+    "busy": "Apple infrastructure is at capacity. Circle back later.",
+    "isrc": "No SKU alignment for this ISRC",
+    "region": "Not provisioned in your market territory",
+    "link": "URL falls outside supported scope",
+    "audio": "Apple has not provisioned audio for this asset",
+    "device": "Music app unable to execute playback. Verify Apple Music license.",
+    "interrupted": "Workstream disrupted. Re-engage.",
+    "other": "Escalation required: {message}",
+    "quality": "Apple has not provisioned this audio fidelity tier"
+  }
+}

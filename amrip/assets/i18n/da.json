@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Luk",
+    "retry": "Prøv igen",
+    "cancel": "Annuller",
+    "done": "Færdig",
+    "more": "Mere",
+    "failed": "Mislykkedes",
+    "expand": "Udvid",
+    "collapse": "Skjul"
+  },
+  "tabs": {
+    "browse": "Udforsk",
+    "library": "Bibliotek",
+    "downloads": "Overførsler",
+    "search": "Søg"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} sang hentes stadig",
+      "other": "{count} sange hentes stadig"
+    },
+    "minimize": "Minimer og fortsæt med at hente",
+    "cancelAndClose": "Annuller overførsler og luk"
+  },
+  "login": {
+    "title": "Log ind",
+    "account": "Apple-konto",
+    "password": "Adgangskode",
+    "code": "Bekræftelseskode",
+    "wrongCredentials": "Forkert Apple-konto eller adgangskode",
+    "wrongCode": "Forkert bekræftelseskode",
+    "refused": "Apple afviste dette login",
+    "refusedCode": "Apple afviste dette login ({code})",
+    "unavailable": "Kunne ikke logge ind"
+  },
+  "browse": {
+    "new": "Nyt",
+    "recommended": "Til dig",
+    "charts": "Hitlister"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} sang",
+      "other": "{count} sange"
+    },
+    "download": {
+      "one": "Hent {count} sang",
+      "other": "Hent {count} sange"
+    },
+    "selected": "{count} valgt",
+    "select": "Vælg",
+    "selectAll": "Vælg alle",
+    "deselectAll": "Fravælg alle",
+    "unavailable": "Ikke tilgængelig"
+  },
+  "artist": {
+    "topSongs": "Topsange",
+    "albums": "Albummer",
+    "singles": "Singler og EP’er",
+    "live": "Livealbummer",
+    "compilations": "Opsamlinger",
+    "allAlbums": "Alle albummer",
+    "showAll": "Vis alle",
+    "showLess": "Vis færre"
+  },
+  "library": {
+    "playlists": "Playlister",
+    "albums": "Albummer",
+    "songs": "Sange",
+    "noPlaylists": "Ingen playlister",
+    "noAlbums": "Ingen albummer",
+    "noSongs": "Ingen sange"
+  },
+  "types": {
+    "artist": "Kunstner",
+    "album": "Album",
+    "playlist": "Playliste",
+    "song": "Sang",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alle sange",
+    "album": "Alle albummer",
+    "artist": "Alle kunstnere",
+    "playlist": "Alle playlister",
+    "nothing": "Ingen resultater for “{term}”"
+  },
+  "media": {
+    "download": "Hent",
+    "cancel": "Annuller overførsel",
+    "downloaded": "Hentet",
+    "retry": "Kunne ikke hente, prøv igen",
+    "again": "Hent igen",
+    "play": "Afspil",
+    "pause": "Sæt på pause",
+    "next": "Næste",
+    "idle": "Afspiller ikke",
+    "goToAlbum": "Gå til album",
+    "stopPlaying": "Slå afspilning fra"
+  },
+  "downloads": {
+    "empty": "Ingen overførsler",
+    "retryAll": "Prøv alle igen",
+    "clearFailed": "Ryd mislykkede",
+    "share": "Del",
+    "delete": "Slet",
+    "confirmDelete": {
+      "=1": "Slet “{title}”?",
+      "other": "Slet {count} sange fra “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Slet {count} sang?",
+      "other": "Slet {count} sange?"
+    },
+    "deleteFailed": {
+      "one": "{count} sang kunne ikke slettes",
+      "other": "{count} sange kunne ikke slettes"
+    },
+    "sort": "Sorter efter",
+    "orders": {
+      "recent": "Senest hentet",
+      "artist": "Kunstner",
+      "size": "Størrelse"
+    },
+    "cancelAll": "Annuller alle",
+    "musicVideo": "Musikvideoer understøttes endnu ikke",
+    "unavailable": "Ikke tilgængelig i dit land eller din region",
+    "unknown": "Ukendt fejl",
+    "exists": "Allerede hentet",
+    "missing": "Mangler {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cover",
+      "lyrics": "sangtekst",
+      "tags": "tags"
+    },
+    "substitute": "Brugte versionen fra “{album}”"
+  },
+  "settings": {
+    "title": "Indstillinger",
+    "quality": "Lydkvalitet",
+    "lossless": "Tabsfri",
+    "high": "Høj (256 kbps)",
+    "low": "Lav (128 kbps)",
+    "concurrency": "Samtidige overførsler",
+    "concurrent": "{count}",
+    "overwrite": "Overskriv eksisterende filer",
+    "lyrics": "Sangtekster",
+    "embed": "Indlejr i sang",
+    "file": "Gem som fil",
+    "off": "Fra",
+    "plainText": "Almindelig tekst",
+    "wordByWord": "{format} (ord for ord)",
+    "region": "Gennemse region",
+    "followAccount": "Samme som konto",
+    "followAccountRegion": "Samme som konto ({region})",
+    "playback": "Afspil sange",
+    "language": "Sprog",
+    "followSystem": "Samme som system",
+    "logout": "Log ud",
+    "loggingOut": "Logger ud…",
+    "confirmLogout": "Log ud og annuller alle overførsler?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Spørg hver gang"
+  },
+  "errors": {
+    "launch": "Kunne ikke starte",
+    "engine": "Kunne ikke starte dekryptering. Prøv igen.",
+    "decrypt": "Dekryptering mislykkedes. Prøv igen.",
+    "offline": "Ingen internetforbindelse",
+    "timeout": "Forbindelsen fik timeout. Prøv igen.",
+    "storage": "Ikke nok lagerplads",
+    "session": "Din session er udløbet. Log ud, og log derefter ind igen.",
+    "tooMany": "For mange anmodninger. Prøv igen senere.",
+    "busy": "Apples servere er optagede. Prøv igen senere.",
+    "isrc": "Ingen match for denne ISRC",
+    "region": "Ikke tilgængelig i din region",
+    "link": "Dette link understøttes ikke",
+    "audio": "Apple leverer ikke lyd til denne sang",
+    "device": "Musik-appen kunne ikke afspille denne sang. Sørg for, at den konto, den bruger, har et Apple Music-abonnement.",
+    "interrupted": "Overførslen blev afbrudt. Prøv igen.",
+    "other": "Noget gik galt: {message}",
+    "quality": "Apple tilbyder ikke denne lydkvalitet"
+  }
+}

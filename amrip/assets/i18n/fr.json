@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "cancel": "Annuler",
+    "done": "Terminé",
+    "more": "Plus",
+    "failed": "Échec",
+    "expand": "Développer",
+    "collapse": "Réduire"
+  },
+  "tabs": {
+    "browse": "Explorer",
+    "library": "Bibliothèque",
+    "downloads": "Téléchargements",
+    "search": "Rechercher"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} morceau en cours de téléchargement",
+      "other": "{count} morceaux en cours de téléchargement"
+    },
+    "minimize": "Réduire et continuer le téléchargement",
+    "cancelAndClose": "Annuler les téléchargements et fermer"
+  },
+  "login": {
+    "title": "Se connecter",
+    "account": "Compte Apple",
+    "password": "Mot de passe",
+    "code": "Code de validation",
+    "wrongCredentials": "Compte Apple ou mot de passe incorrect",
+    "wrongCode": "Code de validation incorrect",
+    "refused": "Apple a refusé cette connexion",
+    "refusedCode": "Apple a refusé cette connexion ({code})",
+    "unavailable": "Connexion impossible"
+  },
+  "browse": {
+    "new": "Nouveautés",
+    "recommended": "Pour vous",
+    "charts": "Classements"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} morceau",
+      "other": "{count} morceaux"
+    },
+    "download": {
+      "one": "Télécharger {count} morceau",
+      "other": "Télécharger {count} morceaux"
+    },
+    "selected": "{count} sélectionné(s)",
+    "select": "Sélectionner",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner",
+    "unavailable": "Indisponible"
+  },
+  "artist": {
+    "topSongs": "Meilleurs titres",
+    "albums": "Albums",
+    "singles": "Singles et EP",
+    "live": "Albums live",
+    "compilations": "Compilations",
+    "allAlbums": "Tous les albums",
+    "showAll": "Tout afficher",
+    "showLess": "Afficher moins"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Albums",
+    "songs": "Morceaux",
+    "noPlaylists": "Aucune playlist",
+    "noAlbums": "Aucun album",
+    "noSongs": "Aucun morceau"
+  },
+  "types": {
+    "artist": "Artiste",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Morceau",
+    "video": "Vidéo"
+  },
+  "search": {
+    "song": "Tous les morceaux",
+    "album": "Tous les albums",
+    "artist": "Tous les artistes",
+    "playlist": "Toutes les playlists",
+    "nothing": "Aucun résultat pour «\u00a0{term}\u00a0»"
+  },
+  "media": {
+    "download": "Télécharger",
+    "cancel": "Annuler le téléchargement",
+    "downloaded": "Téléchargé",
+    "retry": "Échec du téléchargement, réessayer",
+    "again": "Retélécharger",
+    "play": "Lire",
+    "pause": "Pause",
+    "next": "Suivant",
+    "idle": "Aucune lecture",
+    "goToAlbum": "Accéder à l’album",
+    "stopPlaying": "Arrêter la lecture"
+  },
+  "downloads": {
+    "empty": "Aucun téléchargement",
+    "retryAll": "Tout réessayer",
+    "clearFailed": "Effacer les échecs",
+    "share": "Partager",
+    "delete": "Supprimer",
+    "confirmDelete": {
+      "=1": "Supprimer «\u00a0{title}\u00a0»\u00a0?",
+      "other": "Supprimer {count} morceaux de «\u00a0{title}\u00a0»\u00a0?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Supprimer {count} morceau\u00a0?",
+      "other": "Supprimer {count} morceaux\u00a0?"
+    },
+    "deleteFailed": {
+      "one": "Impossible de supprimer {count} morceau",
+      "other": "Impossible de supprimer {count} morceaux"
+    },
+    "sort": "Trier par",
+    "orders": {
+      "recent": "Téléchargements récents",
+      "artist": "Artiste",
+      "size": "Taille"
+    },
+    "cancelAll": "Tout annuler",
+    "musicVideo": "Les clips vidéo ne sont pas encore pris en charge",
+    "unavailable": "Indisponible dans votre pays ou région",
+    "unknown": "Erreur inconnue",
+    "exists": "Déjà téléchargé",
+    "missing": "Éléments manquants\u00a0: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "pochette",
+      "lyrics": "paroles",
+      "tags": "balises"
+    },
+    "substitute": "Version utilisée\u00a0: «\u00a0{album}\u00a0»"
+  },
+  "settings": {
+    "title": "Réglages",
+    "quality": "Qualité audio",
+    "lossless": "Sans perte",
+    "high": "Élevée (256 kbps)",
+    "low": "Faible (128 kbps)",
+    "concurrency": "Téléchargements simultanés",
+    "concurrent": "{count}",
+    "overwrite": "Écraser les fichiers existants",
+    "lyrics": "Paroles",
+    "embed": "Intégrer au morceau",
+    "file": "Enregistrer comme fichier",
+    "off": "Désactivées",
+    "plainText": "Texte brut",
+    "wordByWord": "{format} (mot à mot)",
+    "region": "Région de navigation",
+    "followAccount": "Identique au compte",
+    "followAccountRegion": "Identique au compte ({region})",
+    "playback": "Lire les morceaux",
+    "language": "Langue",
+    "followSystem": "Identique au système",
+    "logout": "Déconnexion",
+    "loggingOut": "Déconnexion…",
+    "confirmLogout": "Se déconnecter et annuler tous les téléchargements\u00a0?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Demander à chaque fois"
+  },
+  "errors": {
+    "launch": "Démarrage impossible",
+    "engine": "Impossible de démarrer le déchiffrement. Réessayez.",
+    "decrypt": "Échec du déchiffrement. Réessayez.",
+    "offline": "Aucune connexion Internet",
+    "timeout": "Délai de connexion dépassé. Réessayez.",
+    "storage": "Espace de stockage insuffisant",
+    "session": "Votre session a expiré. Déconnectez-vous, puis reconnectez-vous.",
+    "tooMany": "Trop de requêtes. Réessayez plus tard.",
+    "busy": "Les serveurs Apple sont occupés. Réessayez plus tard.",
+    "isrc": "Aucune correspondance pour cet ISRC",
+    "region": "Indisponible dans votre région",
+    "link": "Ce lien n’est pas pris en charge",
+    "audio": "Apple ne fournit pas d’audio pour ce morceau",
+    "device": "L’app Musique n’a pas pu lire ce morceau. Vérifiez que le compte utilisé dispose d’un abonnement Apple Music.",
+    "interrupted": "Le téléchargement a été interrompu. Réessayez.",
+    "other": "Une erreur est survenue\u00a0: {message}",
+    "quality": "Apple ne propose pas cette qualité audio"
+  }
+}

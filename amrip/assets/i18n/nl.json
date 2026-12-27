@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Sluit",
+    "retry": "Probeer opnieuw",
+    "cancel": "Annuleer",
+    "done": "Gereed",
+    "more": "Meer",
+    "failed": "Mislukt",
+    "expand": "Vouw uit",
+    "collapse": "Vouw in"
+  },
+  "tabs": {
+    "browse": "Ontdek",
+    "library": "Bibliotheek",
+    "downloads": "Downloads",
+    "search": "Zoek"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} nummer wordt nog gedownload",
+      "other": "{count} nummers worden nog gedownload"
+    },
+    "minimize": "Minimaliseer en blijf downloaden",
+    "cancelAndClose": "Annuleer downloads en sluit"
+  },
+  "login": {
+    "title": "Log in",
+    "account": "Apple Account",
+    "password": "Wachtwoord",
+    "code": "Verificatiecode",
+    "wrongCredentials": "Onjuiste Apple Account of wachtwoord",
+    "wrongCode": "Onjuiste verificatiecode",
+    "refused": "Apple heeft deze aanmelding geweigerd",
+    "refusedCode": "Apple heeft deze aanmelding geweigerd ({code})",
+    "unavailable": "Inloggen mislukt"
+  },
+  "browse": {
+    "new": "Nieuw",
+    "recommended": "Voor jou",
+    "charts": "Hitlijsten"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} nummer",
+      "other": "{count} nummers"
+    },
+    "download": {
+      "one": "Download {count} nummer",
+      "other": "Download {count} nummers"
+    },
+    "selected": "{count} geselecteerd",
+    "select": "Selecteer",
+    "selectAll": "Selecteer alles",
+    "deselectAll": "Deselecteer alles",
+    "unavailable": "Niet beschikbaar"
+  },
+  "artist": {
+    "topSongs": "Topnummers",
+    "albums": "Albums",
+    "singles": "Singles en ep’s",
+    "live": "Livealbums",
+    "compilations": "Verzamelalbums",
+    "allAlbums": "Alle albums",
+    "showAll": "Toon alles",
+    "showLess": "Toon minder"
+  },
+  "library": {
+    "playlists": "Afspeellijsten",
+    "albums": "Albums",
+    "songs": "Nummers",
+    "noPlaylists": "Geen afspeellijsten",
+    "noAlbums": "Geen albums",
+    "noSongs": "Geen nummers"
+  },
+  "types": {
+    "artist": "Artiest",
+    "album": "Album",
+    "playlist": "Afspeellijst",
+    "song": "Nummer",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Alle nummers",
+    "album": "Alle albums",
+    "artist": "Alle artiesten",
+    "playlist": "Alle afspeellijsten",
+    "nothing": "Geen resultaten voor ‘{term}’"
+  },
+  "media": {
+    "download": "Download",
+    "cancel": "Annuleer download",
+    "downloaded": "Gedownload",
+    "retry": "Download mislukt, probeer opnieuw",
+    "again": "Download opnieuw",
+    "play": "Speel af",
+    "pause": "Pauzeer",
+    "next": "Volgende",
+    "idle": "Geen weergave",
+    "goToAlbum": "Ga naar album",
+    "stopPlaying": "Schakel afspelen uit"
+  },
+  "downloads": {
+    "empty": "Geen downloads",
+    "retryAll": "Probeer alles opnieuw",
+    "clearFailed": "Wis mislukte",
+    "share": "Deel",
+    "delete": "Verwijder",
+    "confirmDelete": {
+      "=1": "‘{title}’ verwijderen?",
+      "other": "{count} nummers uit ‘{title}’ verwijderen?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} nummer verwijderen?",
+      "other": "{count} nummers verwijderen?"
+    },
+    "deleteFailed": {
+      "one": "{count} nummer kon niet worden verwijderd",
+      "other": "{count} nummers konden niet worden verwijderd"
+    },
+    "sort": "Sorteer op",
+    "orders": {
+      "recent": "Recent gedownload",
+      "artist": "Artiest",
+      "size": "Grootte"
+    },
+    "cancelAll": "Annuleer alles",
+    "musicVideo": "Videoclips worden nog niet ondersteund",
+    "unavailable": "Niet beschikbaar in jouw land of regio",
+    "unknown": "Onbekende fout",
+    "exists": "Al gedownload",
+    "missing": "Ontbreekt: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "albumhoes",
+      "lyrics": "songtekst",
+      "tags": "tags"
+    },
+    "substitute": "Versie van ‘{album}’ gebruikt"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "quality": "Audiokwaliteit",
+    "lossless": "Lossless",
+    "high": "Hoog (256 kbps)",
+    "low": "Laag (128 kbps)",
+    "concurrency": "Gelijktijdige downloads",
+    "concurrent": "{count}",
+    "overwrite": "Bestaande bestanden overschrijven",
+    "lyrics": "Songteksten",
+    "embed": "Insluiten in nummer",
+    "file": "Opslaan als bestand",
+    "off": "Uit",
+    "plainText": "Platte tekst",
+    "wordByWord": "{format} (woord voor woord)",
+    "region": "Bladerregio",
+    "followAccount": "Zelfde als account",
+    "followAccountRegion": "Zelfde als account ({region})",
+    "playback": "Nummers afspelen",
+    "language": "Taal",
+    "followSystem": "Zelfde als systeem",
+    "logout": "Log uit",
+    "loggingOut": "Uitloggen…",
+    "confirmLogout": "Uitloggen en alle downloads annuleren?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Elke keer vragen"
+  },
+  "errors": {
+    "launch": "Starten mislukt",
+    "engine": "Ontsleuteling kon niet worden gestart. Probeer het opnieuw.",
+    "decrypt": "Ontsleuteling mislukt. Probeer het opnieuw.",
+    "offline": "Geen internetverbinding",
+    "timeout": "Time-out van verbinding. Probeer het opnieuw.",
+    "storage": "Onvoldoende opslagruimte",
+    "session": "Je sessie is verlopen. Log uit en log daarna opnieuw in.",
+    "tooMany": "Te veel verzoeken. Probeer het later opnieuw.",
+    "busy": "De servers van Apple zijn bezet. Probeer het later opnieuw.",
+    "isrc": "Geen overeenkomst voor deze ISRC",
+    "region": "Niet beschikbaar in jouw regio",
+    "link": "Deze link wordt niet ondersteund",
+    "audio": "Apple levert geen audio voor dit nummer",
+    "device": "De app Muziek kon dit nummer niet afspelen. Controleer of het gebruikte account een Apple Music-abonnement heeft.",
+    "interrupted": "De download is onderbroken. Probeer het opnieuw.",
+    "other": "Er ging iets mis: {message}",
+    "quality": "Apple biedt deze audiokwaliteit niet aan"
+  }
+}

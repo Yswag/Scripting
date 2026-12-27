@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Agħlaq",
+    "retry": "Erġa’ pprova",
+    "cancel": "Ikkanċella",
+    "done": "Lest",
+    "more": "Aktar",
+    "failed": "Falliet",
+    "expand": "Espandi",
+    "collapse": "Ċekken"
+  },
+  "tabs": {
+    "browse": "Esplora",
+    "library": "Librerija",
+    "downloads": "Tniżżil",
+    "search": "Fittex"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} kanzunetta għadha qed titniżżel",
+      "other": "{count} kanzunetti għadhom qed jitniżżlu"
+    },
+    "minimize": "Ċekken u kompli niżżel",
+    "cancelAndClose": "Ikkanċella t-tniżżil u agħlaq"
+  },
+  "login": {
+    "title": "Idħol",
+    "account": "Apple Account",
+    "password": "Password",
+    "code": "Kodiċi ta’ verifika",
+    "wrongCredentials": "Apple Account jew password ħażina",
+    "wrongCode": "Kodiċi ta’ verifika ħażin",
+    "refused": "Apple irrifjutat dan il-log in",
+    "refusedCode": "Apple irrifjutat dan il-log in ({code})",
+    "unavailable": "Ma stajniex nidħlu"
+  },
+  "browse": {
+    "new": "Ġdid",
+    "recommended": "Għalik",
+    "charts": "Klassifiċi"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} kanzunetta",
+      "other": "{count} kanzunetti"
+    },
+    "download": {
+      "one": "Niżżel {count} kanzunetta",
+      "other": "Niżżel {count} kanzunetti"
+    },
+    "selected": "{count} magħżula",
+    "select": "Agħżel",
+    "selectAll": "Agħżel kollox",
+    "deselectAll": "Neħħi l-għażla ta’ kollox",
+    "unavailable": "Mhux disponibbli"
+  },
+  "artist": {
+    "topSongs": "L-Aqwa Kanzunetti",
+    "albums": "Albums",
+    "singles": "Singles u EP",
+    "live": "Albums Live",
+    "compilations": "Kompilazzjonijiet",
+    "allAlbums": "L-Albums Kollha",
+    "showAll": "Uri Kollox",
+    "showLess": "Uri Inqas"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Albums",
+    "songs": "Kanzunetti",
+    "noPlaylists": "Ebda Playlists",
+    "noAlbums": "Ebda Albums",
+    "noSongs": "Ebda Kanzunetti"
+  },
+  "types": {
+    "artist": "Artist",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Kanzunetta",
+    "video": "Vidjo"
+  },
+  "search": {
+    "song": "Il-Kanzunetti Kollha",
+    "album": "L-Albums Kollha",
+    "artist": "L-Artisti Kollha",
+    "playlist": "Il-Playlists Kollha",
+    "nothing": "Ebda riżultati għal “{term}”"
+  },
+  "media": {
+    "download": "Niżżel",
+    "cancel": "Ikkanċella t-tniżżil",
+    "downloaded": "Mniżżla",
+    "retry": "It-tniżżil falla, erġa’ pprova",
+    "again": "Erġa’ niżżel",
+    "play": "Idoqq",
+    "pause": "Waqqaf",
+    "next": "Li jmiss",
+    "idle": "Mhux qed iddoqq",
+    "goToAlbum": "Mur għall-Album",
+    "stopPlaying": "Itfi d-daqq"
+  },
+  "downloads": {
+    "empty": "Ebda Tniżżil",
+    "retryAll": "Erġa’ pprova kollox",
+    "clearFailed": "Neħħi dawk li fallew",
+    "share": "Aqsam",
+    "delete": "Ħassar",
+    "confirmDelete": {
+      "=1": "Tħassar “{title}”?",
+      "other": "Tħassar {count} kanzunetti minn “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Tħassar {count} kanzunetta?",
+      "other": "Tħassar {count} kanzunetti?"
+    },
+    "deleteFailed": {
+      "one": "{count} kanzunetta ma setgħetx titħassar",
+      "other": "{count} kanzunetti ma setgħux jitħassru"
+    },
+    "sort": "Issortja skont",
+    "orders": {
+      "recent": "Mniżżla Riċentement",
+      "artist": "Artist",
+      "size": "Daqs"
+    },
+    "cancelAll": "Ikkanċella Kollox",
+    "musicVideo": "Il-vidjos mużikali għadhom mhumiex appoġġjati",
+    "unavailable": "Mhux disponibbli f’pajjiżek jew fir-reġjun tiegħek",
+    "unknown": "Żball mhux magħruf",
+    "exists": "Diġà mniżżla",
+    "missing": "Nieqsa: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "qoxra",
+      "lyrics": "lirika",
+      "tags": "tags"
+    },
+    "substitute": "Intużat il-verżjoni minn “{album}”"
+  },
+  "settings": {
+    "title": "Settings",
+    "quality": "Kwalità tal-Awdjo",
+    "lossless": "Bla telf (Lossless)",
+    "high": "Għolja (256 kbps)",
+    "low": "Baxxa (128 kbps)",
+    "concurrency": "Tniżżil Simultanjament",
+    "concurrent": "{count}",
+    "overwrite": "Ikteb Fuq Fajls Eżistenti",
+    "lyrics": "Lirika",
+    "embed": "Inkorpora fil-Kanzunetta",
+    "file": "Issejvja bħala Fajl",
+    "off": "Mitfi",
+    "plainText": "Test Sempliċi",
+    "wordByWord": "{format} (kelma b’kelma)",
+    "region": "Reġjun tal-Esplorazzjoni",
+    "followAccount": "L-istess bħall-Kont",
+    "followAccountRegion": "L-istess bħall-Kont ({region})",
+    "playback": "Idoqq il-Kanzunetti",
+    "language": "Lingwa",
+    "followSystem": "L-istess bħas-Sistema",
+    "logout": "Oħroġ",
+    "loggingOut": "Ħierġa…",
+    "confirmLogout": "Toħroġ u tikkanċella t-tniżżil kollu?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Staqsi kull darba"
+  },
+  "errors": {
+    "launch": "Ma setax jibda",
+    "engine": "Ma setax jibda d-dekriptjar. Erġa’ pprova.",
+    "decrypt": "Id-dekriptjar falla. Erġa’ pprova.",
+    "offline": "Ebda konnessjoni mal-internet",
+    "timeout": "Il-konnessjoni skadiet. Erġa’ pprova.",
+    "storage": "M’hemmx biżżejjed spazju",
+    "session": "Is-sessjoni tiegħek skadiet. Oħroġ u erġa’ idħol.",
+    "tooMany": "Wisq talbiet. Erġa’ pprova aktar tard.",
+    "busy": "Is-servers ta’ Apple huma okkupati. Erġa’ pprova aktar tard.",
+    "isrc": "Ebda riżultat għal dan l-ISRC",
+    "region": "Mhux disponibbli fir-reġjun tiegħek",
+    "link": "Dan il-link mhux appoġġjat",
+    "audio": "Apple ma tipprovdix awdjo għal din il-kanzunetta",
+    "device": "L-app Mużika ma setgħetx iddoqq din il-kanzunetta. Kun żgur li l-kont li tuża għandu abbonament ta’ Apple Music.",
+    "interrupted": "It-tniżżil ġie interrott. Erġa’ pprova.",
+    "other": "Ġrat xi ħaġa ħażina: {message}",
+    "quality": "Apple ma toffrix din il-kwalità tal-awdjo"
+  }
+}

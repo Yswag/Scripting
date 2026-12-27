@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Bezárás",
+    "retry": "Újrapróbálkozás",
+    "cancel": "Mégse",
+    "done": "Kész",
+    "more": "Továbbiak",
+    "failed": "Sikertelen",
+    "expand": "Kibontás",
+    "collapse": "Összecsukás"
+  },
+  "tabs": {
+    "browse": "Böngészés",
+    "library": "Könyvtár",
+    "downloads": "Letöltések",
+    "search": "Keresés"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} dal még letöltés alatt áll",
+      "other": "{count} dal még letöltés alatt áll"
+    },
+    "minimize": "Kis méretre tétel és letöltés folytatása",
+    "cancelAndClose": "Letöltések megszakítása és bezárás"
+  },
+  "login": {
+    "title": "Bejelentkezés",
+    "account": "Apple-fiók",
+    "password": "Jelszó",
+    "code": "Ellenőrző kód",
+    "wrongCredentials": "Hibás Apple-fiók vagy jelszó",
+    "wrongCode": "Hibás ellenőrző kód",
+    "refused": "Az Apple elutasította ezt a bejelentkezést",
+    "refusedCode": "Az Apple elutasította ezt a bejelentkezést ({code})",
+    "unavailable": "Nem sikerült bejelentkezni"
+  },
+  "browse": {
+    "new": "Újdonságok",
+    "recommended": "Neked",
+    "charts": "Slágerlisták"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} dal",
+      "other": "{count} dal"
+    },
+    "download": {
+      "one": "{count} dal letöltése",
+      "other": "{count} dal letöltése"
+    },
+    "selected": "{count} kijelölve",
+    "select": "Kijelölés",
+    "selectAll": "Összes kijelölése",
+    "deselectAll": "Kijelölés törlése",
+    "unavailable": "Nem érhető el"
+  },
+  "artist": {
+    "topSongs": "Népszerű dalok",
+    "albums": "Albumok",
+    "singles": "Kislemezek és EP-k",
+    "live": "Élő albumok",
+    "compilations": "Válogatásalbumok",
+    "allAlbums": "Összes album",
+    "showAll": "Összes megjelenítése",
+    "showLess": "Kevesebb megjelenítése"
+  },
+  "library": {
+    "playlists": "Lejátszási listák",
+    "albums": "Albumok",
+    "songs": "Dalok",
+    "noPlaylists": "Nincsenek lejátszási listák",
+    "noAlbums": "Nincsenek albumok",
+    "noSongs": "Nincsenek dalok"
+  },
+  "types": {
+    "artist": "Előadó",
+    "album": "Album",
+    "playlist": "Lejátszási lista",
+    "song": "Dal",
+    "video": "Videó"
+  },
+  "search": {
+    "song": "Összes dal",
+    "album": "Összes album",
+    "artist": "Összes előadó",
+    "playlist": "Összes lejátszási lista",
+    "nothing": "Nincs találat erre: „{term}”"
+  },
+  "media": {
+    "download": "Letöltés",
+    "cancel": "Letöltés megszakítása",
+    "downloaded": "Letöltve",
+    "retry": "A letöltés sikertelen, próbáld újra",
+    "again": "Letöltés újra",
+    "play": "Lejátszás",
+    "pause": "Szünet",
+    "next": "Következő",
+    "idle": "Nincs lejátszás",
+    "goToAlbum": "Ugrás az albumra",
+    "stopPlaying": "Lejátszás kikapcsolása"
+  },
+  "downloads": {
+    "empty": "Nincsenek letöltések",
+    "retryAll": "Összes újrapróbálása",
+    "clearFailed": "Sikertelenek törlése",
+    "share": "Megosztás",
+    "delete": "Törlés",
+    "confirmDelete": {
+      "=1": "Törlöd ezt: „{title}”?",
+      "other": "Törölsz {count} dalt innen: „{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Törölsz {count} dalt?",
+      "other": "Törölsz {count} dalt?"
+    },
+    "deleteFailed": {
+      "one": "{count} dalt nem sikerült törölni",
+      "other": "{count} dalt nem sikerült törölni"
+    },
+    "sort": "Rendezés",
+    "orders": {
+      "recent": "Legutóbb letöltött",
+      "artist": "Előadó",
+      "size": "Méret"
+    },
+    "cancelAll": "Összes megszakítása",
+    "musicVideo": "A zenei videók még nem támogatottak",
+    "unavailable": "Nem érhető el az országodban vagy régiódban",
+    "unknown": "Ismeretlen hiba",
+    "exists": "Már letöltve",
+    "missing": "Hiányzik: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "borító",
+      "lyrics": "dalszöveg",
+      "tags": "címkék"
+    },
+    "substitute": "Az alábbi album verziója használva: „{album}”"
+  },
+  "settings": {
+    "title": "Beállítások",
+    "quality": "Hangminőség",
+    "lossless": "Veszteségmentes",
+    "high": "Magas (256 kbps)",
+    "low": "Alacsony (128 kbps)",
+    "concurrency": "Egyidejű letöltések",
+    "concurrent": "{count}",
+    "overwrite": "Meglévő fájlok felülírása",
+    "lyrics": "Dalszövegek",
+    "embed": "Beágyazás a dalba",
+    "file": "Mentés fájlként",
+    "off": "Ki",
+    "plainText": "Egyszerű szöveg",
+    "wordByWord": "{format} (szóról szóra)",
+    "region": "Böngészési régió",
+    "followAccount": "Megegyezik a fiókkal",
+    "followAccountRegion": "Megegyezik a fiókkal ({region})",
+    "playback": "Dalok lejátszása",
+    "language": "Nyelv",
+    "followSystem": "Megegyezik a rendszerrel",
+    "logout": "Kijelentkezés",
+    "loggingOut": "Kijelentkezés…",
+    "confirmLogout": "Kijelentkezel és megszakítod az összes letöltést?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Minden alkalommal kérdez"
+  },
+  "errors": {
+    "launch": "Nem sikerült elindítani",
+    "engine": "Nem sikerült elindítani a visszafejtést. Próbáld újra.",
+    "decrypt": "A visszafejtés sikertelen. Próbáld újra.",
+    "offline": "Nincs internetkapcsolat",
+    "timeout": "A kapcsolat időtúllépés miatt megszakadt. Próbáld újra.",
+    "storage": "Nincs elég tárhely",
+    "session": "A munkameneted lejárt. Jelentkezz ki, majd jelentkezz be újra.",
+    "tooMany": "Túl sok kérés. Próbáld újra később.",
+    "busy": "Az Apple szerverei foglaltak. Próbáld újra később.",
+    "isrc": "Nincs találat erre az ISRC-re",
+    "region": "Nem érhető el a régiódban",
+    "link": "Ez a hivatkozás nem támogatott",
+    "audio": "Az Apple nem biztosít hanganyagot ehhez a dalhoz",
+    "device": "A Zene alkalmazás nem tudta lejátszani ezt a dalt. Győződj meg róla, hogy a használt fiók rendelkezik Apple Music előfizetéssel.",
+    "interrupted": "A letöltés megszakadt. Próbáld újra.",
+    "other": "Hiba történt: {message}",
+    "quality": "Az Apple nem biztosít ilyen hangminőséget"
+  }
+}

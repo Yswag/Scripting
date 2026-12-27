@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Fermi",
+    "retry": "Reprovi",
+    "cancel": "Nuligi",
+    "done": "Farite",
+    "more": "Pli",
+    "failed": "Malsukcesis",
+    "expand": "Malfaldi",
+    "collapse": "Faldi"
+  },
+  "tabs": {
+    "browse": "Foliumi",
+    "library": "Biblioteko",
+    "downloads": "Elŝutoj",
+    "search": "Serĉi"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Kanto ankoraŭ elŝutiĝas",
+      "other": "{count} Kantoj ankoraŭ elŝutiĝas"
+    },
+    "minimize": "Malgrandigi kaj daŭrigi elŝutadon",
+    "cancelAndClose": "Nuligi elŝutojn kaj fermi"
+  },
+  "login": {
+    "title": "Ensaluti",
+    "account": "Apple Account",
+    "password": "Pasvorto",
+    "code": "Konfirma kodo",
+    "wrongCredentials": "Malĝusta Apple Account aŭ pasvorto",
+    "wrongCode": "Malĝusta konfirma kodo",
+    "refused": "Apple rifuzis ĉi tiun ensaluton",
+    "refusedCode": "Apple rifuzis ĉi tiun ensaluton ({code})",
+    "unavailable": "Ne eblis ensaluti"
+  },
+  "browse": {
+    "new": "Nova",
+    "recommended": "Por vi",
+    "charts": "Rangolistoj"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Kanto",
+      "other": "{count} Kantoj"
+    },
+    "download": {
+      "one": "Elŝuti {count} kanton",
+      "other": "Elŝuti {count} kantojn"
+    },
+    "selected": "{count} elektitaj",
+    "select": "Elekti",
+    "selectAll": "Elekti ĉion",
+    "deselectAll": "Malelekti ĉion",
+    "unavailable": "Nehavebla"
+  },
+  "artist": {
+    "topSongs": "Plej bonaj kantoj",
+    "albums": "Albumoj",
+    "singles": "Unuopaĵoj kaj EP",
+    "live": "Koncertaj albumoj",
+    "compilations": "Kompilaĵoj",
+    "allAlbums": "Ĉiuj albumoj",
+    "showAll": "Montri ĉion",
+    "showLess": "Montri malpli"
+  },
+  "library": {
+    "playlists": "Ludlistoj",
+    "albums": "Albumoj",
+    "songs": "Kantoj",
+    "noPlaylists": "Neniuj ludlistoj",
+    "noAlbums": "Neniuj albumoj",
+    "noSongs": "Neniuj kantoj"
+  },
+  "types": {
+    "artist": "Artisto",
+    "album": "Albumo",
+    "playlist": "Ludlisto",
+    "song": "Kanto",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Ĉiuj kantoj",
+    "album": "Ĉiuj albumoj",
+    "artist": "Ĉiuj artistoj",
+    "playlist": "Ĉiuj ludlistoj",
+    "nothing": "Nenio trovita por «{term}»"
+  },
+  "media": {
+    "download": "Elŝuti",
+    "cancel": "Nuligi elŝuton",
+    "downloaded": "Elŝutita",
+    "retry": "Elŝuto malsukcesis, reprovu",
+    "again": "Elŝuti denove",
+    "play": "Ludi",
+    "pause": "Paŭzigi",
+    "next": "Sekva",
+    "idle": "Ne ludanta",
+    "goToAlbum": "Iri al albumo",
+    "stopPlaying": "Ĉesi ludadon"
+  },
+  "downloads": {
+    "empty": "Neniuj elŝutoj",
+    "retryAll": "Reprovi ĉion",
+    "clearFailed": "Forigi malsukcesojn",
+    "share": "Kunhavigi",
+    "delete": "Forigi",
+    "confirmDelete": {
+      "=1": "Ĉu forigi «{title}»?",
+      "other": "Ĉu forigi {count} kantojn el «{title}»?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Ĉu forigi {count} kanton?",
+      "other": "Ĉu forigi {count} kantojn?"
+    },
+    "deleteFailed": {
+      "one": "{count} kanto ne povis esti forigita",
+      "other": "{count} kantoj ne povis esti forigitaj"
+    },
+    "sort": "Ordigi laŭ",
+    "orders": {
+      "recent": "Lastatempe elŝutitaj",
+      "artist": "Artisto",
+      "size": "Grandeco"
+    },
+    "cancelAll": "Nuligi ĉion",
+    "musicVideo": "Muzikfilmetoj ankoraŭ ne estas subtenataj",
+    "unavailable": "Nehavebla en via lando aŭ regiono",
+    "unknown": "Nekonata eraro",
+    "exists": "Jam elŝutita",
+    "missing": "Mankas {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kovrilo",
+      "lyrics": "kantoteksto",
+      "tags": "etikedoj"
+    },
+    "substitute": "Uzis la version el «{album}»"
+  },
+  "settings": {
+    "title": "Agordoj",
+    "quality": "Sonkvalito",
+    "lossless": "Senperda",
+    "high": "Alta (256 kbps)",
+    "low": "Malalta (128 kbps)",
+    "concurrency": "Samtempaj elŝutoj",
+    "concurrent": "{count}",
+    "overwrite": "Anstataŭigi ekzistantajn dosierojn",
+    "lyrics": "Kantoteksto",
+    "embed": "Enkorpigi en kanton",
+    "file": "Konservi kiel dosieron",
+    "off": "Malŝaltita",
+    "plainText": "Plata teksto",
+    "wordByWord": "{format} (Vorto post vorto)",
+    "region": "Foliuma regiono",
+    "followAccount": "Sama kiel konto",
+    "followAccountRegion": "Sama kiel konto ({region})",
+    "playback": "Ludi kantojn",
+    "language": "Lingvo",
+    "followSystem": "Sama kiel sistemo",
+    "logout": "Elsaluti",
+    "loggingOut": "Elsalutanta…",
+    "confirmLogout": "Ĉu elsaluti kaj nuligi ĉiujn elŝutojn?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Demandi ĉiufoje"
+  },
+  "errors": {
+    "launch": "Ne eblis lanĉi",
+    "engine": "Ne eblis komenci malĉifradon. Reprovu.",
+    "decrypt": "Malĉifrado malsukcesis. Reprovu.",
+    "offline": "Neniu retkonekto",
+    "timeout": "La konekto eltempiĝis. Reprovu.",
+    "storage": "Ne sufiĉa spaco",
+    "session": "Via seanco eksvalidiĝis. Elsalutu, poste ensalutu denove.",
+    "tooMany": "Tro multe da petoj. Reprovu poste.",
+    "busy": "La serviloj de Apple estas okupitaj. Reprovu poste.",
+    "isrc": "Neniu kongruo por ĉi tiu ISRC",
+    "region": "Nehavebla en via regiono",
+    "link": "Ĉi tiu ligilo ne estas subtenata",
+    "audio": "Apple ne provizas sonon por ĉi tiu kanto",
+    "device": "La apo Music ne povis ludi ĉi tiun kanton. Certigu ke ĝia konto havas abonon al Apple Music.",
+    "interrupted": "La elŝuto estis interrompita. Reprovu.",
+    "other": "Io misfunkciis: {message}",
+    "quality": "Apple ne provizas ĉi tiun sonkvaliton"
+  }
+}

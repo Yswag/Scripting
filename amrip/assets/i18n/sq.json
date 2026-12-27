@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Mbyll",
+    "retry": "Provo përsëri",
+    "cancel": "Anulo",
+    "done": "U krye",
+    "more": "Më shumë",
+    "failed": "Dështoi",
+    "expand": "Zgjero",
+    "collapse": "Palos"
+  },
+  "tabs": {
+    "browse": "Shfleto",
+    "library": "Biblioteka",
+    "downloads": "Shkarkimet",
+    "search": "Kërko"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} këngë po shkarkohet ende",
+      "other": "{count} këngë po shkarkohen ende"
+    },
+    "minimize": "Minimizo dhe vazhdo shkarkimin",
+    "cancelAndClose": "Anulo shkarkimet dhe mbyll"
+  },
+  "login": {
+    "title": "Hyr",
+    "account": "Llogaria Apple",
+    "password": "Fjalëkalimi",
+    "code": "Kodi i verifikimit",
+    "wrongCredentials": "Llogari Apple ose fjalëkalim i pasaktë",
+    "wrongCode": "Kod verifikimi i pasaktë",
+    "refused": "Apple e refuzoi këtë hyrje",
+    "refusedCode": "Apple e refuzoi këtë hyrje ({code})",
+    "unavailable": "Nuk u arrit të hyhej"
+  },
+  "browse": {
+    "new": "Të reja",
+    "recommended": "Për ty",
+    "charts": "Renditjet"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} këngë",
+      "other": "{count} këngë"
+    },
+    "download": {
+      "one": "Shkarko {count} këngë",
+      "other": "Shkarko {count} këngë"
+    },
+    "selected": "{count} të zgjedhura",
+    "select": "Zgjidh",
+    "selectAll": "Zgjidh të gjitha",
+    "deselectAll": "Çzgjidh të gjitha",
+    "unavailable": "E padisponueshme"
+  },
+  "artist": {
+    "topSongs": "Këngët më të mira",
+    "albums": "Albumet",
+    "singles": "Single dhe EP",
+    "live": "Albume live",
+    "compilations": "Përmbledhje",
+    "allAlbums": "Të gjitha albumet",
+    "showAll": "Shfaq të gjitha",
+    "showLess": "Shfaq më pak"
+  },
+  "library": {
+    "playlists": "Listat e këngëve",
+    "albums": "Albumet",
+    "songs": "Këngët",
+    "noPlaylists": "Nuk ka lista këngësh",
+    "noAlbums": "Nuk ka albume",
+    "noSongs": "Nuk ka këngë"
+  },
+  "types": {
+    "artist": "Artisti",
+    "album": "Albumi",
+    "playlist": "Lista e këngëve",
+    "song": "Kënga",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Të gjitha këngët",
+    "album": "Të gjitha albumet",
+    "artist": "Të gjithë artistët",
+    "playlist": "Të gjitha listat e këngëve",
+    "nothing": "Asnjë rezultat për “{term}”"
+  },
+  "media": {
+    "download": "Shkarko",
+    "cancel": "Anulo shkarkimin",
+    "downloaded": "E shkarkuar",
+    "retry": "Shkarkimi dështoi, provo përsëri",
+    "again": "Shkarko përsëri",
+    "play": "Luaj",
+    "pause": "Pauzë",
+    "next": "Tjetra",
+    "idle": "Nuk po luhet",
+    "goToAlbum": "Shko te albumi",
+    "stopPlaying": "Çaktivizo luajtjen"
+  },
+  "downloads": {
+    "empty": "Nuk ka shkarkime",
+    "retryAll": "Provo të gjitha përsëri",
+    "clearFailed": "Pastro të dështuarat",
+    "share": "Ndaj",
+    "delete": "Fshi",
+    "confirmDelete": {
+      "=1": "Të fshihet “{title}”?",
+      "other": "Të fshihen {count} këngë nga “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Të fshihet {count} këngë?",
+      "other": "Të fshihen {count} këngë?"
+    },
+    "deleteFailed": {
+      "one": "{count} këngë nuk mund të fshihej",
+      "other": "{count} këngë nuk mund të fshiheshin"
+    },
+    "sort": "Rendit sipas",
+    "orders": {
+      "recent": "Shkarkuar së fundmi",
+      "artist": "Artisti",
+      "size": "Madhësia"
+    },
+    "cancelAll": "Anulo të gjitha",
+    "musicVideo": "Videoklipet muzikore nuk mbështeten ende",
+    "unavailable": "E padisponueshme në vendin ose rajonin tënd",
+    "unknown": "Gabim i panjohur",
+    "exists": "Është shkarkuar tashmë",
+    "missing": "Mungon: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "kopertina",
+      "lyrics": "teksti",
+      "tags": "etiketat"
+    },
+    "substitute": "U përdor versioni nga “{album}”"
+  },
+  "settings": {
+    "title": "Cilësimet",
+    "quality": "Cilësia e zërit",
+    "lossless": "Pa humbje",
+    "high": "E lartë (256 kbps)",
+    "low": "E ulët (128 kbps)",
+    "concurrency": "Shkarkime të njëkohshme",
+    "concurrent": "{count}",
+    "overwrite": "Mbishkruaj skedarët ekzistues",
+    "lyrics": "Tekstet e këngëve",
+    "embed": "Përfshi në këngë",
+    "file": "Ruaj si skedar",
+    "off": "Joaktiv",
+    "plainText": "Tekst i thjeshtë",
+    "wordByWord": "{format} (fjalë për fjalë)",
+    "region": "Rajoni i shfletimit",
+    "followAccount": "Njësoj si llogaria",
+    "followAccountRegion": "Njësoj si llogaria ({region})",
+    "playback": "Luajtja e këngëve",
+    "language": "Gjuha",
+    "followSystem": "Njësoj si sistemi",
+    "logout": "Dil",
+    "loggingOut": "Duke dalë…",
+    "confirmLogout": "Të dalësh dhe të anulosh të gjitha shkarkimet?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Pyet çdo herë"
+  },
+  "errors": {
+    "launch": "Nuk u arrit të nisej",
+    "engine": "Nuk u arrit të nisej deshifrimi. Provo përsëri.",
+    "decrypt": "Deshifrimi dështoi. Provo përsëri.",
+    "offline": "Nuk ka lidhje interneti",
+    "timeout": "Lidhja skadoi. Provo përsëri.",
+    "storage": "Nuk ka hapësirë të mjaftueshme ruajtjeje",
+    "session": "Sesioni yt ka skaduar. Dil, pastaj hyr përsëri.",
+    "tooMany": "Shumë kërkesa. Provo përsëri më vonë.",
+    "busy": "Serverët e Apple janë të zënë. Provo përsëri më vonë.",
+    "isrc": "Asnjë përputhje për këtë ISRC",
+    "region": "E padisponueshme në rajonin tënd",
+    "link": "Ky link nuk mbështetet",
+    "audio": "Apple nuk ofron audio për këtë këngë",
+    "device": "Aplikacioni Muzika nuk arriti ta luajë këtë këngë. Sigurohu që llogaria që përdor ka një abonim në Apple Music.",
+    "interrupted": "Shkarkimi u ndërpre. Provo përsëri.",
+    "other": "Diçka shkoi keq: {message}",
+    "quality": "Apple nuk ofron këtë cilësi zëri"
+  }
+}

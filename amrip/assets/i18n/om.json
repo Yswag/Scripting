@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Cufi",
+    "retry": "Irra deebi’ii yaali",
+    "cancel": "Haqi",
+    "done": "Xumurameera",
+    "more": "Dabalata",
+    "failed": "Kufeera",
+    "expand": "Diriirsi",
+    "collapse": "Cufii qabi"
+  },
+  "tabs": {
+    "browse": "Sakatta’i",
+    "library": "Mana kuusaa",
+    "downloads": "Buufamoota",
+    "search": "Barbaadi"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Sirbi {count} ammas bu’aa jira",
+      "other": "Sirboonni {count} ammas bu’aa jiru"
+    },
+    "minimize": "Xiqqeessiitii buusuu itti fufi",
+    "cancelAndClose": "Buusuu haqiitii cufi"
+  },
+  "login": {
+    "title": "Seeni",
+    "account": "Apple Account",
+    "password": "Jecha icciitii",
+    "code": "Koodii mirkaneessaa",
+    "wrongCredentials": "Apple Account ykn jechi icciitii sirrii miti",
+    "wrongCode": "Koodiin mirkaneessaa sirrii miti",
+    "refused": "Apple seensa kana dideera",
+    "refusedCode": "Apple seensa kana dideera ({code})",
+    "unavailable": "Seenuun hin danda’amne"
+  },
+  "browse": {
+    "new": "Haaraa",
+    "recommended": "Siif",
+    "charts": "Chaartota"
+  },
+  "collection": {
+    "songs": {
+      "one": "Sirba {count}",
+      "other": "Sirboota {count}"
+    },
+    "download": {
+      "one": "Sirba {count} buusi",
+      "other": "Sirboota {count} buusi"
+    },
+    "selected": "{count} filatame",
+    "select": "Filadhu",
+    "selectAll": "Hunda filadhu",
+    "deselectAll": "Filannoo hunda kaasi",
+    "unavailable": "Hin argamu"
+  },
+  "artist": {
+    "topSongs": "Sirboota beekamoo",
+    "albums": "Albamoota",
+    "singles": "Singles fi EP",
+    "live": "Albamoota kallattii",
+    "compilations": "Walitti qabama",
+    "allAlbums": "Albamoota hunda",
+    "showAll": "Hunda agarsiisi",
+    "showLess": "Xiqqaa agarsiisi"
+  },
+  "library": {
+    "playlists": "Tarree sirbootaa",
+    "albums": "Albamoota",
+    "songs": "Sirboota",
+    "noPlaylists": "Tarreen sirbootaa hin jiru",
+    "noAlbums": "Albamni hin jiru",
+    "noSongs": "Sirbi hin jiru"
+  },
+  "types": {
+    "artist": "Weellisaa",
+    "album": "Albamii",
+    "playlist": "Tarree sirbootaa",
+    "song": "Sirba",
+    "video": "Viidiyoo"
+  },
+  "search": {
+    "song": "Sirboota hunda",
+    "album": "Albamoota hunda",
+    "artist": "Weellistoota hunda",
+    "playlist": "Tarreewwan sirbootaa hunda",
+    "nothing": "Bu’aan “{term}” hin argamne"
+  },
+  "media": {
+    "download": "Buusi",
+    "cancel": "Buusuu haqi",
+    "downloaded": "Buufameera",
+    "retry": "Buusuun kufeera, irra deebi’ii yaali",
+    "again": "Irra deebi’ii buusi",
+    "play": "Taphachiisi",
+    "pause": "Yeroof dhaabi",
+    "next": "Itti aanu",
+    "idle": "Hin taphatu",
+    "goToAlbum": "Gara albamii deemi",
+    "stopPlaying": "Taphachiisuu dhaabi"
+  },
+  "downloads": {
+    "empty": "Buufamni hin jiru",
+    "retryAll": "Hunda irra deebi’ii yaali",
+    "clearFailed": "Kan kufan qulqulleessi",
+    "share": "Qoodi",
+    "delete": "Haqi",
+    "confirmDelete": {
+      "=1": "“{title}” haqamuu?",
+      "other": "Sirboota {count} “{title}” keessaa haqamuu?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Sirbi {count} haqamuu?",
+      "other": "Sirboonni {count} haqamuu?"
+    },
+    "deleteFailed": {
+      "one": "Sirbi {count} haqamuu hin dandeenye",
+      "other": "Sirboonni {count} haqamuu hin dandeenye"
+    },
+    "sort": "Tartiibessi",
+    "orders": {
+      "recent": "Dhiyeenya kan buufaman",
+      "artist": "Weellisaa",
+      "size": "Hamma"
+    },
+    "cancelAll": "Hunda haqi",
+    "musicVideo": "Viidiyoowwan muuziqaa ammaaf hin deeggaraman",
+    "unavailable": "Biyya ykn naannoo keetti hin argamu",
+    "unknown": "Dogoggora hin beekamne",
+    "exists": "Duraan buufameera",
+    "missing": "{items} ni hir’ata",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "suuraa uwwisaa",
+      "lyrics": "walaloo sirbaa",
+      "tags": "mallattoolee"
+    },
+    "substitute": "Gosa “{album}” irraa fudhatameetu fayyadame"
+  },
+  "settings": {
+    "title": "Qindaa’inoota",
+    "quality": "Qulqullina sagalee",
+    "lossless": "Kasaaraa malee",
+    "high": "Olaanaa (256 kbps)",
+    "low": "Gadaanaa (128 kbps)",
+    "concurrency": "Buufama yeroo tokkoo",
+    "concurrent": "{count}",
+    "overwrite": "Faayiloota jiran irra barreessi",
+    "lyrics": "Walaloo sirbaa",
+    "embed": "Sirba keessa galchi",
+    "file": "Akka faayiliitti kuusi",
+    "off": "Cufi",
+    "plainText": "Barreeffama qulqulluu",
+    "wordByWord": "{format} (Jecha jechaan)",
+    "region": "Naannoo sakatta’aa",
+    "followAccount": "Akkuma herregaa",
+    "followAccountRegion": "Akkuma herregaa ({region})",
+    "playback": "Sirboota taphachiisi",
+    "language": "Afaan",
+    "followSystem": "Akkuma sirnaa",
+    "logout": "Bahi",
+    "loggingOut": "Bahaa jira…",
+    "confirmLogout": "Bahii buufamoota hunda haqii?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Yeroo hunda gaafadhu"
+  },
+  "errors": {
+    "launch": "Jalqabuu hin dandeenye",
+    "engine": "Hiika icciitii jalqabuu hin dandeenye. Irra deebi’ii yaali.",
+    "decrypt": "Hiikni icciitii kufeera. Irra deebi’ii yaali.",
+    "offline": "Quunnamtiin intarneetii hin jiru",
+    "timeout": "Yeroon quunnamtii darbeera. Irra deebi’ii yaali.",
+    "storage": "Iddoon kuusaa gahaan hin jiru",
+    "session": "Yeroon turtii keetii darbeera. Bahii irra deebi’ii seeni.",
+    "tooMany": "Gaaffiileen baay’atan. Booda irra deebi’ii yaali.",
+    "busy": "Sarvaroonni Apple hojii irra jiru. Booda irra deebi’ii yaali.",
+    "isrc": "ISRC kanaaf wanti walsimu hin argamne",
+    "region": "Naannoo keetti hin argamu",
+    "link": "Liinkiin kun hin deeggaramu",
+    "audio": "Apple sirba kanaaf sagalee hin kennu",
+    "device": "Appiin Music sirba kana taphachiisuu hin dandeenye. Herregni inni fayyadamu galmee Apple Music qabaachuu isaa mirkaneessi.",
+    "interrupted": "Buusuun addaan citeera. Irra deebi’ii yaali.",
+    "other": "Wanti tokko dogoggoreera: {message}",
+    "quality": "Apple qulqullina sagalee kana hin kennu"
+  }
+}

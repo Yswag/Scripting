@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Lat aftur",
+    "retry": "Royn aftur",
+    "cancel": "Ógilda",
+    "done": "Liðugt",
+    "more": "Meira",
+    "failed": "Miseydnaðist",
+    "expand": "Víðka",
+    "collapse": "Falla saman"
+  },
+  "tabs": {
+    "browse": "Kaga",
+    "library": "Savn",
+    "downloads": "Niðurtøkur",
+    "search": "Leita"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} sangur verður enn tikin niður",
+      "other": "{count} sangir verða enn tiknir niður"
+    },
+    "minimize": "Minka og halt fram at taka niður",
+    "cancelAndClose": "Ógilda niðurtøkur og lat aftur"
+  },
+  "login": {
+    "title": "Rita inn",
+    "account": "Apple Account",
+    "password": "Loyniorð",
+    "code": "Váttanarkota",
+    "wrongCredentials": "Skeivur Apple Account ella loyniorð",
+    "wrongCode": "Skeiv váttanarkota",
+    "refused": "Apple noktaði hesari innritan",
+    "refusedCode": "Apple noktaði hesari innritan ({code})",
+    "unavailable": "Fekk ikki ritað inn"
+  },
+  "browse": {
+    "new": "Nýtt",
+    "recommended": "Til tín",
+    "charts": "Hittlistar"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} sangur",
+      "other": "{count} sangir"
+    },
+    "download": {
+      "one": "Tak {count} sang niður",
+      "other": "Tak {count} sangir niður"
+    },
+    "selected": "{count} vald",
+    "select": "Vel",
+    "selectAll": "Vel alt",
+    "deselectAll": "Frável alt",
+    "unavailable": "Ikki tøkt"
+  },
+  "artist": {
+    "topSongs": "Besta sangir",
+    "albums": "Fløgur",
+    "singles": "Stakløg & EP",
+    "live": "Konsertfløgur",
+    "compilations": "Savnsfløgur",
+    "allAlbums": "Allar fløgur",
+    "showAll": "Vís alt",
+    "showLess": "Vís minni"
+  },
+  "library": {
+    "playlists": "Spælilistar",
+    "albums": "Fløgur",
+    "songs": "Sangir",
+    "noPlaylists": "Eingir spælilistar",
+    "noAlbums": "Ongar fløgur",
+    "noSongs": "Eingir sangir"
+  },
+  "types": {
+    "artist": "Listafólk",
+    "album": "Fløga",
+    "playlist": "Spælilisti",
+    "song": "Sangur",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Allir sangir",
+    "album": "Allar fløgur",
+    "artist": "Øll listafólk",
+    "playlist": "Allir spælilistar",
+    "nothing": "Eingi úrslit fyri „{term}“"
+  },
+  "media": {
+    "download": "Tak niður",
+    "cancel": "Ógilda niðurtøku",
+    "downloaded": "Tikið niður",
+    "retry": "Niðurtøka miseydnaðist, royn aftur",
+    "again": "Tak niður aftur",
+    "play": "Spæl",
+    "pause": "Steðga",
+    "next": "Næsti",
+    "idle": "Spælir ikki",
+    "goToAlbum": "Far til fløgu",
+    "stopPlaying": "Sløkk avspæling"
+  },
+  "downloads": {
+    "empty": "Ongar niðurtøkur",
+    "retryAll": "Royn alt aftur",
+    "clearFailed": "Strika miseydnaðar",
+    "share": "Deil",
+    "delete": "Strika",
+    "confirmDelete": {
+      "=1": "Strika „{title}“?",
+      "other": "Strika {count} sangir úr „{title}“?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Strika {count} sang?",
+      "other": "Strika {count} sangir?"
+    },
+    "deleteFailed": {
+      "one": "{count} sangur kundi ikki strikast",
+      "other": "{count} sangir kundu ikki strikast"
+    },
+    "sort": "Raða eftir",
+    "orders": {
+      "recent": "Nýliga tikið niður",
+      "artist": "Listafólk",
+      "size": "Stødd"
+    },
+    "cancelAll": "Ógilda alt",
+    "musicVideo": "Tónleikavideo verða ikki stuðlað enn",
+    "unavailable": "Ikki tøkt í tínum landi ella øki",
+    "unknown": "Ókendar villur",
+    "exists": "Longu tikið niður",
+    "missing": "Manglar {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "húsi",
+      "lyrics": "sangtekstur",
+      "tags": "frámerki"
+    },
+    "substitute": "Brúkti útgávuna frá „{album}“"
+  },
+  "settings": {
+    "title": "Stillingar",
+    "quality": "Ljóðgóðska",
+    "lossless": "Utan miss",
+    "high": "Høg (256 kbps)",
+    "low": "Lág (128 kbps)",
+    "concurrency": "Samstundis niðurtøkur",
+    "concurrent": "{count}",
+    "overwrite": "Yvirskriva verandi fílur",
+    "lyrics": "Sangtekstur",
+    "embed": "Innset í sang",
+    "file": "Goym sum fílu",
+    "off": "Sløkt",
+    "plainText": "Vanligur tekstur",
+    "wordByWord": "{format} (orð fyri orð)",
+    "region": "Kagingarøki",
+    "followAccount": "Sama sum konta",
+    "followAccountRegion": "Sama sum konta ({region})",
+    "playback": "Spæl sangir",
+    "language": "Mál",
+    "followSystem": "Sama sum skipanin",
+    "logout": "Rita út",
+    "loggingOut": "Ritar út…",
+    "confirmLogout": "Rita út og ógilda allar niðurtøkur?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Spyr hvørja ferð"
+  },
+  "errors": {
+    "launch": "Kundi ikki byrja",
+    "engine": "Kundi ikki byrja avkryptering. Royn aftur.",
+    "decrypt": "Avkryptering miseydnaðist. Royn aftur.",
+    "offline": "Einki internetsamband",
+    "timeout": "Sambandið fór av tíðini. Royn aftur.",
+    "storage": "Ikki nóg mikið goymslupláss",
+    "session": "Tín seta er útgingin. Rita út og rita inn aftur.",
+    "tooMany": "Ov nógvar umbønir. Royn aftur seinni.",
+    "busy": "Ambætararnir hjá Apple eru upptiknir. Royn aftur seinni.",
+    "isrc": "Einki samsvar fyri hendan ISRC",
+    "region": "Ikki tøkt í tínum øki",
+    "link": "Hendan leinkja verður ikki stuðlað",
+    "audio": "Apple veitir ikki ljóð til hendan sangin",
+    "device": "Tónleikaappin kundi ikki spæla hendan sangin. Tryggja tær, at kontan hon brúkar hevur Apple Music-hald.",
+    "interrupted": "Niðurtøkan varð avbrotin. Royn aftur.",
+    "other": "Okkurt gekk galið: {message}",
+    "quality": "Apple bjóðar ikki hesa ljóðgóðsku"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "닫기",
+    "retry": "다시 시도",
+    "cancel": "취소",
+    "done": "완료",
+    "more": "더 보기",
+    "failed": "실패",
+    "expand": "펼치기",
+    "collapse": "접기"
+  },
+  "tabs": {
+    "browse": "둘러보기",
+    "library": "보관함",
+    "downloads": "다운로드",
+    "search": "검색"
+  },
+  "leave": {
+    "downloading": "{count}곡 다운로드 중",
+    "minimize": "최소화하고 계속 다운로드",
+    "cancelAndClose": "다운로드 취소 및 닫기"
+  },
+  "login": {
+    "title": "로그인",
+    "account": "Apple 계정",
+    "password": "암호",
+    "code": "확인 코드",
+    "wrongCredentials": "Apple 계정 또는 암호가 올바르지 않습니다",
+    "wrongCode": "확인 코드가 올바르지 않습니다",
+    "refused": "Apple에서 이 로그인을 거부했습니다",
+    "refusedCode": "Apple에서 이 로그인을 거부했습니다({code})",
+    "unavailable": "로그인할 수 없습니다"
+  },
+  "browse": {
+    "new": "새로운 음악",
+    "recommended": "회원님을 위한 추천",
+    "charts": "인기 차트"
+  },
+  "collection": {
+    "songs": "{count}곡",
+    "download": "{count}곡 다운로드",
+    "selected": "{count}곡 선택됨",
+    "select": "선택",
+    "selectAll": "전체 선택",
+    "deselectAll": "전체 해제",
+    "unavailable": "사용할 수 없음"
+  },
+  "artist": {
+    "topSongs": "인기곡",
+    "albums": "앨범",
+    "singles": "싱글 및 EP",
+    "live": "라이브 앨범",
+    "compilations": "컴필레이션",
+    "allAlbums": "전체 앨범",
+    "showAll": "모두 보기",
+    "showLess": "간략히 보기"
+  },
+  "library": {
+    "playlists": "플레이리스트",
+    "albums": "앨범",
+    "songs": "노래",
+    "noPlaylists": "플레이리스트 없음",
+    "noAlbums": "앨범 없음",
+    "noSongs": "노래 없음"
+  },
+  "types": {
+    "artist": "아티스트",
+    "album": "앨범",
+    "playlist": "플레이리스트",
+    "song": "노래",
+    "video": "뮤직 비디오"
+  },
+  "search": {
+    "song": "모든 노래",
+    "album": "모든 앨범",
+    "artist": "모든 아티스트",
+    "playlist": "모든 플레이리스트",
+    "nothing": "‘{term}’에 대한 검색 결과가 없습니다"
+  },
+  "media": {
+    "download": "다운로드",
+    "cancel": "다운로드 취소",
+    "downloaded": "다운로드됨",
+    "retry": "다운로드 실패, 다시 시도",
+    "again": "다시 다운로드",
+    "play": "재생",
+    "pause": "일시 정지",
+    "next": "다음 곡",
+    "idle": "재생 중이 아님",
+    "goToAlbum": "앨범으로 이동",
+    "stopPlaying": "재생 끄기"
+  },
+  "downloads": {
+    "empty": "다운로드 없음",
+    "retryAll": "모두 다시 시도",
+    "clearFailed": "실패 항목 지우기",
+    "share": "공유",
+    "delete": "삭제",
+    "confirmDelete": {
+      "=1": "‘{title}’을(를) 삭제하시겠습니까?",
+      "other": "‘{title}’의 {count}곡을 삭제하시겠습니까?"
+    },
+    "confirmDeleteSelected": "{count}곡을 삭제하시겠습니까?",
+    "deleteFailed": "{count}곡을 삭제할 수 없습니다",
+    "sort": "정렬 기준",
+    "orders": {
+      "recent": "최근 다운로드순",
+      "artist": "아티스트순",
+      "size": "크기순"
+    },
+    "cancelAll": "모두 취소",
+    "musicVideo": "뮤직 비디오는 아직 지원되지 않습니다",
+    "unavailable": "현재 국가 또는 지역에서 사용할 수 없습니다",
+    "unknown": "알 수 없는 오류",
+    "exists": "이미 다운로드됨",
+    "missing": "{items} 없음",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "앨범 아트",
+      "lyrics": "가사",
+      "tags": "태그"
+    },
+    "substitute": "‘{album}’의 버전을 사용했습니다"
+  },
+  "settings": {
+    "title": "설정",
+    "quality": "오디오 품질",
+    "lossless": "무손실",
+    "high": "고음질(256 kbps)",
+    "low": "저음질(128 kbps)",
+    "concurrency": "동시 다운로드",
+    "concurrent": "{count}",
+    "overwrite": "기존 파일 덮어쓰기",
+    "lyrics": "가사",
+    "embed": "노래에 포함",
+    "file": "파일로 저장",
+    "off": "끔",
+    "plainText": "일반 텍스트",
+    "wordByWord": "{format}(단어별)",
+    "region": "둘러보기 지역",
+    "followAccount": "계정과 동일",
+    "followAccountRegion": "계정과 동일({region})",
+    "playback": "노래 재생",
+    "language": "언어",
+    "followSystem": "시스템 설정 따르기",
+    "logout": "로그아웃",
+    "loggingOut": "로그아웃 중…",
+    "confirmLogout": "로그아웃하고 모든 다운로드를 취소하시겠습니까?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "매번 묻기"
+  },
+  "errors": {
+    "launch": "시작할 수 없음",
+    "engine": "복호화를 시작할 수 없습니다. 다시 시도하세요.",
+    "decrypt": "복호화에 실패했습니다. 다시 시도하세요.",
+    "offline": "인터넷에 연결되어 있지 않습니다",
+    "timeout": "연결 시간이 초과되었습니다. 다시 시도하세요.",
+    "storage": "저장 공간이 부족합니다",
+    "session": "세션이 만료되었습니다. 로그아웃한 다음 다시 로그인하세요.",
+    "tooMany": "요청이 너무 많습니다. 나중에 다시 시도하세요.",
+    "busy": "Apple 서버가 혼잡합니다. 나중에 다시 시도하세요.",
+    "isrc": "이 ISRC와 일치하는 항목이 없습니다",
+    "region": "현재 지역에서 사용할 수 없습니다",
+    "link": "지원하지 않는 링크입니다",
+    "audio": "Apple에서 이 노래의 오디오를 제공하지 않습니다",
+    "device": "음악 앱에서 이 노래를 재생할 수 없습니다. 사용 중인 계정에 Apple Music 구독이 있는지 확인하세요.",
+    "interrupted": "다운로드가 중단되었습니다. 다시 시도하세요.",
+    "other": "문제가 발생했습니다: {message}",
+    "quality": "Apple에서 이 음질을 제공하지 않습니다"
+  }
+}

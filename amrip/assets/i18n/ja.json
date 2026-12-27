@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "閉じる",
+    "retry": "再試行",
+    "cancel": "キャンセル",
+    "done": "完了",
+    "more": "その他",
+    "failed": "失敗",
+    "expand": "展開",
+    "collapse": "折りたたむ"
+  },
+  "tabs": {
+    "browse": "見つける",
+    "library": "ライブラリ",
+    "downloads": "ダウンロード",
+    "search": "検索"
+  },
+  "leave": {
+    "downloading": "{count}曲をダウンロード中",
+    "minimize": "最小化してダウンロードを続ける",
+    "cancelAndClose": "ダウンロードを中止して閉じる"
+  },
+  "login": {
+    "title": "サインイン",
+    "account": "Apple Account",
+    "password": "パスワード",
+    "code": "確認コード",
+    "wrongCredentials": "Apple Accountまたはパスワードが正しくありません",
+    "wrongCode": "確認コードが正しくありません",
+    "refused": "Appleによりサインインが拒否されました",
+    "refusedCode": "Appleによりサインインが拒否されました（{code}）",
+    "unavailable": "サインインできませんでした"
+  },
+  "browse": {
+    "new": "新着",
+    "recommended": "あなたへのおすすめ",
+    "charts": "ランキング"
+  },
+  "collection": {
+    "songs": "{count}曲",
+    "download": "{count}曲をダウンロード",
+    "selected": "{count}曲を選択中",
+    "select": "選択",
+    "selectAll": "すべて選択",
+    "deselectAll": "すべて選択解除",
+    "unavailable": "利用できません"
+  },
+  "artist": {
+    "topSongs": "トップソング",
+    "albums": "アルバム",
+    "singles": "シングル＆EP",
+    "live": "ライブアルバム",
+    "compilations": "コンピレーション",
+    "allAlbums": "すべてのアルバム",
+    "showAll": "すべて表示",
+    "showLess": "一部を表示"
+  },
+  "library": {
+    "playlists": "プレイリスト",
+    "albums": "アルバム",
+    "songs": "曲",
+    "noPlaylists": "プレイリストがありません",
+    "noAlbums": "アルバムがありません",
+    "noSongs": "曲がありません"
+  },
+  "types": {
+    "artist": "アーティスト",
+    "album": "アルバム",
+    "playlist": "プレイリスト",
+    "song": "曲",
+    "video": "ビデオ"
+  },
+  "search": {
+    "song": "すべての曲",
+    "album": "すべてのアルバム",
+    "artist": "すべてのアーティスト",
+    "playlist": "すべてのプレイリスト",
+    "nothing": "「{term}」の結果はありません"
+  },
+  "media": {
+    "download": "ダウンロード",
+    "cancel": "ダウンロードをキャンセル",
+    "downloaded": "ダウンロード済み",
+    "retry": "ダウンロードに失敗しました。再試行",
+    "again": "再ダウンロード",
+    "play": "再生",
+    "pause": "一時停止",
+    "next": "次へ",
+    "idle": "再生停止中",
+    "goToAlbum": "アルバムへ移動",
+    "stopPlaying": "再生機能をオフにする"
+  },
+  "downloads": {
+    "empty": "ダウンロード項目はありません",
+    "retryAll": "すべて再試行",
+    "clearFailed": "失敗した項目を消去",
+    "share": "共有",
+    "delete": "削除",
+    "confirmDelete": {
+      "=1": "「{title}」を削除しますか？",
+      "other": "「{title}」の{count}曲を削除しますか？"
+    },
+    "confirmDeleteSelected": "{count}曲を削除しますか？",
+    "deleteFailed": "{count}曲を削除できませんでした",
+    "sort": "並び替え",
+    "orders": {
+      "recent": "最近のダウンロード",
+      "artist": "アーティスト",
+      "size": "サイズ"
+    },
+    "cancelAll": "すべてキャンセル",
+    "musicVideo": "ミュージックビデオには未対応です",
+    "unavailable": "お住まいの国または地域では利用できません",
+    "unknown": "不明なエラー",
+    "exists": "ダウンロード済み",
+    "missing": "{items}がありません",
+    "missingSeparator": "・",
+    "missingKinds": {
+      "cover": "アートワーク",
+      "lyrics": "歌詞",
+      "tags": "タグ"
+    },
+    "substitute": "「{album}」のバージョンを使用しました"
+  },
+  "settings": {
+    "title": "設定",
+    "quality": "音質",
+    "lossless": "ロスレス",
+    "high": "高音質（256 kbps）",
+    "low": "低音質（128 kbps）",
+    "concurrency": "同時ダウンロード数",
+    "concurrent": "{count}曲",
+    "overwrite": "既存のファイルを上書き",
+    "lyrics": "歌詞",
+    "embed": "曲に埋め込む",
+    "file": "ファイルとして保存",
+    "off": "オフ",
+    "plainText": "プレーンテキスト",
+    "wordByWord": "{format}（単語ごと）",
+    "region": "ストア地域",
+    "followAccount": "アカウントと同じ",
+    "followAccountRegion": "アカウントと同じ（{region}）",
+    "playback": "曲を再生",
+    "language": "言語",
+    "followSystem": "システムと同じ",
+    "logout": "サインアウト",
+    "loggingOut": "サインアウト中…",
+    "confirmLogout": "サインアウトしてすべてのダウンロードをキャンセルしますか？",
+    "atmos": "Atmos（768 kbps）",
+    "ask": "毎回確認"
+  },
+  "errors": {
+    "launch": "起動できませんでした",
+    "engine": "復号エンジンを起動できませんでした。再試行してください。",
+    "decrypt": "復号に失敗しました。再試行してください。",
+    "offline": "インターネットに接続されていません",
+    "timeout": "接続がタイムアウトしました。再試行してください。",
+    "storage": "ストレージの空き容量が不足しています",
+    "session": "セッションの有効期限が切れました。サインアウトして再度サインインしてください。",
+    "tooMany": "リクエストが多すぎます。しばらくしてから再試行してください。",
+    "busy": "Appleのサーバーが混み合っています。しばらくしてから再試行してください。",
+    "isrc": "このISRCに一致する項目が見つかりません",
+    "region": "お住まいの地域では利用できません",
+    "link": "このリンクには対応していません",
+    "audio": "Appleはこの曲のオーディオを提供していません",
+    "device": "ミュージックアプリでこの曲を再生できませんでした。Apple Musicのサブスクリプションが有効なアカウントでサインインしているか確認してください。",
+    "interrupted": "ダウンロードが中断されました。再試行してください。",
+    "other": "エラーが発生しました：{message}",
+    "quality": "Appleはこの音質を提供していません"
+  }
+}

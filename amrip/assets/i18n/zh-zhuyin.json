@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "ㄍㄨㄢ ㄅㄧˋ",
+    "retry": "ㄔㄨㄥˊ ㄕˋ",
+    "cancel": "ㄑㄩˇ ㄒㄧㄠ",
+    "done": "ㄨㄢˊ ㄔㄥˊ",
+    "more": "ㄍㄥˋ ㄉㄨㄛ",
+    "failed": "ㄕ ㄅㄞˋ",
+    "expand": "ㄓㄢˇ ㄎㄞ",
+    "collapse": "ㄕㄡ ㄑㄧˇ"
+  },
+  "tabs": {
+    "browse": "ㄌㄧㄡˊ ㄌㄢˇ",
+    "library": "ㄗ ㄌㄧㄠˋ ㄎㄨˋ",
+    "downloads": "ㄒㄧㄚˋ ㄗㄞˇ",
+    "search": "ㄙㄡ ㄒㄩㄣˊ"
+  },
+  "leave": {
+    "downloading": "ㄏㄞˊ ㄧㄡˇ {count} ㄕㄡˇ ㄨㄟˋ ㄒㄧㄚˋ ㄗㄞˇ ㄨㄢˊ ㄔㄥˊ",
+    "minimize": "ㄙㄨㄛ ㄒㄧㄠˇ ㄅㄧㄥˋ ㄐㄧˋ ㄒㄩˋ ㄒㄧㄚˋ ㄗㄞˇ",
+    "cancelAndClose": "ㄑㄩˇ ㄒㄧㄠ ㄒㄧㄚˋ ㄗㄞˇ ㄅㄧㄥˋ ㄍㄨㄢ ㄅㄧˋ"
+  },
+  "login": {
+    "title": "ㄉㄥ ㄖㄨˋ",
+    "account": "Apple ㄓㄤˋ ㄏㄠˋ",
+    "password": "ㄇㄧˋ ㄇㄚˇ",
+    "code": "ㄧㄢˋ ㄓㄥˋ ㄇㄚˇ",
+    "wrongCredentials": "Apple ㄓㄤˋ ㄏㄠˋ ㄏㄨㄛˋ ㄇㄧˋ ㄇㄚˇ ㄅㄨˋ ㄓㄥˋ ㄑㄩㄝˋ",
+    "wrongCode": "ㄧㄢˋ ㄓㄥˋ ㄇㄚˇ ㄅㄨˋ ㄓㄥˋ ㄑㄩㄝˋ",
+    "refused": "Apple ㄐㄩˋ ㄐㄩㄝˊ ㄌㄜ˙ ㄓㄜˋ ㄘˋ ㄉㄥ ㄖㄨˋ",
+    "refusedCode": "Apple ㄐㄩˋ ㄐㄩㄝˊ ㄌㄜ˙ ㄓㄜˋ ㄘˋ ㄉㄥ ㄖㄨˋ（{code}）",
+    "unavailable": "ㄨˊ ㄈㄚˇ ㄉㄥ ㄖㄨˋ"
+  },
+  "browse": {
+    "new": "ㄗㄨㄟˋ ㄒㄧㄣ",
+    "recommended": "ㄨㄟˋ ㄋㄧˇ ㄊㄨㄟ ㄐㄧㄢˋ",
+    "charts": "ㄆㄞˊ ㄏㄤˊ ㄅㄤˇ"
+  },
+  "collection": {
+    "songs": "{count} ㄕㄡˇ",
+    "download": "ㄒㄧㄚˋ ㄗㄞˇ {count} ㄕㄡˇ",
+    "selected": "ㄧˇ ㄒㄩㄢˇ {count} ㄕㄡˇ",
+    "select": "ㄒㄩㄢˇ ㄑㄩˇ",
+    "selectAll": "ㄑㄩㄢˊ ㄒㄩㄢˇ",
+    "deselectAll": "ㄑㄩˇ ㄒㄧㄠ ㄑㄩㄢˊ ㄒㄩㄢˇ",
+    "unavailable": "ㄨˊ ㄈㄚˇ ㄑㄩˇ ㄉㄜˊ"
+  },
+  "artist": {
+    "topSongs": "ㄖㄜˋ ㄇㄣˊ ㄍㄜ ㄑㄩˇ",
+    "albums": "ㄓㄨㄢ ㄐㄧˊ",
+    "singles": "ㄉㄢ ㄑㄩˇ ㄩˇ EP",
+    "live": "ㄒㄧㄢˋ ㄔㄤˇ ㄓㄨㄢ ㄐㄧˊ",
+    "compilations": "ㄏㄜˊ ㄐㄧˊ",
+    "allAlbums": "ㄙㄨㄛˇ ㄧㄡˇ ㄓㄨㄢ ㄐㄧˊ",
+    "showAll": "ㄒㄧㄢˇ ㄕˋ ㄑㄩㄢˊ ㄅㄨˋ",
+    "showLess": "ㄕㄡ ㄏㄜˊ"
+  },
+  "library": {
+    "playlists": "ㄅㄛ ㄈㄤˋ ㄑㄧㄥ ㄉㄢ",
+    "albums": "ㄓㄨㄢ ㄐㄧˊ",
+    "songs": "ㄍㄜ ㄑㄩˇ",
+    "noPlaylists": "ㄇㄟˊ ㄧㄡˇ ㄅㄛ ㄈㄤˋ ㄑㄧㄥ ㄉㄢ",
+    "noAlbums": "ㄇㄟˊ ㄧㄡˇ ㄓㄨㄢ ㄐㄧˊ",
+    "noSongs": "ㄇㄟˊ ㄧㄡˇ ㄍㄜ ㄑㄩˇ"
+  },
+  "types": {
+    "artist": "ㄧˋ ㄖㄣˊ",
+    "album": "ㄓㄨㄢ ㄐㄧˊ",
+    "playlist": "ㄅㄛ ㄈㄤˋ ㄑㄧㄥ ㄉㄢ",
+    "song": "ㄍㄜ ㄑㄩˇ",
+    "video": "ㄧㄥˇ ㄆㄧㄢˋ"
+  },
+  "search": {
+    "song": "ㄙㄨㄛˇ ㄧㄡˇ ㄍㄜ ㄑㄩˇ",
+    "album": "ㄙㄨㄛˇ ㄧㄡˇ ㄓㄨㄢ ㄐㄧˊ",
+    "artist": "ㄙㄨㄛˇ ㄧㄡˇ ㄧˋ ㄖㄣˊ",
+    "playlist": "ㄙㄨㄛˇ ㄧㄡˇ ㄅㄛ ㄈㄤˋ ㄑㄧㄥ ㄉㄢ",
+    "nothing": "ㄓㄠˇ ㄅㄨˊ ㄉㄠˋ「{term}」"
+  },
+  "media": {
+    "download": "ㄒㄧㄚˋ ㄗㄞˇ",
+    "cancel": "ㄑㄩˇ ㄒㄧㄠ ㄒㄧㄚˋ ㄗㄞˇ",
+    "downloaded": "ㄧˇ ㄒㄧㄚˋ ㄗㄞˇ",
+    "retry": "ㄒㄧㄚˋ ㄗㄞˇ ㄕ ㄅㄞˋ，ㄔㄨㄥˊ ㄕˋ",
+    "again": "ㄔㄨㄥˊ ㄒㄧㄣ ㄒㄧㄚˋ ㄗㄞˇ",
+    "play": "ㄅㄛ ㄈㄤˋ",
+    "pause": "ㄗㄢˋ ㄊㄧㄥˊ",
+    "next": "ㄒㄧㄚˋ ㄧ ㄕㄡˇ",
+    "idle": "ㄨㄟˋ ㄗㄞˋ ㄅㄛ ㄈㄤˋ",
+    "goToAlbum": "ㄑㄧㄢˊ ㄨㄤˇ ㄓㄨㄢ ㄐㄧˊ",
+    "stopPlaying": "ㄅㄨˊ ㄗㄞˋ ㄅㄛ ㄈㄤˋ"
+  },
+  "downloads": {
+    "empty": "ㄇㄟˊ ㄧㄡˇ ㄒㄧㄚˋ ㄗㄞˇ ㄒㄧㄤˋ ㄇㄨˋ",
+    "retryAll": "ㄑㄩㄢˊ ㄅㄨˋ ㄔㄨㄥˊ ㄕˋ",
+    "clearFailed": "ㄑㄧㄥ ㄔㄨˊ ㄕ ㄅㄞˋ ㄒㄧㄤˋ ㄇㄨˋ",
+    "share": "ㄈㄣ ㄒㄧㄤˇ",
+    "delete": "ㄕㄢ ㄔㄨˊ",
+    "confirmDelete": {
+      "=1": "ㄕㄢ ㄔㄨˊ「{title}」？",
+      "other": "ㄕㄢ ㄔㄨˊ「{title}」ㄉㄜ˙ {count} ㄕㄡˇ ㄍㄜ ㄑㄩˇ？"
+    },
+    "confirmDeleteSelected": "ㄕㄢ ㄔㄨˊ {count} ㄕㄡˇ ㄍㄜ ㄑㄩˇ？",
+    "deleteFailed": "{count} ㄕㄡˇ ㄨˊ ㄈㄚˇ ㄕㄢ ㄔㄨˊ",
+    "sort": "ㄆㄞˊ ㄒㄩˋ ㄈㄤ ㄕˋ",
+    "orders": {
+      "recent": "ㄗㄨㄟˋ ㄐㄧㄣˋ ㄒㄧㄚˋ ㄗㄞˇ",
+      "artist": "ㄧˋ ㄖㄣˊ",
+      "size": "ㄉㄚˋ ㄒㄧㄠˇ"
+    },
+    "cancelAll": "ㄑㄩㄢˊ ㄅㄨˋ ㄑㄩˇ ㄒㄧㄠ",
+    "musicVideo": "ㄕㄤˋ ㄨㄟˋ ㄓ ㄩㄢˊ MV",
+    "unavailable": "ㄇㄨˋ ㄑㄧㄢˊ ㄨˊ ㄈㄚˇ ㄗㄞˋ ㄋㄧˇ ㄉㄜ˙ ㄍㄨㄛˊ ㄐㄧㄚ ㄏㄨㄛˋ ㄉㄧˋ ㄑㄩ ㄑㄩˇ ㄉㄜˊ",
+    "unknown": "ㄨㄟˋ ㄓ ㄘㄨㄛˋ ㄨˋ",
+    "exists": "ㄧˇ ㄘㄨㄣˊ ㄗㄞˋ",
+    "missing": "ㄑㄩㄝ ㄕㄠˇ {items}",
+    "missingSeparator": "、",
+    "missingKinds": {
+      "cover": "ㄈㄥ ㄇㄧㄢˋ",
+      "lyrics": "ㄍㄜ ㄘˊ",
+      "tags": "ㄅㄧㄠ ㄑㄧㄢ"
+    },
+    "substitute": "ㄍㄞˇ ㄩㄥˋ《{album}》ㄉㄜ˙ ㄅㄢˇ ㄅㄣˇ"
+  },
+  "settings": {
+    "title": "ㄕㄜˋ ㄉㄧㄥˋ",
+    "quality": "ㄧㄣ ㄓˊ",
+    "lossless": "ㄨˊ ㄙㄨㄣˇ",
+    "high": "ㄍㄠ（256 kbps）",
+    "low": "ㄉㄧ（128 kbps）",
+    "concurrency": "ㄊㄨㄥˊ ㄕˊ ㄒㄧㄚˋ ㄗㄞˇ",
+    "concurrent": "{count} ㄕㄡˇ",
+    "overwrite": "ㄈㄨˋ ㄒㄧㄝˇ ㄧˇ ㄘㄨㄣˊ ㄗㄞˋ ㄉㄜ˙ ㄉㄤˇ ㄢˋ",
+    "lyrics": "ㄍㄜ ㄘˊ",
+    "embed": "ㄑㄧㄢ ㄖㄨˋ ㄍㄜ ㄑㄩˇ",
+    "file": "ㄌㄧㄥˋ ㄘㄨㄣˊ ㄉㄤˇ ㄢˋ",
+    "off": "ㄍㄨㄢ ㄅㄧˋ",
+    "plainText": "ㄔㄨㄣˊ ㄨㄣˊ ㄗˋ",
+    "wordByWord": "{format}（ㄓㄨˊ ㄗˋ）",
+    "region": "ㄌㄧㄡˊ ㄌㄢˇ ㄑㄩ ㄩˋ",
+    "followAccount": "ㄍㄣ ㄙㄨㄟˊ ㄓㄤˋ ㄏㄠˋ",
+    "followAccountRegion": "ㄍㄣ ㄙㄨㄟˊ ㄓㄤˋ ㄏㄠˋ（{region}）",
+    "playback": "ㄅㄛ ㄈㄤˋ ㄍㄜ ㄑㄩˇ",
+    "language": "ㄩˇ ㄧㄢˊ",
+    "followSystem": "ㄍㄣ ㄙㄨㄟˊ ㄒㄧˋ ㄊㄨㄥˇ",
+    "logout": "ㄉㄥ ㄔㄨ",
+    "loggingOut": "ㄓㄥˋ ㄗㄞˋ ㄉㄥ ㄔㄨ…",
+    "confirmLogout": "ㄉㄥ ㄔㄨ ㄅㄧㄥˋ ㄑㄩˇ ㄒㄧㄠ ㄙㄨㄛˇ ㄧㄡˇ ㄒㄧㄚˋ ㄗㄞˇ？",
+    "atmos": "ㄚㄊㄇㄛㄙ（768 kbps）",
+    "ask": "ㄇㄟˇ ㄘˋ ㄉㄡ ㄨㄣˋ"
+  },
+  "errors": {
+    "launch": "ㄨˊ ㄈㄚˇ ㄑㄧˇ ㄉㄨㄥˋ",
+    "engine": "ㄨˊ ㄈㄚˇ ㄑㄧˇ ㄉㄨㄥˋ ㄐㄧㄝˇ ㄇㄧˋ，ㄑㄧㄥˇ ㄗㄞˋ ㄕˋ ㄧ ㄘˋ",
+    "decrypt": "ㄐㄧㄝˇ ㄇㄧˋ ㄕ ㄅㄞˋ，ㄑㄧㄥˇ ㄗㄞˋ ㄕˋ ㄧ ㄘˋ",
+    "offline": "ㄇㄟˊ ㄧㄡˇ ㄨㄤˇ ㄌㄨˋ ㄌㄧㄢˊ ㄒㄧㄢˋ",
+    "timeout": "ㄌㄧㄢˊ ㄒㄧㄢˋ ㄩˊ ㄕˊ，ㄑㄧㄥˇ ㄗㄞˋ ㄕˋ ㄧ ㄘˋ",
+    "storage": "ㄔㄨˇ ㄘㄨㄣˊ ㄎㄨㄥ ㄐㄧㄢ ㄅㄨˋ ㄗㄨˊ",
+    "session": "ㄉㄥ ㄖㄨˋ ㄧˇ ㄕ ㄒㄧㄠˋ，ㄑㄧㄥˇ ㄉㄥ ㄔㄨ ㄏㄡˋ ㄔㄨㄥˊ ㄒㄧㄣ ㄉㄥ ㄖㄨˋ",
+    "tooMany": "ㄑㄧㄥˇ ㄑㄧㄡˊ ㄊㄞˋ ㄆㄧㄣˊ ㄈㄢˊ，ㄑㄧㄥˇ ㄕㄠ ㄏㄡˋ ㄗㄞˋ ㄕˋ",
+    "busy": "Apple ㄙˋ ㄈㄨˊ ㄑㄧˋ ㄇㄤˊ ㄌㄨˋ，ㄑㄧㄥˇ ㄕㄠ ㄏㄡˋ ㄗㄞˋ ㄕˋ",
+    "isrc": "ㄓㄠˇ ㄅㄨˊ ㄉㄠˋ ㄓㄜˋ ㄍㄜ˙ ISRC",
+    "region": "ㄋㄧˇ ㄉㄜ˙ ㄉㄧˋ ㄑㄩ ㄇㄟˊ ㄧㄡˇ ㄓㄜˋ ㄒㄧㄤˋ ㄋㄟˋ ㄖㄨㄥˊ",
+    "link": "ㄅㄨˋ ㄓ ㄩㄢˊ ㄓㄜˋ ㄍㄜ˙ ㄌㄧㄢˊ ㄐㄧㄝˊ",
+    "audio": "Apple ㄇㄟˊ ㄧㄡˇ ㄊㄧˊ ㄍㄨㄥ ㄓㄜˋ ㄕㄡˇ ㄍㄜ ㄉㄜ˙ ㄧㄣ ㄒㄩㄣˋ",
+    "device": "「ㄧㄣ ㄩㄝˋ」ㄨˊ ㄈㄚˇ ㄅㄛ ㄈㄤˋ ㄓㄜˋ ㄕㄡˇ ㄍㄜ，ㄑㄧㄥˇ ㄑㄩㄝˋ ㄖㄣˋ ㄧㄡˇ ㄉㄧㄥˋ ㄩㄝˋ Apple Music",
+    "interrupted": "ㄒㄧㄚˋ ㄗㄞˇ ㄓㄨㄥ ㄉㄨㄢˋ，ㄑㄧㄥˇ ㄗㄞˋ ㄕˋ ㄧ ㄘˋ",
+    "other": "ㄈㄚ ㄕㄥ ㄘㄨㄛˋ ㄨˋ：{message}",
+    "quality": "Apple ㄇㄟˊ ㄧㄡˇ ㄊㄧˊ ㄍㄨㄥ ㄓㄜˋ ㄍㄜ˙ ㄧㄣ ㄓˊ"
+  }
+}

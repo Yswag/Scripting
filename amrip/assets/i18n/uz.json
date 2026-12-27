@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Yopish",
+    "retry": "Qayta urinish",
+    "cancel": "Bekor qilish",
+    "done": "Tayyor",
+    "more": "Koʻproq",
+    "failed": "Xatolik",
+    "expand": "Kengaytirish",
+    "collapse": "Yigʻish"
+  },
+  "tabs": {
+    "browse": "Koʻrish",
+    "library": "Kutubxona",
+    "downloads": "Yuklanmalar",
+    "search": "Qidiruv"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} ta qoʻshiq hali yuklanmoqda",
+      "other": "{count} ta qoʻshiq hali yuklanmoqda"
+    },
+    "minimize": "Kichraytirish va yuklashda davom etish",
+    "cancelAndClose": "Yuklashni bekor qilish va yopish"
+  },
+  "login": {
+    "title": "Kirish",
+    "account": "Apple Account",
+    "password": "Parol",
+    "code": "Tasdiqlash kodi",
+    "wrongCredentials": "Apple Account yoki parol notoʻgʻri",
+    "wrongCode": "Tasdiqlash kodi notoʻgʻri",
+    "refused": "Apple ushbu kirishni rad etdi",
+    "refusedCode": "Apple ushbu kirishni rad etdi ({code})",
+    "unavailable": "Kirib boʻlmadi"
+  },
+  "browse": {
+    "new": "Yangi",
+    "recommended": "Siz uchun",
+    "charts": "Chartlar"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} ta qoʻshiq",
+      "other": "{count} ta qoʻshiq"
+    },
+    "download": {
+      "one": "{count} ta qoʻshiqni yuklash",
+      "other": "{count} ta qoʻshiqni yuklash"
+    },
+    "selected": "{count} ta tanlandi",
+    "select": "Tanlash",
+    "selectAll": "Barchasini tanlash",
+    "deselectAll": "Tanlovni bekor qilish",
+    "unavailable": "Mavjud emas"
+  },
+  "artist": {
+    "topSongs": "Eng yaxshi qoʻshiqlar",
+    "albums": "Albomlar",
+    "singles": "Singllar va EP",
+    "live": "Jonli albomlar",
+    "compilations": "Toʻplamlar",
+    "allAlbums": "Barcha albomlar",
+    "showAll": "Barchasini koʻrsatish",
+    "showLess": "Kamroq koʻrsatish"
+  },
+  "library": {
+    "playlists": "Pleylistlar",
+    "albums": "Albomlar",
+    "songs": "Qoʻshiqlar",
+    "noPlaylists": "Pleylistlar yoʻq",
+    "noAlbums": "Albomlar yoʻq",
+    "noSongs": "Qoʻshiqlar yoʻq"
+  },
+  "types": {
+    "artist": "Ijrochi",
+    "album": "Albom",
+    "playlist": "Pleylist",
+    "song": "Qoʻshiq",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Barcha qoʻshiqlar",
+    "album": "Barcha albomlar",
+    "artist": "Barcha ijrochilar",
+    "playlist": "Barcha pleylistlar",
+    "nothing": "“{term}” boʻyicha natija topilmadi"
+  },
+  "media": {
+    "download": "Yuklash",
+    "cancel": "Yuklashni bekor qilish",
+    "downloaded": "Yuklab olindi",
+    "retry": "Yuklash amalga oshmadi, qayta urinib koʻring",
+    "again": "Qayta yuklash",
+    "play": "Ijro etish",
+    "pause": "Pauza",
+    "next": "Keyingi",
+    "idle": "Ijro etilmayapti",
+    "goToAlbum": "Albomga oʻtish",
+    "stopPlaying": "Ijroni oʻchirish"
+  },
+  "downloads": {
+    "empty": "Yuklanmalar yoʻq",
+    "retryAll": "Barchasini qayta urinish",
+    "clearFailed": "Xatolikli yuklanmalarni tozalash",
+    "share": "Ulashish",
+    "delete": "Oʻchirish",
+    "confirmDelete": {
+      "=1": "“{title}” oʻchirilsinmi?",
+      "other": "“{title}” ichidan {count} ta qoʻshiq oʻchirilsinmi?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} ta qoʻshiq oʻchirilsinmi?",
+      "other": "{count} ta qoʻshiq oʻchirilsinmi?"
+    },
+    "deleteFailed": {
+      "one": "{count} ta qoʻshiqni oʻchirib boʻlmadi",
+      "other": "{count} ta qoʻshiqni oʻchirib boʻlmadi"
+    },
+    "sort": "Saralash",
+    "orders": {
+      "recent": "Soʻnggi yuklanganlar",
+      "artist": "Ijrochi",
+      "size": "Hajmi"
+    },
+    "cancelAll": "Barchasini bekor qilish",
+    "musicVideo": "MV videolar hali qoʻllab-quvvatlanmaydi",
+    "unavailable": "Mamlakatingiz yoki mintaqangizda mavjud emas",
+    "unknown": "Nomaʼlum xatolik",
+    "exists": "Allaqachon yuklab olingan",
+    "missing": "Yetishmayapti: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "muqova",
+      "lyrics": "matn",
+      "tags": "teglar"
+    },
+    "substitute": "“{album}” versiyasidan foydalanildi"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "quality": "Ovoz sifati",
+    "lossless": "Yoʻqotishsiz (Lossless)",
+    "high": "Yuqori (256 kbps)",
+    "low": "Past (128 kbps)",
+    "concurrency": "Bir vaqtdagi yuklanmalar",
+    "concurrent": "{count}",
+    "overwrite": "Mavjud fayllar ustidan yozish",
+    "lyrics": "Qoʻshiq matni",
+    "embed": "Qoʻshiqqa joylashtirish",
+    "file": "Fayl sifatida saqlash",
+    "off": "Oʻchiq",
+    "plainText": "Oddiy matn",
+    "wordByWord": "{format} (Soʻzma-soʻz)",
+    "region": "Koʻrish mintaqasi",
+    "followAccount": "Hisob bilan bir xil",
+    "followAccountRegion": "Hisob bilan bir xil ({region})",
+    "playback": "Qoʻshiqlarni ijro etish",
+    "language": "Til",
+    "followSystem": "Tizim bilan bir xil",
+    "logout": "Chiqish",
+    "loggingOut": "Chiqilmoqda…",
+    "confirmLogout": "Chiqish va barcha yuklanmalarni bekor qilishni xohlaysizmi?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Har safar soʻrash"
+  },
+  "errors": {
+    "launch": "Ishga tushirib boʻlmadi",
+    "engine": "Shifrni ochish boshlanmadi. Qayta urinib koʻring.",
+    "decrypt": "Shifrni ochish amalga oshmadi. Qayta urinib koʻring.",
+    "offline": "Internet aloqasi yoʻq",
+    "timeout": "Ulanish vaqti tugadi. Qayta urinib koʻring.",
+    "storage": "Xotira joyi yetarli emas",
+    "session": "Sessiyangiz muddati tugadi. Chiqib, qayta kiring.",
+    "tooMany": "Juda koʻp soʻrov. Keyinroq qayta urinib koʻring.",
+    "busy": "Apple serverlari band. Keyinroq qayta urinib koʻring.",
+    "isrc": "Bu ISRC uchun moslik topilmadi",
+    "region": "Mintaqangizda mavjud emas",
+    "link": "Bu havola qoʻllab-quvvatlanmaydi",
+    "audio": "Apple bu qoʻshiq uchun audio taqdim etmaydi",
+    "device": "Musiqa ilovasi bu qoʻshiqni ijro eta olmadi. Hisobda Apple Music obunasi borligiga ishonch hosil qiling.",
+    "interrupted": "Yuklash uzilib qoldi. Qayta urinib koʻring.",
+    "other": "Xatolik yuz berdi: {message}",
+    "quality": "Apple bu ovoz sifatini taqdim etmaydi"
+  }
+}

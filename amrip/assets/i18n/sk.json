@@ -1,0 +1,193 @@
+{
+  "common": {
+    "close": "Zavrieť",
+    "retry": "Skúsiť znova",
+    "cancel": "Zrušiť",
+    "done": "Hotovo",
+    "more": "Viac",
+    "failed": "Zlyhalo",
+    "expand": "Rozbaliť",
+    "collapse": "Zbaliť"
+  },
+  "tabs": {
+    "browse": "Prechádzať",
+    "library": "Knižnica",
+    "downloads": "Sťahovanie",
+    "search": "Hľadať"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} skladba sa stále sťahuje",
+      "few": "{count} skladby sa stále sťahujú",
+      "other": "{count} skladieb sa stále sťahuje"
+    },
+    "minimize": "Minimalizovať a pokračovať v sťahovaní",
+    "cancelAndClose": "Zrušiť sťahovania a zavrieť"
+  },
+  "login": {
+    "title": "Prihlásiť sa",
+    "account": "Apple účet",
+    "password": "Heslo",
+    "code": "Overovací kód",
+    "wrongCredentials": "Nesprávny Apple účet alebo heslo",
+    "wrongCode": "Nesprávny overovací kód",
+    "refused": "Apple odmietol toto prihlásenie",
+    "refusedCode": "Apple odmietol toto prihlásenie ({code})",
+    "unavailable": "Nepodarilo sa prihlásiť"
+  },
+  "browse": {
+    "new": "Nové",
+    "recommended": "Pre vás",
+    "charts": "Rebríčky"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} skladba",
+      "few": "{count} skladby",
+      "other": "{count} skladieb"
+    },
+    "download": {
+      "one": "Stiahnuť {count} skladbu",
+      "few": "Stiahnuť {count} skladby",
+      "other": "Stiahnuť {count} skladieb"
+    },
+    "selected": "Vybrané: {count}",
+    "select": "Vybrať",
+    "selectAll": "Vybrať všetko",
+    "deselectAll": "Zrušiť výber",
+    "unavailable": "Nedostupné"
+  },
+  "artist": {
+    "topSongs": "Najobľúbenejšie skladby",
+    "albums": "Albumy",
+    "singles": "Single a EP",
+    "live": "Živé albumy",
+    "compilations": "Kompilácie",
+    "allAlbums": "Všetky albumy",
+    "showAll": "Zobraziť všetko",
+    "showLess": "Zobraziť menej"
+  },
+  "library": {
+    "playlists": "Playlisty",
+    "albums": "Albumy",
+    "songs": "Skladby",
+    "noPlaylists": "Žiadne playlisty",
+    "noAlbums": "Žiadne albumy",
+    "noSongs": "Žiadne skladby"
+  },
+  "types": {
+    "artist": "Interpret",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Skladba",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Všetky skladby",
+    "album": "Všetky albumy",
+    "artist": "Všetci interpreti",
+    "playlist": "Všetky playlisty",
+    "nothing": "Žiadne výsledky pre „{term}“"
+  },
+  "media": {
+    "download": "Stiahnuť",
+    "cancel": "Zrušiť sťahovanie",
+    "downloaded": "Stiahnuté",
+    "retry": "Sťahovanie zlyhalo, skúsiť znova",
+    "again": "Stiahnuť znova",
+    "play": "Prehrať",
+    "pause": "Pozastaviť",
+    "next": "Ďalšia",
+    "idle": "Neprehráva sa",
+    "goToAlbum": "Prejsť na album",
+    "stopPlaying": "Vypnúť prehrávanie"
+  },
+  "downloads": {
+    "empty": "Žiadne sťahovania",
+    "retryAll": "Skúsiť všetko znova",
+    "clearFailed": "Vymazať neúspešné",
+    "share": "Zdieľať",
+    "delete": "Odstrániť",
+    "confirmDelete": {
+      "=1": "Odstrániť „{title}“?",
+      "one": "Odstrániť {count} skladbu z „{title}“?",
+      "few": "Odstrániť {count} skladby z „{title}“?",
+      "other": "Odstrániť {count} skladieb z „{title}“?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Odstrániť {count} skladbu?",
+      "few": "Odstrániť {count} skladby?",
+      "other": "Odstrániť {count} skladieb?"
+    },
+    "deleteFailed": {
+      "one": "{count} skladbu sa nepodarilo odstrániť",
+      "few": "{count} skladby sa nepodarilo odstrániť",
+      "other": "{count} skladieb sa nepodarilo odstrániť"
+    },
+    "sort": "Zoradiť podľa",
+    "orders": {
+      "recent": "Nedávno stiahnuté",
+      "artist": "Interpret",
+      "size": "Veľkosť"
+    },
+    "cancelAll": "Zrušiť všetko",
+    "musicVideo": "Hudobné videá zatiaľ nie sú podporované",
+    "unavailable": "Nedostupné vo vašej krajine alebo regióne",
+    "unknown": "Neznáma chyba",
+    "exists": "Už stiahnuté",
+    "missing": "Chýba: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "obálka",
+      "lyrics": "text",
+      "tags": "značky"
+    },
+    "substitute": "Použitá verzia z „{album}“"
+  },
+  "settings": {
+    "title": "Nastavenia",
+    "quality": "Kvalita zvuku",
+    "lossless": "Bezstratová",
+    "high": "Vysoká (256 kbps)",
+    "low": "Nízka (128 kbps)",
+    "concurrency": "Súbežné sťahovania",
+    "concurrent": "{count}",
+    "overwrite": "Prepísať existujúce súbory",
+    "lyrics": "Texty skladieb",
+    "embed": "Vložiť do skladby",
+    "file": "Uložiť ako súbor",
+    "off": "Vyp.",
+    "plainText": "Obyčajný text",
+    "wordByWord": "{format} (slovo po slove)",
+    "region": "Región prehliadania",
+    "followAccount": "Rovnako ako účet",
+    "followAccountRegion": "Rovnako ako účet ({region})",
+    "playback": "Prehrávanie skladieb",
+    "language": "Jazyk",
+    "followSystem": "Rovnako ako systém",
+    "logout": "Odhlásiť sa",
+    "loggingOut": "Odhlasovanie…",
+    "confirmLogout": "Odhlásiť sa a zrušiť všetky sťahovania?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Vždy sa opýtať"
+  },
+  "errors": {
+    "launch": "Nepodarilo sa spustiť",
+    "engine": "Nepodarilo sa spustiť dešifrovanie. Skúste to znova.",
+    "decrypt": "Dešifrovanie zlyhalo. Skúste to znova.",
+    "offline": "Žiadne internetové pripojenie",
+    "timeout": "Časový limit pripojenia vypršal. Skúste to znova.",
+    "storage": "Nedostatok miesta v úložisku",
+    "session": "Vaša relácia vypršala. Odhláste sa a potom sa znova prihláste.",
+    "tooMany": "Príliš veľa požiadaviek. Skúste to znova neskôr.",
+    "busy": "Servery Apple sú zaneprázdnené. Skúste to znova neskôr.",
+    "isrc": "Pre toto ISRC sa nenašla žiadna zhoda",
+    "region": "Nedostupné vo vašom regióne",
+    "link": "Tento odkaz nie je podporovaný",
+    "audio": "Apple neposkytuje zvuk pre túto skladbu",
+    "device": "Aplikácia Hudba nedokázala prehrať túto skladbu. Uistite sa, že účet, ktorý používa, má predplatné Apple Music.",
+    "interrupted": "Sťahovanie bolo prerušené. Skúste to znova.",
+    "other": "Niečo sa pokazilo: {message}",
+    "quality": "Apple neponúka túto kvalitu zvuku"
+  }
+}

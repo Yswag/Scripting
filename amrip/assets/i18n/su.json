@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "Tutup",
+    "retry": "Cobaan Deui",
+    "cancel": "Batal",
+    "done": "Rengse",
+    "more": "Lianna",
+    "failed": "Gagal",
+    "expand": "Legaan",
+    "collapse": "Ciutkeun"
+  },
+  "tabs": {
+    "browse": "Jelajah",
+    "library": "Pustaka",
+    "downloads": "Unduhan",
+    "search": "Teangan"
+  },
+  "leave": {
+    "downloading": "{count} Lagu Masih Diunduh",
+    "minimize": "Leutikan jeung Teruskeun Unduhan",
+    "cancelAndClose": "Batalkeun Unduhan jeung Tutup"
+  },
+  "login": {
+    "title": "Asup",
+    "account": "Apple Account",
+    "password": "Sandi",
+    "code": "Kode Verifikasi",
+    "wrongCredentials": "Apple Account atawa sandi salah",
+    "wrongCode": "Kode verifikasi salah",
+    "refused": "Apple nolak asup ieu",
+    "refusedCode": "Apple nolak asup ieu ({code})",
+    "unavailable": "Teu bisa asup"
+  },
+  "browse": {
+    "new": "Anyar",
+    "recommended": "Pikeun Anjeun",
+    "charts": "Tangga Lagu"
+  },
+  "collection": {
+    "songs": "{count} Lagu",
+    "download": "Unduh {count} Lagu",
+    "selected": "{count} Kapilih",
+    "select": "Pilih",
+    "selectAll": "Pilih Sadayana",
+    "deselectAll": "Batal Pilih Sadayana",
+    "unavailable": "Teu Sadia"
+  },
+  "artist": {
+    "topSongs": "Lagu Populer",
+    "albums": "Album",
+    "singles": "Single & EP",
+    "live": "Album Langsung",
+    "compilations": "Kompilasi",
+    "allAlbums": "Sadaya Album",
+    "showAll": "Tembongkeun Sadayana",
+    "showLess": "Tembongkeun Saeutik"
+  },
+  "library": {
+    "playlists": "Daptar Puter",
+    "albums": "Album",
+    "songs": "Lagu",
+    "noPlaylists": "Teu Aya Daptar Puter",
+    "noAlbums": "Teu Aya Album",
+    "noSongs": "Teu Aya Lagu"
+  },
+  "types": {
+    "artist": "Artis",
+    "album": "Album",
+    "playlist": "Daptar Puter",
+    "song": "Lagu",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Sadaya Lagu",
+    "album": "Sadaya Album",
+    "artist": "Sadaya Artis",
+    "playlist": "Sadaya Daptar Puter",
+    "nothing": "Teu aya hasil pikeun “{term}”"
+  },
+  "media": {
+    "download": "Unduh",
+    "cancel": "Batalkeun unduhan",
+    "downloaded": "Geus diunduh",
+    "retry": "Unduhan gagal, cobaan deui",
+    "again": "Unduh deui",
+    "play": "Puter",
+    "pause": "Reureuh",
+    "next": "Salajengna",
+    "idle": "Teu Keur Diputer",
+    "goToAlbum": "Ka Album",
+    "stopPlaying": "Pareuman Pamuteran"
+  },
+  "downloads": {
+    "empty": "Teu Aya Unduhan",
+    "retryAll": "Cobaan Deui Sadayana",
+    "clearFailed": "Hapus nu Gagal",
+    "share": "Bagikeun",
+    "delete": "Hapus",
+    "confirmDelete": {
+      "=1": "Hapus “{title}”?",
+      "other": "Hapus {count} lagu ti “{title}”?"
+    },
+    "confirmDeleteSelected": "Hapus {count} lagu?",
+    "deleteFailed": "{count} lagu teu bisa dihapus",
+    "sort": "Urutkeun Numutkeun",
+    "orders": {
+      "recent": "Anyar Diunduh",
+      "artist": "Artis",
+      "size": "Ukuran"
+    },
+    "cancelAll": "Batalkeun Sadayana",
+    "musicVideo": "Video musik (MV) acan didukung",
+    "unavailable": "Teu sadia di nagara atawa wilayah anjeun",
+    "unknown": "Kasalahan teu dikenal",
+    "exists": "Geus kungsi diunduh",
+    "missing": "Kurang {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "sampul",
+      "lyrics": "lirik",
+      "tags": "tag"
+    },
+    "substitute": "Make versi ti “{album}”"
+  },
+  "settings": {
+    "title": "Setelan",
+    "quality": "Kualitas Audio",
+    "lossless": "Lossless (Tanpa Kurang)",
+    "high": "Luhur (256 kbps)",
+    "low": "Handap (128 kbps)",
+    "concurrency": "Unduhan Bareng",
+    "concurrent": "{count}",
+    "overwrite": "Timpa File nu Aya",
+    "lyrics": "Lirik",
+    "embed": "Selapkeun kana Lagu",
+    "file": "Simpen jadi File",
+    "off": "Pareum",
+    "plainText": "Teks Biasa",
+    "wordByWord": "{format} (Unggal Kecap)",
+    "region": "Wilayah Jelajah",
+    "followAccount": "Nuturkeun Akun",
+    "followAccountRegion": "Nuturkeun Akun ({region})",
+    "playback": "Puter Lagu",
+    "language": "Basa",
+    "followSystem": "Nuturkeun Sistem",
+    "logout": "Kaluar",
+    "loggingOut": "Keur Kaluar…",
+    "confirmLogout": "Kaluar jeung batalkeun sadaya unduhan?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Tanya unggal waktos"
+  },
+  "errors": {
+    "launch": "Teu Bisa Mimiti",
+    "engine": "Teu bisa ngamimitian dekripsi. Cobaan deui.",
+    "decrypt": "Dekripsi gagal. Cobaan deui.",
+    "offline": "Teu aya sambungan internet",
+    "timeout": "Waktu sambungan beak. Cobaan deui.",
+    "storage": "Panyimpenan teu cukup",
+    "session": "Sesi anjeun geus beak. Kaluar terus asup deui.",
+    "tooMany": "Loba teuing pamundut. Cobaan deui engke.",
+    "busy": "Server Apple keur sibuk. Cobaan deui engke.",
+    "isrc": "Teu aya nu cocog pikeun ISRC ieu",
+    "region": "Teu sadia di wilayah anjeun",
+    "link": "Tautan ieu teu didukung",
+    "audio": "Apple teu nyadiakeun audio pikeun lagu ieu",
+    "device": "Aplikasi Musik teu bisa muterkeun lagu ieu. Pastikeun akun nu dipake boga langganan Apple Music.",
+    "interrupted": "Unduhan kaganggu. Cobaan deui.",
+    "other": "Aya masalah: {message}",
+    "quality": "Apple teu nyadiakeun kualitas audio ieu"
+  }
+}

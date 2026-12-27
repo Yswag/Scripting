@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "閉じるで",
+    "retry": "もう一回やろ",
+    "cancel": "やめとく",
+    "done": "できたで",
+    "more": "もっと見る",
+    "failed": "あかんかった",
+    "expand": "広げる",
+    "collapse": "たたむ"
+  },
+  "tabs": {
+    "browse": "見つける",
+    "library": "ライブラリ",
+    "downloads": "ダウンロード",
+    "search": "探す"
+  },
+  "leave": {
+    "downloading": "あと{count}曲まだ落とし中やで",
+    "minimize": "ちっちゃくして落とし続ける",
+    "cancelAndClose": "全部やめて閉じる"
+  },
+  "login": {
+    "title": "サインインしよ",
+    "account": "Apple Account",
+    "password": "パスワード",
+    "code": "確認コード",
+    "wrongCredentials": "Apple Accountかパスワードちゃうで",
+    "wrongCode": "確認コードちゃうで",
+    "refused": "Appleに断られたわ",
+    "refusedCode": "Appleに断られたわ（{code}）",
+    "unavailable": "サインインできへんかった"
+  },
+  "browse": {
+    "new": "新着やで",
+    "recommended": "あんたへのおすすめ",
+    "charts": "ランキング"
+  },
+  "collection": {
+    "songs": "{count}曲",
+    "download": "{count}曲落とす",
+    "selected": "{count}曲選んでる",
+    "select": "選ぶ",
+    "selectAll": "全部選ぶ",
+    "deselectAll": "全部はずす",
+    "unavailable": "聴けへんわ"
+  },
+  "artist": {
+    "topSongs": "人気曲",
+    "albums": "アルバム",
+    "singles": "シングル＆EP",
+    "live": "ライブ盤",
+    "compilations": "コンピ",
+    "allAlbums": "全部のアルバム",
+    "showAll": "全部見る",
+    "showLess": "ちょっとだけ"
+  },
+  "library": {
+    "playlists": "プレイリスト",
+    "albums": "アルバム",
+    "songs": "曲",
+    "noPlaylists": "プレイリストあらへんで",
+    "noAlbums": "アルバムあらへんで",
+    "noSongs": "曲あらへんで"
+  },
+  "types": {
+    "artist": "アーティスト",
+    "album": "アルバム",
+    "playlist": "プレイリスト",
+    "song": "曲",
+    "video": "ビデオ"
+  },
+  "search": {
+    "song": "全部の曲",
+    "album": "全部のアルバム",
+    "artist": "全部のアーティスト",
+    "playlist": "全部のプレイリスト",
+    "nothing": "「{term}」見つからへんかったわ"
+  },
+  "media": {
+    "download": "落とす",
+    "cancel": "落とすんやめる",
+    "downloaded": "落としたで",
+    "retry": "失敗したわ、もう一回",
+    "again": "もう一回落とす",
+    "play": "流す",
+    "pause": "止める",
+    "next": "次いこ",
+    "idle": "止まってるで",
+    "goToAlbum": "アルバム見に行く",
+    "stopPlaying": "再生オフにする"
+  },
+  "downloads": {
+    "empty": "まだ何も落としてへんで",
+    "retryAll": "全部やり直し",
+    "clearFailed": "あかんやつ消す",
+    "share": "シェア",
+    "delete": "消す",
+    "confirmDelete": {
+      "=1": "「{title}」ほんまに消すん？",
+      "other": "「{title}」の{count}曲ほんまに消すん？"
+    },
+    "confirmDeleteSelected": "{count}曲ほんまに消すん？",
+    "deleteFailed": "{count}曲消せへんかったわ",
+    "sort": "並び替え",
+    "orders": {
+      "recent": "最近落としたん",
+      "artist": "アーティスト",
+      "size": "サイズ"
+    },
+    "cancelAll": "全部やめる",
+    "musicVideo": "MVはまだ無理やねん、かんにんな",
+    "unavailable": "こっちの地域じゃ聴けへんわ",
+    "unknown": "ようわからんエラー",
+    "exists": "もう落としてるで",
+    "missing": "{items}あらへんわ",
+    "missingSeparator": "と",
+    "missingKinds": {
+      "cover": "ジャケ写",
+      "lyrics": "歌詞",
+      "tags": "タグ"
+    },
+    "substitute": "「{album}」のバージョンにしといたで"
+  },
+  "settings": {
+    "title": "設定",
+    "quality": "音質",
+    "lossless": "ロスレス",
+    "high": "ええ音（256 kbps）",
+    "low": "軽め（128 kbps）",
+    "concurrency": "いっぺんに落とす数",
+    "concurrent": "{count}曲",
+    "overwrite": "あるやつ上書きする",
+    "lyrics": "歌詞",
+    "embed": "曲に埋め込む",
+    "file": "別ファイルで保存",
+    "off": "オフ",
+    "plainText": "ただの文字",
+    "wordByWord": "{format}（1語ずつ）",
+    "region": "ストア地域",
+    "followAccount": "アカウントと一緒",
+    "followAccountRegion": "アカウントと一緒（{region}）",
+    "playback": "曲を流す",
+    "language": "ことば",
+    "followSystem": "システムと一緒",
+    "logout": "サインアウト",
+    "loggingOut": "サインアウト中やで…",
+    "confirmLogout": "サインアウトしてダウンロード全部やめてええん？",
+    "atmos": "Atmos（768 kbps）",
+    "ask": "毎回聞くわ"
+  },
+  "errors": {
+    "launch": "起動できへんかったわ",
+    "engine": "復号のやつ動かへんわ、もう一回試して",
+    "decrypt": "復号失敗したわ、もう一回やってみて",
+    "offline": "ネット繋がってへんで",
+    "timeout": "時間切れや、もう一回試して",
+    "storage": "容量パンパンやで",
+    "session": "期限切れたわ。サインアウトして入り直してな",
+    "tooMany": "連打しすぎやで、ちょい待ってな",
+    "busy": "Appleのサーバー混んでるわ、また後でな",
+    "isrc": "このISRC見つからへんかったわ",
+    "region": "こっちの地域にはないみたいや",
+    "link": "このリンク対応してへんねん",
+    "audio": "Appleがこの曲の音くれへんわ",
+    "device": "ミュージックアプリで流せへんかったわ。Apple Music入ってるか確認してな",
+    "interrupted": "途中で止まってもうた、もう一回な",
+    "other": "なんかあかんかったわ：{message}",
+    "quality": "Appleがこの音質くれへんわ"
+  }
+}

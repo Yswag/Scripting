@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "બંધ કરો",
+    "retry": "ફરી પ્રયાસ કરો",
+    "cancel": "રદ કરો",
+    "done": "પૂર્ણ",
+    "more": "વધુ",
+    "failed": "નિષ્ફળ",
+    "expand": "વિસ્તૃત કરો",
+    "collapse": "સંકુચિત કરો"
+  },
+  "tabs": {
+    "browse": "બ્રાઉઝ કરો",
+    "library": "લાઇબ્રેરી",
+    "downloads": "ડાઉનલોડ્સ",
+    "search": "શોધો"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} ગીત હજી ડાઉનલોડ થઈ રહ્યું છે",
+      "other": "{count} ગીતો હજી ડાઉનલોડ થઈ રહ્યા છે"
+    },
+    "minimize": "નાનું કરો અને ડાઉનલોડ ચાલુ રાખો",
+    "cancelAndClose": "ડાઉનલોડ રદ કરો અને બંધ કરો"
+  },
+  "login": {
+    "title": "સાઇન ઇન કરો",
+    "account": "Apple Account",
+    "password": "પાસવર્ડ",
+    "code": "ચકાસણી કોડ",
+    "wrongCredentials": "Apple Account અથવા પાસવર્ડ ખોટો છે",
+    "wrongCode": "ચકાસણી કોડ ખોટો છે",
+    "refused": "Apple એ આ સાઇન-ઇન નકાર્યું",
+    "refusedCode": "Apple એ આ સાઇન-ઇન નકાર્યું ({code})",
+    "unavailable": "સાઇન ઇન થઈ શક્યું નહીં"
+  },
+  "browse": {
+    "new": "નવું",
+    "recommended": "તમારા માટે",
+    "charts": "ચાર્ટ્સ"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} ગીત",
+      "other": "{count} ગીતો"
+    },
+    "download": {
+      "one": "{count} ગીત ડાઉનલોડ કરો",
+      "other": "{count} ગીતો ડાઉનલોડ કરો"
+    },
+    "selected": "{count} પસંદ કરેલ",
+    "select": "પસંદ કરો",
+    "selectAll": "બધું પસંદ કરો",
+    "deselectAll": "બધી પસંદગી રદ કરો",
+    "unavailable": "ઉપલબ્ધ નથી"
+  },
+  "artist": {
+    "topSongs": "લોકપ્રિય ગીતો",
+    "albums": "આલ્બમ્સ",
+    "singles": "સિંગલ્સ અને EP",
+    "live": "લાઇવ આલ્બમ્સ",
+    "compilations": "સંકલનો",
+    "allAlbums": "બધા આલ્બમ્સ",
+    "showAll": "બધું બતાવો",
+    "showLess": "ઓછું બતાવો"
+  },
+  "library": {
+    "playlists": "પ્લેલિસ્ટ્સ",
+    "albums": "આલ્બમ્સ",
+    "songs": "ગીતો",
+    "noPlaylists": "કોઈ પ્લેલિસ્ટ નથી",
+    "noAlbums": "કોઈ આલ્બમ નથી",
+    "noSongs": "કોઈ ગીત નથી"
+  },
+  "types": {
+    "artist": "કલાકાર",
+    "album": "આલ્બમ",
+    "playlist": "પ્લેલિસ્ટ",
+    "song": "ગીત",
+    "video": "વિડિયો"
+  },
+  "search": {
+    "song": "બધા ગીતો",
+    "album": "બધા આલ્બમ્સ",
+    "artist": "બધા કલાકારો",
+    "playlist": "બધા પ્લેલિસ્ટ્સ",
+    "nothing": "“{term}” માટે કોઈ પરિણામ નથી"
+  },
+  "media": {
+    "download": "ડાઉનલોડ કરો",
+    "cancel": "ડાઉનલોડ રદ કરો",
+    "downloaded": "ડાઉનલોડ થઈ ગયું",
+    "retry": "ડાઉનલોડ નિષ્ફળ, ફરી પ્રયાસ કરો",
+    "again": "ફરીથી ડાઉનલોડ કરો",
+    "play": "વગાડો",
+    "pause": "થોભાવો",
+    "next": "આગળનું",
+    "idle": "કંઈ વાગી રહ્યું નથી",
+    "goToAlbum": "આલ્બમ પર જાઓ",
+    "stopPlaying": "પ્લેબેક બંધ કરો"
+  },
+  "downloads": {
+    "empty": "કોઈ ડાઉનલોડ નથી",
+    "retryAll": "બધા ફરી પ્રયાસ કરો",
+    "clearFailed": "નિષ્ફળ દૂર કરો",
+    "share": "શેર કરો",
+    "delete": "કાઢી નાખો",
+    "confirmDelete": {
+      "=1": "“{title}” કાઢી નાખવું છે?",
+      "other": "“{title}” માંથી {count} ગીતો કાઢી નાખવા છે?"
+    },
+    "confirmDeleteSelected": {
+      "one": "{count} ગીત કાઢી નાખવું છે?",
+      "other": "{count} ગીતો કાઢી નાખવા છે?"
+    },
+    "deleteFailed": {
+      "one": "{count} ગીત કાઢી શકાયું નહીં",
+      "other": "{count} ગીતો કાઢી શકાયા નહીં"
+    },
+    "sort": "ક્રમમાં ગોઠવો",
+    "orders": {
+      "recent": "તાજેતરમાં ડાઉનલોડ કરેલા",
+      "artist": "કલાકાર",
+      "size": "કદ"
+    },
+    "cancelAll": "બધું રદ કરો",
+    "musicVideo": "MV હજી સમર્થિત નથી",
+    "unavailable": "તમારા દેશ અથવા પ્રદેશમાં ઉપલબ્ધ નથી",
+    "unknown": "અજાણી ભૂલ",
+    "exists": "પહેલેથી ડાઉનલોડ થયેલ છે",
+    "missing": "{items} ખૂટે છે",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "કવર ઇમેજ",
+      "lyrics": "ગીતના બોલ",
+      "tags": "ટેગ્સ"
+    },
+    "substitute": "“{album}” નું સંસ્કરણ વપરાયું છે"
+  },
+  "settings": {
+    "title": "સેટિંગ્સ",
+    "quality": "ઓડિયો ગુણવત્તા",
+    "lossless": "લોસલેસ",
+    "high": "ઉચ્ચ (256 kbps)",
+    "low": "ઓછી (128 kbps)",
+    "concurrency": "એકસાથે ડાઉનલોડ",
+    "concurrent": "{count}",
+    "overwrite": "હાલની ફાઇલો બદલો",
+    "lyrics": "ગીતના બોલ",
+    "embed": "ગીતમાં ઉમેરો",
+    "file": "ફાઇલ તરીકે સાચવો",
+    "off": "બંધ",
+    "plainText": "સાદો ટેક્સ્ટ",
+    "wordByWord": "{format} (શબ્દ-દર-શબ્દ)",
+    "region": "બ્રાઉઝિંગ પ્રદેશ",
+    "followAccount": "ખાતા પ્રમાણે",
+    "followAccountRegion": "ખાતા પ્રમાણે ({region})",
+    "playback": "ગીતો વગાડો",
+    "language": "ભાષા",
+    "followSystem": "સિસ્ટમ પ્રમાણે",
+    "logout": "સાઇન આઉટ કરો",
+    "loggingOut": "સાઇન આઉટ થઈ રહ્યું છે…",
+    "confirmLogout": "સાઇન આઉટ કરીને બધા ડાઉનલોડ રદ કરવા છે?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "દર વખતે પૂછો"
+  },
+  "errors": {
+    "launch": "શરૂ થઈ શક્યું નહીં",
+    "engine": "ડિક્રિપ્શન શરૂ થઈ શક્યું નહીં. ફરી પ્રયાસ કરો.",
+    "decrypt": "ડિક્રિપ્શન નિષ્ફળ ગયું. ફરી પ્રયાસ કરો.",
+    "offline": "ઇન્ટરનેટ કનેક્શન નથી",
+    "timeout": "કનેક્શનનો સમય સમાપ્ત થયો. ફરી પ્રયાસ કરો.",
+    "storage": "પૂરતું સ્ટોરેજ નથી",
+    "session": "તમારું સત્ર સમાપ્ત થઈ ગયું છે. સાઇન આઉટ કરીને ફરી સાઇન ઇન કરો.",
+    "tooMany": "ઘણી બધી વિનંતીઓ. પછીથી ફરી પ્રયાસ કરો.",
+    "busy": "Apple ના સર્વર વ્યસ્ત છે. પછીથી ફરી પ્રયાસ કરો.",
+    "isrc": "આ ISRC માટે કોઈ મેળ નથી",
+    "region": "તમારા પ્રદેશમાં ઉપલબ્ધ નથી",
+    "link": "આ લિંક સમર્થિત નથી",
+    "audio": "Apple આ ગીત માટે ઓડિયો પ્રદાન કરતું નથી",
+    "device": "મ્યુઝિક એપ આ ગીત વગાડી શકી નથી. ખાતરી કરો કે વપરાતા ખાતામાં Apple Music સબસ્ક્રિપ્શન છે.",
+    "interrupted": "ડાઉનલોડમાં વિક્ષેપ પડ્યો. ફરી પ્રયાસ કરો.",
+    "other": "કંઈક ખોટું થયું: {message}",
+    "quality": "Apple આ ઓડિયો ગુણવત્તા પ્રદાન કરતું નથી"
+  }
+}

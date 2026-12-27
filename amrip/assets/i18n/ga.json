@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Dún",
+    "retry": "Bain triail eile as",
+    "cancel": "Cealaigh",
+    "done": "Déanta",
+    "more": "Tuilleadh",
+    "failed": "Theip air",
+    "expand": "Leathnaigh",
+    "collapse": "Laghdaigh"
+  },
+  "tabs": {
+    "browse": "Brabhsáil",
+    "library": "Leabharlann",
+    "downloads": "Íoslódálacha",
+    "search": "Cuardaigh"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Tá {count} amhrán fós á íoslódáil",
+      "other": "Tá {count} amhrán fós á n-íoslódáil"
+    },
+    "minimize": "Íoslaghdaigh agus lean den íoslódáil",
+    "cancelAndClose": "Cealaigh íoslódálacha agus dún"
+  },
+  "login": {
+    "title": "Sínigh isteach",
+    "account": "Apple Account",
+    "password": "Pasfhocal",
+    "code": "Cód fíoraithe",
+    "wrongCredentials": "Apple Account nó pasfhocal mícheart",
+    "wrongCode": "Cód fíoraithe mícheart",
+    "refused": "Dhiúltaigh Apple don síniú isteach seo",
+    "refusedCode": "Dhiúltaigh Apple don síniú isteach seo ({code})",
+    "unavailable": "Níorbh fhéidir síniú isteach"
+  },
+  "browse": {
+    "new": "Nua",
+    "recommended": "Duitse",
+    "charts": "Cairteacha"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} amhrán",
+      "other": "{count} amhrán"
+    },
+    "download": {
+      "one": "Íoslódáil {count} amhrán",
+      "other": "Íoslódáil {count} amhrán"
+    },
+    "selected": "{count} roghnaithe",
+    "select": "Roghnaigh",
+    "selectAll": "Roghnaigh uile",
+    "deselectAll": "Díroghnaigh uile",
+    "unavailable": "Níl sé ar fáil"
+  },
+  "artist": {
+    "topSongs": "Amhráin is Fearr",
+    "albums": "Albaim",
+    "singles": "Singlí & EP",
+    "live": "Albaim Bheo",
+    "compilations": "Tiomsúcháin",
+    "allAlbums": "Gach Albam",
+    "showAll": "Taispeáin Uile",
+    "showLess": "Taispeáin Níos Lú"
+  },
+  "library": {
+    "playlists": "Seinnliostaí",
+    "albums": "Albaim",
+    "songs": "Amhráin",
+    "noPlaylists": "Gan Seinnliostaí",
+    "noAlbums": "Gan Albaim",
+    "noSongs": "Gan Amhráin"
+  },
+  "types": {
+    "artist": "Ealaíontóir",
+    "album": "Albam",
+    "playlist": "Seinnliosta",
+    "song": "Amhrán",
+    "video": "Físeán"
+  },
+  "search": {
+    "song": "Gach Amhrán",
+    "album": "Gach Albam",
+    "artist": "Gach Ealaíontóir",
+    "playlist": "Gach Seinnliosta",
+    "nothing": "Gan torthaí ar “{term}”"
+  },
+  "media": {
+    "download": "Íoslódáil",
+    "cancel": "Cealaigh íoslódáil",
+    "downloaded": "Íoslódáilte",
+    "retry": "Theip ar an íoslódáil, bain triail eile as",
+    "again": "Íoslódáil arís",
+    "play": "Seinn",
+    "pause": "Cuir ar sos",
+    "next": "Ar aghaidh",
+    "idle": "Níl aon rud ag seinm",
+    "goToAlbum": "Téigh go dtí an tAlbam",
+    "stopPlaying": "Stop ag seinm"
+  },
+  "downloads": {
+    "empty": "Gan Íoslódálacha",
+    "retryAll": "Atriail Uile",
+    "clearFailed": "Glan na teipeanna",
+    "share": "Comhroinn",
+    "delete": "Scrios",
+    "confirmDelete": {
+      "=1": "An bhfuil fonn ort “{title}” a scriosadh?",
+      "other": "An bhfuil fonn ort {count} amhrán ó “{title}” a scriosadh?"
+    },
+    "confirmDeleteSelected": {
+      "one": "An bhfuil fonn ort {count} amhrán a scriosadh?",
+      "other": "An bhfuil fonn ort {count} amhrán a scriosadh?"
+    },
+    "deleteFailed": {
+      "one": "Níorbh fhéidir {count} amhrán a scriosadh",
+      "other": "Níorbh fhéidir {count} amhrán a scriosadh"
+    },
+    "sort": "Sórtáil de réir",
+    "orders": {
+      "recent": "Íoslódáilte le Déanaí",
+      "artist": "Ealaíontóir",
+      "size": "Méid"
+    },
+    "cancelAll": "Cealaigh Uile",
+    "musicVideo": "Ní thacaítear le físeáin cheoil fós",
+    "unavailable": "Níl sé ar fáil i do thír nó i do réigiún",
+    "unknown": "Earráid anaithnid",
+    "exists": "Íoslódáilte cheana",
+    "missing": "{items} ar iarraidh",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "ealaín chlúdaigh",
+      "lyrics": "liricí",
+      "tags": "clibeanna"
+    },
+    "substitute": "Baineadh úsáid as an leagan ó “{album}”"
+  },
+  "settings": {
+    "title": "Socruithe",
+    "quality": "Cáilíocht Fuaime",
+    "lossless": "Gan Chailliúint",
+    "high": "Ard (256 kbps)",
+    "low": "Íseal (128 kbps)",
+    "concurrency": "Íoslódálacha ag an am céanna",
+    "concurrent": "{count}",
+    "overwrite": "Forscríobh Comhaid atá ann Cheana",
+    "lyrics": "Liricí",
+    "embed": "Leabaigh san Amhrán",
+    "file": "Sábháil mar Chomhad",
+    "off": "As",
+    "plainText": "Gnáth-théacs",
+    "wordByWord": "{format} (focal ar fhocal)",
+    "region": "Réigiún Brabhsála",
+    "followAccount": "Mar an gcéanna leis an gCuntas",
+    "followAccountRegion": "Mar an gcéanna leis an gCuntas ({region})",
+    "playback": "Seinn Amhráin",
+    "language": "Teanga",
+    "followSystem": "Mar an gcéanna leis an gCóras",
+    "logout": "Sínigh Amach",
+    "loggingOut": "Ag síniú amach…",
+    "confirmLogout": "Sínigh amach agus cealaigh gach íoslódáil?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Fiafraigh gach uair"
+  },
+  "errors": {
+    "launch": "Níorbh fhéidir Tús a Chur leis",
+    "engine": "Níorbh fhéidir an díchriptiú a thosú. Bain triail eile as.",
+    "decrypt": "Theip ar an díchriptiú. Bain triail eile as.",
+    "offline": "Gan cheangal idirlín",
+    "timeout": "Chuaigh an ceangal thar am. Bain triail eile as.",
+    "storage": "Níl go leor stórais ann",
+    "session": "Chuaigh do sheisiún in éag. Sínigh amach agus sínigh isteach arís.",
+    "tooMany": "An iomarca iarratas. Bain triail eile as ar ball.",
+    "busy": "Tá freastalaithe Apple gnóthach. Bain triail eile as ar ball.",
+    "isrc": "Níl aon mheaitseáil don ISRC seo",
+    "region": "Níl sé ar fáil i do réigiún",
+    "link": "Ní thacaítear leis an nasc seo",
+    "audio": "Ní sholáthraíonn Apple fuaim don amhrán seo",
+    "device": "Níorbh fhéidir leis an aip Ceol an t-amhrán seo a sheinm. Cinntigh go bhfuil síntiús Apple Music ag an gcuntas atá á úsáid aici.",
+    "interrupted": "Cuireadh isteach ar an íoslódáil. Bain triail eile as.",
+    "other": "Chuaigh rud éigin mícheart: {message}",
+    "quality": "Ní thairgeann Apple an cháilíocht fuaime seo"
+  }
+}

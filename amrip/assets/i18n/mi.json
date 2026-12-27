@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Kati",
+    "retry": "Ngana anō",
+    "cancel": "Whakakore",
+    "done": "Kua oti",
+    "more": "Anō",
+    "failed": "I rahua",
+    "expand": "Whakawhānui",
+    "collapse": "Whakawhāiti"
+  },
+  "tabs": {
+    "browse": "Tirotiro",
+    "library": "Pātaka",
+    "downloads": "Tikiake",
+    "search": "Rapu"
+  },
+  "leave": {
+    "downloading": {
+      "one": "Kei te tikiake tonu i te {count} waiata",
+      "other": "Kei te tikiake tonu i ngā waiata e {count}"
+    },
+    "minimize": "Whakaiti, ā, haere tonu te tikiake",
+    "cancelAndClose": "Whakakore i ngā tikiake ka kati ai"
+  },
+  "login": {
+    "title": "Takiuru",
+    "account": "Apple Account",
+    "password": "Kupuhipa",
+    "code": "Waehere manatoko",
+    "wrongCredentials": "Kāore i te tika te Apple Account, te kupuhipa rānei",
+    "wrongCode": "Kāore i te tika te waehere manatoko",
+    "refused": "I whakakāoretia tēnei takiuru e Apple",
+    "refusedCode": "I whakakāoretia tēnei takiuru e Apple ({code})",
+    "unavailable": "Kāore i taea te takiuru"
+  },
+  "browse": {
+    "new": "Hōu",
+    "recommended": "Māu",
+    "charts": "Tūtohi"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} waiata",
+      "other": "{count} ngā waiata"
+    },
+    "download": {
+      "one": "Tikiake {count} waiata",
+      "other": "Tikiake ngā waiata e {count}"
+    },
+    "selected": "Kua tīpakohia e {count}",
+    "select": "Tīpako",
+    "selectAll": "Tīpako katoa",
+    "deselectAll": "Whakakore tīpako katoa",
+    "unavailable": "Kāore i te wātea"
+  },
+  "artist": {
+    "topSongs": "Waiata rongonui",
+    "albums": "Pukaemi",
+    "singles": "Waiata takitahi me ngā EP",
+    "live": "Pukaemi ora",
+    "compilations": "Kohinga",
+    "allAlbums": "Ngā pukaemi katoa",
+    "showAll": "Whakaatu katoa",
+    "showLess": "Whakaatu iti iho"
+  },
+  "library": {
+    "playlists": "Rārangi waiata",
+    "albums": "Pukaemi",
+    "songs": "Waiata",
+    "noPlaylists": "Kāore he rārangi waiata",
+    "noAlbums": "Kāore he pukaemi",
+    "noSongs": "Kāore he waiata"
+  },
+  "types": {
+    "artist": "Ringapūoro",
+    "album": "Pukaemi",
+    "playlist": "Rārangi waiata",
+    "song": "Waiata",
+    "video": "Ataata"
+  },
+  "search": {
+    "song": "Ngā waiata katoa",
+    "album": "Ngā pukaemi katoa",
+    "artist": "Ngā ringapūoro katoa",
+    "playlist": "Ngā rārangi waiata katoa",
+    "nothing": "Kāore he hua mō “{term}”"
+  },
+  "media": {
+    "download": "Tikiake",
+    "cancel": "Whakakore tikiake",
+    "downloaded": "Kua tikiake",
+    "retry": "I rahua te tikiake, ngana anō",
+    "again": "Tikiake anō",
+    "play": "Whakatangi",
+    "pause": "Tārewa",
+    "next": "Panuku",
+    "idle": "Kāore i te tangi",
+    "goToAlbum": "Haere ki te Pukaemi",
+    "stopPlaying": "Whakaweto whakatangi"
+  },
+  "downloads": {
+    "empty": "Kāore he tikiake",
+    "retryAll": "Ngana anō i te katoa",
+    "clearFailed": "Mukua ngā mea i rahua",
+    "share": "Tiri",
+    "delete": "Muku",
+    "confirmDelete": {
+      "=1": "Muku i a “{title}”?",
+      "other": "Muku i ngā waiata e {count} mai i “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Muku i te {count} waiata?",
+      "other": "Muku i ngā waiata e {count}?"
+    },
+    "deleteFailed": {
+      "one": "Kāore i taea te muku i te {count} waiata",
+      "other": "Kāore i taea te muku i ngā waiata e {count}"
+    },
+    "sort": "Kōmaka mā",
+    "orders": {
+      "recent": "I tikiake inā tata nei",
+      "artist": "Ringapūoro",
+      "size": "Rahi"
+    },
+    "cancelAll": "Whakakore katoa",
+    "musicVideo": "Kāore anō ngā ataata pūoro kia tautokohia",
+    "unavailable": "Kāore i te wātea i tō whenua, rohe rānei",
+    "unknown": "Hapa kāore i te mōhiotia",
+    "exists": "Kua oti kē te tikiake",
+    "missing": "E ngaro ana ngā {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "whakaahua uhi",
+      "lyrics": "kupu waiata",
+      "tags": "tūtohu"
+    },
+    "substitute": "I whakamahia te putanga mai i “{album}”"
+  },
+  "settings": {
+    "title": "Tautuhinga",
+    "quality": "Kounga ororongo",
+    "lossless": "Kore ngaro",
+    "high": "Teitei (256 kbps)",
+    "low": "Pāpaku (128 kbps)",
+    "concurrency": "Tikiake tahi",
+    "concurrent": "{count}",
+    "overwrite": "Tuhia anō ki runga i ngā kōnae tīariari",
+    "lyrics": "Kupu waiata",
+    "embed": "Tāmau ki roto waiata",
+    "file": "Tiaki hei kōnae",
+    "off": "Weto",
+    "plainText": "Kupu noa",
+    "wordByWord": "{format} (Kupu ki te kupu)",
+    "region": "Rohe tirotiro",
+    "followAccount": "Pēnei i te pūkete",
+    "followAccountRegion": "Pēnei i te pūkete ({region})",
+    "playback": "Whakatangi waiata",
+    "language": "Reo",
+    "followSystem": "Pēnei i te pūnaha",
+    "logout": "Takiputa",
+    "loggingOut": "Kei te takiputa…",
+    "confirmLogout": "Takiputa ka whakakore i ngā tikiake katoa?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Pātai i ia wā"
+  },
+  "errors": {
+    "launch": "Kāore i taea te tīmata",
+    "engine": "Kāore i taea te tīmata i te wetemuna. Ngana anō.",
+    "decrypt": "I rahua te wetemuna. Ngana anō.",
+    "offline": "Kāore he hononga ipurangi",
+    "timeout": "Kua pau te wā hononga. Ngana anō.",
+    "storage": "Kāore i te nui te wāhi rokiroki",
+    "session": "Kua pau te wā o tō wātū. Takiputa, kātahi ka takiuru anō.",
+    "tooMany": "He nui rawa ngā tono. Ngana anō ā muri ake.",
+    "busy": "Kei te pukumahi ngā tūmau Apple. Ngana anō ā muri ake.",
+    "isrc": "Kāore he ōrite mō tēnei ISRC",
+    "region": "Kāore i te wātea i tō rohe",
+    "link": "Kāore tēnei hononga i te tautokohia",
+    "audio": "Kāore a Apple e tuku ororongo mō tēnei waiata",
+    "device": "Kāore i taea e te taupānga Music te whakatangi i tēnei waiata. Me whakarite kei te pūkete e whakamahia ana he ohaurunga Apple Music.",
+    "interrupted": "I haukotia te tikiake. Ngana anō.",
+    "other": "I hē tētahi mea: {message}",
+    "quality": "Kāore a Apple e tuku i tēnei kounga ororongo"
+  }
+}

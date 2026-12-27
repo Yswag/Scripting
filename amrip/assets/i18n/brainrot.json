@@ -1,0 +1,186 @@
+{
+  "common": {
+    "close": "Dip",
+    "retry": "Run It Back",
+    "cancel": "Nvm",
+    "done": "Bet",
+    "more": "More Lore",
+    "failed": "Cooked",
+    "expand": "Uncook",
+    "collapse": "Gatekeep"
+  },
+  "tabs": {
+    "browse": "FYP",
+    "library": "Aura Vault",
+    "downloads": "Yoinked",
+    "search": "Stalk"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} Track Still Cooking",
+      "other": "{count} Tracks Still Cooking"
+    },
+    "minimize": "Minimize & Let It Cook",
+    "cancelAndClose": "Ratio Downloads & Dip"
+  },
+  "login": {
+    "title": "Lock In",
+    "account": "Apple Account",
+    "password": "Secret Sauce",
+    "code": "Vibe Check Code",
+    "wrongCredentials": "Negative aura — wrong Apple Account or password",
+    "wrongCode": "Cap verification code fr",
+    "refused": "Apple ghosted this sign-in",
+    "refusedCode": "Apple ghosted this sign-in ({code})",
+    "unavailable": "Can’t lock in rn"
+  },
+  "browse": {
+    "new": "Fresh Drops",
+    "recommended": "Algorithm Peak",
+    "charts": "Main Character Charts"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} Banger",
+      "other": "{count} Bangers"
+    },
+    "download": {
+      "one": "Yoink {count} Banger",
+      "other": "Yoink {count} Bangers"
+    },
+    "selected": "{count} Locked In",
+    "select": "Pick",
+    "selectAll": "Yoink Everything",
+    "deselectAll": "Drop All",
+    "unavailable": "Gatekept"
+  },
+  "artist": {
+    "topSongs": "Peak Bangers",
+    "albums": "Albums",
+    "singles": "Singles & EPs",
+    "live": "Live Era",
+    "compilations": "Compilations",
+    "allAlbums": "Full Discography",
+    "showAll": "Drop All Lore",
+    "showLess": "Less Yap"
+  },
+  "library": {
+    "playlists": "Playlists",
+    "albums": "Albums",
+    "songs": "Tracks",
+    "noPlaylists": "Zero Playlists (L)",
+    "noAlbums": "Zero Albums (L)",
+    "noSongs": "Zero Tracks (L)"
+  },
+  "types": {
+    "artist": "GOAT",
+    "album": "Album",
+    "playlist": "Playlist",
+    "song": "Track",
+    "video": "Edit"
+  },
+  "search": {
+    "song": "All Tracks",
+    "album": "All Albums",
+    "artist": "All GOATs",
+    "playlist": "All Playlists",
+    "nothing": "Zero motion for “{term}”"
+  },
+  "media": {
+    "download": "Yoink",
+    "cancel": "Abort yoink",
+    "downloaded": "Secured",
+    "retry": "Sold the bag, run it back",
+    "again": "Yoink again",
+    "play": "Blast",
+    "pause": "Freeze",
+    "next": "Skip",
+    "idle": "No Vibes Playing",
+    "goToAlbum": "Pull Up Album",
+    "stopPlaying": "Kill the Aux"
+  },
+  "downloads": {
+    "empty": "Zero Motion Here",
+    "retryAll": "Run All Back",
+    "clearFailed": "Sweep the Ls",
+    "share": "Put ’Em On",
+    "delete": "Yeet",
+    "confirmDelete": {
+      "=1": "Yeet “{title}”?",
+      "other": "Yeet {count} tracks from “{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Yeet {count} track?",
+      "other": "Yeet {count} tracks?"
+    },
+    "deleteFailed": {
+      "one": "{count} track refused to get yeeted",
+      "other": "{count} tracks refused to get yeeted"
+    },
+    "sort": "Rank By",
+    "orders": {
+      "recent": "Freshly Yoinked",
+      "artist": "GOAT",
+      "size": "Chunkiness"
+    },
+    "cancelAll": "Nuke Queue",
+    "musicVideo": "No MVs yet, chill",
+    "unavailable": "Region-locked in Ohio or wherever you are",
+    "unknown": "Mystery L",
+    "exists": "Already secured",
+    "missing": "No {items} found",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "cover",
+      "lyrics": "bars",
+      "tags": "tags"
+    },
+    "substitute": "Finessed the version from “{album}”"
+  },
+  "settings": {
+    "title": "Settings",
+    "quality": "Audio Aura",
+    "lossless": "Peak (Lossless)",
+    "high": "Valid (256 kbps)",
+    "low": "Mid (128 kbps)",
+    "concurrency": "Parallel Grind",
+    "concurrent": "{count}",
+    "overwrite": "Ratio Existing Files",
+    "lyrics": "Bars",
+    "embed": "Bake Into Track",
+    "file": "Save Sidecar File",
+    "off": "Nah",
+    "plainText": "Raw Text",
+    "wordByWord": "{format} (Word by Word)",
+    "region": "Server Region",
+    "followAccount": "Match Account",
+    "followAccountRegion": "Match Account ({region})",
+    "playback": "Pass the Aux",
+    "language": "Yapping Style",
+    "followSystem": "Match Phone",
+    "logout": "Log Off",
+    "loggingOut": "Dipping…",
+    "confirmLogout": "Log off and cancel all yoinks?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Ask Every Time"
+  },
+  "errors": {
+    "launch": "Instant L on Launch",
+    "engine": "Decryption is cooked. Run it back.",
+    "decrypt": "Decryption fumbled. Run it back.",
+    "offline": "No Wi-Fi, touch grass",
+    "timeout": "Got ghosted (timed out). Run it back.",
+    "storage": "Storage maxed out, clear your memes",
+    "session": "Session expired. Log off and lock back in.",
+    "tooMany": "Bro chill, too many requests. Wait a sec.",
+    "busy": "Apple servers are cooked rn. Try later.",
+    "isrc": "No match for this ISRC, no cap",
+    "region": "Gatekept in your region",
+    "link": "Sus link, not supported",
+    "audio": "Apple didn’t drop audio for this one",
+    "device": "Music app fumbled playback. Check your Apple Music sub.",
+    "interrupted": "Yoink got interrupted. Run it back.",
+    "other": "We’re cooked: {message}",
+    "quality": "Apple didn’t drop this audio quality fr"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "common": {
+    "close": "Zatvori",
+    "retry": "Pokušaj ponovo",
+    "cancel": "Otkaži",
+    "done": "Gotovo",
+    "more": "Više",
+    "failed": "Neuspjelo",
+    "expand": "Proširi",
+    "collapse": "Sažmi"
+  },
+  "tabs": {
+    "browse": "Pregledaj",
+    "library": "Biblioteka",
+    "downloads": "Preuzimanja",
+    "search": "Pretraži"
+  },
+  "leave": {
+    "downloading": {
+      "one": "{count} pjesma se još preuzima",
+      "few": "{count} pjesme se još preuzimaju",
+      "other": "{count} pjesama se još preuzima"
+    },
+    "minimize": "Minimiziraj i nastavi preuzimanje",
+    "cancelAndClose": "Otkaži preuzimanja i zatvori"
+  },
+  "login": {
+    "title": "Prijava",
+    "account": "Apple račun",
+    "password": "Lozinka",
+    "code": "Verifikacijski kod",
+    "wrongCredentials": "Netačan Apple račun ili lozinka",
+    "wrongCode": "Netačan verifikacijski kod",
+    "refused": "Apple je odbio ovu prijavu",
+    "refusedCode": "Apple je odbio ovu prijavu ({code})",
+    "unavailable": "Prijava nije uspjela"
+  },
+  "browse": {
+    "new": "Novo",
+    "recommended": "Za vas",
+    "charts": "Top liste"
+  },
+  "collection": {
+    "songs": {
+      "one": "{count} pjesma",
+      "few": "{count} pjesme",
+      "other": "{count} pjesama"
+    },
+    "download": {
+      "one": "Preuzmi {count} pjesmu",
+      "few": "Preuzmi {count} pjesme",
+      "other": "Preuzmi {count} pjesama"
+    },
+    "selected": "Odabrano: {count}",
+    "select": "Odaberi",
+    "selectAll": "Odaberi sve",
+    "deselectAll": "Poništi odabir",
+    "unavailable": "Nedostupno"
+  },
+  "artist": {
+    "topSongs": "Najbolje pjesme",
+    "albums": "Albumi",
+    "singles": "Singlovi i EP izdanja",
+    "live": "Albumi uživo",
+    "compilations": "Kompilacije",
+    "allAlbums": "Svi albumi",
+    "showAll": "Prikaži sve",
+    "showLess": "Prikaži manje"
+  },
+  "library": {
+    "playlists": "Plejliste",
+    "albums": "Albumi",
+    "songs": "Pjesme",
+    "noPlaylists": "Nema plejlista",
+    "noAlbums": "Nema albuma",
+    "noSongs": "Nema pjesama"
+  },
+  "types": {
+    "artist": "Izvođač",
+    "album": "Album",
+    "playlist": "Plejlista",
+    "song": "Pjesma",
+    "video": "Video"
+  },
+  "search": {
+    "song": "Sve pjesme",
+    "album": "Svi albumi",
+    "artist": "Svi izvođači",
+    "playlist": "Sve plejliste",
+    "nothing": "Nema rezultata za „{term}”"
+  },
+  "media": {
+    "download": "Preuzmi",
+    "cancel": "Otkaži preuzimanje",
+    "downloaded": "Preuzeto",
+    "retry": "Preuzimanje nije uspjelo, pokušaj ponovo",
+    "again": "Preuzmi ponovo",
+    "play": "Pusti",
+    "pause": "Pauziraj",
+    "next": "Sljedeća",
+    "idle": "Ništa se ne pušta",
+    "goToAlbum": "Idi na album",
+    "stopPlaying": "Isključi reprodukciju"
+  },
+  "downloads": {
+    "empty": "Nema preuzimanja",
+    "retryAll": "Pokušaj sve ponovo",
+    "clearFailed": "Očisti neuspjele",
+    "share": "Podijeli",
+    "delete": "Izbriši",
+    "confirmDelete": {
+      "=1": "Izbrisati „{title}”?",
+      "one": "Izbrisati {count} pjesmu s „{title}”?",
+      "few": "Izbrisati {count} pjesme s „{title}”?",
+      "other": "Izbrisati {count} pjesama s „{title}”?"
+    },
+    "confirmDeleteSelected": {
+      "one": "Izbrisati {count} pjesmu?",
+      "few": "Izbrisati {count} pjesme?",
+      "other": "Izbrisati {count} pjesama?"
+    },
+    "deleteFailed": {
+      "one": "{count} pjesma nije mogla biti izbrisana",
+      "few": "{count} pjesme nisu mogle biti izbrisane",
+      "other": "{count} pjesama nije moglo biti izbrisano"
+    },
+    "sort": "Sortiraj po",
+    "orders": {
+      "recent": "Nedavno preuzeto",
+      "artist": "Izvođač",
+      "size": "Veličina"
+    },
+    "cancelAll": "Otkaži sve",
+    "musicVideo": "Muzički spotovi još nisu podržani",
+    "unavailable": "Nedostupno u vašoj zemlji ili regiji",
+    "unknown": "Nepoznata greška",
+    "exists": "Već preuzeto",
+    "missing": "Nedostaje: {items}",
+    "missingSeparator": ", ",
+    "missingKinds": {
+      "cover": "omot",
+      "lyrics": "tekst",
+      "tags": "oznake"
+    },
+    "substitute": "Korištena je verzija s „{album}”"
+  },
+  "settings": {
+    "title": "Postavke",
+    "quality": "Kvalitet zvuka",
+    "lossless": "Bez gubitaka",
+    "high": "Visok (256 kbps)",
+    "low": "Nizak (128 kbps)",
+    "concurrency": "Istovremena preuzimanja",
+    "concurrent": "{count}",
+    "overwrite": "Prepiši postojeće datoteke",
+    "lyrics": "Tekstovi pjesama",
+    "embed": "Ugradi u pjesmu",
+    "file": "Sačuvaj kao datoteku",
+    "off": "Isključeno",
+    "plainText": "Obični tekst",
+    "wordByWord": "{format} (riječ po riječ)",
+    "region": "Regija pregledavanja",
+    "followAccount": "Kao račun",
+    "followAccountRegion": "Kao račun ({region})",
+    "playback": "Puštanje pjesama",
+    "language": "Jezik",
+    "followSystem": "Kao sistem",
+    "logout": "Odjava",
+    "loggingOut": "Odjavljivanje…",
+    "confirmLogout": "Odjaviti se i otkazati sva preuzimanja?",
+    "atmos": "Atmos (768 kbps)",
+    "ask": "Pitaj svaki put"
+  },
+  "errors": {
+    "launch": "Pokretanje nije uspjelo",
+    "engine": "Pokretanje dešifriranja nije uspjelo. Pokušajte ponovo.",
+    "decrypt": "Dešifriranje nije uspjelo. Pokušajte ponovo.",
+    "offline": "Nema internet veze",
+    "timeout": "Veza je istekla. Pokušajte ponovo.",
+    "storage": "Nedovoljno prostora za pohranu",
+    "session": "Vaša sesija je istekla. Odjavite se pa se ponovo prijavite.",
+    "tooMany": "Previše zahtjeva. Pokušajte ponovo kasnije.",
+    "busy": "Apple serveri su zauzeti. Pokušajte ponovo kasnije.",
+    "isrc": "Nema podudaranja za ovaj ISRC",
+    "region": "Nedostupno u vašoj regiji",
+    "link": "Ovaj link nije podržan",
+    "audio": "Apple ne nudi zvuk za ovu pjesmu",
+    "device": "Aplikacija Muzika nije mogla pustiti ovu pjesmu. Provjerite ima li račun koji koristi pretplatu na Apple Music.",
+    "interrupted": "Preuzimanje je prekinuto. Pokušajte ponovo.",
+    "other": "Nešto je pošlo po zlu: {message}",
+    "quality": "Apple ne nudi ovaj kvalitet zvuka"
+  }
+}

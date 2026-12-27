@@ -1,0 +1,171 @@
+{
+  "common": {
+    "close": "關關汪",
+    "retry": "再接一次球汪！",
+    "cancel": "停下汪",
+    "done": "好棒汪！",
+    "more": "還要更多汪",
+    "failed": "嗚嗚失敗了",
+    "expand": "搖尾巴展開",
+    "collapse": "趴下收起"
+  },
+  "tabs": {
+    "browse": "散步去",
+    "library": "埋骨頭庫",
+    "downloads": "撿回來",
+    "search": "嗅一嗅"
+  },
+  "leave": {
+    "downloading": "還有 {count} 根骨頭正在撿汪！",
+    "minimize": "縮小繼續撿球汪",
+    "cancelAndClose": "放下骨頭直接關汪"
+  },
+  "login": {
+    "title": "報到汪！",
+    "account": "主人 Apple 帳號",
+    "password": "秘密口令",
+    "code": "驗證碼汪",
+    "wrongCredentials": "汪汪！帳號或密碼不對喔",
+    "wrongCode": "驗證碼不對汪",
+    "refused": "Apple 不讓進門嗚嗚",
+    "refusedCode": "Apple 不讓進門嗚嗚（{code}）",
+    "unavailable": "進不去嗚嗚"
+  },
+  "browse": {
+    "new": "新球球",
+    "recommended": "主人會喜歡汪",
+    "charts": "人氣公園榜"
+  },
+  "collection": {
+    "songs": "{count} 首汪",
+    "download": "去撿 {count} 首汪！",
+    "selected": "咬住 {count} 首汪",
+    "select": "挑骨頭",
+    "selectAll": "全部咬走汪",
+    "deselectAll": "全部放開汪",
+    "unavailable": "撿不到嗚嗚"
+  },
+  "artist": {
+    "topSongs": "最棒的歌汪",
+    "albums": "專輯",
+    "singles": "單曲與 EP",
+    "live": "草地現場",
+    "compilations": "骨頭大合集",
+    "allAlbums": "全部專輯",
+    "showAll": "全部看汪",
+    "showLess": "少看一點"
+  },
+  "library": {
+    "playlists": "歌單汪",
+    "albums": "專輯汪",
+    "songs": "歌曲汪",
+    "noPlaylists": "還沒埋歌單嗚嗚",
+    "noAlbums": "還沒埋專輯嗚嗚",
+    "noSongs": "還沒埋歌曲嗚嗚"
+  },
+  "types": {
+    "artist": "歌手",
+    "album": "專輯",
+    "playlist": "歌單",
+    "song": "歌曲",
+    "video": "影片"
+  },
+  "search": {
+    "song": "全部歌曲",
+    "album": "全部專輯",
+    "artist": "全部歌手",
+    "playlist": "全部歌單",
+    "nothing": "聞遍公園都找不到「{term}」嗚嗚"
+  },
+  "media": {
+    "download": "去撿！",
+    "cancel": "先別撿",
+    "downloaded": "撿回來了汪！",
+    "retry": "沒接到，再丟一次汪",
+    "again": "再去撿一次",
+    "play": "開播汪！",
+    "pause": "坐下等待",
+    "next": "下一首汪",
+    "idle": "乖乖等主人",
+    "goToAlbum": "跑去專輯",
+    "stopPlaying": "不播了汪"
+  },
+  "downloads": {
+    "empty": "還沒撿到東西汪",
+    "retryAll": "全部再去撿！",
+    "clearFailed": "清掉沒接到的",
+    "share": "拿給主人看",
+    "delete": "咬爛丟掉",
+    "confirmDelete": {
+      "=1": "要把「{title}」丟掉汪？",
+      "other": "要把「{title}」的 {count} 首丟掉汪？"
+    },
+    "confirmDeleteSelected": "要把 {count} 首丟掉汪？",
+    "deleteFailed": "有 {count} 首丟不掉嗚嗚",
+    "sort": "排好隊",
+    "orders": {
+      "recent": "剛剛撿的",
+      "artist": "歌手",
+      "size": "大骨頭優先"
+    },
+    "cancelAll": "全部停下汪",
+    "musicVideo": "狗狗還撿不動 MV 嗚嗚",
+    "unavailable": "這個公園沒開放這首汪",
+    "unknown": "搞不懂發生什麼事汪",
+    "exists": "已經埋好在院子裡了汪",
+    "missing": "少了{items}嗚嗚",
+    "missingSeparator": "和",
+    "missingKinds": {
+      "cover": "封面",
+      "lyrics": "歌詞",
+      "tags": "名牌標籤"
+    },
+    "substitute": "改撿《{album}》那邊的版本汪"
+  },
+  "settings": {
+    "title": "乖狗狗設定",
+    "quality": "音質",
+    "lossless": "頂級無損肉乾",
+    "high": "香噴噴（256 kbps）",
+    "low": "小餅乾（128 kbps）",
+    "concurrency": "嘴巴一次咬幾首",
+    "concurrent": "{count} 首",
+    "overwrite": "挖出舊的換新的",
+    "lyrics": "歌詞",
+    "embed": "包進歌裡",
+    "file": "另外存成檔",
+    "off": "關掉",
+    "plainText": "純文字",
+    "wordByWord": "{format}（逐字）",
+    "region": "散步公園（區域）",
+    "followAccount": "跟著主人走",
+    "followAccountRegion": "跟著主人走（{region}）",
+    "playback": "播歌給我聽",
+    "language": "汪語設定",
+    "followSystem": "跟系統一樣",
+    "logout": "回狗屋登出",
+    "loggingOut": "正在回狗屋…",
+    "confirmLogout": "登出然後把撿到一半的都放下汪？",
+    "atmos": "全景聲肉乾（768 kbps）",
+    "ask": "每次都問汪"
+  },
+  "errors": {
+    "launch": "起不來嗚嗚",
+    "engine": "解密開不起來，再試一次汪！",
+    "decrypt": "解密滑掉了，再試一次汪！",
+    "offline": "斷網了找不到路嗚嗚",
+    "timeout": "等太久了，再試一次汪！",
+    "storage": "院子埋滿了（空間不足）汪",
+    "session": "出門證過期了，登出再進來一次汪",
+    "tooMany": "叫太大聲太頻繁了，冷靜一下再試汪",
+    "busy": "Apple 公園太擠了，晚點再試汪",
+    "isrc": "聞不到這個 ISRC 嗚嗚",
+    "region": "這區沒有這項內容汪",
+    "link": "這個連結不能撿汪",
+    "audio": "Apple 沒有丟出這首歌的音訊汪",
+    "device": "「音樂」播不出來，主人快看有沒有訂 Apple Music 汪",
+    "interrupted": "撿到一半被打斷了，再試一次汪",
+    "other": "嗚嗚出錯了：{message}",
+    "quality": "Apple 沒有丟出這個音質汪"
+  }
+}
