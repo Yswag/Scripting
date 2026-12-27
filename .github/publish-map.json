@@ -40,6 +40,11 @@
       "slug": "save-it",
       "path": "save-it",
       "tags": ["telegram", "save", "utility"]
+    },
+    "AMRip.zip": {
+      "slug": "amrip",
+      "path": "amrip",
+      "tags": ["apple-music", "music", "downloader"]
     }
   }
 }
