@@ -61,7 +61,6 @@ export async function openDownloader(options: DownloaderOptions = {}): Promise<D
       playback.close()
       await queue.close()
       await runtime.close()
-      session.close()
     },
   }
 }

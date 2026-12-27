@@ -14,7 +14,6 @@ export interface AppleSession {
   amp: AmpClient
   login(email: string, password: string): Promise<void>
   logout(): void
-  close(): void
 }
 
 function loadOrCreateIdentity(): StoredIdentity {
@@ -32,7 +31,7 @@ function loadOrCreateIdentity(): StoredIdentity {
 
 export async function openAppleSession(options: OpenAppleSessionOptions = {}): Promise<AppleSession> {
   let identity = loadOrCreateIdentity()
-  const adi = await startAdiMachine(identity.device, identity.adiPb === "" ? null : identity.adiPb)
+  const adi = startAdiMachine(identity.device, identity.adiPb === "" ? null : identity.adiPb)
   const persist = (change: StoreChange): void => {
     if (change.adiPb !== undefined) {
       identity = { ...identity, adiPb: change.adiPb }
@@ -78,6 +77,5 @@ export async function openAppleSession(options: OpenAppleSessionOptions = {}): P
       store.logout()
       forgetMediaToken()
     },
-    close: () => adi.stop(),
   }
 }

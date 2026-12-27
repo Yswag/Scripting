@@ -613,7 +613,7 @@ export class StoreClient {
   }
 
   private async mint(): Promise<AmdHeaders> {
-    const minted = await this.adi.mint()
+    const minted = this.adi.mint()
     if (minted !== null) return minted
     if (this.provisioning === null) {
       this.provisioning = this.provision().finally(() => {
@@ -621,7 +621,7 @@ export class StoreClient {
       })
     }
     await this.provisioning
-    const retried = await this.adi.mint()
+    const retried = this.adi.mint()
     if (retried === null) throw new Error("store: ADI is not ready after provisioning")
     return retried
   }

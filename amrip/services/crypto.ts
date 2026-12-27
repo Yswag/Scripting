@@ -22,6 +22,10 @@ export function hmacSha1(key: Bytes, data: Bytes): Bytes {
   return new Uint8Array(nodeCrypto().createHmac("sha1", Buffer.from(key)).update(Buffer.from(data)).digest())
 }
 
+export function md5(...parts: Bytes[]): Bytes {
+  return digest("md5", parts)
+}
+
 function checkAes(key: Bytes, data: Bytes, iv?: Bytes): void {
   if (key.length !== 16) throw new Error(`crypto: AES-128 key must be 16 bytes, got ${key.length}`)
   if (iv !== undefined && iv.length !== 16) throw new Error(`crypto: AES IV must be 16 bytes, got ${iv.length}`)

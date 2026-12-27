@@ -74,12 +74,11 @@ amrip/
 | `services/paths/` | 輸出檔名模板 |
 | `services/credentials/` | 鑰匙圈裡的裝置身分與登入憑證 |
 | `services/account/` | 組裝 Store 與 AMP 連線、登入登出 |
-| `services/adi/` | 裝置註冊與登入標頭（wasm） |
+| `services/adi/` | 裝置註冊（ADI）與 AMD 標頭 |
 | `services/apple/` | Store 登入與播放資訊、AMP 請求 |
 | `services/drm/fairplay/` | FairPlay 金鑰交換 |
 | `services/hls/` | 播放清單解析與音質選擇 |
 | `services/mp4/` | 解密、重組、ALAC 修復、標籤 |
 | `services/id3/` | MP3 標籤 |
 | `services/lyrics/` | 歌詞格式轉換 |
-| `assets/anisette/` | 裝置註冊用的頁面與 wasm |
 | `assets/i18n/` | 語系清單與按需載入的 JSON 語系包 |
