@@ -24,15 +24,14 @@ export {
   GSA_CLIENT_INFO, GSA_MAC_CLIENT_INFO, GSA_MAC_USER_AGENT, GSA_USER_AGENT, rememberedClaim, saveAnisettePick,
   saveClaim, savedAnisettePick, selectIdentity,
 } from "./anisette"
-export type { AnisetteClaim, AnisetteIdentity, AnisetteServerEntry, ProvisioningUrls, SignInShape } from "./anisette"
+export type { AnisetteClaim, AnisetteIdentity, AnisetteServerEntry, ProvisioningUrls } from "./anisette"
 
-// --- the server that runs on this device, and the shape a sign-in through it takes --------------
+// --- the server that runs on this device ------------------------------------------------------------------------------------------------
 
 export {
   isLocalAnisette, localAnisetteIsRunning, localAnisetteUrl, startLocalAnisette, stopLocalAnisette,
   LOCAL_CLIENT_INFO, LOCAL_USER_AGENT,
 } from "./local-anisette"
-export { signInShape } from "./anisette"
 
 // --- GrandSlam: the URL bag, then the two SRP legs up to a developer token ----------------------
 

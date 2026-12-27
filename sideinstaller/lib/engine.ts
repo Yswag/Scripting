@@ -13,7 +13,7 @@ import {
   importsAccountConfigSilently, loadOrCreateSigningKey, loadSession, rememberedClaim, saveAnisettePick, saveClaim,
   saveSession, savedAnisettePick,
   selectIdentity, sideconfBytes,
-  localAnisetteIsRunning, localAnisetteUrl, startLocalAnisette, stopLocalAnisette, isLocalAnisette,
+  localAnisetteIsRunning, startLocalAnisette, stopLocalAnisette, isLocalAnisette,
   activeAccount, dropAccount, forgetTeam, loadAccounts, loadAppIdQuota, loadIneligibleCapabilities, loadTeam,
   rememberAccount, saveAppIdQuota, saveIneligibleCapabilities, saveTeam,
   signInForDeveloperToken, verdictFor, outcomeOf, recordSignIn,
@@ -1525,9 +1525,7 @@ export class Engine {
   private runCache: RunCache | null = null
 
   /**
-   * The machine on this device is started on demand and released when the work that needed it is
-   * over: it holds a WebView and a wasm engine, and starting it again costs about 150 ms. Nothing
-   * is done when it was never started.
+   * The machine on this device is started on demand and released when the work that needed it is over.
    */
   private releaseLocalAnisette(): void {
     if (this.batch > 0 || !localAnisetteIsRunning()) return
@@ -1685,18 +1683,17 @@ async function loadAnisetteServers(ctx: { say: EngineContext["say"] }): Promise<
 }
 
 /**
- * The server on this device, started on first use. It goes first in the candidate order: it is
- * the only one that cannot be somebody else's to take down, and the machine it runs is the one
- * the working desktop tool provisions with. A failure here is not fatal — the list behind it is.
+ * The machine on this device, started on first use. It goes first in the candidate order: it is
+ * the only one that cannot be somebody else's to take down. A failure here is not fatal — the
+ * list behind it is.
  */
-/**
- * The machine on this device, but only if something already brought it up (a saved session that
- * names it). It is never started for a sign-in and sits last: Apple refuses an Android client at
- * the edge (503) and this machine's ADI library is Android's, so it cannot get past the first step.
- * It stays in the list for the day Apple takes Android again.
- */
-function localAnisetteCandidates(): string[] {
-  return localAnisetteIsRunning() ? [localAnisetteUrl()] : []
+async function localAnisetteCandidate(ctx: { say: EngineContext["say"] }): Promise<string[]> {
+  try {
+    return [await startLocalAnisette()]
+  } catch (error) {
+    ctx.say("signin.anisetteLocalFailed", { message: error instanceof Error ? error.message : String(error) }, "warn")
+    return []
+  }
 }
 
 /** Connect to one anisette server, and bring up an identity it accepts for `claim`. */
@@ -2588,7 +2585,7 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
 
   try {
     const servers = await loadAnisetteServers(ctx)
-    const candidates = [...anisetteCandidates(loadSession(email)?.anisette.server ?? savedAnisettePick(), servers), ...localAnisetteCandidates()]
+    const candidates = [...(await localAnisetteCandidate(ctx)), ...anisetteCandidates(loadSession(email)?.anisette.server ?? savedAnisettePick(), servers)]
     const refusals = new AppleRefusals(servers)
     const askCode = async (prompt: CodePrompt): Promise<string> => {
       if (prompt.ways !== undefined && prompt.ways.length > 0) {
@@ -2685,7 +2682,7 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
             // A 503 is Apple's edge refusing the client claimed, not the server: the same server is
             // asked once more as the other claim, which is what BariStore's two claims are for.
             const other: AnisetteClaim = claim === "advertised" ? "current-mac" : "advertised"
-            if (!switchedClaim && claimFits(server.clientInfo, other, server.shape)) {
+            if (!switchedClaim && claimFits(server.clientInfo, other)) {
               switchedClaim = true
               try {
                 const swapped = await connectAnisette(ctx, bag, provisioning, url, "", other)
