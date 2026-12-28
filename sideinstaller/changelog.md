@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.5 — 2026-12-28
+
+- 修正 RP 配對卡在「配對中…」，設定裡卻沒有地方輸入驗證碼：
+  - 改回顯示六位驗證碼的配對，不再協商無密碼配對（裝置就不會跳出輸入框）；驗證碼在開始等待前就寫入，配對卡片從一開始就能顯示。
+  - 接收裝置連線不再只接受 127.0.0.1：裝置是依廣告上的 `.local`／Wi‑Fi 位址回連，先前被直接丟掉，只能等到 90 秒逾時；連線仍由驗證碼／SRP 驗證保護。
+- 修正安裝時出現 `RSD requires a valid numeric reflection address, port, 32-byte pairing key and valid tunnel options`：
+  - 優先用新的 `DeviceServices.openRSDTunnel`（`VPN.localDevVPN` 只是舊別名），傳入 `timeout`、把金鑰複製成獨立的 32 位元組 `Uint8Array`，失敗時呼叫 `cancelRSDTunnelOpening`。
+  - 失敗訊息會帶上 host／port／金鑰長度，並自動改用腳本內建的 CDTunnel 重試，不再讓原生層的錯誤中斷安裝。
+
 ## 0.5.4 — 2026-12-28
 
 - 修正刷新顯示成功，App 卻「已無法使用」：缺少的權限會自動補回，補不回就顯示失敗與原因。

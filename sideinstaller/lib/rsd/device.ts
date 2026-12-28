@@ -37,7 +37,24 @@ export interface NativeRsdSession {
 export type DeviceTransport = "native" | TunnelEngine | "direct"
 
 export function nativeTunnelAvailable(): boolean {
-  return typeof (globalThis as any).VPN?.localDevVPN?.openRSDTunnel === "function"
+  return nativeOpenTunnel() !== null
+}
+
+/** Prefer the newest DeviceServices API when available; VPN.localDevVPN is only the legacy alias. */
+function nativeOpenTunnel(): ((options: { host: string, port: number, preSharedKey: Bytes, timeout?: number }) => Promise<RsdTunnel>) | null {
+  const ds: any = (globalThis as any).DeviceServices
+  if (typeof ds?.openRSDTunnel === "function") return ds.openRSDTunnel.bind(ds)
+  const vpn: any = (globalThis as any).VPN
+  if (typeof vpn?.localDevVPN?.openRSDTunnel === "function") return vpn.localDevVPN.openRSDTunnel.bind(vpn.localDevVPN)
+  return null
+}
+
+function nativeCancelOpening(): (() => Promise<void>) | null {
+  const ds: any = (globalThis as any).DeviceServices
+  if (typeof ds?.cancelRSDTunnelOpening === "function") return ds.cancelRSDTunnelOpening.bind(ds)
+  const vpn: any = (globalThis as any).VPN
+  if (typeof vpn?.localDevVPN?.cancelRSDTunnelOpening === "function") return vpn.localDevVPN.cancelRSDTunnelOpening.bind(vpn.localDevVPN)
+  return null
 }
 
 function nativeSessionAvailable(): boolean {
@@ -95,9 +112,27 @@ export interface DeviceLink {
 }
 
 async function nativeTunnel(address: string, port: number, preSharedKey: Bytes, timeoutMs: number): Promise<RsdTunnel> {
-  const vpn: any = (globalThis as any).VPN
-  return within(timeoutMs * 2, "opening the RSD tunnel",
-    vpn.localDevVPN.openRSDTunnel({ host: address, port, preSharedKey }))
+  const open = nativeOpenTunnel()
+  if (open === null) throw new Error("this build has no RSD tunnel API")
+  // Ensure exactly a standalone 32-byte Uint8Array; some WebCrypto results are views.
+  const psk = new Uint8Array(preSharedKey)
+  if (psk.length !== 32) throw new Error(`RSD tunnel needs a 32-byte pairing key, got ${psk.length}`)
+  try {
+    return await within(timeoutMs * 2, "opening the RSD tunnel",
+      open({ host: address, port, preSharedKey: psk, timeout: timeoutMs }))
+  } catch (error) {
+    try { await nativeCancelOpening()?.() } catch { /* best-effort */ }
+    const failure: any = error
+    const details = [
+      `host=${address}`,
+      `port=${port}`,
+      `psk=${psk.length}B`,
+      failure?.code ? `code=${failure.code}` : "",
+      failure?.stage ? `stage=${failure.stage}` : "",
+      failure?.nativeCode !== undefined ? `native=${failure.nativeCode}` : "",
+    ].filter(Boolean).join(" ")
+    throw new Error(`${failure?.message ?? String(error)} (${details})`)
+  }
 }
 
 async function ownTunnel(
@@ -203,8 +238,19 @@ export async function openDeviceLink(options: OpenDeviceOptions): Promise<Device
     say(`the device opened a tunnel listener on ${listenerPort}`)
 
     if (nativeTunnelAvailable()) {
-      tunnel = await nativeTunnel(address, listenerPort, verified.preSharedKey, timeoutMs)
-      transport = "native"
+      try {
+        tunnel = await nativeTunnel(address, listenerPort, verified.preSharedKey, timeoutMs)
+        transport = "native"
+      } catch (nativeError) {
+        // A rejected native tunnel (unsupported options, stale native state) must not fail an install
+        // when this script already carries a complete CDTunnel stack. Fall back to it once.
+        say(`native RSD tunnel failed: ${nativeError instanceof Error ? nativeError.message : String(nativeError)}; retrying with built-in CDTunnel`)
+        const own = await ownTunnel(address, listenerPort, verified.preSharedKey, timeoutMs, say)
+        tunnel = own.tunnel
+        transport = own.engine
+        tunnelStats = own.stats
+        lender = own.lender
+      }
     } else {
       const own = await ownTunnel(address, listenerPort, verified.preSharedKey, timeoutMs, say)
       tunnel = own.tunnel

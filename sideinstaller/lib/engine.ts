@@ -2827,10 +2827,16 @@ export const pairStep: StepDefinition = {
     })
     const port: number = (server as any).address().port
 
-    // The device pairs without asking for a code: the handshake says so and the SRP password is the
-    // value the protocol fixes for that case. Nothing is shown, so nothing is stored either.
-    const pinless = true
+    // The device asks for a six-digit code in Settings unless pinless pairing is negotiated.
+    // Some device builds rejected the pinless handshake without ever prompting for a code,
+    // leaving Settings waiting for digits the app never showed. Use a generated PIN by default.
+    const pinless = false
     const pin = pinless ? PINLESS_PIN : String(Math.floor(100000 + Math.random() * 900000))
+    // Publish the PIN before the device dials in: the in-app sheet reads it from Storage and
+    // the pairing page has to show a code from the moment the step starts waiting.
+    if (pinless) Storage.remove("pair.pin")
+    else Storage.set("pair.pin", pin)
+    ctx.surface?.prompt(pinless ? "" : pin)
 
     // From here on the person is in Settings, so the script has to outlive the app going away.
     const held = await holdOpenWhileInSettings(ctx)
@@ -2865,15 +2871,13 @@ export const pairStep: StepDefinition = {
       else ctx.say("step.pair.waiting_device", { identifier: identity.identifier, pin })
 
       const connected = new Promise<any>((resolve, reject) => {
-        // The device dials the advertisement on its own loopback, so the only peer that belongs here
-        // is 127.0.0.1. A connection from the network is somebody else's and is dropped unread, which
-        // also keeps a stranger from taking the one slot this step waits for.
         const accept = (incoming: any) => {
-          const remote = String(incoming?.remoteAddress ?? "")
-          if (remote !== "127.0.0.1" && remote !== "::1" && remote !== "::ffff:127.0.0.1") {
-            try { incoming?.destroy() } catch { /* already gone */ }
-            return
-          }
+          // The device may dial in over loopback or over this phone's Wi-Fi address (the mDNS SRV
+          // target is the host's `.local` name, which resolves to the LAN address). Dropping
+          // non-loopback peers rejected the real device and left the step waiting for its 90s
+          // timeout. Both paths are this same phone; the code / SRP proof in pair-setup still
+          // guards the exchange.
+          ctx.sayRaw(`pairing connection from ${String(incoming?.remoteAddress ?? "unknown")}:${String(incoming?.remotePort ?? "")}`)
           server.removeListener("connection", accept)
           resolve(incoming)
         }
