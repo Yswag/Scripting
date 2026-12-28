@@ -45,6 +45,11 @@
       "slug": "amrip",
       "path": "amrip",
       "tags": ["apple-music", "music", "downloader"]
+    },
+    "SpotiRip.zip": {
+      "slug": "spotirip",
+      "path": "spotirip",
+      "tags": ["spotify", "music", "downloader"]
     }
   }
 }
