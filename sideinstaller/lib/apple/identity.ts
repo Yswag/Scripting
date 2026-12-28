@@ -10,7 +10,7 @@
 // asked. Everything else is a portal call whose worst case is a wasted request.
 import { buildCsrPem, certificatePublicKey, generateRsaKeyJwk, keyFromJwk, type RsaJwk, type RsaKey } from "../sign"
 import type { Bytes } from "../util"
-import { globalStore, type KeyValueStore } from "../util"
+import { keychainStore, type KeyValueStore } from "../util"
 import { PortalError } from "./http"
 import type { DeveloperCertificate, PortalClient } from "./portal"
 import { accountHash } from "./session"
@@ -40,7 +40,7 @@ export function signingKeyStorageKey(email: string): string {
  * unusable, and the two slots are spent.
  */
 export async function loadOrCreateSigningKey(
-  email: string, store: KeyValueStore = globalStore(),
+  email: string, store: KeyValueStore = keychainStore(),
 ): Promise<{ key: RsaKey, jwk: RsaJwk, created: boolean }> {
   const storageKey = signingKeyStorageKey(email)
   const saved = store.get<RsaJwk>(storageKey)
@@ -53,7 +53,7 @@ export async function loadOrCreateSigningKey(
 }
 
 /** Throws the key away. Only right when the account is being started over, deliberately. */
-export function forgetSigningKey(email: string, store: KeyValueStore = globalStore()): void {
+export function forgetSigningKey(email: string, store: KeyValueStore = keychainStore()): void {
   store.remove(signingKeyStorageKey(email))
 }
 

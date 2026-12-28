@@ -15,6 +15,11 @@ export const engine: Engine = createEngine({
   t, surface: createPairingSurface(), reminders: new ExpiryReminders(systemReminders, t),
 })
 
+/** Says in the event log how many legacy entries the first open of the app moved into the Keychain. */
+export function announceKeychainMigration(count: number): void {
+  if (count > 0) engine.say("startup.migrated", { count }, "ok")
+}
+
 /** Re-renders a page when the engine logs or the language changes. */
 export function useLiveTick(): number {
   // An Observable, not useState: a state update made from an async continuation (the catalogue

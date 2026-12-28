@@ -19,6 +19,7 @@ import type { Bytes } from "../util"
 import { Caption } from "./design"
 import { engine, useLiveTick } from "./engine"
 import { LogPage } from "./log"
+import { MachineSection } from "./machine-section"
 
 function Initial({ email }: { email: string }) {
   return (
@@ -271,6 +272,8 @@ export function SettingsPage() {
             ? null
             : <Button title={t("settings.account.forget")} role="destructive" action={() => engine.forgetAccount()} disabled={locked} />}
         </Section>
+
+        <MachineSection disabled={locked} />
 
         <Section header={<Text>{t("settings.customCert")}</Text>}>
           {customCerts.map(cert => (

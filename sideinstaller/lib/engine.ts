@@ -12,14 +12,14 @@ import {
   ensureSigningIdentity, fetchAnisetteServers, fetchUrlBag, isCredentialRejection, isSessionUsable,
   importsAccountConfigSilently, loadOrCreateSigningKey, loadSession, rememberedClaim, saveAnisettePick, saveClaim,
   saveSession, savedAnisettePick,
-  selectIdentity, sideconfBytes,
+  selectIdentity, sideconfBytes, readMachineProfile, selectedMachine,
   localAnisetteIsRunning, startLocalAnisette, stopLocalAnisette, isLocalAnisette,
   activeAccount, dropAccount, forgetTeam, loadAccounts, loadAppIdQuota, loadIneligibleCapabilities, loadTeam,
   rememberAccount, saveAppIdQuota, saveIneligibleCapabilities, saveTeam,
   signInForDeveloperToken, verdictFor, outcomeOf, recordSignIn,
   AccountLockedError, CodeAttemptsExhaustedError, NoCodeError, SignInExpiredError, SmsNotSentError,
   type AnisetteClaim, type AnisetteIdentity, type AnisetteServerEntry, type AppGroup, type AppId, type AppIdQuota, type AppToken, type CodePrompt, type DeveloperCertificate,
-  type ProvisioningUrls, type RsaJwk, type Team,
+  type MachineProfile, type ProvisioningUrls, type RsaJwk, type Team,
 } from "./apple"
 import {
   capabilitiesHeldBy, capabilitiesIn, capabilityName, remoteCapabilityEnabled,
@@ -1652,11 +1652,12 @@ async function connectAnisette(
   bag: Record<string, string>,
   provisioning: ProvisioningUrls,
   url: string,
+  machine: MachineProfile,
   identityKey = "",
   claim: AnisetteClaim = "advertised",
 ): Promise<AnisetteServer> {
   ctx.say("signin.connectingAnisette", { server: url })
-  const server = await AnisetteServer.connect(url, undefined, claim)
+  const server = await AnisetteServer.connect(url, undefined, claim, machine)
   await selectIdentity(server, provisioning, new GrandSlam(bag, server).postPlist, undefined, false, identityKey)
   return server
 }
@@ -1675,6 +1676,7 @@ async function bringUpAnisette(
   bag: Record<string, string>,
   provisioning: ProvisioningUrls,
   preferred: string,
+  machine: MachineProfile,
   /** The identity the saved token was issued to, which the table is not allowed to overrule. */
   identityKey = "",
 ): Promise<AnisetteServer> {
@@ -1694,7 +1696,7 @@ async function bringUpAnisette(
   for (const url of candidates) {
     try {
       return await connectAnisette(
-        ctx, bag, provisioning, url, url === preferred ? identityKey : "",
+        ctx, bag, provisioning, url, machine, url === preferred ? identityKey : "",
         rememberedClaim(url) ?? "advertised",
       )
     } catch (error) {
@@ -1800,7 +1802,9 @@ export async function openSavedSession(
 ): Promise<PortalClient | null> {
   const saved = loadSession(email)
   if (saved === null || !isSessionUsable(saved)) return null
-  const anisette = await bringUpAnisette({ say }, bag, provisioning, saved.anisette.server, saved.anisette.identityKey)
+  const anisette = await bringUpAnisette(
+    { say }, bag, provisioning, saved.anisette.server, readMachineProfile(saved.anisette.machine), saved.anisette.identityKey,
+  )
   return new PortalClient(anisette, saved.token, saved.adsid)
 }
 
@@ -2535,8 +2539,12 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
 
   try {
     const servers = await loadAnisetteServers(ctx)
-    const candidates = [...(await localAnisetteCandidate(ctx)), ...anisetteCandidates(loadSession(email)?.anisette.server ?? savedAnisettePick(), servers)]
-    const refusals = new AppleRefusals(servers)
+    const machine = selectedMachine()
+    const candidates = [...new Set([
+      ...(await localAnisetteCandidate(ctx)),
+      ...anisetteCandidates(loadSession(email)?.anisette.server ?? savedAnisettePick(), servers),
+    ])]
+    const refusals = new AppleRefusals(servers, machine.platform)
     const askCode = async (prompt: CodePrompt): Promise<string> => {
       if (prompt.ways !== undefined && prompt.ways.length > 0) {
         const entries: { answer: string, label: string }[] = []
@@ -2575,7 +2583,7 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
       let switchedClaim = false
       let server: AnisetteServer
       try {
-        server = await connectAnisette(ctx, bag, provisioning, url, "", claim)
+        server = await connectAnisette(ctx, bag, provisioning, url, machine, "", claim)
       } catch (error) {
         lastAnisetteError = textOf(error)
         ctx.say("signin.anisetteFailed", { server: url, message: lastAnisetteError }, "warn")
@@ -2632,10 +2640,10 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
             // A 503 is Apple's edge refusing the client claimed, not the server: the same server is
             // asked once more as the other claim, which is what BariStore's two claims are for.
             const other: AnisetteClaim = claim === "advertised" ? "current-mac" : "advertised"
-            if (!switchedClaim && claimFits(server.clientInfo, other)) {
+            if (!switchedClaim && server.machine === null && claimFits(server.clientInfo, other)) {
               switchedClaim = true
               try {
-                const swapped = await connectAnisette(ctx, bag, provisioning, url, "", other)
+                const swapped = await connectAnisette(ctx, bag, provisioning, url, machine, "", other)
                 if (swapped.claim === other) {
                   ctx.say("signin.claimSwitch", { server: url })
                   server = swapped
@@ -2680,7 +2688,11 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
 
     // Prove the token works before storing it: listTeams is the cheapest authenticated call and
     // it separates "token works" from "token expired" cleanly.
-    const identity = { server: anisette.url, identityKey: anisette.slotKey }
+    const identity = {
+      server: anisette.url,
+      identityKey: anisette.slotKey,
+      ...(anisette.machine === null ? {} : { machine: anisette.machine }),
+    }
     const client = new PortalClient(anisette, token.token, token.adsid)
     const teams = await client.listTeams()
     if (teams.length === 0) ctx.say("signin.noTeams", undefined, "warn")

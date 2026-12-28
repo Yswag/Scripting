@@ -525,7 +525,7 @@ export class GrandSlam {
         method, url, headers, json: options.json, timeoutSeconds: 60, label: "gsa auth",
         retryRefusals: options.retry ?? true,
       }, this.anisette)
-      if (!this.authAsMac && refusedAsClient(res.status, res.body)) {
+      if (!this.authAsMac && this.anisette.machine?.platform !== "mac" && refusedAsClient(res.status, res.body)) {
         this.authAsMac = true
         continue
       }

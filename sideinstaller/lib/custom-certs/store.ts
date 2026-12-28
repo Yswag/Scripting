@@ -2,15 +2,22 @@
 //
 // Private keys live in Scripting's Keychain (never plain text on disk); certificates, intermediate
 // chains, and `.mobileprovision` files live in `Documents/CustomCerts/<serial>/`; the index and
-// active-signer preference live in `Storage`.
+// active-signer preference live in the Keychain, which writes synchronously.
 import {
   isWildcardProfile, parsePkcs12, parseProvisioningProfile, profileMatchesCertificate,
   type ParsedPkcs12, type ProvisioningProfile, type RsaJwk,
 } from "../sign"
-import { fromBase64, globalStore, str, toBase64, type Bytes, type KeyValueStore } from "../util"
+import { fromBase64, globalStore, keychainStore, migrateStorageToKeychain, str, toBase64, type Bytes, type KeyValueStore } from "../util"
 
 const CERTS_KEY = "customCerts.list"
 const ACTIVE_SIGNER_KEY = "signer.active"
+
+const CERT_STATE_PREFIXES = [CERTS_KEY, ACTIVE_SIGNER_KEY]
+
+/** Moves the certificate index and the active signer out of `Storage`. */
+export function migrateCustomCertStateToKeychain(): number {
+  return migrateStorageToKeychain(CERT_STATE_PREFIXES)
+}
 
 export type ActiveSigner =
   | { kind: "appleId", email: string }
@@ -129,7 +136,7 @@ function earlierDate(a: Date | null, b: Date | null): Date | null {
   return a.getTime() <= b.getTime() ? a : b
 }
 
-export function loadCustomCertificates(store: KeyValueStore = globalStore()): CustomCertificateRecord[] {
+export function loadCustomCertificates(store: KeyValueStore = keychainStore()): CustomCertificateRecord[] {
   const saved = store.get<CustomCertificateRecord[]>(CERTS_KEY)
   if (!Array.isArray(saved)) return []
   return saved.filter(item => typeof item?.serial === "string" && item.serial.length > 0)
@@ -139,7 +146,7 @@ function saveCustomCertificates(list: CustomCertificateRecord[], store: KeyValue
   store.set(CERTS_KEY, list)
 }
 
-export function loadActiveSigner(store: KeyValueStore = globalStore()): ActiveSigner | null {
+export function loadActiveSigner(store: KeyValueStore = keychainStore()): ActiveSigner | null {
   const raw = store.get<ActiveSigner>(ACTIVE_SIGNER_KEY)
   if (raw === null || typeof raw !== "object") return null
   if (raw.kind === "appleId" && typeof raw.email === "string" && raw.email.length > 0) return raw
@@ -147,7 +154,7 @@ export function loadActiveSigner(store: KeyValueStore = globalStore()): ActiveSi
   return null
 }
 
-export function saveActiveSigner(signer: ActiveSigner | null, store: KeyValueStore = globalStore()): void {
+export function saveActiveSigner(signer: ActiveSigner | null, store: KeyValueStore = keychainStore()): void {
   if (signer === null) store.remove(ACTIVE_SIGNER_KEY)
   else store.set(ACTIVE_SIGNER_KEY, signer)
 }
@@ -167,7 +174,7 @@ export interface SaveParsedOptions {
  * cert/chain/profile on disk, and records metadata in `Storage`.
  */
 export function saveImportedCertificate(options: SaveParsedOptions): ImportCustomCertificateResult {
-  const store = options.store ?? globalStore()
+  const store = options.store ?? keychainStore()
   const secrets = options.secrets ?? defaultSecrets()
   const baseDir = options.baseDir ?? defaultBaseDir()
   const now = options.now ?? new Date()
@@ -253,7 +260,7 @@ export function loadCustomCertificateBundle(
   serial: string,
   options: { store?: KeyValueStore, secrets?: SecretStore, baseDir?: string } = {},
 ): LoadedCustomCertificate {
-  const store = options.store ?? globalStore()
+  const store = options.store ?? keychainStore()
   const secrets = options.secrets ?? defaultSecrets()
   const baseDir = options.baseDir ?? defaultBaseDir()
   const normalized = safeSerial(serial)
@@ -293,7 +300,7 @@ export function removeCustomCertificate(
   serial: string,
   options: { store?: KeyValueStore, secrets?: SecretStore, baseDir?: string } = {},
 ): CustomCertificateRecord[] {
-  const store = options.store ?? globalStore()
+  const store = options.store ?? keychainStore()
   const secrets = options.secrets ?? defaultSecrets()
   const baseDir = options.baseDir ?? defaultBaseDir()
   const normalized = safeSerial(serial)

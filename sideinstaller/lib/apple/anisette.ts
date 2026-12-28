@@ -3,6 +3,7 @@
 // runs it and this side only ever handles base64, SHA-256 and JSON.
 import { Bytes, fromBase64, fromUtf8, randomBytes, toBase64, toHex, utf8 } from "../util"
 import { isLocalAnisette, localMachineMdLu, localMachineSerial } from "./local-anisette"
+import { DEFAULT_MACHINE, type MachinePlatform, type MachineProfile } from "./machine-profile"
 import { PlistDict, asDict, parsePlist } from "../util"
 import { hashWith } from "../util"
 import { AppleHttpError, HeaderMap, HeaderSource, requireStr, send, xmlBytes } from "./http"
@@ -157,10 +158,12 @@ function hostOf(address: string): string {
  * on another one. The older community servers all run Android's and hand out the stock MacBook
  * string nobody signs in as, which `clientInfoToUse` replaces with a Windows PC.
  */
-export function adiLibraryOf(url: string, servers: AnisetteServerEntry[] = DEFAULT_ANISETTE_SERVERS): AdiLibrary {
+export function adiLibraryOf(
+  url: string, servers: AnisetteServerEntry[] = DEFAULT_ANISETTE_SERVERS, localPlatform: MachinePlatform = "mac",
+): AdiLibrary {
   const key = normalizedAddress(url)
   const host = hostOf(key)
-  if (isLocalAnisette(key)) return "windows"
+  if (isLocalAnisette(key)) return localPlatform
   if (MAC_ADI_HOSTS.includes(host)) return "mac"
   if (WINDOWS_ADI_HOSTS.includes(host)) return "windows"
   const name = servers.find(entry => normalizedAddress(entry.address) === key)?.name.toLowerCase() ?? ""
@@ -200,7 +203,7 @@ export function anisetteCandidates(preferred: string, servers: AnisetteServerEnt
   add(retiredAnisette(preferred) ? "" : preferred)
   const addresses = servers.map(entry => entry.address)
   const pickLibrary = adiLibraryOf(preferred, servers)
-  if (pickLibrary !== "android") addresses.filter(url => adiLibraryOf(url, servers) === pickLibrary).forEach(add)
+  if (pickLibrary !== "android" && !isLocalAnisette(preferred)) addresses.filter(url => adiLibraryOf(url, servers) === pickLibrary).forEach(add)
   addresses.filter(url => adiLibraryOf(url, servers) === "windows").forEach(add)
   addresses.filter(url => adiLibraryOf(url, servers) !== "mac").forEach(add)
   addresses.forEach(add)
@@ -220,17 +223,24 @@ export class AppleRefusals {
   count = 0
   private readonly byDevice: Record<ReportedDevice, number> = { mac: 0, windows: 0 }
 
-  constructor(private readonly servers: AnisetteServerEntry[] = DEFAULT_ANISETTE_SERVERS) {}
+  constructor(
+    private readonly servers: AnisetteServerEntry[] = DEFAULT_ANISETTE_SERVERS,
+    private readonly localPlatform: MachinePlatform = "mac",
+  ) {}
+
+  private deviceOf(server: string): ReportedDevice {
+    return reportedDevice(adiLibraryOf(server, this.servers, this.localPlatform))
+  }
 
   /** Counts a refusal of the attempt through `server`. */
   record(server: string): void {
     this.count += 1
-    this.byDevice[reportedDevice(adiLibraryOf(server, this.servers))] += 1
+    this.byDevice[this.deviceOf(server)] += 1
   }
 
   /** Whether a sign-in through `server` would report a device Apple has refused twice already. */
   rulesOut(server: string): boolean {
-    return this.byDevice[reportedDevice(adiLibraryOf(server, this.servers))] >= 2
+    return this.byDevice[this.deviceOf(server)] >= 2
   }
 
   /** Whether, after a refusal, the sign-in should stop: two refusals, and `remaining` all ruled out. */
@@ -443,6 +453,7 @@ export class AnisetteServer implements HeaderSource {
   readonly clientInfo: AnisetteClientInfo
   /** The claim this server is signing in as, after `claimFits` had its say. */
   readonly claim: AnisetteClaim
+  readonly machine: MachineProfile | null
   /** Kept because the 2FA pages are the only ones that send `X-Apple-I-MD-RINFO`. */
   routingInfo = "0"
   /** The slot `selectIdentity` chose this server's identity under, for a session to record. */
@@ -456,18 +467,23 @@ export class AnisetteServer implements HeaderSource {
   private minting: Promise<HeaderMap> | null = null
   private mintingIdentity: AnisetteIdentity | null = null
 
-  private constructor(url: string, clientInfo: AnisetteClientInfo, identity: AnisetteIdentity, claim: AnisetteClaim) {
+  private constructor(
+    url: string, clientInfo: AnisetteClientInfo, identity: AnisetteIdentity, claim: AnisetteClaim, machine: MachineProfile | null,
+  ) {
     this.url = url.replace(/\/+$/, "")
     this.clientInfo = clientInfo
     this.identity = identity
     this.claim = claim
+    this.machine = machine
   }
 
   /**
    * Detect the protocol and prepare an identity. v3 answers `/v3/client_info`; a v1 server
    * answers `/` with headers instead, which this port does not implement.
    */
-  static async connect(server: string, identity?: AnisetteIdentity, claim: AnisetteClaim = "advertised"): Promise<AnisetteServer> {
+  static async connect(
+    server: string, identity?: AnisetteIdentity, claim: AnisetteClaim = "advertised", localMachine: MachineProfile = DEFAULT_MACHINE,
+  ): Promise<AnisetteServer> {
     const url = server.replace(/\/+$/, "")
     const res = await send({ method: "GET", url: `${url}/v3/client_info`, timeoutSeconds: 15, label: "anisette client_info" })
     if (res.status !== 200) throw new AppleHttpError(res.status, `${url}/v3/client_info`)
@@ -476,12 +492,15 @@ export class AnisetteServer implements HeaderSource {
     if (typeof payload.client_info !== "string" || typeof payload.user_agent !== "string") {
       throw new Error(`${url} is not an anisette v3 server (no client_info)`)
     }
-    const advertised = clientInfoToUse({ clientInfo: payload.client_info, userAgent: payload.user_agent })
+    const machine = isLocalAnisette(url) ? localMachine : null
+    const advertised = machine !== null
+      ? { clientInfo: machine.clientInfo, userAgent: machine.userAgent }
+      : clientInfoToUse({ clientInfo: payload.client_info, userAgent: payload.user_agent })
     // A claim only applies where it fits: a Mac cannot be claimed through a server whose own
     // description is a Windows PC, since the identity behind it was made on another library.
-    const wanted = claimFits(advertised, claim) ? claim : "advertised"
+    const wanted = machine === null && claimFits(advertised, claim) ? claim : "advertised"
     const info = claimClientInfo(advertised, wanted)
-    return new AnisetteServer(url, info, identity ?? { identifier: randomBytes(16), adiPb: new Uint8Array(0) }, wanted)
+    return new AnisetteServer(url, info, identity ?? { identifier: randomBytes(16), adiPb: new Uint8Array(0) }, wanted, machine)
   }
 
   get deviceId(): string {
@@ -499,7 +518,7 @@ export class AnisetteServer implements HeaderSource {
   async provision(urls: ProvisioningUrls, post: PlistPoster): Promise<AnisetteIdentity> {
     const identifier = this.identity.identifier
     const headers = provisioningHeaders(identifier)
-    if (isLocalAnisette(this.url)) {
+    if (this.machine?.platform === "mac") {
       headers["X-Apple-I-MD-LU"] = localMachineMdLu(identifier)
       headers["X-Apple-I-SRL-NO"] = localMachineSerial(identifier)
     }
@@ -526,7 +545,7 @@ export class AnisetteServer implements HeaderSource {
       const message: any = JSON.parse(raw)
       switch (message.result) {
         case "GiveIdentifier":
-          channel.sendJson({ identifier: toBase64(identifier) })
+          channel.sendJson({ identifier: toBase64(identifier), ...this.platformField() })
           break
         case "GiveStartProvisioningData": {
           const reply = await post(urls.midStartProvisioning, { Header: {}, Request: {} }, headers)
@@ -574,6 +593,7 @@ export class AnisetteServer implements HeaderSource {
     const minting = this.requestHeaders({
       identifier: toBase64(identifier),
       adi_pb: toBase64(adiPb),
+      ...this.platformField(),
     })
     this.minting = minting
     this.mintingIdentity = this.identity
@@ -602,9 +622,14 @@ export class AnisetteServer implements HeaderSource {
       sim,
       device_id: this.deviceId,
       md_lu: mdLuFromIdentifier(identifier),
+      ...this.platformField(),
     })
     this.cacheHeaders(headers)
     return headers
+  }
+
+  private platformField(): Record<string, string> {
+    return this.machine === null ? {} : { platform: this.machine.platform }
   }
 
   private cacheHeaders(headers: HeaderMap): void {
@@ -710,6 +735,7 @@ function sameClaimKeys(slots: AnisetteSlotTable, route: string): string[] {
 export interface AnisetteIdentityRef {
   server: string
   identityKey: string
+  machine?: MachineProfile
 }
 
 export function identityKeyForIndex(index: number): string {
@@ -821,16 +847,18 @@ export async function selectIdentity(
 ): Promise<AnisetteIdentityRef> {
   const slots = store.loadSlots()
   const route = routeKeyOf(server.url, server.clientInfo.clientInfo)
+  const local = isLocalAnisette(server.url)
+  const recorded = (): string | undefined => local ? slots.routes[route] : recordedIdentity(slots, server.url, route)
   const skip = new Set<string>()
   if (rejected) {
-    const refused = server.slotKey !== "" ? server.slotKey : recordedIdentity(slots, server.url, route)
+    const refused = server.slotKey !== "" ? server.slotKey : recorded()
     if (refused !== undefined) {
       if (slots.routes[route] === refused) delete slots.routes[route]
       skip.add(refused)
     }
     server.identity = { identifier: randomBytes(16), adiPb: new Uint8Array(0) }
   }
-  const current = recordedIdentity(slots, server.url, route)
+  const current = recorded()
   const remembered = skip.has(current ?? "") ? undefined : current
   if (preferred !== "" && !skip.has(preferred)) {
     const identity = store.loadIdentity(preferred)
@@ -864,7 +892,7 @@ export async function selectIdentity(
 
   // Identities made under this same claim through another server: the ones that work with the
   // library this claim belongs to, tried before the rest of the pile.
-  for (const key of sameClaimKeys(slots, route)) {
+  for (const key of local ? [] : sameClaimKeys(slots, route)) {
     if (skip.has(key)) continue
     const identity = store.loadIdentity(key)
     if (identity === null) continue
@@ -880,8 +908,8 @@ export async function selectIdentity(
     }
   }
 
-  const keys = Object.keys(slots.used).sort((a, b) => slots.used[b] - slots.used[a])
-  if (keys.indexOf(ANISETTE_LEGACY_IDENTITY_KEY) === -1) keys.push(ANISETTE_LEGACY_IDENTITY_KEY)
+  const keys = local ? [] : Object.keys(slots.used).sort((a, b) => slots.used[b] - slots.used[a])
+  if (!local && keys.indexOf(ANISETTE_LEGACY_IDENTITY_KEY) === -1) keys.push(ANISETTE_LEGACY_IDENTITY_KEY)
   for (const key of keys) {
     if (skip.has(key)) continue
     const identity = store.loadIdentity(key)

@@ -56,6 +56,17 @@ export const en = {
   "settings.connection.reflectorFailed": "Export failed: {message}",
   "settings.connection.hostNote": "Default is {default}. Change only if your proxy uses a different address.",
 
+  "settings.machine": "Sign-In Identity",
+  "settings.machine.device": "Device",
+  "settings.machine.custom": "Custom",
+  "settings.machine.platform": "Platform",
+  "settings.machine.model": "Model",
+  "settings.machine.version": "System Version",
+  "settings.machine.build": "Build",
+  "settings.machine.customTitle": "Custom Identity",
+  "settings.machine.clientInfo": "Client Info",
+  "settings.machine.userAgent": "User Agent",
+
   "settings.refresh": "App Refresh",
   "settings.refresh.scope": "Refresh Scope",
   "settings.refresh.currentAccount": "Current Account",
@@ -158,6 +169,7 @@ export const en = {
   "signin.verified": "Signed in ({teams} team(s)).",
   "signin.noTeams": "No developer team found. Accept the Apple Developer Agreement first.",
   "signin.saved": "Session saved.",
+  "startup.migrated": "Moved {count} legacy items to the Keychain.",
 
   "step.identity.title": "Signing Certificate",
   "step.identity.summary": "Prepare signing certificate",

@@ -5,6 +5,7 @@ export {
   loadActiveSigner,
   loadCustomCertificateBundle,
   loadCustomCertificates,
+  migrateCustomCertStateToKeychain,
   removeCustomCertificate,
   saveActiveSigner,
   saveImportedCertificate,

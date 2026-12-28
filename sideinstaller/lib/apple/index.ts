@@ -30,8 +30,15 @@ export type { AnisetteClaim, AnisetteIdentity, AnisetteServerEntry, Provisioning
 
 export {
   isLocalAnisette, localAnisetteIsRunning, localAnisetteUrl, startLocalAnisette, stopLocalAnisette,
-  LOCAL_CLIENT_INFO, LOCAL_USER_AGENT,
 } from "./local-anisette"
+export {
+  clientInfoValid, loadMachineSettings, MACHINE_PRESETS, machineFieldValid, machineProfileOf, parseClientInfo,
+  readCustomMachine, readMachineDetails, readMachineProfile, saveMachineSettings, selectedMachine, userAgentValid,
+  withMachineDetails,
+} from "./machine-profile"
+export type {
+  MachineChoice, MachineDetails, MachineField, MachinePlatform, MachineProfile, MachineSettings,
+} from "./machine-profile"
 
 // --- GrandSlam: the URL bag, then the two SRP legs up to a developer token ----------------------
 
@@ -58,13 +65,13 @@ export { logHost, outcomeOf, recentSignInLines, recordSignIn, signInLogPath, tri
 
 // --- the session between runs ------------------------------------------------------------------
 
-export { clearSession, isSessionUsable, loadSession, saveSession, verdictFor } from "./session"
+export { clearSession, isSessionUsable, loadSession, migrateSessionsToKeychain, saveSession, verdictFor } from "./session"
 
 // --- the Apple IDs this device knows, and which one is in use ----------------------------------
 
 export {
   activeAccount, dropAccount, forgetTeam, loadAccounts, loadAppIdQuota, loadIneligibleCapabilities, loadTeam,
-  rememberAccount, saveAppIdQuota, saveIneligibleCapabilities, saveTeam,
+  migrateAccountStateToKeychain, rememberAccount, saveAppIdQuota, saveIneligibleCapabilities, saveTeam,
   type AppIdQuota,
 } from "./accounts"
 

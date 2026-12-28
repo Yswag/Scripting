@@ -5,6 +5,8 @@
 // is bring the VPN up — a shortcut that starts one behind the person is a surprise — so a run with
 // nothing live answers with a message instead.
 import { Intent, Script } from "scripting"
+import { migrateAccountStateToKeychain, migrateSessionsToKeychain } from "./lib/apple"
+import { migrateCustomCertStateToKeychain } from "./lib/custom-certs"
 import { createEngine } from "./lib/engine"
 import { initI18n, t } from "./lib/i18n"
 import { refreshReport } from "./lib/refresh"
@@ -33,6 +35,9 @@ function wantedApps(): string[] {
 
 async function run() {
   await initI18n()
+  migrateSessionsToKeychain()
+  migrateAccountStateToKeychain()
+  migrateCustomCertStateToKeychain()
 
   const wanted = wantedApps()
   const engine = createEngine({ t, reminders: new ExpiryReminders(systemReminders, t) })

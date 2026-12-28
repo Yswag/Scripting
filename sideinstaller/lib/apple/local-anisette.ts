@@ -1,14 +1,12 @@
 import type { Bytes } from "../util"
 import { fromBase64, fromUtf8, sha256, toBase64, toHex, utf8 } from "../util"
 import { openAdiMachine, type AdiMachine, type AdiPlatform } from "./adi"
+import { DEFAULT_MACHINE } from "./machine-profile"
 
 const API_PORT = 8798
 const RINFO_KEY = "local_anisette_rinfo.json"
-const PRESET: AdiPlatform = "mac"
 const SERIAL_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
-export const LOCAL_CLIENT_INFO = "<Mac15,7> <Mac OS X;27.0;26A5378j> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
-export const LOCAL_USER_AGENT = "AuthKit/1 (Macintosh; OS X 27.0) (com.apple.akd/1.0)"
 export const LOCAL_ROUTING_INFO = "17106176"
 
 interface Running {
@@ -77,6 +75,22 @@ function requestJson(request: HttpRequest): Record<string, any> {
   return text === "" ? {} : JSON.parse(text)
 }
 
+function requestedPlatform(value: unknown): AdiPlatform {
+  return value === "windows" ? "windows" : "mac"
+}
+
+export function localMachineHeaders(identifier: Bytes, platform: AdiPlatform): Record<string, string> {
+  if (platform === "windows") return {}
+  return {
+    "X-Apple-I-MD-LU": localMachineMdLu(identifier),
+    "X-Apple-I-SRL-NO": localMachineSerial(identifier),
+    "X-Apple-Client-App-Name": "akd",
+    "X-Apple-I-Client-Time": new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+    "X-Apple-I-TimeZone": "UTC",
+    "X-Apple-Locale": "en_US",
+  }
+}
+
 interface PendingProvisioning {
   identifierHex: string
   machine: AdiMachine
@@ -90,7 +104,7 @@ export async function startLocalAnisette(): Promise<string> {
   try {
     api.listenAddressIPv4 = "127.0.0.1"
     api.registerAsyncHandler("/v3/client_info", async () =>
-      json({ client_info: LOCAL_CLIENT_INFO, user_agent: LOCAL_USER_AGENT }),
+      json({ client_info: DEFAULT_MACHINE.clientInfo, user_agent: DEFAULT_MACHINE.userAgent }),
     )
 
     api.registerAsyncHandler("/v3/get_headers", async request => {
@@ -104,7 +118,8 @@ export async function startLocalAnisette(): Promise<string> {
       } catch {
         return json({ result: "Fail", message: "identifier is not base64" })
       }
-      const machine = openAdiMachine(identifierBytes, adiPb, PRESET)
+      const platform = requestedPlatform(body.platform)
+      const machine = openAdiMachine(identifierBytes, adiPb, platform)
       const minted = machine.mint(Math.floor(Date.now() / 1000))
       if (minted === null) return json({ result: "Fail", message: "ADIOTPRequest returned -45061" })
       const rinfo = rinfoTable()[toHex(identifierBytes)] ?? LOCAL_ROUTING_INFO
@@ -113,12 +128,7 @@ export async function startLocalAnisette(): Promise<string> {
         "X-Apple-I-MD": minted.otp,
         "X-Apple-I-MD-M": minted.mid,
         "X-Apple-I-MD-RINFO": rinfo,
-        "X-Apple-I-MD-LU": localMachineMdLu(identifierBytes),
-        "X-Apple-I-SRL-NO": localMachineSerial(identifierBytes),
-        "X-Apple-Client-App-Name": "akd",
-        "X-Apple-I-Client-Time": new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
-        "X-Apple-I-TimeZone": "UTC",
-        "X-Apple-Locale": "en_US",
+        ...localMachineHeaders(identifierBytes, platform),
       })
     })
 
@@ -129,7 +139,7 @@ export async function startLocalAnisette(): Promise<string> {
           const message = JSON.parse(text)
           if (typeof message.identifier === "string") {
             const identifier = fromBase64(message.identifier)
-            const machine: AdiMachine = openAdiMachine(identifier, null, PRESET)
+            const machine: AdiMachine = openAdiMachine(identifier, null, requestedPlatform(message.platform))
             pending.set(session, { identifierHex: toHex(identifier), machine })
             session.writeText(JSON.stringify({ result: "GiveStartProvisioningData" }))
             return

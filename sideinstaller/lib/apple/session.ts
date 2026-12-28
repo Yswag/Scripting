@@ -1,9 +1,10 @@
 // The persisted developer session: the (adsid, xcode.auth token) pair, its expiry, and the
 // anisette identity the token was issued to.
 //
-// Kept in the global `Storage` API rather than a file: it is a few short strings, it needs no
-// file-system grant, and the domain is already per-script. The Apple ID password is never
-// part of this — only a hash of the address, which is what Apple itself keys a session on.
+// Kept in Scripting's Keychain, one encrypted item per account, keyed on a hash of the address.
+// Storage was the first home and lost writes that were still pending when the app was swiped away;
+// the Keychain write is synchronous and survives that. Older sessions are moved over on first read
+// (`migrateSessionsToKeychain`).
 import { toHex } from "../util"
 import { hashWith } from "../util"
 import { AnisetteIdentityRef } from "./anisette"
@@ -34,6 +35,61 @@ export function sessionKey(email: string): string {
   return `developer_session.${accountHash(email)}`
 }
 
+interface SecretStore {
+  get(key: string): string | null
+  set(key: string, value: string): boolean
+  remove(key: string): void
+}
+
+function keychain(): SecretStore | null {
+  const kc: any = (globalThis as any).Keychain
+  if (typeof kc?.get !== "function" || typeof kc?.set !== "function" || typeof kc?.remove !== "function") return null
+  return kc as SecretStore
+}
+
+function readSecret(key: string): string | null {
+  const store = keychain()
+  if (store === null) return null
+  try {
+    const value = store.get(key)
+    return typeof value === "string" && value.length > 0 ? value : null
+  } catch {
+    return null
+  }
+}
+
+function writeSecret(key: string, text: string): boolean {
+  const store = keychain()
+  if (store === null) return false
+  try {
+    return store.set(key, text) === true
+  } catch {
+    return false
+  }
+}
+
+function removeSecret(key: string): void {
+  const store = keychain()
+  if (store === null) return
+  try {
+    store.remove(key)
+  } catch {
+  }
+}
+
+function normaliseSession(value: unknown): SavedSession | null {
+  if (value === null || typeof value !== "object") return null
+  const saved = value as Record<string, unknown>
+  if (typeof saved.token !== "string" || typeof saved.adsid !== "string" || saved.token === "") return null
+  return {
+    adsid: saved.adsid,
+    token: saved.token,
+    expiresAt: typeof saved.expiresAt === "number" ? saved.expiresAt : 0,
+    duration: typeof saved.duration === "number" ? saved.duration : 0,
+    anisette: (saved.anisette as AnisetteIdentityRef | undefined) ?? { server: "", identityKey: "" },
+  }
+}
+
 export function saveSession(email: string, token: AppToken, anisette: AnisetteIdentityRef): SavedSession {
   const session: SavedSession = {
     adsid: token.adsid,
@@ -42,25 +98,54 @@ export function saveSession(email: string, token: AppToken, anisette: AnisetteId
     duration: token.duration,
     anisette,
   }
-  Storage.set(sessionKey(email), session)
+  const key = sessionKey(email)
+  if (!writeSecret(key, JSON.stringify(session))) Storage.set(key, session)
+  else Storage.remove(key)
   return session
 }
 
 export function loadSession(email: string): SavedSession | null {
-  const saved = Storage.get<SavedSession>(sessionKey(email))
-  if (saved === null || typeof saved !== "object") return null
-  if (typeof saved.token !== "string" || typeof saved.adsid !== "string" || saved.token === "") return null
-  return {
-    adsid: saved.adsid,
-    token: saved.token,
-    expiresAt: typeof saved.expiresAt === "number" ? saved.expiresAt : 0,
-    duration: typeof saved.duration === "number" ? saved.duration : 0,
-    anisette: saved.anisette ?? { server: "", identityKey: "" },
+  const key = sessionKey(email)
+  const text = readSecret(key)
+  if (text !== null) {
+    try {
+      return normaliseSession(JSON.parse(text))
+    } catch {
+      return null
+    }
   }
+  const legacy = normaliseSession(Storage.get<unknown>(key))
+  if (legacy === null) return null
+  if (writeSecret(key, JSON.stringify(legacy))) Storage.remove(key)
+  return legacy
 }
 
 export function clearSession(email: string): void {
-  Storage.remove(sessionKey(email))
+  const key = sessionKey(email)
+  removeSecret(key)
+  Storage.remove(key)
+}
+
+/** Moves every session still sitting in `Storage` into the Keychain. Returns how many moved. */
+export function migrateSessionsToKeychain(): number {
+  let keys: string[]
+  try {
+    keys = Storage.keys().filter(key => key.startsWith("developer_session."))
+  } catch {
+    return 0
+  }
+  let moved = 0
+  for (const key of keys) {
+    const session = normaliseSession(Storage.get<unknown>(key))
+    if (session === null) {
+      Storage.remove(key)
+      continue
+    }
+    if (!writeSecret(key, JSON.stringify(session))) continue
+    Storage.remove(key)
+    moved++
+  }
+  return moved
 }
 
 /**
