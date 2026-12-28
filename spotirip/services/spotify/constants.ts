@@ -1,0 +1,12 @@
+export const CLIENT_ID_HEX: string = "65b708073fc0480ea92a077233ca87bd"
+export const PLAYPLAY_CLIENT_ID: string = "65b708073fc0480ea92a077233ca87bd"
+export const CLIENT_VERSION: string = "1.3.12.2781"
+export const APP_VERSION: string = "131202781"
+export const PLAYPLAY_VERSION: number = 5
+export const PLAYPLAY_TOKEN: string = "02a83952e82860a15248ff77b7aba9bd"
+export const CLIENT_TOKEN_CLIENT_VERSION: string = "0.0.0"
+export const SPOTIFY_VERSION_CODE: number = 127700358
+export const VERSION_STRING: string = "go-librespot dev"
+export const SYSTEM_INFORMATION: string = "go-librespot dev; Go go1.24.0 (linux amd64)"
+export const DH_PRIME_HEX: string = "ffffffffffffffffc90fdaa22168c234c4c6628b80dc1cd129024e088a67cc74020bbea63b139b22514a08798e3404ddef9519b3cd3a431b302b0a6df25f14374fe1356d6d51c245e485b576625e7ec6f44c42e9a63a3620ffffffffffffffff"
+export const SERVER_SIGNATURE_MODULUS_HEX: string = "ace0460bffc230aff46bfec3bfbf863da191c6cc336c93a14fb3b01612acac6af180e7f614d9429dbe2e346643e362d2327a1a0d923baedd1402b18155056104d52c96a44c1ecc024ad4b20c001f17edc22fc43521c8f0cbaed2add72b0f9db3c5321a2afe59f35a0dac68f1fa621efb2c8d0cb7392d9247e3d7351a6dbd24c2ae255b88ffab73298a0bcccd0c58673189e8bd3480784a5fc96b899d956bfc86d74f33a6781796c9c32d0d32a5abcd0527e2f710a39613c42f99c027bfed049c3c275804b6b219f9c12f02e94863eca1b642a09d4825f8b39dd0e86af9484da1c2ba863042ea9db3086c190e48b39d66eb0006a25aeea11b13873cd719e655bd"

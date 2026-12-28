@@ -1,0 +1,6 @@
+export { applyFlacMetadataFile, readFlacMetadata } from "./flac"
+export type { FlacComment, FlacCover, FlacMetadata } from "./flac"
+export { applyOggMetadataFile, readOggMetadata, readOggVorbisTag } from "./ogg"
+export { convertSpACToM4A, isSpACHeader } from "./spac"
+export { mp4TagsFromFlac, readMp4Tags, retagMp4File } from "./mp4"
+export type { Mp4Cover, Mp4Tags } from "./mp4"

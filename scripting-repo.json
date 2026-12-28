@@ -75,6 +75,15 @@
         "music",
         "downloader"
       ]
+    },
+    {
+      "slug": "spotirip",
+      "path": "spotirip",
+      "tags": [
+        "spotify",
+        "music",
+        "downloader"
+      ]
     }
   ]
 }
