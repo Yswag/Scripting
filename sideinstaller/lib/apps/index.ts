@@ -3,16 +3,19 @@
 export {
   expiryOf, forgetInstalled, installedRecords, loadRefreshScope, recordAfterRefresh, recordOfInstall, rememberInstalled,
   saveInstalledRecords, saveRefreshScope, updateCertificateStatus, updateDeviceStates, updateInstalledDates,
+  updateRefreshFailure,
   type CertificateStatus, type DeviceState, type InstallFacts, type InstalledRecord, type RefreshScope,
 } from "./record"
 export {
-  certificateBlocksRefresh, certificateStatusOf, statusOfRecord,
+  certificateBlocksRefresh, certificateStatusOf, listsCertificate, statusOfRecord,
   type CertificateReading, type ListedCertificate,
 } from "./certificates"
 export {
-  conflictingSignature, deviceAppFrom, deviceStateOf, refreshableOnDevice, splitApplicationIdentifier,
+  conflictingSignature, deviceAppFrom, deviceStateOf, isSignedElsewhere, missingRecords, refreshableOnDevice,
+  splitApplicationIdentifier,
   type DeviceApp, type DeviceFacts, type DeviceProfile,
 } from "./reconcile"
+export { APP_GROUPS_ENTITLEMENT, appGroupsOf, lackingEntitlements, supersededProfiles } from "./profiles"
 export {
   countNeedingRefresh, daysLeft, daysUntil, isExpired, urgencyOf,
   type ExpiryUrgency,

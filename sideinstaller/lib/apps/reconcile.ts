@@ -18,6 +18,7 @@ export interface DeviceApp {
   bundleIdentifier: string
   /** The team Apple believes signed it; null when the reply carried no entitlements. */
   teamIdentifier: string | null
+  entitlements: PlistDict
 }
 
 /** One profile the device holds, as `misagent` describes it. */
@@ -65,12 +66,23 @@ export function conflictingSignature(info: PlistDict, claimed: string): string |
 
 /** One app as `installation_proxy` describes it: the bundle id it answered under, and its team. */
 export function deviceAppFrom(bundleIdentifier: string, info: PlistDict): DeviceApp {
-  const entitlements = entitlementsOf(info)
-  const team = entitlements === null ? undefined : str(entitlements, "com.apple.developer.team-identifier")
-  if (typeof team === "string" && team.length > 0) return { bundleIdentifier, teamIdentifier: team }
-  const application = entitlements === null ? undefined : str(entitlements, "application-identifier")
+  const entitlements = entitlementsOf(info) ?? {}
+  const team = str(entitlements, "com.apple.developer.team-identifier")
+  if (typeof team === "string" && team.length > 0) return { bundleIdentifier, teamIdentifier: team, entitlements }
+  const application = str(entitlements, "application-identifier")
   const split = typeof application === "string" ? splitApplicationIdentifier(application) : null
-  return { bundleIdentifier, teamIdentifier: split?.team ?? null }
+  return { bundleIdentifier, teamIdentifier: split?.team ?? null, entitlements }
+}
+
+export function missingRecords(records: readonly InstalledRecord[], apps: readonly DeviceApp[]): InstalledRecord[] {
+  if (apps.length === 0) return []
+  const present = new Set(apps.map(app => app.bundleIdentifier))
+  return records.filter(record => !present.has(record.identifier))
+}
+
+export function isSignedElsewhere(record: InstalledRecord, app: DeviceApp): boolean {
+  const ours = record.teamId.trim()
+  return app.teamIdentifier !== null && ours.length > 0 && app.teamIdentifier.toUpperCase() !== ours.toUpperCase()
 }
 
 /**
@@ -85,10 +97,7 @@ export function deviceStateOf(record: InstalledRecord, facts: DeviceFacts): Devi
   const app = facts.apps.find(candidate => candidate.bundleIdentifier === record.identifier)
   if (app === undefined) return "missing"
 
-  const ours = record.teamId.trim()
-  if (app.teamIdentifier !== null && ours.length > 0 && app.teamIdentifier.toUpperCase() !== ours.toUpperCase()) {
-    return "foreign"
-  }
+  if (isSignedElsewhere(record, app)) return "foreign"
 
   const held = facts.profiles.filter(candidate => candidate.applicationIdentifier === record.identifier)
   let latest: number | null = null

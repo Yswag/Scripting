@@ -61,6 +61,7 @@ export interface InstalledRecord {
   /** How this app was signed. Defaults to "appleId" for records written before custom certs. */
   signerKind?: "appleId" | "customCert"
   capabilities: string[]
+  refreshFailure: string | null
 }
 
 /** What an install tells the store. */
@@ -107,6 +108,7 @@ export function recordOfInstall(facts: InstallFacts): InstalledRecord {
     checkedAt: null,
     signerKind: facts.signerKind ?? "appleId",
     capabilities: [...(facts.capabilities ?? [])],
+    refreshFailure: null,
   }
 }
 
@@ -114,6 +116,7 @@ export function recordOfInstall(facts: InstallFacts): InstalledRecord {
 export function recordAfterRefresh(record: InstalledRecord, profile: ProvisioningProfile, now = new Date()): InstalledRecord {
   return {
     ...record,
+    refreshFailure: null,
     expiresAt: profile.expirationDate?.toISOString() ?? null,
     refreshedAt: (profile.plist.CreationDate instanceof Date
       ? profile.plist.CreationDate
@@ -151,6 +154,7 @@ export function installedRecords(store: KeyValueStore = globalStore()): Installe
       capabilities: Array.isArray(record.capabilities)
         ? record.capabilities.filter(id => typeof id === "string")
         : [],
+      refreshFailure: typeof record.refreshFailure === "string" ? record.refreshFailure : null,
     }))
 }
 
@@ -198,6 +202,15 @@ export function updateCertificateStatus(
   const index = records.findIndex(record => record.identifier === identifier)
   if (index < 0) return records
   records[index] = { ...records[index], certificateStatus: status }
+  saveInstalledRecords(records, store)
+  return records
+}
+
+export function updateRefreshFailure(
+  identifier: string, reason: string, store: KeyValueStore = globalStore(),
+): InstalledRecord[] {
+  const records = installedRecords(store)
+    .map(record => record.identifier === identifier ? { ...record, refreshFailure: reason } : record)
   saveInstalledRecords(records, store)
   return records
 }

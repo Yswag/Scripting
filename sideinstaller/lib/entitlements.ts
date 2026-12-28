@@ -31,6 +31,7 @@ export interface Capability {
   group: CapabilityGroup
   /** On by default: what a sideloaded app usually wants, and what free Apple IDs are known to get. */
   recommended: boolean
+  entitlement: string | null
 }
 
 /**
@@ -41,19 +42,19 @@ export interface Capability {
  * the Beta half is shown at all: Apple, not this list, decides what a team may enable.
  */
 export const CAPABILITIES: readonly Capability[] = [
-  { id: "INCREASED_MEMORY_LIMIT", name: "Increased Memory Limit", group: "memory", recommended: true },
-  { id: "EXTENDED_VIRTUAL_ADDRESSING", name: "Extended Virtual Addressing", group: "memory", recommended: true },
-  { id: "INCREASED_DEBUGGING_MEMORY_LIMIT", name: "Increased Debugging Memory Limit", group: "memory", recommended: true },
+  { id: "INCREASED_MEMORY_LIMIT", name: "Increased Memory Limit", group: "memory", recommended: true, entitlement: "com.apple.developer.kernel.increased-memory-limit" },
+  { id: "EXTENDED_VIRTUAL_ADDRESSING", name: "Extended Virtual Addressing", group: "memory", recommended: true, entitlement: "com.apple.developer.kernel.extended-virtual-addressing" },
+  { id: "INCREASED_DEBUGGING_MEMORY_LIMIT", name: "Increased Debugging Memory Limit", group: "memory", recommended: true, entitlement: "com.apple.developer.kernel.increased-debugging-memory-limit" },
 
-  { id: "APP_GROUPS", name: "App Groups", group: "other", recommended: false },
-  { id: "GAME_CENTER", name: "Game Center", group: "other", recommended: false },
-  { id: "IN_APP_PURCHASE", name: "In-App Purchase", group: "other", recommended: false },
-  { id: "INTER_APP_AUDIO", name: "Inter-App Audio", group: "other", recommended: false },
-  { id: "HEALTHKIT", name: "HealthKit", group: "other", recommended: false },
-  { id: "HOMEKIT", name: "HomeKit", group: "other", recommended: false },
-  { id: "PERSONAL_VPN", name: "Personal VPN", group: "other", recommended: false },
-  { id: "WIRELESS_ACCESSORY_CONFIGURATION", name: "Wireless Accessory Configuration", group: "other", recommended: false },
-  { id: "DATA_PROTECTION", name: "Data Protection", group: "other", recommended: false },
+  { id: "APP_GROUPS", name: "App Groups", group: "other", recommended: false, entitlement: "com.apple.security.application-groups" },
+  { id: "GAME_CENTER", name: "Game Center", group: "other", recommended: false, entitlement: "com.apple.developer.game-center" },
+  { id: "IN_APP_PURCHASE", name: "In-App Purchase", group: "other", recommended: false, entitlement: null },
+  { id: "INTER_APP_AUDIO", name: "Inter-App Audio", group: "other", recommended: false, entitlement: "inter-app-audio" },
+  { id: "HEALTHKIT", name: "HealthKit", group: "other", recommended: false, entitlement: "com.apple.developer.healthkit" },
+  { id: "HOMEKIT", name: "HomeKit", group: "other", recommended: false, entitlement: "com.apple.developer.homekit" },
+  { id: "PERSONAL_VPN", name: "Personal VPN", group: "other", recommended: false, entitlement: "com.apple.developer.networking.vpn.api" },
+  { id: "WIRELESS_ACCESSORY_CONFIGURATION", name: "Wireless Accessory Configuration", group: "other", recommended: false, entitlement: "com.apple.external-accessory.wireless-configuration" },
+  { id: "DATA_PROTECTION", name: "Data Protection", group: "other", recommended: false, entitlement: "com.apple.developer.default-data-protection" },
 ]
 
 /** The default selection: the capabilities upstream ticks when the picker opens. */
@@ -88,6 +89,20 @@ export function capabilitiesHeldBy(features: PlistDict, granted: readonly string
 
 export function capabilitiesToRestore(recorded: readonly string[], features: PlistDict): string[] {
   return recorded.filter(id => id !== APP_GROUPS_CAPABILITY && !remoteCapabilityEnabled(features, id))
+}
+
+export function capabilitiesClaimedBy(entitlements: PlistDict): string[] {
+  return CAPABILITIES
+    .filter(({ id, entitlement }) => {
+      if (entitlement === null || id === APP_GROUPS_CAPABILITY) return false
+      const value = entitlements[entitlement]
+      return value !== undefined && value !== false
+    })
+    .map(capability => capability.id)
+}
+
+export function entitlementName(entitlement: string): string {
+  return CAPABILITIES.find(capability => capability.entitlement === entitlement)?.name ?? entitlement
 }
 
 /** Start from Apple's enabled state, using recommendations only where the portal has no answer. */

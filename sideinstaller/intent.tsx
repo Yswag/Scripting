@@ -7,6 +7,8 @@
 import { Intent, Script } from "scripting"
 import { createEngine } from "./lib/engine"
 import { initI18n, t } from "./lib/i18n"
+import { refreshReport } from "./lib/refresh"
+import { ExpiryReminders, systemReminders } from "./lib/reminders"
 
 /** Past this a run is not going to answer; the system's own limit is close behind it. */
 const RUN_LIMIT_MS = 25_000
@@ -33,7 +35,7 @@ async function run() {
   await initI18n()
 
   const wanted = wantedApps()
-  const engine = createEngine({ t })
+  const engine = createEngine({ t, reminders: new ExpiryReminders(systemReminders, t) })
   const refreshable = engine.refreshableApps
   const identifiers = wanted.length === 0
     ? undefined
@@ -48,20 +50,15 @@ async function run() {
   }
 
   const pending = engine.refreshApps(identifiers, { background: true })
-  const summary = await Promise.race([
+  const finished = await Promise.race([
     pending,
     new Promise<null>(resolve => {
       setTimeout(() => resolve(null), RUN_LIMIT_MS)
     }),
   ])
-  if (summary === null) {
-    Script.exit(Intent.text(t("intent.timeout")))
-    return
-  }
-
-  Script.exit(Intent.text(
-    summary.message ?? t("intent.done", { refreshed: summary.refreshed, total: summary.total }),
-  ))
+  const summary = finished ?? engine.refreshSummary
+  if (finished === null) await engine.syncReminders()
+  Script.exit(Intent.text(refreshReport(summary, t)))
 }
 
 run().catch(error => {

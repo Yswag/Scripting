@@ -27,7 +27,12 @@ export interface CertificateReading {
 
 /** Serials are hex and Apple is not consistent about case or padding, so they are compared folded. */
 function fold(serial: string): string {
-  return serial.trim().toLowerCase()
+  return serial.trim().toLowerCase().replace(/^0+(?=.)/, "")
+}
+
+export function listsCertificate(serial: string | null, listed: readonly string[]): boolean {
+  const wanted = fold(serial ?? "")
+  return wanted.length === 0 || listed.some(candidate => fold(candidate) === wanted)
 }
 
 function dateOf(iso: string | null): Date | null {

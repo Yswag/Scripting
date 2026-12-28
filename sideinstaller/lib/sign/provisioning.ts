@@ -8,7 +8,7 @@
 // not cover the plist it carries cannot pass as valid.
 import { Bytes, equal } from "../util"
 import { asDict, parsePlist, str, type PlistDict, type PlistValue } from "../util"
-import { certificatePublicKey, derChildren, derContent, derRead, DerError } from "./asn1"
+import { certificatePublicKey, derChildren, derContent, derRead, DerError, parseCertificateSummary } from "./asn1"
 
 /** The OID of `signedData`, which is what a profile is wrapped in. */
 const OID_SIGNED_DATA = "1.2.840.113549.1.7.2"
@@ -142,6 +142,16 @@ export function isWildcardProfile(profile: ProvisioningProfile): boolean {
 
 export function isPersonalTeamProfile(profile: ProvisioningProfile): boolean {
   return profile.plist.LocalProvision === true
+}
+
+export function certificateSerialsOf(profile: ProvisioningProfile): string[] {
+  return profile.developerCertificates.flatMap(certificate => {
+    try {
+      return [parseCertificateSummary(certificate).serialHex]
+    } catch {
+      return []
+    }
+  })
 }
 
 /** Whether `profile.developerCertificates` authorizes `certificateDer` (by DER or RSA modulus). */

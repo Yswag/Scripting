@@ -68,7 +68,8 @@ function RecordRow({ record, owned }: { record: InstalledRecord, owned: boolean 
   const look = lookOf(record.identifier, record.teamId)
   const gone = record.deviceState === "missing" || record.deviceState === "foreign"
   const canRefresh = owned && !gone && !status.busy
-  const failure = job?.state === "failed" && job.reason.length > 0 ? job.reason : engine.jitFailureOf(record.identifier)
+  const refreshFailure = status.busy || gone ? null : record.refreshFailure
+  const failure = refreshFailure ?? engine.jitFailureOf(record.identifier)
 
   return (
     <VStack
