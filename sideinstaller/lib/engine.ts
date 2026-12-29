@@ -57,8 +57,8 @@ import {
 } from "./rpp"
 import { builtInReflectionAvailable, effectiveConnection, loadConnectionSettings, saveConnectionSettings, type PairingMode } from "./connection"
 import {
-  clearLockdownRecord, directReachability, loadLockdownRecord, lockdownRecordXml, saveLockdownRecord,
-  type DirectInterface, type DirectReachability, type LockdownRecord,
+  clearLockdownRecord, directReachability, exportLockdownRecord, loadLockdownRecord, lockdownRecordXml, saveLockdownRecord,
+  type DirectInterface, type DirectReachability, type LockdownExportFormat, type LockdownRecord,
 } from "./direct"
 import { awaitReflectorClient, reflectorStatus, startReflector, type ReflectorStatus } from "./reflector"
 import { DdiError, ensureDeveloperImage, type DdiStage } from "./ddi"
@@ -1396,6 +1396,11 @@ export class Engine {
     if (file === null) return null
     return exportPairingRecord(file, (Storage.get<string>("device.udid") ?? "").trim(),
       (Storage.get<string>("device.name") ?? "").trim(), format)
+  }
+
+  /** Serialized Lockdownd record for file export or clipboard. Contains the host private key. */
+  lockdownExport(format: LockdownExportFormat): Bytes | string | null {
+    return exportLockdownRecord(format)
   }
 
   /** The iPhone the last successful pairing was with, or null when none has paired. */

@@ -72,19 +72,27 @@ async function removeLockdownFile(): Promise<void> {
 }
 
 async function exportFile(): Promise<void> {
-  const formats: PairingExportFormat[] = ["xml", "binary", "json"]
+  const lockdown = engine.pairingMode === "lockdown"
+  const choices: { label: string, format: PairingExportFormat }[] = lockdown
+    ? [{ label: "XML plist", format: "xml" }, { label: "Binary plist", format: "binary" }]
+    : [{ label: "XML plist", format: "xml" }, { label: "Binary plist", format: "binary" }, { label: "JSON", format: "json" }]
   const choice = await Dialog.actionSheet({
     title: t("pairing.export"),
-    actions: [{ label: "XML plist" }, { label: "Binary plist" }, { label: "JSON" }],
+    actions: choices.map(option => ({ label: option.label })),
   })
-  if (choice !== 0 && choice !== 1 && choice !== 2) return
-  const format = formats[choice]
-  const output = engine.pairingExport(format)
+  if (typeof choice !== "number" || choice < 0 || choice >= choices.length) return
+  const format = choices[choice].format
+  const output = lockdown
+    ? engine.lockdownExport(format === "json" ? "xml" : format)
+    : engine.pairingExport(format)
   if (output === null) return
   try {
     const data = typeof output === "string" ? Data.fromString(output) : Data.fromUint8Array(output)
     if (data === null) throw new Error("Could not encode pairing record")
-    await DocumentPicker.exportFiles({ files: [{ data, name: `SideInstaller-pairing.${format === "json" ? "json" : "mobiledevicepairing"}` }] })
+    const name = lockdown
+      ? "SideInstaller-lockdown.plist"
+      : `SideInstaller-pairing.${format === "json" ? "json" : "mobiledevicepairing"}`
+    await DocumentPicker.exportFiles({ files: [{ data, name }] })
   } catch (error) {
     await Dialog.alert(t("pairing.exportFailed", { message: error instanceof Error ? error.message : String(error) }))
   }
@@ -92,7 +100,7 @@ async function exportFile(): Promise<void> {
 
 async function exportClipboard(): Promise<void> {
   try {
-    const output = engine.pairingExport("xml")
+    const output = engine.pairingMode === "lockdown" ? engine.lockdownExport("xml") : engine.pairingExport("xml")
     if (typeof output === "string") await Pasteboard.setString(output)
   } catch (error) {
     await Dialog.alert(t("pairing.exportFailed", { message: error instanceof Error ? error.message : String(error) }))
@@ -133,6 +141,8 @@ export function PairingPage() {
   const actions = lockdown
     ? [
       { key: "importLockdown", systemImage: "square.and.arrow.down", title: t("pairing.importLockdown"), run: () => { void importLockdownFile() }, shown: true },
+      { key: "exportLockdown", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() }, shown: exists },
+      { key: "exportLockdownClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() }, shown: exists },
       { key: "removeLockdown", systemImage: "trash", title: t("pairing.removeLockdown"), run: () => { void removeLockdownFile() }, shown: exists },
     ].filter(action => action.shown)
     : [

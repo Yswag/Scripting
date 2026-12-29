@@ -1,4 +1,4 @@
-import { fromUtf8, parsePlist, writeXml, type Bytes, type PlistDict, type PlistValue } from "../util"
+import { fromUtf8, parsePlist, writeBinaryPlist, writeXml, type Bytes, type PlistDict, type PlistValue } from "../util"
 
 export interface LockdownRecord {
   hostId: string
@@ -137,8 +137,17 @@ export function loadLockdownRecord(): LockdownRecord | null {
   }
 }
 
+export type LockdownExportFormat = "xml" | "binary"
+
 export function lockdownRecordXml(): string | null {
   return loadLockdownRecord() === null ? null : storedXml()
+}
+
+export function exportLockdownRecord(format: LockdownExportFormat): Bytes | string | null {
+  const xml = lockdownRecordXml()
+  if (xml === null) return null
+  if (format === "xml") return xml
+  return writeBinaryPlist(dictionaryOf(xml))
 }
 
 export function hasLockdownRecord(): boolean {

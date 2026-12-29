@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.7 — 2026-12-29
+
+- Lockdownd 配對模式可以匯出配對檔與複製到剪貼簿。
+
 ## 0.5.6 — 2026-12-29
 
 - 修正安裝 LiveContainer + SideStore 時失敗，並顯示「A signed resource has been added, modified, or deleted」的問題。
