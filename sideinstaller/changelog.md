@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.6 — 2026-12-29
+
+- 修正安裝 LiveContainer + SideStore 時失敗，並顯示「A signed resource has been added, modified, or deleted」的問題。
+
 ## 0.5.5 — 2026-12-28
 
 - 修正切換帳號或登入後，把 App 從多工滑掉再開就跳回上一個帳號、甚至要重新登入的問題：登入狀態、選中的帳號、團隊與簽名金鑰改存到鑰匙圈。

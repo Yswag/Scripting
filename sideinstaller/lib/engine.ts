@@ -3490,7 +3490,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
             await yieldToRuntime()
           },
         }).catch((error: unknown) => { throw machOTooLarge(error, target.appPath) })
-        ctx.say("install.signed", { bundles: 1 + signed.nested.length, libraries: signed.libraries.length })
+        ctx.say("install.signed", { bundles: bundleTotal, libraries: signed.libraries.length })
         if (replaces) {
           await removeInstalled(ctx, device, { identifier, name: app.name })
           replaces = false

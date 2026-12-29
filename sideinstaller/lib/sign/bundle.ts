@@ -515,7 +515,7 @@ async function signOne(
 
   // What this bundle gives the envelope of the bundle it sits in.
   const contributions: ResourceEntry[] = [
-    ...resources,
+    ...sealed,
     { path: executableName, digests: signed.digests },
     { path: `${CODE_SIGNATURE_DIR}/CodeResources`, digests: digestBytes(envelopeBytes) },
   ]
