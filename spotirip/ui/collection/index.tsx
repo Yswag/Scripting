@@ -55,11 +55,12 @@ import {
   MediaCard,
   PrimaryPillButton,
   SectionHeader,
-  TrackRow,
   formatCompactCount,
   formatDuration,
   formatTotalDuration,
 } from "../shared/ui"
+import { PlayableTrackRow } from "../shared/play-button"
+import { pressPlay, usePlaybackStatus } from "../shared/playback"
 import { HeroPage } from "./hero-page"
 import { focusIndex, trackRowKey, useTrackSelection, type TrackFocus, type TrackSelection } from "./selection"
 
@@ -459,7 +460,10 @@ export function CollectionScreen({
                   <LazyVStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
                     {data.tracks.map((item: SearchItem, index: number) => (
                       <VStack key={trackRowKey(item, index)} spacing={0} frame={{ maxWidth: "infinity" }}>
-                        <TrackRow
+                        <PlayableTrackRow
+                          app={app}
+                          open={open}
+                          items={data.tracks}
                           item={item}
                           trackNumber={kind === "album" ? index + 1 : undefined}
                           showCover={kind !== "album"}
@@ -590,6 +594,19 @@ export function EpisodeScreen({
 
   const statusOf: DownloadStatusLookup = useDownloadStatus(state.queue, state.saved)
   const status = statusOf(uri)
+  const playStatus = usePlaybackStatus(app, uri)
+  const playEpisode = (): void => {
+    if (!app.state().signedIn) {
+      open({ kind: "login" })
+      return
+    }
+    const titleText: string = title !== "" ? title : uri
+    void pressPlay(app, playStatus, {
+      source: null,
+      lead: { link: uri, title: titleText, artist: show, imageUrl },
+      tracks: async () => [{ link: uri, title: titleText, artist: show, imageUrl }],
+    })
+  }
 
   return (
     <HeroPage
@@ -603,34 +620,38 @@ export function EpisodeScreen({
     >
         <VStack alignment="leading" spacing={16} padding={{ bottom: 32 }} frame={{ maxWidth: "infinity", alignment: "leading" }}>
           <VStack alignment="leading" spacing={16} padding={{ top: 20, horizontal: 16, bottom: 12 }} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-              <HStack frame={{ maxWidth: "infinity" }}>
-                <Spacer />
-                <ZStack shadow={{ color: "rgba(0,0,0,0.45)", radius: 18, x: 0, y: 10 }}>
-                  <Cover url={imageUrl} size={196} radius={10} />
-                </ZStack>
-                <Spacer />
-              </HStack>
-              <VStack alignment="leading" spacing={6} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-                <Text
-                  font="title2"
-                  fontWeight="bold"
-                  foregroundStyle={SPOTIFY_TEXT}
-                  lineLimit={3}
-                  fixedSize={{ horizontal: false, vertical: true }}
-                >
-                  {title !== "" ? title : "載入中"}
-                </Text>
-                {show !== "" ? (
-                  <Text font="subheadline" fontWeight="medium" foregroundStyle={SPOTIFY_TEXT_MUTED} lineLimit={1}>
-                    {show}
-                  </Text>
-                ) : null}
-                {duration > 0 ? (
-                  <Text font="footnote" foregroundStyle={SPOTIFY_TEXT_SUBTLE} monospacedDigit>
-                    {formatDuration(duration)}
-                  </Text>
-                ) : null}
-              </VStack>
+              <Button buttonStyle="plain" frame={{ maxWidth: "infinity" }} accessibilityLabel="播放單集" action={playEpisode}>
+                <VStack alignment="leading" spacing={16} frame={{ maxWidth: "infinity", alignment: "leading" }} contentShape="rect">
+                  <HStack frame={{ maxWidth: "infinity" }}>
+                    <Spacer />
+                    <ZStack shadow={{ color: "rgba(0,0,0,0.45)", radius: 18, x: 0, y: 10 }}>
+                      <Cover url={imageUrl} size={196} radius={10} />
+                    </ZStack>
+                    <Spacer />
+                  </HStack>
+                  <VStack alignment="leading" spacing={6} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+                    <Text
+                      font="title2"
+                      fontWeight="bold"
+                      foregroundStyle={SPOTIFY_TEXT}
+                      lineLimit={3}
+                      fixedSize={{ horizontal: false, vertical: true }}
+                    >
+                      {title !== "" ? title : "載入中"}
+                    </Text>
+                    {show !== "" ? (
+                      <Text font="subheadline" fontWeight="medium" foregroundStyle={SPOTIFY_TEXT_MUTED} lineLimit={1}>
+                        {show}
+                      </Text>
+                    ) : null}
+                    {duration > 0 ? (
+                      <Text font="footnote" foregroundStyle={SPOTIFY_TEXT_SUBTLE} monospacedDigit>
+                        {formatDuration(duration)}
+                      </Text>
+                    ) : null}
+                  </VStack>
+                </VStack>
+              </Button>
               <HStack spacing={12} frame={{ maxWidth: "infinity", alignment: "leading" }}>
                 <PrimaryPillButton
                   title="下載單集"

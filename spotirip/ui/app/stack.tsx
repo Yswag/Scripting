@@ -8,6 +8,7 @@ import { LoginScreen } from "../login"
 import { SettingsScreen } from "../settings"
 import { PacingScreen } from "../settings/pacing"
 import { TemplateScreen } from "../settings/template"
+import { PageBar } from "./page-bar"
 
 export type Route =
   | { kind: "playlist"; uri: string; title?: string; subtitle?: string; imageUrl?: string; accentHex?: string }
@@ -105,18 +106,20 @@ export function RouteStack({ app, root }: { app: AppController; root: (open: Ope
         navigationDestination={
           <NavigationDestination>
             {(routeKey: string) => (
-              <RoutePage
-                key={routeKey}
-                app={app}
-                routeKey={routeKey}
-                open={open}
-                close={() => closeRoute(routeKey)}
-              />
+              <PageBar key={routeKey} app={app}>
+                <RoutePage
+                  key={routeKey}
+                  app={app}
+                  routeKey={routeKey}
+                  open={open}
+                  close={() => closeRoute(routeKey)}
+                />
+              </PageBar>
             )}
           </NavigationDestination>
         }
       >
-        {root(open)}
+        <PageBar app={app}>{root(open)}</PageBar>
       </Group>
     </NavigationStack>
   )

@@ -2,7 +2,7 @@
   "name": "SpotiRip",
   "entry": "index.tsx",
   "runInApp": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "music.note",
   "color": "rgba(29, 185, 84, 1)",
   "description": "Spotify downloader.",

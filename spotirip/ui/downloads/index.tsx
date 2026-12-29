@@ -247,6 +247,7 @@ export function DownloadsScreen({ app, open, exit }: { app: AppController; open:
                       return (
                         <SavedSingleCard
                           key={group.key}
+                          app={app}
                           group={group}
                           onSharePaths={sharePaths}
                           onRequestDelete={(title: string, paths: string[]) => setPendingDelete({ title, paths })}
@@ -257,6 +258,7 @@ export function DownloadsScreen({ app, open, exit }: { app: AppController; open:
                     return (
                       <SavedAlbumCard
                         key={group.key}
+                        app={app}
                         group={group}
                         expanded={isExpanded(expandKey)}
                         onToggle={() => toggleExpand(expandKey)}

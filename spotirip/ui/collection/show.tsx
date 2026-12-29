@@ -19,7 +19,8 @@ import type { OpenRoute } from "../app/stack"
 import { Cover } from "../shared/artwork"
 import { useDownloadStatus, type DownloadStatusLookup } from "../shared/download-status"
 import { SPOTIFY_DANGER, SPOTIFY_GREEN, SPOTIFY_TEXT, SPOTIFY_TEXT_MUTED } from "../shared/theme"
-import { EmptyCard, SecondaryPillButton, TrackRow, formatDate } from "../shared/ui"
+import { EmptyCard, SecondaryPillButton, formatDate } from "../shared/ui"
+import { PlayableTrackRow } from "../shared/play-button"
 import { HeroPage } from "./hero-page"
 import { trackRowKey, useTrackSelection, type TrackSelection } from "./selection"
 
@@ -193,8 +194,11 @@ export function ShowScreen({
 
         <LazyVStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
           {list.items.map((item: EpisodeItem, index: number) => (
-            <TrackRow
+            <PlayableTrackRow
               key={trackRowKey(item, index)}
+              app={app}
+              open={open}
+              items={list.items}
               item={{ ...item, subtitle: formatDate(item.publishedAt) }}
               showCover={false}
               titleLines={2}

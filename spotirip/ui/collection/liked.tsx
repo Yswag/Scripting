@@ -22,8 +22,8 @@ import {
   EmptyCard,
   PrimaryPillButton,
   SecondaryPillButton,
-  TrackRow,
 } from "../shared/ui"
+import { PlayableTrackRow } from "../shared/play-button"
 import { HeroPage } from "./hero-page"
 import { trackRowKey, useTrackSelection, type TrackSelection } from "./selection"
 
@@ -166,8 +166,11 @@ export function LikedSongsScreen({
             <VStack alignment="leading" spacing={16} padding={{ top: 4 }} frame={{ maxWidth: "infinity", alignment: "leading" }}>
               <LazyVStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
                 {tracks.map((item: SearchItem, index: number) => (
-                  <TrackRow
+                  <PlayableTrackRow
                     key={trackRowKey(item, index)}
+                    app={app}
+                    open={open}
+                    items={tracks}
                     item={item}
                     showCover={true}
                     status={statusOf(item.uri)}

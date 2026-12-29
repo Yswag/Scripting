@@ -317,6 +317,17 @@ function RowControl({ status, selection }: { status: QueueStatus | null; selecti
   )
 }
 
+export interface TrackRowProps {
+  item: SearchItem
+  trackNumber?: number
+  showCover?: boolean
+  titleLines?: number
+  status?: QueueStatus | null
+  selection?: RowSelection
+  onPlay?: () => void
+  onDownload: () => void
+}
+
 export function TrackRow({
   item,
   trackNumber,
@@ -324,23 +335,22 @@ export function TrackRow({
   titleLines = 1,
   status = null,
   selection,
+  onPlay,
   onDownload,
-}: {
-  item: SearchItem
-  trackNumber?: number
-  showCover?: boolean
-  titleLines?: number
-  status?: QueueStatus | null
-  selection?: RowSelection
-  onDownload: () => void
-}) {
+}: TrackRowProps) {
   const downloaded: boolean = status === "done" || status === "skipped"
+  const selecting: boolean = selection !== undefined
+  const rowAction: (() => void) | null = selection !== undefined ? selection.onToggle : (onPlay ?? null)
+  const rowLabel: string = !selecting && onPlay !== undefined ? "播放 " + item.name : item.name
   const row = (
     <HStack
       spacing={0}
       padding={{ leading: 16, trailing: 4, vertical: 6 }}
       frame={{ maxWidth: "infinity", alignment: "leading" }}
       contentShape="rect"
+      onTapGesture={() => { rowAction?.() }}
+      accessibilityLabel={rowLabel}
+      accessibilityAddTraits={selection?.selected === true ? ["isButton", "isSelected"] : ["isButton"]}
     >
       <HStack spacing={12} frame={{ maxWidth: "infinity", alignment: "leading" }}>
         {trackNumber !== undefined ? (
@@ -381,28 +391,16 @@ export function TrackRow({
   )
   return (
     <ZStack alignment="trailing" frame={{ maxWidth: "infinity" }}>
-      <Button
-        buttonStyle="plain"
-        frame={{ maxWidth: "infinity" }}
-        allowsHitTesting={selection !== undefined}
-        accessibilityHidden={selection !== undefined}
-        overlay={
-          <Rectangle
-            fill="rgba(0,0,0,0.001)"
-            allowsHitTesting={false}
-            accessibilityHidden={selection === undefined}
-            accessibilityLabel={item.name}
-            accessibilityAddTraits={selection?.selected === true ? ["isButton", "isSelected"] : ["isButton"]}
-          />
-        }
-        action={() => selection?.onToggle()}
-      >
-        {row}
-      </Button>
+      {row}
       {selection === undefined && isDownloadable(status) ? (
-        <Button buttonStyle="plain" accessibilityLabel={"下載 " + item.name} action={onDownload}>
-          <Rectangle fill="rgba(0,0,0,0.001)" frame={{ width: 48, height: 44 }} contentShape="rect" />
-        </Button>
+        <Rectangle
+          fill="rgba(0,0,0,0.001)"
+          frame={{ width: 44, height: 44 }}
+          contentShape="rect"
+          onTapGesture={onDownload}
+          accessibilityLabel={"下載 " + item.name}
+          accessibilityAddTraits={["isButton"]}
+        />
       ) : null}
     </ZStack>
   )

@@ -43,10 +43,10 @@ import {
   MediaCard,
   MediaListRow,
   SectionHeader,
-  TrackRow,
   kindLabel,
   type ChipOption,
 } from "../shared/ui"
+import { PlayableTrackRow } from "../shared/play-button"
 import { useLinkJump, type LinkJump } from "./links"
 
 type SearchFilter = "all" | SearchKind
@@ -135,11 +135,15 @@ function TopResultCard({
 }
 
 function UnifiedResultsView({
+  app,
+  open,
   result,
   statuses,
   onActivate,
   onSelectFilter,
 }: {
+  app: AppController
+  open: OpenRoute
   result: UnifiedSearchResult
   statuses: Record<string, QueueStatus | null>
   onActivate: (item: SearchItem) => void
@@ -160,8 +164,11 @@ function UnifiedResultsView({
           <SectionHeader title="歌曲" trailing={<SeeAllButton action={() => onSelectFilter("track")} />} />
           <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
             {result.tracks.slice(0, 5).map((item: SearchItem) => (
-              <TrackRow
+              <PlayableTrackRow
                 key={item.uri}
+                app={app}
+                open={open}
+                items={result.tracks}
                 item={item}
                 showCover={true}
                 status={statuses[item.uri] ?? null}
@@ -389,6 +396,8 @@ export function SearchScreen({
           ) : filter === "all" ? (
             unified !== null && hasUnifiedResults(unified) ? (
               <UnifiedResultsView
+                app={app}
+                open={open}
                 result={unified}
                 statuses={unifiedStatuses}
                 onActivate={activate}
@@ -402,8 +411,11 @@ export function SearchScreen({
               {results.map((item: SearchItem) => {
                 if (item.kind === "track") {
                   return (
-                    <TrackRow
+                    <PlayableTrackRow
                       key={item.uri}
+                      app={app}
+                      open={open}
+                      items={results}
                       item={item}
                       showCover={true}
                       status={statusOf(item.uri)}

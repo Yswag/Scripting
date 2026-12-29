@@ -1,6 +1,8 @@
 import { AppEvents, useEffect, useState, type ScenePhase } from "scripting"
 import { DownloadQueue } from "../../services/queue"
 import type { QueueItem } from "../../services/queue"
+import { clearStreamCache, createPlayback } from "../../services/playback"
+import type { Playback } from "../../services/playback"
 import { scanSavedTracks, type SavedTrack } from "../downloads/saved"
 import { clearLibraryCache } from "../shared/data"
 import { withoutActiveEntries } from "../shared/download-status"
@@ -40,6 +42,7 @@ export interface AppController {
   subscribe(listener: (state: AppState) => void): () => void
   session(): Promise<SpotifySession>
   userSession(): Promise<SpotifySession | null>
+  playback(): Playback
   settings(): Settings
   configure(patch: Partial<Settings>): AppState
   enqueue(inputs: DownloadInputs): boolean
@@ -146,6 +149,14 @@ export function createAppController(): AppController {
     update(finishedMore ? { queue: items, ...scanOutput() } : { queue: items })
   })
 
+  const playback: Playback = createPlayback({
+    sessionProvider: async (): Promise<SpotifySession> => {
+      const session: SpotifySession | null = await openUser()
+      if (session === null) throw new Error("請先登入 Spotify")
+      return session
+    },
+  })
+
   const gate: DownloadGate = createDownloadGate(
     (): boolean => state.signedIn,
     (inputs: DownloadInputs): void => { queue.enqueue(withoutActiveEntries(inputs, state.queue)) },
@@ -176,6 +187,7 @@ export function createAppController(): AppController {
       return user !== null ? user : openAnonymous()
     },
     userSession: openUser,
+    playback: (): Playback => playback,
     settings: (): Settings => settings,
     configure: (patch: Partial<Settings>): AppState => {
       const previous: Settings = settings
@@ -209,6 +221,8 @@ export function createAppController(): AppController {
     },
     logout: (): void => {
       gate.discard()
+      playback.close()
+      clearStreamCache()
       clearAccount()
       clearLibraryCache()
       userSession = null
@@ -227,6 +241,7 @@ export function createAppController(): AppController {
     close: (): void => {
       clearTimeout(initialScan)
       queue.cancelAll()
+      playback.close()
       disposeDeriveWorker()
       try { AppEvents.scenePhase.removeListener(onScenePhase) } catch {}
     },

@@ -11,7 +11,11 @@ import {
   type Color,
 } from "scripting"
 import type { QueueItem } from "../../services/queue"
+import type { PlayableTrack } from "../../services/playback"
+import type { AppController } from "../app/controller"
 import { Cover } from "../shared/artwork"
+import { LocalPlayArea } from "../shared/play-button"
+import { localPlayRequest } from "../shared/playback"
 import {
   COVER_SIZE,
   SPOTIFY_BORDER,
@@ -341,12 +345,14 @@ function savedTrackDetail(track: SavedTrack, groupArtist: string): string {
 }
 
 export function SavedAlbumCard({
+  app,
   group,
   expanded,
   onToggle,
   onSharePaths,
   onRequestDelete,
 }: {
+  app: AppController
   group: SavedAlbumGroup
   expanded: boolean
   onToggle: () => void
@@ -400,29 +406,46 @@ export function SavedAlbumCard({
         {expanded ? (
           <VStack alignment="leading" spacing={0} padding={{ bottom: 4 }} frame={{ maxWidth: "infinity", alignment: "leading" }}>
             <Rectangle fill={SPOTIFY_BORDER} frame={{ maxWidth: "infinity", minHeight: 0.5, maxHeight: 0.5 }} />
-            {group.tracks.map((track: SavedTrack, index: number) => (
+            {group.tracks.map((track: SavedTrack, index: number) => {
+              const playable: PlayableTrack = {
+                link: track.path,
+                title: track.title,
+                artist: track.artist,
+                imageUrl: group.coverPath,
+                filePath: track.path,
+              }
+              const queue: PlayableTrack[] = group.tracks.map((entry: SavedTrack): PlayableTrack => ({
+                link: entry.path,
+                title: entry.title,
+                artist: entry.artist,
+                imageUrl: group.coverPath,
+                filePath: entry.path,
+              }))
+              return (
               <HStack
                 key={track.path}
                 spacing={10}
                 padding={{ leading: 12, trailing: 8, vertical: 8 }}
                 frame={{ maxWidth: "infinity", alignment: "leading" }}
               >
-                <Text
-                  font="caption"
-                  monospacedDigit
-                  foregroundStyle={SPOTIFY_TEXT_SUBTLE}
-                  frame={{ width: 22, alignment: "center" }}
-                >
-                  {String(track.trackNumber > 0 ? track.trackNumber : index + 1)}
-                </Text>
-                <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-                  <Text font="subheadline" fontWeight="medium" foregroundStyle={SPOTIFY_TEXT} lineLimit={1}>
-                    {track.title}
+                <LocalPlayArea app={app} link={track.path} request={localPlayRequest(queue, playable)} title={track.title}>
+                  <Text
+                    font="caption"
+                    monospacedDigit
+                    foregroundStyle={SPOTIFY_TEXT_SUBTLE}
+                    frame={{ width: 22, alignment: "center" }}
+                  >
+                    {String(track.trackNumber > 0 ? track.trackNumber : index + 1)}
                   </Text>
-                  <Text font="caption2" foregroundStyle={SPOTIFY_TEXT_MUTED} lineLimit={1}>
-                    {savedTrackDetail(track, group.artist)}
-                  </Text>
-                </VStack>
+                  <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+                    <Text font="subheadline" fontWeight="medium" foregroundStyle={SPOTIFY_TEXT} lineLimit={1}>
+                      {track.title}
+                    </Text>
+                    <Text font="caption2" foregroundStyle={SPOTIFY_TEXT_MUTED} lineLimit={1}>
+                      {savedTrackDetail(track, group.artist)}
+                    </Text>
+                  </VStack>
+                </LocalPlayArea>
                 <Menu
                   label={
                     <HStack padding={6}>
@@ -434,7 +457,8 @@ export function SavedAlbumCard({
                   <Button title="刪除" systemImage="trash" role="destructive" action={() => onRequestDelete(track.title, [track.path])} />
                 </Menu>
               </HStack>
-            ))}
+              )
+            })}
           </VStack>
         ) : null}
       </VStack>
@@ -443,15 +467,24 @@ export function SavedAlbumCard({
 }
 
 export function SavedSingleCard({
+  app,
   group,
   onSharePaths,
   onRequestDelete,
 }: {
+  app: AppController
   group: SavedAlbumGroup
   onSharePaths: (paths: string[]) => void
   onRequestDelete: (title: string, paths: string[]) => void
 }) {
   const track: SavedTrack = group.tracks[0]
+  const playable: PlayableTrack = {
+    link: track.path,
+    title: track.title,
+    artist: track.artist,
+    imageUrl: group.coverPath,
+    filePath: track.path,
+  }
   const parts: string[] = []
   if (track.artist !== "") parts.push(track.artist)
   parts.push(track.ext)
@@ -465,15 +498,17 @@ export function SavedSingleCard({
         frame={{ maxWidth: "infinity", alignment: "leading" }}
         background={cardBackground()}
       >
-        {group.coverPath !== "" ? <Cover url={group.coverPath} size={COVER_SIZE.row} radius={6} /> : <FormatBadge ext={track.ext} />}
-        <VStack alignment="leading" spacing={3} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-          <Text font="body" fontWeight="semibold" foregroundStyle={SPOTIFY_TEXT} lineLimit={1}>
-            {track.title}
-          </Text>
-          <Text font="caption" foregroundStyle={SPOTIFY_TEXT_MUTED} lineLimit={1}>
-            {parts.join(" · ")}
-          </Text>
-        </VStack>
+        <LocalPlayArea app={app} link={track.path} request={localPlayRequest([playable], playable)} title={track.title} spacing={12}>
+          {group.coverPath !== "" ? <Cover url={group.coverPath} size={COVER_SIZE.row} radius={6} /> : <FormatBadge ext={track.ext} />}
+          <VStack alignment="leading" spacing={3} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+            <Text font="body" fontWeight="semibold" foregroundStyle={SPOTIFY_TEXT} lineLimit={1}>
+              {track.title}
+            </Text>
+            <Text font="caption" foregroundStyle={SPOTIFY_TEXT_MUTED} lineLimit={1}>
+              {parts.join(" · ")}
+            </Text>
+          </VStack>
+        </LocalPlayArea>
         <Menu
           label={
             <HStack padding={6}>

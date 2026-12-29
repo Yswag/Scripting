@@ -11,6 +11,7 @@ export interface LicenseChoice {
 export interface SelectLicenseOptions {
   allowFallback: boolean
   start?: number
+  streaming?: boolean
 }
 
 function licenseStatus(error: unknown): number {
@@ -32,8 +33,8 @@ async function attemptLicense(session: SpotifySession, fileId: Bytes, interactiv
   }
 }
 
-export async function acquireLicense(session: SpotifySession, fileId: Bytes): Promise<Bytes> {
-  const streamingFirst: boolean = streamingLicense
+export async function acquireLicense(session: SpotifySession, fileId: Bytes, preferStreaming: boolean = false): Promise<Bytes> {
+  const streamingFirst: boolean = preferStreaming || streamingLicense
   const modes: number[] = streamingFirst
     ? [INTERACTIVITY_INTERACTIVE, INTERACTIVITY_DOWNLOAD]
     : [INTERACTIVITY_DOWNLOAD, INTERACTIVITY_INTERACTIVE]
@@ -61,7 +62,7 @@ export async function selectAudioLicense(session: SpotifySession, candidates: Ex
   for (let index = start; index < candidates.length; index += 1) {
     const candidate: ExtendedAudioFileInfo = candidates[index]
     try {
-      const license: Bytes = await acquireLicense(session, candidate.file.fileId)
+      const license: Bytes = await acquireLicense(session, candidate.file.fileId, options.streaming === true)
       return { entry: candidate, license, tried }
     } catch (error) {
       tried.push(audioDescription(candidate))
