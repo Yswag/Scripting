@@ -162,7 +162,10 @@
     "loggingOut": "Bahaa jira…",
     "confirmLogout": "Bahii buufamoota hunda haqii?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Yeroo hunda gaafadhu"
+    "ask": "Yeroo hunda gaafadhu",
+    "output": "Galmee Olkaa’uu",
+    "outputUnavailable": "Galmee kana banuun hin danda’amne. Irra deebi’ii fili.",
+    "resetOutput": "Galmee Durtii Deebisi"
   },
   "errors": {
     "launch": "Jalqabuu hin dandeenye",
@@ -181,6 +184,7 @@
     "device": "Appiin Music sirba kana taphachiisuu hin dandeenye. Herregni inni fayyadamu galmee Apple Music qabaachuu isaa mirkaneessi.",
     "interrupted": "Buusuun addaan citeera. Irra deebi’ii yaali.",
     "other": "Wanti tokko dogoggoreera: {message}",
-    "quality": "Apple qulqullina sagalee kana hin kennu"
+    "quality": "Apple qulqullina sagalee kana hin kennu",
+    "output": "Galmee olkaa’uu banuun hin danda’amne. Qindaa’ina keessatti irra deebi’ii fili."
   }
 }

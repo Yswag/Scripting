@@ -162,7 +162,10 @@
     "loggingOut": "Elsalutanta…",
     "confirmLogout": "Ĉu elsaluti kaj nuligi ĉiujn elŝutojn?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Demandi ĉiufoje"
+    "ask": "Demandi ĉiufoje",
+    "output": "Eliga dosierujo",
+    "outputUnavailable": "Ne eblas aliri la dosierujon. Elektu ĝin denove.",
+    "resetOutput": "Restarigi la defaŭltan dosierujon"
   },
   "errors": {
     "launch": "Ne eblis lanĉi",
@@ -181,6 +184,7 @@
     "device": "La apo Music ne povis ludi ĉi tiun kanton. Certigu ke ĝia konto havas abonon al Apple Music.",
     "interrupted": "La elŝuto estis interrompita. Reprovu.",
     "other": "Io misfunkciis: {message}",
-    "quality": "Apple ne provizas ĉi tiun sonkvaliton"
+    "quality": "Apple ne provizas ĉi tiun sonkvaliton",
+    "output": "Ne eblas aliri la eligan dosierujon. Elektu ĝin denove en la agordoj."
   }
 }

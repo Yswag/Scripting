@@ -162,7 +162,10 @@
     "loggingOut": "Ke haʻalele nei…",
     "confirmLogout": "Haʻalele a hoʻopau i nā hoʻoili a pau?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Nīnau i kēlā me kēia manawa"
+    "ask": "Nīnau i kēlā me kēia manawa",
+    "output": "Waihona Mālama",
+    "outputUnavailable": "ʻAʻole hiki ke komo i ka waihona. E koho hou.",
+    "resetOutput": "Hoʻihoʻi i ka waihona paʻamau"
   },
   "errors": {
     "launch": "ʻAʻole hiki ke hoʻomaka",
@@ -181,6 +184,7 @@
     "device": "ʻAʻole hiki i ka polokalamu Music ke hoʻokani i kēia mele. E hōʻoia he kau inoa Apple Music kā ka moʻokāki āna e hoʻohana nei.",
     "interrupted": "Ua ʻoki ʻia ka hoʻoili. E hoʻāʻo hou.",
     "other": "Ua hewa kekahi mea: {message}",
-    "quality": "ʻAʻole hāʻawi ʻo Apple i kēia kūlana leo"
+    "quality": "ʻAʻole hāʻawi ʻo Apple i kēia kūlana leo",
+    "output": "ʻAʻole hiki ke komo i ka waihona mālama. E koho hou ma Nā Hoʻonohonoho."
   }
 }

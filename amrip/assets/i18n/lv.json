@@ -169,7 +169,10 @@
     "loggingOut": "Izrakstās…",
     "confirmLogout": "Izrakstīties un atcelt visas lejupielādes?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Jautāt katru reizi"
+    "ask": "Jautāt katru reizi",
+    "output": "Izvades mape",
+    "outputUnavailable": "Mapei nevar piekļūt. Izvēlieties to vēlreiz.",
+    "resetOutput": "Atjaunot noklusējuma mapi"
   },
   "errors": {
     "launch": "Neizdevās palaist",
@@ -188,6 +191,7 @@
     "device": "Lietotne Mūzika nevarēja atskaņot šo dziesmu. Pārliecinieties, vai tajā izmantotajam kontam ir Apple Music abonements.",
     "interrupted": "Lejupielāde tika pārtraukta. Mēģiniet vēlreiz.",
     "other": "Kaut kas nogāja greizi: {message}",
-    "quality": "Apple nepiedāvā šo audio kvalitāti"
+    "quality": "Apple nepiedāvā šo audio kvalitāti",
+    "output": "Izvades mapei nevar piekļūt. Izvēlieties to vēlreiz iestatījumos."
   }
 }

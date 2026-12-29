@@ -162,7 +162,10 @@
     "loggingOut": "Nagsa-sign Out…",
     "confirmLogout": "Mag-sign out at kanselahin ang lahat ng download?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Itanong bawat beses"
+    "ask": "Itanong bawat beses",
+    "output": "Folder ng Output",
+    "outputUnavailable": "Hindi ma-access ang folder. Piliin itong muli.",
+    "resetOutput": "Ibalik ang Default na Folder"
   },
   "errors": {
     "launch": "Hindi Makapagsimula",
@@ -181,6 +184,7 @@
     "device": "Hindi ma-play ng Music app ang kantang ito. Siguraduhing may subscription sa Apple Music ang ginagamit na account.",
     "interrupted": "Naputol ang pag-download. Subukan ulit.",
     "other": "May nangyaring mali: {message}",
-    "quality": "Walang ibinibigay na ganitong kalidad ng audio ang Apple"
+    "quality": "Walang ibinibigay na ganitong kalidad ng audio ang Apple",
+    "output": "Hindi ma-access ang folder ng output. Piliin itong muli sa Mga Setting."
   }
 }

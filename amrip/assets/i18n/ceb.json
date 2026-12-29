@@ -147,7 +147,10 @@
     "loggingOut": "Nag-sign Out…",
     "confirmLogout": "Mag-sign out ug kanselahon ang tanang download?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Pangutan-a kada higayon"
+    "ask": "Pangutan-a kada higayon",
+    "output": "Folder sa Output",
+    "outputUnavailable": "Dili ma-access ang folder. Pilia kini pag-usab.",
+    "resetOutput": "Ibalik ang Default nga Folder"
   },
   "errors": {
     "launch": "Dili Makasugod",
@@ -166,6 +169,7 @@
     "device": "Dili mapatokar sa Music app kini nga kanta. Siguroha nga ang gigamit nga account adunay subscription sa Apple Music.",
     "interrupted": "Naputol ang pag-download. Sulayi pag-usab.",
     "other": "Naay nahitabong sayop: {message}",
-    "quality": "Walay gihatag nga mao kini nga kalidad sa audio ang Apple"
+    "quality": "Walay gihatag nga mao kini nga kalidad sa audio ang Apple",
+    "output": "Dili ma-access ang folder sa output. Pilia kini pag-usab sa Mga Setting."
   }
 }

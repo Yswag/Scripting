@@ -162,7 +162,10 @@
     "loggingOut": "Oan it ôfmelden…",
     "confirmLogout": "Ofmelde en alle downloads annulearje?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Elke kear freegje"
+    "ask": "Elke kear freegje",
+    "output": "Utfiermap",
+    "outputUnavailable": "Gjin tagong ta de map. Kies him opnij.",
+    "resetOutput": "Standertmap weromsette"
   },
   "errors": {
     "launch": "Koe net starte",
@@ -181,6 +184,7 @@
     "device": "De app Muzyk koe dit nûmer net ôfspylje. Soargje derfoar dat it akkount dat brûkt wurdt in Apple Music-abonnemint hat.",
     "interrupted": "De download is ûnderbrutsen. Besykje it nochris.",
     "other": "Der gie wat mis: {message}",
-    "quality": "Apple biedt dizze audiokwaliteit net oan"
+    "quality": "Apple biedt dizze audiokwaliteit net oan",
+    "output": "Gjin tagong ta de utfiermap. Kies him opnij yn de ynstellingen."
   }
 }

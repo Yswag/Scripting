@@ -162,7 +162,10 @@
     "loggingOut": "Eo am-pivoahana…",
     "confirmLogout": "Hivoaka sy hanafoana ny fampidinana rehetra?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Anontany isaky ny mandeha"
+    "ask": "Anontany isaky ny mandeha",
+    "output": "Lahatahiry Fitehirizana",
+    "outputUnavailable": "Tsy azo idirana ny lahatahiry. Safidio indray.",
+    "resetOutput": "Averina ny lahatahiry mahazatra"
   },
   "errors": {
     "launch": "Tsy afaka nanomboka",
@@ -181,6 +184,7 @@
     "device": "Tsy afaka nandefa ity hira ity ny fampiharana Music. Ataovy azo antoka fa manana famandrihana Apple Music ny kaonty ampiasainy.",
     "interrupted": "Tapaka ny fampidinana. Andramo indray.",
     "other": "Nisy olana nitranga: {message}",
-    "quality": "Tsy manome ity kalitaon’ny feo ity i Apple"
+    "quality": "Tsy manome ity kalitaon’ny feo ity i Apple",
+    "output": "Tsy azo idirana ny lahatahiry fitehirizana. Safidio indray ao amin’ny Fikirakirana."
   }
 }

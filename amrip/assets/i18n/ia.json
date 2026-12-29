@@ -162,7 +162,10 @@
     "loggingOut": "Claudente session…",
     "confirmLogout": "Clauder session e cancellar tote le discargamentos?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Demandar cata vice"
+    "ask": "Demandar cata vice",
+    "output": "Dossier de destination",
+    "outputUnavailable": "Impossibile acceder al dossier. Selige lo de novo.",
+    "resetOutput": "Restaurar le dossier predefinite"
   },
   "errors": {
     "launch": "Non poteva initiar",
@@ -181,6 +184,7 @@
     "device": "Le application Music non poteva reproducer iste cantion. Assecura te que su conto ha un subscription a Apple Music.",
     "interrupted": "Le discargamento esseva interrumpite. Retenta.",
     "other": "Un cosa ha vadite mal: {message}",
-    "quality": "Apple non provide iste qualitate audio"
+    "quality": "Apple non provide iste qualitate audio",
+    "output": "Impossibile acceder al dossier de destination. Selige lo de novo in le configurationes."
   }
 }

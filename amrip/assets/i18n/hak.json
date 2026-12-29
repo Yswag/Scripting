@@ -147,7 +147,10 @@
     "loggingOut": "登出中…",
     "confirmLogout": "敢愛登出並取消全部下載？",
     "atmos": "Atmos（768 kbps）",
-    "ask": "逐遍都問"
+    "ask": "逐遍都問",
+    "output": "輸出資料夾",
+    "outputUnavailable": "無法度存取，請重新揀",
+    "resetOutput": "還原預設資料夾"
   },
   "errors": {
     "launch": "無法度開",
@@ -166,6 +169,7 @@
     "device": "音樂 App 無法度放這首歌，請確認佢个帳號敢有訂閱 Apple Music。",
     "interrupted": "下載斷忒哩，請過試一擺。",
     "other": "發生錯誤：{message}",
-    "quality": "Apple 無提供這個音質"
+    "quality": "Apple 無提供這個音質",
+    "output": "無法度存取輸出資料夾，請去設定重新揀"
   }
 }

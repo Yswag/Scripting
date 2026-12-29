@@ -162,7 +162,10 @@
     "loggingOut": "Ħierġa…",
     "confirmLogout": "Toħroġ u tikkanċella t-tniżżil kollu?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Staqsi kull darba"
+    "ask": "Staqsi kull darba",
+    "output": "Fowlder tad-Destinazzjoni",
+    "outputUnavailable": "Il-fowlder ma jistax jinfetaħ. Erġa’ agħżlu.",
+    "resetOutput": "Irrestawra l-Fowlder Awtomatiku"
   },
   "errors": {
     "launch": "Ma setax jibda",
@@ -181,6 +184,7 @@
     "device": "L-app Mużika ma setgħetx iddoqq din il-kanzunetta. Kun żgur li l-kont li tuża għandu abbonament ta’ Apple Music.",
     "interrupted": "It-tniżżil ġie interrott. Erġa’ pprova.",
     "other": "Ġrat xi ħaġa ħażina: {message}",
-    "quality": "Apple ma toffrix din il-kwalità tal-awdjo"
+    "quality": "Apple ma toffrix din il-kwalità tal-awdjo",
+    "output": "Il-fowlder tad-destinazzjoni ma jistax jinfetaħ. Erġa’ agħżlu fis-settings."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Osẽhína…",
     "confirmLogout": "Esẽ ha eheja opaite ñemboguejy?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Porandu jepi"
+    "ask": "Porandu jepi",
+    "output": "Marandurendaryru ñongatuha",
+    "outputUnavailable": "Ndaikatúi ojeike marandurendaryrúpe. Eiporavo jey.",
+    "resetOutput": "Emoĩ jey marandurendaryru ijypyguáva"
   },
   "errors": {
     "launch": "Ndaikatúi oñepyrũ",
@@ -181,6 +184,7 @@
     "device": "Music app ndaikatúi ombohyapu ko purahéi. Ehechake mbaʼereko oiporúva oguerekoha Apple Music ñemboheraguapy.",
     "interrupted": "Ñemboguejy ojejoko. Ehaʼã jey.",
     "other": "Oiko peteĩ mbaʼe vai: {message}",
-    "quality": "Apple nomeʼẽi ko pu porãkue"
+    "quality": "Apple nomeʼẽi ko pu porãkue",
+    "output": "Ndaikatúi ojeike marandurendaryru ñongatuhápe. Eiporavo jey Ñembohekópe."
   }
 }

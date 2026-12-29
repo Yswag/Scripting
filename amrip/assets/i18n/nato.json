@@ -162,7 +162,10 @@
     "loggingOut": "Sierra-India-Golf-November-India-November-Golf Oscar-Uniform-Tango",
     "confirmLogout": "Sierra-India-Golf-November Oscar-Uniform-Tango Alfa-November-Delta Charlie-Alfa-November-Charlie-Echo-Lima Alfa-Lima-Lima Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta-Sierra",
     "atmos": "Alfa-Tango-Mike-Oscar-Sierra (768 Kilo-Bravo-Papa-Sierra)",
-    "ask": "Alfa-Sierra-Kilo Echo-Victor-Echo-Romeo-Yankee Tango-India-Mike-Echo"
+    "ask": "Alfa-Sierra-Kilo Echo-Victor-Echo-Romeo-Yankee Tango-India-Mike-Echo",
+    "output": "Oscar-Uniform-Tango-Papa-Uniform-Tango Foxtrot-Oscar-Lima-Delta-Echo-Romeo",
+    "outputUnavailable": "Charlie-Alfa-November-November-Oscar-Tango Alfa-Charlie-Charlie-Echo-Sierra-Sierra Tango-Hotel-India-Sierra Foxtrot-Oscar-Lima-Delta-Echo-Romeo Charlie-Hotel-Oscar-Oscar-Sierra-Echo India-Tango Alfa-Golf-Alfa-India-November",
+    "resetOutput": "Uniform-Sierra-Echo Delta-Echo-Foxtrot-Alfa-Uniform-Lima-Tango Foxtrot-Oscar-Lima-Delta-Echo-Romeo"
   },
   "errors": {
     "launch": "Charlie-Oscar-Uniform-Lima-Delta-November-Tango Sierra-Tango-Alfa-Romeo-Tango",
@@ -181,6 +184,7 @@
     "device": "Tango-Hotel-Echo Mike-Uniform-Sierra-India-Charlie Alfa-Papa-Papa Charlie-Oscar-Uniform-Lima-Delta-November-Tango Papa-Lima-Alfa-Yankee Tango-Hotel-India-Sierra Sierra-Oscar-November-Golf Mike-Alfa-Kilo-Echo Sierra-Uniform-Romeo-Echo Tango-Hotel-Echo Alfa-Charlie-Charlie-Oscar-Uniform-November-Tango India-Tango Uniform-Sierra-Echo-Sierra Hotel-Alfa-Sierra Alfa-November Alfa-Papa-Papa-Lima-Echo Mike-Uniform-Sierra-India-Charlie Sierra-Uniform-Bravo-Sierra-Charlie-Romeo-India-Papa-Tango-India-Oscar-November",
     "interrupted": "Tango-Hotel-Echo Delta-Oscar-Whiskey-November-Lima-Oscar-Alfa-Delta Whiskey-Alfa-Sierra India-November-Tango-Echo-Romeo-Romeo-Uniform-Papa-Tango-Echo-Delta Tango-Romeo-Yankee Alfa-Golf-Alfa-India-November",
     "other": "Sierra-Oscar-Mike-Echo-Tango-Hotel-India-November-Golf Whiskey-Echo-November-Tango Whiskey-Romeo-Oscar-November-Golf {message}",
-    "quality": "Alfa-Papa-Papa-Lima-Echo Delta-Oscar-Echo-Sierra-November-Tango Oscar-Foxtrot-Foxtrot-Echo-Romeo Tango-Hotel-India-Sierra Alfa-Uniform-Delta-India-Oscar Quebec-Uniform-Alfa-Lima-India-Tango-Yankee"
+    "quality": "Alfa-Papa-Papa-Lima-Echo Delta-Oscar-Echo-Sierra-November-Tango Oscar-Foxtrot-Foxtrot-Echo-Romeo Tango-Hotel-India-Sierra Alfa-Uniform-Delta-India-Oscar Quebec-Uniform-Alfa-Lima-India-Tango-Yankee",
+    "output": "Charlie-Alfa-November-November-Oscar-Tango Alfa-Charlie-Charlie-Echo-Sierra-Sierra Tango-Hotel-Echo Oscar-Uniform-Tango-Papa-Uniform-Tango Foxtrot-Oscar-Lima-Delta-Echo-Romeo Charlie-Hotel-Oscar-Oscar-Sierra-Echo India-Tango Alfa-Golf-Alfa-India-November India-November Sierra-Echo-Tango-Tango-India-November-Golf-Sierra"
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Skrái út…",
     "confirmLogout": "Skrá út og hætta við allt niðurhal?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Spyrja í hvert skipti"
+    "ask": "Spyrja í hvert skipti",
+    "output": "Úttaksmappa",
+    "outputUnavailable": "Ekki næst í möppuna. Veldu hana aftur.",
+    "resetOutput": "Endurheimta sjálfgefna möppu"
   },
   "errors": {
     "launch": "Ekki tókst að ræsa",
@@ -181,6 +184,7 @@
     "device": "Tónlistarforritið gat ekki spilað þetta lag. Gakktu úr skugga um að reikningurinn sem það notar sé með Apple Music-áskrift.",
     "interrupted": "Niðurhalið var rofið. Reyndu aftur.",
     "other": "Eitthvað fór úrskeiðis: {message}",
-    "quality": "Apple býður ekki upp á þessi hljóðgæði"
+    "quality": "Apple býður ekki upp á þessi hljóðgæði",
+    "output": "Ekki næst í úttaksmöppuna. Veldu hana aftur í stillingum."
   }
 }

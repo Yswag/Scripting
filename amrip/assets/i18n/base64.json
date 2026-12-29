@@ -162,7 +162,10 @@
     "loggingOut": "U2lnbmluZyBPdXTigKY=",
     "confirmLogout": "U2lnbiBvdXQgYW5kIGNhbmNlbCBhbGwgZG93bmxvYWRzPw==",
     "atmos": "QXRtb3MgKDc2OCBrYnBzKQ==",
-    "ask": "QXNrIEV2ZXJ5IFRpbWU="
+    "ask": "QXNrIEV2ZXJ5IFRpbWU=",
+    "output": "T3V0cHV0IEZvbGRlcg==",
+    "outputUnavailable": "Q2Fubm90IGFjY2VzcyB0aGlzIGZvbGRlci4gQ2hvb3NlIGl0IGFnYWluLg==",
+    "resetOutput": "VXNlIERlZmF1bHQgRm9sZGVy"
   },
   "errors": {
     "launch": "Q291bGRu4oCZdCBTdGFydA==",
@@ -181,6 +184,7 @@
     "device": "VGhlIE11c2ljIGFwcCBjb3VsZG7igJl0IHBsYXkgdGhpcyBzb25nLiBNYWtlIHN1cmUgdGhlIGFjY291bnQgaXQgdXNlcyBoYXMgYW4gQXBwbGUgTXVzaWMgc3Vic2NyaXB0aW9uLg==",
     "interrupted": "VGhlIGRvd25sb2FkIHdhcyBpbnRlcnJ1cHRlZC4gVHJ5IGFnYWluLg==",
     "other": "U29tZXRoaW5nIHdlbnQgd3Jvbmc6 {message}",
-    "quality": "QXBwbGUgZG9lc27igJl0IG9mZmVyIHRoaXMgYXVkaW8gcXVhbGl0eQ=="
+    "quality": "QXBwbGUgZG9lc27igJl0IG9mZmVyIHRoaXMgYXVkaW8gcXVhbGl0eQ==",
+    "output": "Q2Fubm90IGFjY2VzcyB0aGUgb3V0cHV0IGZvbGRlci4gQ2hvb3NlIGl0IGFnYWluIGluIFNldHRpbmdzLg=="
   }
 }

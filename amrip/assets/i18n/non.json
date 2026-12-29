@@ -162,7 +162,10 @@
     "loggingOut": "Gengr út…",
     "confirmLogout": "Ganga út ok hætta ǫllum niðurhǫlum?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Spyr á hverju sinni"
+    "ask": "Spyr á hverju sinni",
+    "output": "Hirzluskrín",
+    "outputUnavailable": "Eigi má skrínit opna. Vel þat aptr.",
+    "resetOutput": "Endrreis upphafligt skrín"
   },
   "errors": {
     "launch": "Mátti eigi hefja",
@@ -181,6 +184,7 @@
     "device": "Music-forrit mátti eigi spila þenna sǫng. Gá at reikningrinn hafi Apple Music-áskrift.",
     "interrupted": "Niðurhal rofnaði. Reyn aptr.",
     "other": "Eitthvert fór úrskeiðis: {message}",
-    "quality": "Apple býðr eigi þessa hljóðgǿði"
+    "quality": "Apple býðr eigi þessa hljóðgǿði",
+    "output": "Eigi má hirzluskrínit opna. Vel þat aptr í stillingum."
   }
 }

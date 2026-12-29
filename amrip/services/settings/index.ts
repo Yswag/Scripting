@@ -1,5 +1,6 @@
 import type { AudioQuality } from "../hls"
 import type { LyricsFormat } from "../lyrics"
+import { DEFAULT_OUTPUT, parseOutput, type OutputLocation } from "../output"
 import type { QueueSettings } from "../queue"
 
 const KEY = "amrip.settings"
@@ -16,6 +17,7 @@ export interface Settings extends Required<Omit<QueueSettings, "quality">> {
   language: Language | null
   playback: boolean
   savedOrder: SavedOrder
+  output: OutputLocation
 }
 
 export const AUDIO_QUALITIES: AudioQuality[] = ["lossless", "atmos", "high", "low"]
@@ -34,6 +36,7 @@ export const DEFAULT_SETTINGS: Settings = {
   language: null,
   playback: true,
   savedOrder: "recent",
+  output: DEFAULT_OUTPUT,
 }
 
 function lyricsFormat(value: unknown, fallback: LyricsFormat | null): LyricsFormat | null {
@@ -53,6 +56,7 @@ export function parseSettings(value: any): Settings {
     language: typeof value?.language === "string" && /^[a-zA-Z][a-zA-Z0-9-]{1,23}$/.test(value.language) ? value.language : null,
     playback: value?.playback !== false,
     savedOrder: SAVED_ORDERS.find(order => order === value?.savedOrder) ?? DEFAULT_SETTINGS.savedOrder,
+    output: parseOutput(value?.output),
   }
 }
 

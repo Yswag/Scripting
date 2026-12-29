@@ -162,7 +162,10 @@
     "loggingOut": "S’annunzia giu…",
     "confirmLogout": "S’annunziar giu ed interrumper tut las telechargiadas?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Dumandar mintga giada"
+    "ask": "Dumandar mintga giada",
+    "output": "Ordinatur da destinaziun",
+    "outputUnavailable": "Nagin access a l’ordinatur. Tscherna el danovamain.",
+    "resetOutput": "Restaurar l’ordinatur da standard"
   },
   "errors": {
     "launch": "Impussibel d’aviar",
@@ -181,6 +184,7 @@
     "device": "L’app Musica n’ha betg pudì reproducir questa chanzun. Controllescha ch’il conto ch’ella dovra haja in abunament d’Apple Music.",
     "interrupted": "La telechargiada è vegnida interrutta. Emprova danovamain.",
     "other": "Igl è capità insatge: {message}",
-    "quality": "Apple na porscha betg questa qualitad d’audio"
+    "quality": "Apple na porscha betg questa qualitad d’audio",
+    "output": "Nagin access a l’ordinatur da destinaziun. Tscherna el danovamain en ils parameters."
   }
 }

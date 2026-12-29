@@ -162,7 +162,10 @@
     "loggingOut": "Disconnessione…",
     "confirmLogout": "Uscire e annullare tutti i download?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Chiedi ogni volta"
+    "ask": "Chiedi ogni volta",
+    "output": "Cartella di destinazione",
+    "outputUnavailable": "Impossibile accedere alla cartella. Sceglila di nuovo.",
+    "resetOutput": "Ripristina cartella predefinita"
   },
   "errors": {
     "launch": "Impossibile avviare",
@@ -181,6 +184,7 @@
     "device": "L’app Musica non ha potuto riprodurre questo brano. Assicurati che l’account in uso abbia un abbonamento a Apple Music.",
     "interrupted": "Il download è stato interrotto. Riprova.",
     "other": "Qualcosa è andato storto: {message}",
-    "quality": "Apple non offre questa qualità audio"
+    "quality": "Apple non offre questa qualità audio",
+    "output": "Impossibile accedere alla cartella di destinazione. Sceglila di nuovo nelle impostazioni."
   }
 }

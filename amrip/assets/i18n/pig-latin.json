@@ -162,7 +162,10 @@
     "loggingOut": "Igningsay Outway…",
     "confirmLogout": "Ignsay outway andway ancelcay allway ownloadsday?",
     "atmos": "Atmosway (768 kbpsay)",
-    "ask": "Askway Everyway imeTay"
+    "ask": "Askway Everyway imeTay",
+    "output": "Outputway Olderfay",
+    "outputUnavailable": "Annotcay accessway isthay olderfay. Oosechay itway againway.",
+    "resetOutput": "Useway Efaultday Olderfay"
   },
   "errors": {
     "launch": "Ouldncay’tay Artstay",
@@ -181,6 +184,7 @@
     "device": "Ethay Usicmay appway ouldncay’tay ayplay isthay ongsay. Akemay uresay ethay accountway itway usesway ashay anway Appleway Usicmay ubscriptionsay.",
     "interrupted": "Ethay ownloadday asway interruptedway. Tryay againway.",
     "other": "Omethingsay entway ongwray: {message}",
-    "quality": "Appleway oesnday’tay offerway isthay audioway alityquay"
+    "quality": "Appleway oesnday’tay offerway isthay audioway alityquay",
+    "output": "Annotcay accessway ethay outputway olderfay. Oosechay itway againway inway Ettingssay."
   }
 }

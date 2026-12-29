@@ -147,7 +147,10 @@
     "loggingOut": "正在登出喔…",
     "confirmLogout": "要登出然後把正在抓的都取消喔？",
     "atmos": "Atmos（768 kbps）",
-    "ask": "每次都要問啦"
+    "ask": "每次都要問啦",
+    "output": "丟去哪個資料夾",
+    "outputUnavailable": "進不去啦，重選一個",
+    "resetOutput": "換回原本那個"
   },
   "errors": {
     "launch": "打不開捏",
@@ -166,6 +169,7 @@
     "device": "「音樂」播不了這首，確認一下有沒有買 Apple Music 嘿",
     "interrupted": "抓到一半斷掉惹，再試一次",
     "other": "出包惹啦：{message}",
-    "quality": "蘋果沒給這個音質捏"
+    "quality": "蘋果沒給這個音質捏",
+    "output": "輸出資料夾進不去啦，去設定重選一個"
   }
 }

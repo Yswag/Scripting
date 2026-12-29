@@ -162,7 +162,10 @@
     "loggingOut": "Kijelentkezés…",
     "confirmLogout": "Kijelentkezel és megszakítod az összes letöltést?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Minden alkalommal kérdez"
+    "ask": "Minden alkalommal kérdez",
+    "output": "Célmappa",
+    "outputUnavailable": "A mappa nem érhető el. Válaszd ki újra.",
+    "resetOutput": "Alapértelmezett mappa visszaállítása"
   },
   "errors": {
     "launch": "Nem sikerült elindítani",
@@ -181,6 +184,7 @@
     "device": "A Zene alkalmazás nem tudta lejátszani ezt a dalt. Győződj meg róla, hogy a használt fiók rendelkezik Apple Music előfizetéssel.",
     "interrupted": "A letöltés megszakadt. Próbáld újra.",
     "other": "Hiba történt: {message}",
-    "quality": "Az Apple nem biztosít ilyen hangminőséget"
+    "quality": "Az Apple nem biztosít ilyen hangminőséget",
+    "output": "A célmappa nem érhető el. Válaszd ki újra a beállításokban."
   }
 }

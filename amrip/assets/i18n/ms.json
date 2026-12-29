@@ -147,7 +147,10 @@
     "loggingOut": "Sedang Daftar Keluar…",
     "confirmLogout": "Daftar keluar dan batalkan semua muat turun?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Tanya setiap kali"
+    "ask": "Tanya setiap kali",
+    "output": "Folder Destinasi",
+    "outputUnavailable": "Folder tidak dapat diakses. Pilih semula.",
+    "resetOutput": "Pulihkan Folder Lalai"
   },
   "errors": {
     "launch": "Tidak Dapat Dimulakan",
@@ -166,6 +169,7 @@
     "device": "Apl Muzik tidak dapat memainkan lagu ini. Pastikan akaun yang digunakan mempunyai langganan Apple Music.",
     "interrupted": "Muat turun terganggu. Cuba lagi.",
     "other": "Ralat berlaku: {message}",
-    "quality": "Apple tidak menyediakan kualiti audio ini"
+    "quality": "Apple tidak menyediakan kualiti audio ini",
+    "output": "Folder destinasi tidak dapat diakses. Pilih semula dalam Tetapan."
   }
 }

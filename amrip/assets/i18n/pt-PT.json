@@ -162,7 +162,10 @@
     "loggingOut": "A terminar sessão…",
     "confirmLogout": "Terminar sessão e cancelar todas as transferências?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Perguntar sempre"
+    "ask": "Perguntar sempre",
+    "output": "Pasta de destino",
+    "outputUnavailable": "Não é possível aceder à pasta. Escolha-a novamente.",
+    "resetOutput": "Repor pasta predefinida"
   },
   "errors": {
     "launch": "Não foi possível iniciar",
@@ -181,6 +184,7 @@
     "device": "A app Música não conseguiu reproduzir esta música. Certifique-se de que a conta que utiliza tem uma assinatura Apple Music.",
     "interrupted": "A transferência foi interrompida. Tente novamente.",
     "other": "Ocorreu um erro: {message}",
-    "quality": "A Apple não disponibiliza esta qualidade de áudio"
+    "quality": "A Apple não disponibiliza esta qualidade de áudio",
+    "output": "Não é possível aceder à pasta de destino. Escolha-a novamente nas Definições."
   }
 }

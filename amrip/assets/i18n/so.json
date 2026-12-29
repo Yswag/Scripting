@@ -162,7 +162,10 @@
     "loggingOut": "Waa laga baxayaa…",
     "confirmLogout": "Ma ka baxdaa oo ma joojisaa dhammaan soo dejinta?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Weydii mar kasta"
+    "ask": "Weydii mar kasta",
+    "output": "Galka Kaydinta",
+    "outputUnavailable": "Lama geli karo galka. Mar kale dooro.",
+    "resetOutput": "Soo Celi Galka Caadiga ah"
   },
   "errors": {
     "launch": "Lama bilaabi karin",
@@ -181,6 +184,7 @@
     "device": "Abka Music wuu awoodi waayay inuu daaro heestan. Hubi in akoonka uu isticmaalayo leeyahay rukunka Apple Music.",
     "interrupted": "Soo dejintii way go’day. Mar kale isku day.",
     "other": "Wax baa khaldamay: {message}",
-    "quality": "Apple ma bixiso tayadan codka"
+    "quality": "Apple ma bixiso tayadan codka",
+    "output": "Lama geli karo galka kaydinta. Mar kale ka dooro Dejinta."
   }
 }

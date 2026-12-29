@@ -175,7 +175,10 @@
     "loggingOut": "Odjavljanje…",
     "confirmLogout": "Se odjaviti in preklicati vse prenose?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Vprašaj vsakič"
+    "ask": "Vprašaj vsakič",
+    "output": "Ciljna mapa",
+    "outputUnavailable": "Dostop do mape ni mogoč. Izberite jo znova.",
+    "resetOutput": "Obnovi privzeto mapo"
   },
   "errors": {
     "launch": "Zagon ni uspel",
@@ -194,6 +197,7 @@
     "device": "Aplikacija Glasba ni mogla predvajati te skladbe. Prepričajte se, da ima račun, ki ga uporablja, naročnino na Apple Music.",
     "interrupted": "Prenos je bil prekinjen. Poskusite znova.",
     "other": "Nekaj je šlo narobe: {message}",
-    "quality": "Apple ne ponuja te kakovosti zvoka"
+    "quality": "Apple ne ponuja te kakovosti zvoka",
+    "output": "Dostop do ciljne mape ni mogoč. Izberite jo znova v nastavitvah."
   }
 }

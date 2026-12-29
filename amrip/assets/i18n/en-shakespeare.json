@@ -162,7 +162,10 @@
     "loggingOut": "Taking Leave…",
     "confirmLogout": "Take leave and forbear all fetches?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ask thou each time"
+    "ask": "Ask thou each time",
+    "output": "Chamber of Keeping",
+    "outputUnavailable": "This chamber is barred to us. Prithee, choose it anew.",
+    "resetOutput": "Restore the Wonted Chamber"
   },
   "errors": {
     "launch": "Could Not Begin",
@@ -181,6 +184,7 @@
     "device": "The Music player could not sound this song. See that its account holdeth an Apple Music covenant.",
     "interrupted": "The fetch was broken off. Try once more.",
     "other": "Some ill befell: {message}",
-    "quality": "Apple bestoweth no such quality of sound"
+    "quality": "Apple bestoweth no such quality of sound",
+    "output": "The chamber of keeping is barred to us. Prithee, choose it anew in Ordinances."
   }
 }

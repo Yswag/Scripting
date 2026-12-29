@@ -162,7 +162,10 @@
     "loggingOut": "Signing Out…",
     "confirmLogout": "Sign out and all downloads cancel?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Every time, ask you must"
+    "ask": "Every time, ask you must",
+    "output": "Output Folder, This Is",
+    "outputUnavailable": "Access this folder, I cannot. Choose it again, you must.",
+    "resetOutput": "To the Default Folder, Return"
   },
   "errors": {
     "launch": "Start, It Could Not",
@@ -181,6 +184,7 @@
     "device": "Play this song, the Music app could not. An Apple Music subscription, verify it has.",
     "interrupted": "Interrupted, the download was. Try again.",
     "other": "Wrong, something went: {message}",
-    "quality": "This audio quality, Apple offers not"
+    "quality": "This audio quality, Apple offers not",
+    "output": "Access the output folder, I cannot. In Settings, choose it again, you must."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "A’ clàradh a-mach…",
     "confirmLogout": "A bheil thu airson clàradh a-mach agus sgur de gach luchdadh a-nuas?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Faighnich gach turas"
+    "ask": "Faighnich gach turas",
+    "output": "Pasgan às-chuir",
+    "outputUnavailable": "Chan fhaighear cothrom air a’ phasgan. Tagh a-rithist e.",
+    "resetOutput": "Aisig am pasgan bunaiteach"
   },
   "errors": {
     "launch": "Cha b’ urrainn tòiseachadh",
@@ -181,6 +184,7 @@
     "device": "Cha b’ urrainn dhan aplacaid Ceòl an t-òran seo a chluich. Dèan cinnteach gu bheil fo-sgrìobhadh Apple Music aig a’ chunntas a tha i a’ cleachdadh.",
     "interrupted": "Chaidh stad a chur air an luchdadh a-nuas. Feuch ris a-rithist.",
     "other": "Chaidh rudeigin ceàrr: {message}",
-    "quality": "Chan eil Apple a’ tabhann a’ chàileachd fuaime seo"
+    "quality": "Chan eil Apple a’ tabhann a’ chàileachd fuaime seo",
+    "output": "Chan fhaighear cothrom air a’ phasgan às-chuir. Tagh a-rithist e sna roghainnean."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Signing Out…",
     "confirmLogout": "Sign out and abandon all acquisitions?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ask Each Time"
+    "ask": "Ask Each Time",
+    "output": "Destination Folder",
+    "outputUnavailable": "I’m afraid this folder is inaccessible. Kindly choose it again.",
+    "resetOutput": "Reinstate the Default Folder"
   },
   "errors": {
     "launch": "Failed to Commence",
@@ -181,6 +184,7 @@
     "device": "The Music app couldn’t play this track. Do ensure the account holds an Apple Music subscription.",
     "interrupted": "The acquisition was interrupted. Do try again.",
     "other": "Something went rather awry: {message}",
-    "quality": "Apple doesn’t supply this audio quality for this track"
+    "quality": "Apple doesn’t supply this audio quality for this track",
+    "output": "I’m afraid the destination folder is inaccessible. Kindly choose it again in Preferences."
   }
 }

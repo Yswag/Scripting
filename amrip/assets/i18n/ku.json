@@ -162,7 +162,10 @@
     "loggingOut": "Tê derketin…",
     "confirmLogout": "Derkevî û hemû daxistinan betal bikî?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Her carî bipirse"
+    "ask": "Her carî bipirse",
+    "output": "Peldanka Derketinê",
+    "outputUnavailable": "Gihîştina peldankê ne mumkin e. Dîsa hilbijêre.",
+    "resetOutput": "Peldanka Standard Vegerîne"
   },
   "errors": {
     "launch": "Dest pê nekir",
@@ -181,6 +184,7 @@
     "device": "Sepana Muzîkê nikarî vê stranê lêde. Piştrast be ku hesabê wê abonetiya Apple Music heye.",
     "interrupted": "Daxistin hat birîn. Dîsa bicirbîne.",
     "other": "Tiştek çewt çû: {message}",
-    "quality": "Apple vê kalîteya deng pêşkêş nake"
+    "quality": "Apple vê kalîteya deng pêşkêş nake",
+    "output": "Gihîştina peldanka derketinê ne mumkin e. Di mîhengan de dîsa hilbijêre."
   }
 }

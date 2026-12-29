@@ -162,7 +162,10 @@
     "loggingOut": "Ana fita…",
     "confirmLogout": "A fita kuma a soke duk saukewa?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Tambaya kowane lokaci"
+    "ask": "Tambaya kowane lokaci",
+    "output": "Babban Fayil na Ajiya",
+    "outputUnavailable": "Ba a iya shiga babban fayil ɗin ba. Sake zaɓen sa.",
+    "resetOutput": "Maido da Babban Fayil na Asali"
   },
   "errors": {
     "launch": "Ba a iya farawa ba",
@@ -181,6 +184,7 @@
     "device": "Manhajar Music ba ta iya kunna wannan waƙar ba. Tabbatar asusun da take amfani da shi yana da biyan kuɗin Apple Music.",
     "interrupted": "An katse saukewa. Sake gwadawa.",
     "other": "Wani abu ya tafi ba daidai ba: {message}",
-    "quality": "Apple ba ya samar da wannan ingancin sauti"
+    "quality": "Apple ba ya samar da wannan ingancin sauti",
+    "output": "Ba a iya shiga babban fayil na ajiya ba. Sake zaɓen sa a Saituna."
   }
 }

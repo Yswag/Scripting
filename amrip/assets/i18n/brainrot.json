@@ -162,7 +162,10 @@
     "loggingOut": "Dipping…",
     "confirmLogout": "Log off and cancel all yoinks?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ask Every Time"
+    "ask": "Ask Every Time",
+    "output": "Drop Spot",
+    "outputUnavailable": "Folder ghosted us fr. Pick it again.",
+    "resetOutput": "Back to the OG Folder"
   },
   "errors": {
     "launch": "Instant L on Launch",
@@ -181,6 +184,7 @@
     "device": "Music app fumbled playback. Check your Apple Music sub.",
     "interrupted": "Yoink got interrupted. Run it back.",
     "other": "We’re cooked: {message}",
-    "quality": "Apple didn’t drop this audio quality fr"
+    "quality": "Apple didn’t drop this audio quality fr",
+    "output": "Output folder ghosted us fr. Pick it again in Settings, no cap."
   }
 }

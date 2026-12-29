@@ -162,7 +162,10 @@
     "loggingOut": "Cerrando sesión…",
     "confirmLogout": "¿Cerrar sesión y cancelar todas las descargas?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Preguntar cada vez"
+    "ask": "Preguntar cada vez",
+    "output": "Carpeta de destino",
+    "outputUnavailable": "No se puede acceder a la carpeta. Vuelve a elegirla.",
+    "resetOutput": "Restaurar carpeta predeterminada"
   },
   "errors": {
     "launch": "No se pudo iniciar",
@@ -181,6 +184,7 @@
     "device": "La app Música no pudo reproducir esta canción. Asegúrate de que la cuenta que usa tenga una suscripción a Apple Music.",
     "interrupted": "Se interrumpió la descarga. Intenta de nuevo.",
     "other": "Algo salió mal: {message}",
-    "quality": "Apple no ofrece esta calidad de audio"
+    "quality": "Apple no ofrece esta calidad de audio",
+    "output": "No se puede acceder a la carpeta de destino. Vuelve a elegirla en Configuración."
   }
 }

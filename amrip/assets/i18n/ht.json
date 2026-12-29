@@ -162,7 +162,10 @@
     "loggingOut": "Ap dekonekte…",
     "confirmLogout": "Dekonekte epi anile tout telechajman yo?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Mande chak fwa"
+    "ask": "Mande chak fwa",
+    "output": "Dosye Destinasyon",
+    "outputUnavailable": "Pa ka jwenn aksè nan dosye a. Chwazi l ankò.",
+    "resetOutput": "Remete dosye pa defo a"
   },
   "errors": {
     "launch": "Pa t kapab kòmanse",
@@ -181,6 +184,7 @@
     "device": "Aplikasyon Music la pa t kapab jwe chante sa a. Asire w kont li itilize a gen yon abònman Apple Music.",
     "interrupted": "Telechajman an te entèwonp. Eseye ankò.",
     "other": "Gen yon bagay ki mal pase: {message}",
-    "quality": "Apple pa ofri kalite odyo sa a"
+    "quality": "Apple pa ofri kalite odyo sa a",
+    "output": "Pa ka jwenn aksè nan dosye destinasyon an. Chwazi l ankò nan Paramèt."
   }
 }

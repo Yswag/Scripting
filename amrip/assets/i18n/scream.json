@@ -162,7 +162,10 @@
     "loggingOut": "SIGNING OUT…",
     "confirmLogout": "SIGN OUT AND CANCEL ALL DOWNLOADS?",
     "atmos": "ATMOS (768 KBPS)!",
-    "ask": "ASK EVERY TIME!"
+    "ask": "ASK EVERY TIME!",
+    "output": "OUTPUT FOLDER!",
+    "outputUnavailable": "CANNOT ACCESS THIS FOLDER. CHOOSE IT AGAIN.!",
+    "resetOutput": "USE DEFAULT FOLDER!"
   },
   "errors": {
     "launch": "COULDN’T START!",
@@ -181,6 +184,7 @@
     "device": "THE MUSIC APP COULDN’T PLAY THIS SONG. MAKE SURE THE ACCOUNT IT USES HAS AN APPLE MUSIC SUBSCRIPTION.!",
     "interrupted": "THE DOWNLOAD WAS INTERRUPTED. TRY AGAIN.!",
     "other": "SOMETHING WENT WRONG: {message}!",
-    "quality": "APPLE DOESN’T OFFER THIS AUDIO QUALITY!"
+    "quality": "APPLE DOESN’T OFFER THIS AUDIO QUALITY!",
+    "output": "CANNOT ACCESS THE OUTPUT FOLDER. CHOOSE IT AGAIN IN SETTINGS.!"
   }
 }

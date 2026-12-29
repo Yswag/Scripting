@@ -162,7 +162,10 @@
     "loggingOut": "Yn allgofnodi…",
     "confirmLogout": "Allgofnodi a chanslo pob lawrlwythiad?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Gofyn bob tro"
+    "ask": "Gofyn bob tro",
+    "output": "Ffolder Allbwn",
+    "outputUnavailable": "Methu cyrchu’r ffolder. Dewiswch hi eto.",
+    "resetOutput": "Adfer y Ffolder Ddiofyn"
   },
   "errors": {
     "launch": "Methu Cychwyn",
@@ -181,6 +184,7 @@
     "device": "Methu chwarae’r gân hon yn yr ap Cerddoriaeth. Sicrhewch fod gan y cyfrif y mae’n ei ddefnyddio danysgrifiad Apple Music.",
     "interrupted": "Cafodd y lawrlwytho ei darfu. Rhowch gynnig arall arni.",
     "other": "Aeth rhywbeth o’i le: {message}",
-    "quality": "Nid yw Apple yn cynnig yr ansawdd sain hwn"
+    "quality": "Nid yw Apple yn cynnig yr ansawdd sain hwn",
+    "output": "Methu cyrchu’r ffolder allbwn. Dewiswch hi eto yn y gosodiadau."
   }
 }

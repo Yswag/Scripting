@@ -162,7 +162,10 @@
     "loggingOut": "Lowerin’ the Boat…",
     "confirmLogout": "Abandon ship and scuttle all plunder?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ask Each Voyage"
+    "ask": "Ask Each Voyage",
+    "output": "Treasure Chest",
+    "outputUnavailable": "This chest be locked! Pick it again, matey.",
+    "resetOutput": "Back to the Old Chest"
   },
   "errors": {
     "launch": "Ship Wouldn’t Leave Port",
@@ -181,6 +184,7 @@
     "device": "The Music deck couldn’t sing this shanty. Make sure yer crew holds an Apple Music pass.",
     "interrupted": "Plunder cut short. Give it another go.",
     "other": "Blimey, trouble ahead: {message}",
-    "quality": "Apple hoarded this audio quality fer this shanty"
+    "quality": "Apple hoarded this audio quality fer this shanty",
+    "output": "Yer treasure chest be locked! Pick it again in Ship’s Riggin’, matey."
   }
 }

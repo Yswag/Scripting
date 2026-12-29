@@ -162,7 +162,10 @@
     "loggingOut": "Ag síniú amach…",
     "confirmLogout": "Sínigh amach agus cealaigh gach íoslódáil?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Fiafraigh gach uair"
+    "ask": "Fiafraigh gach uair",
+    "output": "Fillteán Aschuir",
+    "outputUnavailable": "Ní féidir an fillteán a rochtain. Roghnaigh arís é.",
+    "resetOutput": "Athchóirigh an Fillteán Réamhshocraithe"
   },
   "errors": {
     "launch": "Níorbh fhéidir Tús a Chur leis",
@@ -181,6 +184,7 @@
     "device": "Níorbh fhéidir leis an aip Ceol an t-amhrán seo a sheinm. Cinntigh go bhfuil síntiús Apple Music ag an gcuntas atá á úsáid aici.",
     "interrupted": "Cuireadh isteach ar an íoslódáil. Bain triail eile as.",
     "other": "Chuaigh rud éigin mícheart: {message}",
-    "quality": "Ní thairgeann Apple an cháilíocht fuaime seo"
+    "quality": "Ní thairgeann Apple an cháilíocht fuaime seo",
+    "output": "Ní féidir an fillteán aschuir a rochtain. Roghnaigh arís é sna socruithe."
   }
 }

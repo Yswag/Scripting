@@ -162,7 +162,10 @@
     "loggingOut": "Niscennu…",
     "confirmLogout": "Nèsciri e annullari tutti li scaricamenti?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Dumanna ogni vota"
+    "ask": "Dumanna ogni vota",
+    "output": "Cartella di distinazzioni",
+    "outputUnavailable": "Nun si pò tràsiri nnâ cartella. Scègghila arrè.",
+    "resetOutput": "Ripristina la cartella pridifinuta"
   },
   "errors": {
     "launch": "Nun si potti avviari",
@@ -181,6 +184,7 @@
     "device": "L’app Mùsica nun potti riprudùciri sta canzuna. Assicùrati ca lu cuntu chi usa havi n’abbunamentu Apple Music.",
     "interrupted": "Lu scaricamentu vinni ntirruttu. Prova arrè.",
     "other": "Quarchi cosa jìu torta: {message}",
-    "quality": "Apple nun ofri sta qualità audiu"
+    "quality": "Apple nun ofri sta qualità audiu",
+    "output": "Nun si pò tràsiri nnâ cartella di distinazzioni. Scègghila arrè nnê mpustazzioni."
   }
 }

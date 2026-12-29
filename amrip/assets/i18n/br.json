@@ -162,7 +162,10 @@
     "loggingOut": "O tigevreañ…",
     "confirmLogout": "Digevreañ ha nullañ an holl bellgargadennoù?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Goulenn bep gwech"
+    "ask": "Goulenn bep gwech",
+    "output": "Teuliad enrollañ",
+    "outputUnavailable": "N’haller ket tizhout an teuliad. Dibabit anezhañ adarre.",
+    "resetOutput": "Adlakaat an teuliad dre ziouer"
   },
   "errors": {
     "launch": "N’haller ket loc’hañ",
@@ -181,6 +184,7 @@
     "device": "N’hall ket an arload Sonerezh lenn ar ganaouenn-mañ. Gwiriekait he deus ar gont implijet ur c’houmanant Apple Music.",
     "interrupted": "Torret eo bet ar pellgargañ. Klaskit en-dro.",
     "other": "Ur fazi zo c’hoarvezet : {message}",
-    "quality": "Ne ginn ket Apple ar perzhded son-mañ"
+    "quality": "Ne ginn ket Apple ar perzhded son-mañ",
+    "output": "N’haller ket tizhout an teuliad enrollañ. Dibabit anezhañ adarre en arventennoù."
   }
 }

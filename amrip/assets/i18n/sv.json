@@ -162,7 +162,10 @@
     "loggingOut": "Loggar ut…",
     "confirmLogout": "Logga ut och avbryt alla hämtningar?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Fråga varje gång"
+    "ask": "Fråga varje gång",
+    "output": "Målmapp",
+    "outputUnavailable": "Kan inte komma åt mappen. Välj den igen.",
+    "resetOutput": "Återställ standardmapp"
   },
   "errors": {
     "launch": "Kunde inte starta",
@@ -181,6 +184,7 @@
     "device": "Appen Musik kunde inte spela den här låten. Kontrollera att kontot som används har ett Apple Music-abonnemang.",
     "interrupted": "Hämtningen avbröts. Försök igen.",
     "other": "Något gick fel: {message}",
-    "quality": "Apple erbjuder inte den här ljudkvaliteten"
+    "quality": "Apple erbjuder inte den här ljudkvaliteten",
+    "output": "Kan inte komma åt målmappen. Välj den igen i inställningarna."
   }
 }

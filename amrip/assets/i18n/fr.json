@@ -162,7 +162,10 @@
     "loggingOut": "Déconnexion…",
     "confirmLogout": "Se déconnecter et annuler tous les téléchargements\u00a0?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Demander à chaque fois"
+    "ask": "Demander à chaque fois",
+    "output": "Dossier de sortie",
+    "outputUnavailable": "Dossier inaccessible. Choisissez-le à nouveau.",
+    "resetOutput": "Rétablir le dossier par défaut"
   },
   "errors": {
     "launch": "Démarrage impossible",
@@ -181,6 +184,7 @@
     "device": "L’app Musique n’a pas pu lire ce morceau. Vérifiez que le compte utilisé dispose d’un abonnement Apple Music.",
     "interrupted": "Le téléchargement a été interrompu. Réessayez.",
     "other": "Une erreur est survenue\u00a0: {message}",
-    "quality": "Apple ne propose pas cette qualité audio"
+    "quality": "Apple ne propose pas cette qualité audio",
+    "output": "Dossier de sortie inaccessible. Choisissez-le à nouveau dans les réglages."
   }
 }

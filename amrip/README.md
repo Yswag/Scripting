@@ -28,7 +28,7 @@
 3. 在專輯或播放清單可以整張播放或下載；只要其中幾首就按「選取」。
 4. 設定在「資料庫」右上角。
 
-檔案存在 Scripting 的 `Documents/amrip`：
+檔案預設存在 Scripting 的 `Documents/amrip`，可在設定的「輸出目錄」改成 iCloud Drive 或其他 App 的資料夾：
 
 ```
 amrip/
@@ -39,6 +39,8 @@ amrip/
 ```
 
 多片裝的檔名會加上片號，例如 `2-01 歌名.m4a`。
+
+更換輸出目錄不會搬移已下載的檔案。請選專用的資料夾：裡面原有的音訊與影片也會列在下載頁，並可從那裡刪除。
 
 密碼只在登入時使用，不會儲存。登入憑證存在裝置的鑰匙圈。
 
@@ -72,6 +74,9 @@ amrip/
 | `services/local-version/` | 帳號區的同錄音對應 |
 | `services/settings/` | 下載設定、語言與瀏覽區域 |
 | `services/paths/` | 輸出檔名模板 |
+| `services/output/` | 輸出目錄的位置、書籤與可用性 |
+| `services/library/` | 單一資料夾的已下載索引 |
+| `services/shelf/` | 目前輸出目錄的已下載清單 |
 | `services/credentials/` | 鑰匙圈裡的裝置身分與登入憑證 |
 | `services/account/` | 組裝 Store 與 AMP 連線、登入登出 |
 | `services/adi/` | 裝置註冊（ADI）與 AMD 標頭 |

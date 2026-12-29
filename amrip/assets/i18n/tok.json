@@ -162,7 +162,10 @@
     "loggingOut": "mi tawa weka…",
     "confirmLogout": "o tawa weka, o pini e kama jo ale?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "o toki tenpo ale"
+    "ask": "o toki tenpo ale",
+    "output": "poki pi kama jo",
+    "outputUnavailable": "mi ken ala open e poki. o alasa sin e ona.",
+    "resetOutput": "o kepeken poki open"
   },
   "errors": {
     "launch": "mi ken ala open",
@@ -181,6 +184,7 @@
     "device": "ilo Music li ken ala kalama e ni. o lukin e ni: Apple Music li lon.",
     "interrupted": "kama jo li pini ike. o pali sin.",
     "other": "pakala li kama: {message}",
-    "quality": "Apple li pana ala e pona kalama ni"
+    "quality": "Apple li pana ala e pona kalama ni",
+    "output": "mi ken ala open e poki pi kama jo. o alasa sin e ona lon nasin ilo."
   }
 }

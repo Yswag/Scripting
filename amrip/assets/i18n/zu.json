@@ -162,7 +162,10 @@
     "loggingOut": "Iyaphuma…",
     "confirmLogout": "Phuma bese ukhansela konke okulandwayo?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Buza njalo"
+    "ask": "Buza njalo",
+    "output": "Ifolda Yokulondoloza",
+    "outputUnavailable": "Ayikwazi ukufinyelela ifolda. Yikhethe futhi.",
+    "resetOutput": "Buyisela Ifolda Ezenzakalelayo"
   },
   "errors": {
     "launch": "Ayikwazanga ukuqala",
@@ -181,6 +184,7 @@
     "device": "Uhlelo lokusebenza lwe-Music alukwazanga ukudlala le ngoma. Qinisekisa ukuthi i-akhawunti eliyisebenzisayo inokubhaliselwe kwe-Apple Music.",
     "interrupted": "Ukulanda kuphazanyisiwe. Zama futhi.",
     "other": "Kukhona okungahambanga kahle: {message}",
-    "quality": "I-Apple ayinikezi leli khwalithi yomsindo"
+    "quality": "I-Apple ayinikezi leli khwalithi yomsindo",
+    "output": "Ayikwazi ukufinyelela ifolda yokulondoloza. Yikhethe futhi Kuzilungiselelo."
   }
 }

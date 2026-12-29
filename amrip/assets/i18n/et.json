@@ -162,7 +162,10 @@
     "loggingOut": "Väljalogimine…",
     "confirmLogout": "Kas logida välja ja tühistada kõik allalaadimised?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Küsi iga kord"
+    "ask": "Küsi iga kord",
+    "output": "Väljundkaust",
+    "outputUnavailable": "Kaustale puudub juurdepääs. Valige see uuesti.",
+    "resetOutput": "Taasta vaikekaust"
   },
   "errors": {
     "launch": "Käivitamine ebaõnnestus",
@@ -181,6 +184,7 @@
     "device": "Rakendus Muusika ei saanud seda lugu esitada. Veendu, et kasutataval kontol on Apple Musicu tellimus.",
     "interrupted": "Allalaadimine katkes. Proovi uuesti.",
     "other": "Midagi läks valesti: {message}",
-    "quality": "Apple ei paku seda helikvaliteeti"
+    "quality": "Apple ei paku seda helikvaliteeti",
+    "output": "Väljundkaustale puudub juurdepääs. Valige see seadetes uuesti."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Nando fora…",
     "confirmLogout": "Ndare fora e anułar tuti i scaricamenti?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Domanda ogni volta"
+    "ask": "Domanda ogni volta",
+    "output": "Cartela de destinasion",
+    "outputUnavailable": "No se pol verzar ła cartela. Siegliła de novo.",
+    "resetOutput": "Ripristina ła cartela predefinìa"
   },
   "errors": {
     "launch": "Imposìbiłe inisiar",
@@ -181,6 +184,7 @@
     "device": "L’app Mùzica no ga podùo riprodure sta canson. Asicùrete che el conto che ła dopara gabia un abonamento Apple Music.",
     "interrupted": "El scaricamento el ze stà interoto. Proa da novo.",
     "other": "Calcosa no ga funsionà: {message}",
-    "quality": "Apple no ofre sta qualità àudio"
+    "quality": "Apple no ofre sta qualità àudio",
+    "output": "No se pol verzar ła cartela de destinasion. Siegliła de novo inte łe inpostasion."
   }
 }

@@ -147,7 +147,10 @@
     "loggingOut": "로그아웃 중…",
     "confirmLogout": "로그아웃하고 모든 다운로드를 취소하시겠습니까?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "매번 묻기"
+    "ask": "매번 묻기",
+    "output": "출력 폴더",
+    "outputUnavailable": "접근할 수 없습니다. 다시 선택하세요.",
+    "resetOutput": "기본 폴더로 복원"
   },
   "errors": {
     "launch": "시작할 수 없음",
@@ -166,6 +169,7 @@
     "device": "음악 앱에서 이 노래를 재생할 수 없습니다. 사용 중인 계정에 Apple Music 구독이 있는지 확인하세요.",
     "interrupted": "다운로드가 중단되었습니다. 다시 시도하세요.",
     "other": "문제가 발생했습니다: {message}",
-    "quality": "Apple에서 이 음질을 제공하지 않습니다"
+    "quality": "Apple에서 이 음질을 제공하지 않습니다",
+    "output": "출력 폴더에 접근할 수 없습니다. 설정에서 다시 선택하세요."
   }
 }

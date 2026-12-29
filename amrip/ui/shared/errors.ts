@@ -3,6 +3,7 @@ import { strings, type Strings } from "../i18n"
 type Reason = Exclude<keyof Strings["errors"], "launch" | "other">
 
 const RULES: Array<[RegExp, Reason]> = [
+  [/^output: /, "output"],
   [/^mp4: part workers unavailable/, "engine"],
   [/^mp4: part p/, "decrypt"],
   [/offline|not connected to the internet|network connection was lost|cannot find host|could not connect|-1009|-1005|-1004|-1003/i, "offline"],

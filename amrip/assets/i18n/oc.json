@@ -162,7 +162,10 @@
     "loggingOut": "Desconnexion…",
     "confirmLogout": "Se desconnectar e anullar totes los telecargaments ?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Demandar cada vegada"
+    "ask": "Demandar cada vegada",
+    "output": "Dossièr de sortida",
+    "outputUnavailable": "Impossible d’accedir al dossièr. Causissètz-lo tornamai.",
+    "resetOutput": "Restablir lo dossièr per defaut"
   },
   "errors": {
     "launch": "Impossible d’aviar",
@@ -181,6 +184,7 @@
     "device": "L’aplicacion Musica a pas pogut legir aquesta cançon. Asseguratz-vos que lo compte utilizat a un abonament Apple Music.",
     "interrupted": "Lo telecargament es estat interromput. Tornatz ensajar.",
     "other": "Quicòm a anat malament : {message}",
-    "quality": "Apple prepausa pas aquesta qualitat àudio"
+    "quality": "Apple prepausa pas aquesta qualitat àudio",
+    "output": "Impossible d’accedir al dossièr de sortida. Causissètz-lo tornamai dins los paramètres."
   }
 }

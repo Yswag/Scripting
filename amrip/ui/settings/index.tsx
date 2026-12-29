@@ -1,5 +1,6 @@
 import { Button, HStack, List, Picker, Section, Text, Toggle, useState } from "scripting"
 import type { LyricsFormat } from "../../services/lyrics"
+import { DEFAULT_OUTPUT, isDefaultOutput, outputLocationOf, outputName, unusedBookmarkName, type OutputLocation } from "../../services/output"
 import { LYRICS_FORMATS, MAX_CONCURRENCY, QUALITIES, type QualityChoice, type Settings } from "../../services/settings"
 import { useAppState, type AppController } from "../app/controller"
 import { useStrings, type Strings } from "../i18n"
@@ -55,6 +56,49 @@ function DownloadSection({ app }: { app: AppController }) {
         <LyricsPicker title={t.file} value={settings.lyricsFile} change={lyricsFile => change({ lyricsFile })} />
       </Section>
     </>
+  )
+}
+
+function OutputSection({ app }: { app: AppController }) {
+  const t = useStrings().settings
+  const { outputDirectory } = useAppState(app)
+  const [location, setLocation] = useState<OutputLocation>(app.settings().output)
+  const [error, setError] = useState<string | null>(null)
+
+  const change = (output: OutputLocation): void => {
+    app.configure({ output })
+    setLocation(output)
+  }
+
+  const pick = async (): Promise<void> => {
+    setError(null)
+    try {
+      const picked = await DocumentPicker.pickDirectoryBookmark({
+        preferredName: unusedBookmarkName(),
+        ...(outputDirectory === null ? {} : { initialDirectory: outputDirectory }),
+      })
+      if (picked !== null) change(outputLocationOf(picked.path, picked.bookmarkName))
+    } catch (failure) {
+      setError(explainError(failure))
+    }
+  }
+
+  const reset = (): void => {
+    setError(null)
+    change(DEFAULT_OUTPUT)
+  }
+
+  const message = error ?? (outputDirectory === null ? t.outputUnavailable : null)
+  return (
+    <Section>
+      <ListRow
+        label={<Text foregroundStyle="label" fixedSize={{ horizontal: true, vertical: false }}>{t.output}</Text>}
+        trailing={<HStack><Text foregroundStyle="secondaryLabel" lineLimit={1} truncationMode="middle">{outputName(location, outputDirectory)}</Text><Chevron /></HStack>}
+        action={() => { void pick() }}
+      />
+      {message === null ? null : <Text foregroundStyle="systemRed">{message}</Text>}
+      {isDefaultOutput(location) ? null : <Button title={t.resetOutput} action={reset} />}
+    </Section>
   )
 }
 
@@ -120,6 +164,7 @@ export function SettingsScreen({ app, open }: { app: AppController; open: OpenRo
   return (
     <List navigationTitle={t.title} navigationBarTitleDisplayMode="inline">
       <DownloadSection app={app} />
+      <OutputSection app={app} />
       <ContentSection app={app} open={open} />
       <AccountSection app={app} />
     </List>

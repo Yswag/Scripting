@@ -162,7 +162,10 @@
     "loggingOut": "Çykylýar…",
     "confirmLogout": "Çykyp, ähli göçürmeleri ýatyrmalymy?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Her gezek sora"
+    "ask": "Her gezek sora",
+    "output": "Ýatda saklanýan bukja",
+    "outputUnavailable": "Bukja girip bolmady. Ony täzeden saýlaň.",
+    "resetOutput": "Deslapky bukjany dikelt"
   },
   "errors": {
     "launch": "Başladyp bolmady",
@@ -181,6 +184,7 @@
     "device": "Saz programmasy bu aýdymy oýnadyp bilmedi. Ulanylýan hasapda Apple Music abunasynyň bardygyna göz ýetiriň.",
     "interrupted": "Göçürmek kesildi. Gaýtadan synanyşyň.",
     "other": "Bir säwlik ýüze çykdy: {message}",
-    "quality": "Apple bu ses hilini hödürlemeýär"
+    "quality": "Apple bu ses hilini hödürlemeýär",
+    "output": "Ýatda saklanýan bukja girip bolmady. Ony sazlamalarda täzeden saýlaň."
   }
 }

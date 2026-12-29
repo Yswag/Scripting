@@ -162,7 +162,10 @@
     "loggingOut": "Gāþ ūt…",
     "confirmLogout": "Ūtgangan and forbūgan ealle niþerhlædunga?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ǣfre āxian"
+    "ask": "Ǣfre āxian",
+    "output": "Hordfæt",
+    "outputUnavailable": "Þæt fæt ne mæg man openian. Cēos hit eft.",
+    "resetOutput": "Edstaðola þæt gewunelice fæt"
   },
   "errors": {
     "launch": "Ne Mihte Onġinnan",
@@ -181,6 +184,7 @@
     "device": "Sēo Music bōc ne mihte þisne sang plegan. Lōca þæt þīn rīm hæbbe Apple Music ġeþēodnesse.",
     "interrupted": "Sēo niþerhlædung wearþ ābrocen. Funda eft.",
     "other": "Sum þing misġelamp: {message}",
-    "quality": "Apple þās swēg-cyst ne selleþ"
+    "quality": "Apple þās swēg-cyst ne selleþ",
+    "output": "Þæt hordfæt ne mæg man openian. Cēos hit eft on gesetnessum."
   }
 }

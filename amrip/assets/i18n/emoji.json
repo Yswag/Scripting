@@ -147,7 +147,10 @@
     "loggingOut": "🚪⏳…",
     "confirmLogout": "🚪👋 ➕ 🛑⬇️❓",
     "atmos": "🌌🔊 (768 kbps)",
-    "ask": "❓🔁"
+    "ask": "❓🔁",
+    "output": "📤📁",
+    "outputUnavailable": "🚫📁 👉🔄",
+    "resetOutput": "↩️📁"
   },
   "errors": {
     "launch": "💥🚀❌",
@@ -166,6 +169,7 @@
     "device": "🎵📱❌💳🍎",
     "interrupted": "⚡✂️⬇️🔄",
     "other": "⚠️💥 {message}",
-    "quality": "🍎🚫🎚️"
+    "quality": "🍎🚫🎚️",
+    "output": "🚫📤📁 👉⚙️🔄"
   }
 }

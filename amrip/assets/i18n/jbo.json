@@ -162,7 +162,10 @@
     "loggingOut": "ca'o barkla…",
     "confirmLogout": "xu barkla i sisti ro selkibycpa",
     "atmos": "Atmos (768 kbps)",
-    "ask": "ko cpedu ro nu"
+    "ask": "ko cpedu ro nu",
+    "output": "datnyveiste te sorcu",
+    "outputUnavailable": "na kakne lo nu pilno lo datnyveiste .i ko za'u re'u cuxna",
+    "resetOutput": "xruti lo zmiselcu'a datnyveiste"
   },
   "errors": {
     "launch": "na ka'e cfari",
@@ -181,6 +184,7 @@
     "device": "lo la Music samci'e na ka'e zgingau i ko jundi lo nu Apple Music se pleji",
     "interrupted": "lo nu kibycpa cu se sisti i za'u re'u troci",
     "other": "lo srera cu fasni: {message}",
-    "quality": "la .Apple. na dunda lo sance ni xamgu"
+    "quality": "la .Apple. na dunda lo sance ni xamgu",
+    "output": "na kakne lo nu pilno lo te sorcu datnyveiste .i ko za'u re'u cuxna fi lo terpa'i"
   }
 }

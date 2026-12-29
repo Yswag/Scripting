@@ -162,7 +162,10 @@
     "loggingOut": "sIgNiNg OuT…",
     "confirmLogout": "sIgN oUt AnD cAnCeL aLl DoWnLoAdS?",
     "atmos": "aTmOs (768 KbPs)",
-    "ask": "aSk EvErY tImE"
+    "ask": "aSk EvErY tImE",
+    "output": "oUtPuT fOlDeR",
+    "outputUnavailable": "cAnNoT aCcEsS tHiS fOlDeR. cHoOsE iT aGaIn.",
+    "resetOutput": "uSe DeFaUlT fOlDeR"
   },
   "errors": {
     "launch": "cOuLdN’t StArT",
@@ -181,6 +184,7 @@
     "device": "tHe MuSiC aPp CoUlDn’T pLaY tHiS sOnG. mAkE sUrE tHe AcCoUnT iT uSeS hAs An ApPlE mUsIc SuBsCrIpTiOn.",
     "interrupted": "tHe DoWnLoAd WaS iNtErRuPtEd. TrY aGaIn.",
     "other": "sOmEtHiNg WeNt WrOnG: {message}",
-    "quality": "aPpLe DoEsN’t OfFeR tHiS aUdIo QuAlItY"
+    "quality": "aPpLe DoEsN’t OfFeR tHiS aUdIo QuAlItY",
+    "output": "cAnNoT aCcEsS tHe OuTpUt FoLdEr. ChOoSe It AgAiN iN sEtTiNgS."
   }
 }

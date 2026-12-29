@@ -162,7 +162,10 @@
     "loggingOut": "ይወጽእ ኣሎ…",
     "confirmLogout": "ወጺእካ ኩሎም ዝወርዱ ትሰርዞም?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "ኩሉ ግዜ ሕተት"
+    "ask": "ኩሉ ግዜ ሕተት",
+    "output": "ናይ መቐመጢ ሓቛፊ",
+    "outputUnavailable": "ነቲ ሓቛፊ ክትበጽሖ ኣይተኻእለን። ደጊምካ ምረጾ።",
+    "resetOutput": "ናብ ነባሪ ሓቛፊ ምለስ"
   },
   "errors": {
     "launch": "ምጅማር ኣይተኻእለን",
@@ -181,6 +184,7 @@
     "device": "መተግበሪ Music ነዛ ደርፊ ክጻወታ ኣይከኣለን። ዝጥቀመሉ ኣካውንት ምዝገባ Apple Music ከም ዘለዎ ኣረጋግጽ።",
     "interrupted": "ምውራድ ተቋሪጹ። እንደገና ፈትን።",
     "other": "ሓደ ጸገም ኣጋጢሙ: {message}",
-    "quality": "Apple ነዚ ጽሬት ድምጺ ኣይህብን"
+    "quality": "Apple ነዚ ጽሬት ድምጺ ኣይህብን",
+    "output": "ነቲ ናይ መቐመጢ ሓቛፊ ክትበጽሖ ኣይተኻእለን። ኣብ ቅጥዕታት ደጊምካ ምረጾ።"
   }
 }

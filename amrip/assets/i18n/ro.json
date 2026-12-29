@@ -169,7 +169,10 @@
     "loggingOut": "Se deconectează…",
     "confirmLogout": "Te deconectezi și anulezi toate descărcările?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Întreabă de fiecare dată"
+    "ask": "Întreabă de fiecare dată",
+    "output": "Dosar de destinație",
+    "outputUnavailable": "Dosarul nu poate fi accesat. Alege-l din nou.",
+    "resetOutput": "Restabilește dosarul implicit"
   },
   "errors": {
     "launch": "Pornirea a eșuat",
@@ -188,6 +191,7 @@
     "device": "Aplicația Muzică nu a putut reda această melodie. Asigură-te că contul folosit are un abonament Apple Music.",
     "interrupted": "Descărcarea a fost întreruptă. Încearcă din nou.",
     "other": "Ceva nu a mers bine: {message}",
-    "quality": "Apple nu oferă această calitate audio"
+    "quality": "Apple nu oferă această calitate audio",
+    "output": "Dosarul de destinație nu poate fi accesat. Alege-l din nou în Setări."
   }
 }

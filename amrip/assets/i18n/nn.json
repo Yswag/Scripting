@@ -162,7 +162,10 @@
     "loggingOut": "Loggar ut…",
     "confirmLogout": "Logge ut og avbryte alle nedlastingar?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Spør kvar gong"
+    "ask": "Spør kvar gong",
+    "output": "Målmappe",
+    "outputUnavailable": "Får ikkje tilgang til mappa. Vel ho på nytt.",
+    "resetOutput": "Gjenopprett standardmappe"
   },
   "errors": {
     "launch": "Kunne ikkje starte",
@@ -181,6 +184,7 @@
     "device": "Musikk-appen kunne ikkje spele av denne songen. Sjå til at kontoen som blir brukt har eit Apple Music-abonnement.",
     "interrupted": "Nedlastinga vart avbroten. Prøv på nytt.",
     "other": "Noko gjekk gale: {message}",
-    "quality": "Apple tilbyr ikkje denne lydkvaliteten"
+    "quality": "Apple tilbyr ikkje denne lydkvaliteten",
+    "output": "Får ikkje tilgang til målmappa. Vel ho på nytt i innstillingane."
   }
 }

@@ -147,7 +147,10 @@
     "loggingOut": "Zhèngzài tuìchū…",
     "confirmLogout": "Tuìchū dēnglù bìng qǔxiāo suǒyǒu xiàzài?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Měicì dōu wèn"
+    "ask": "Měicì dōu wèn",
+    "output": "Shūchū mùlù",
+    "outputUnavailable": "Wúfǎ fǎngwèn, qǐng chóngxīn xuǎnzé",
+    "resetOutput": "Huīfù mòrèn mùlù"
   },
   "errors": {
     "launch": "Wúfǎ qǐdòng",
@@ -166,6 +169,7 @@
     "device": "“Yīnyuè” wúfǎ bōfàng zhè shǒu gē, qǐng quèrèn yǐ dìngyuè Apple Music",
     "interrupted": "Xiàzài zhōngduàn, qǐng chóngshì",
     "other": "Fāshēng cuòwù: {message}",
-    "quality": "Apple méiyǒu tígōng zhège yīnzhì"
+    "quality": "Apple méiyǒu tígōng zhège yīnzhì",
+    "output": "Wúfǎ fǎngwèn shūchū mùlù, qǐng dào shèzhì chóngxīn xuǎnzé"
   }
 }

@@ -175,7 +175,10 @@
     "loggingOut": "Wylogowywanie…",
     "confirmLogout": "Wylogować się i anulować wszystkie pobierania?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Pytaj za każdym razem"
+    "ask": "Pytaj za każdym razem",
+    "output": "Folder docelowy",
+    "outputUnavailable": "Brak dostępu do folderu. Wybierz go ponownie.",
+    "resetOutput": "Przywróć folder domyślny"
   },
   "errors": {
     "launch": "Nie udało się uruchomić",
@@ -194,6 +197,7 @@
     "device": "Aplikacja Muzyka nie mogła odtworzyć tego utworu. Upewnij się, że konto, z którego korzysta, ma subskrypcję Apple Music.",
     "interrupted": "Pobieranie zostało przerwane. Spróbuj ponownie.",
     "other": "Coś poszło nie tak: {message}",
-    "quality": "Apple nie oferuje tej jakości dźwięku"
+    "quality": "Apple nie oferuje tej jakości dźwięku",
+    "output": "Brak dostępu do folderu docelowego. Wybierz go ponownie w ustawieniach."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Am abmelde…",
     "confirmLogout": "Abmelde und alli Downloads abbreche?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Jedes Mal froge"
+    "ask": "Jedes Mal froge",
+    "output": "Zielordner",
+    "outputUnavailable": "Kei Zuegriff uf de Ordner. Bitte nomal uswähle.",
+    "resetOutput": "Standardordner widerherstelle"
   },
   "errors": {
     "launch": "Chönd nöd starte",
@@ -181,6 +184,7 @@
     "device": "D Musik-App hät das Lied nöd chönne abspiele. Lueg, dass de benutzt Account es Apple Music-Abo hät.",
     "interrupted": "De Download isch unterbroche worde. Probier es nomol.",
     "other": "Öppis isch schiifglaufe: {message}",
-    "quality": "Apple büütet die Audioqualität nid aa"
+    "quality": "Apple büütet die Audioqualität nid aa",
+    "output": "Kei Zuegriff uf de Zielordner. Bitte i de Iistellige nomal uswähle."
   }
 }

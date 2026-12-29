@@ -162,7 +162,10 @@
     "loggingOut": "mejtaH…",
     "confirmLogout": "bImej 'ej Hoch lI' DaqIl'a'?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Hochlogh ghel"
+    "ask": "Hochlogh ghel",
+    "output": "De' polmeH Daq",
+    "outputUnavailable": "Daqvam naWlaHbe'. yIwIvqa'.",
+    "resetOutput": "motlh Daq yIcher"
   },
   "errors": {
     "launch": "taghlaHbe'",
@@ -181,6 +184,7 @@
     "device": "bomvam chu'laHbe' Music. Apple Music chaw' yI'ol.",
     "interrupted": "lI' meqHa'lu'. yInIDqa'.",
     "other": "Qagh qaS: {message}",
-    "quality": "wab QaQvam nobbe' Apple"
+    "quality": "wab QaQvam nobbe' Apple",
+    "output": "De' polmeH Daq naWlaHbe'. SeHmeH nabDaq yIwIvqa'."
   }
 }

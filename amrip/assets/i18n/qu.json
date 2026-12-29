@@ -162,7 +162,10 @@
     "loggingOut": "Lluqsichkan…",
     "confirmLogout": "Lluqsiy hinaspa llapa uraykachiykunata chinkachiy?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Tapuynin tukuy kuti"
+    "ask": "Tapuynin tukuy kuti",
+    "output": "Waqaychana Carpeta",
+    "outputUnavailable": "Manam carpetaman yaykuyta atikunchu. Musuqmanta akllay.",
+    "resetOutput": "Ñawpaq carpetata kutichiy"
   },
   "errors": {
     "launch": "Mana qallariyta atirqachu",
@@ -181,6 +184,7 @@
     "device": "Music app mana kay takita uyarichiyta atirqachu. Llamk’achisqan yupapi Apple Music qillqayniyuq kasqanta qhaway.",
     "interrupted": "Uraykachiy hark’asqa karqan. Hukmanta yanay.",
     "other": "Ima mana allinchu pasarqan: {message}",
-    "quality": "Apple mana kay uyarina allin kayninta qunchu"
+    "quality": "Apple mana kay uyarina allin kayninta qunchu",
+    "output": "Manam waqaychana carpetaman yaykuyta atikunchu. Allichaykunapi musuqmanta akllay."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Kirjaudutaan ulos…",
     "confirmLogout": "Kirjaudutaanko ulos ja kumotaanko kaikki lataukset?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Kysy joka kerta"
+    "ask": "Kysy joka kerta",
+    "output": "Kohdekansio",
+    "outputUnavailable": "Kansiota ei voi käyttää. Valitse se uudelleen.",
+    "resetOutput": "Palauta oletuskansio"
   },
   "errors": {
     "launch": "Käynnistys epäonnistui",
@@ -181,6 +184,7 @@
     "device": "Musiikki-appi ei voinut toistaa tätä kappaletta. Varmista, että sen käyttämällä tilillä on Apple Music -tilaus.",
     "interrupted": "Lataus keskeytyi. Yritä uudelleen.",
     "other": "Jokin meni pieleen: {message}",
-    "quality": "Apple ei tarjoa tätä äänenlaatua"
+    "quality": "Apple ei tarjoa tätä äänenlaatua",
+    "output": "Kohdekansiota ei voi käyttää. Valitse se uudelleen asetuksissa."
   }
 }

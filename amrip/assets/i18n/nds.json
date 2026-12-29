@@ -162,7 +162,10 @@
     "loggingOut": "Warrt afmellt…",
     "confirmLogout": "Afmellen un all Downloads afbreken?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Jümmers fragen"
+    "ask": "Jümmers fragen",
+    "output": "Teelorner",
+    "outputUnavailable": "Keen Togriff op den Orner. Bidde noch maal utwählen.",
+    "resetOutput": "Standardorner wedderherstellen"
   },
   "errors": {
     "launch": "Kunn nich starten",
@@ -181,6 +184,7 @@
     "device": "De Musik-App kunn dit Leed nich afspelen. Kiek na, dat dat Konto en Apple Music-Abo hett.",
     "interrupted": "De Download is ünnerbraken worrn. Versök dat nochmaal.",
     "other": "Wat is scheefgahn: {message}",
-    "quality": "Apple büdd disse Audioqualität nich an"
+    "quality": "Apple büdd disse Audioqualität nich an",
+    "output": "Keen Togriff op den Teelorner. Bidde in de Instellen noch maal utwählen."
   }
 }

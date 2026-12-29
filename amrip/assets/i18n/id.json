@@ -147,7 +147,10 @@
     "loggingOut": "Sedang Keluar…",
     "confirmLogout": "Keluar dan batalkan semua unduhan?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Tanya setiap kali"
+    "ask": "Tanya setiap kali",
+    "output": "Folder Tujuan",
+    "outputUnavailable": "Folder tidak dapat diakses. Pilih lagi.",
+    "resetOutput": "Pulihkan Folder Default"
   },
   "errors": {
     "launch": "Tidak Dapat Memulai",
@@ -166,6 +169,7 @@
     "device": "Aplikasi Musik tidak dapat memutar lagu ini. Pastikan akun yang digunakan memiliki langganan Apple Music.",
     "interrupted": "Unduhan terputus. Coba lagi.",
     "other": "Terjadi kesalahan: {message}",
-    "quality": "Apple tidak menyediakan kualitas audio ini"
+    "quality": "Apple tidak menyediakan kualitas audio ini",
+    "output": "Folder tujuan tidak dapat diakses. Pilih lagi di Pengaturan."
   }
 }

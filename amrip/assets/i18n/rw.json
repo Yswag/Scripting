@@ -162,7 +162,10 @@
     "loggingOut": "Gusohora…",
     "confirmLogout": "Sohoka uhagarike ibimanurwa byose?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Baza buri nshuro"
+    "ask": "Baza buri nshuro",
+    "output": "Ububiko bwo Kubikamo",
+    "outputUnavailable": "Ntibishoboka kugera kuri ubu bubiko. Bwongere ubuhitemo.",
+    "resetOutput": "Subizaho Ububiko Busanzwe"
   },
   "errors": {
     "launch": "Ntibyashobotse gutangira",
@@ -181,6 +184,7 @@
     "device": "Porogaramu ya Music ntiyashoboye gucuranga iyi ndirimbo. Emeza ko konti ikoresha ifite ifatabuguzi rya Apple Music.",
     "interrupted": "Kumanura byahagaze. Ongera ugerageze.",
     "other": "Hari ikitagenze neza: {message}",
-    "quality": "Apple ntitanga ubu bwiza bw’amajwi"
+    "quality": "Apple ntitanga ubu bwiza bw’amajwi",
+    "output": "Ntibishoboka kugera ku bubiko bwo kubikamo. Bwongere ubuhitemo mu Igenamiterere."
   }
 }

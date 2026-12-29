@@ -162,7 +162,10 @@
     "loggingOut": "Duke dalë…",
     "confirmLogout": "Të dalësh dhe të anulosh të gjitha shkarkimet?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Pyet çdo herë"
+    "ask": "Pyet çdo herë",
+    "output": "Dosja e ruajtjes",
+    "outputUnavailable": "Dosja nuk mund të hapet. Zgjidheni përsëri.",
+    "resetOutput": "Rikthe dosjen e parazgjedhur"
   },
   "errors": {
     "launch": "Nuk u arrit të nisej",
@@ -181,6 +184,7 @@
     "device": "Aplikacioni Muzika nuk arriti ta luajë këtë këngë. Sigurohu që llogaria që përdor ka një abonim në Apple Music.",
     "interrupted": "Shkarkimi u ndërpre. Provo përsëri.",
     "other": "Diçka shkoi keq: {message}",
-    "quality": "Apple nuk ofron këtë cilësi zëri"
+    "quality": "Apple nuk ofron këtë cilësi zëri",
+    "output": "Dosja e ruajtjes nuk mund të hapet. Zgjidheni përsëri te cilësimet."
   }
 }

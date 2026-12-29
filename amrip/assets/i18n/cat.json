@@ -147,7 +147,10 @@
     "loggingOut": "正在開門溜走…",
     "confirmLogout": "溜出門並把叼到一半的都丟掉喵？",
     "atmos": "全景聲罐罐（768 kbps）",
-    "ask": "每次都問喵"
+    "ask": "每次都問喵",
+    "output": "放罐罐的地方",
+    "outputUnavailable": "打不開喵，再選一次喵",
+    "resetOutput": "回到原本的窩喵"
   },
   "errors": {
     "launch": "醒不過來喵",
@@ -166,6 +169,7 @@
     "device": "「音樂」播不了，奴才快確認有沒有訂 Apple Music 喵",
     "interrupted": "半路分心看鳥了，再試一次喵",
     "other": "出事啦奴才：{message}",
-    "quality": "Apple 藏起來不給這個音質喵"
+    "quality": "Apple 藏起來不給這個音質喵",
+    "output": "放罐罐的地方打不開喵，去設定再選一次喵"
   }
 }

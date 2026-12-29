@@ -162,7 +162,10 @@
     "loggingOut": "Ekiranta…",
     "confirmLogout": "Ka ekirar ed anular omna deskargi?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Questionar omnafoye"
+    "ask": "Questionar omnafoye",
+    "output": "Dosieruyo por konservar",
+    "outputUnavailable": "On ne povas acesar la dosieruyo. Selektez ol itere.",
+    "resetOutput": "Restaurar la originala dosieruyo"
   },
   "errors": {
     "launch": "Ne povis komencar",
@@ -181,6 +184,7 @@
     "device": "La Music-apo ne povis plear ca kanto. Certigez ke sua konto havas abono ad Apple Music.",
     "interrupted": "La deskargo interrompesis. Riprobez.",
     "other": "Ulo mis-funcionis: {message}",
-    "quality": "Apple ne provizas ca sono-qualeso"
+    "quality": "Apple ne provizas ca sono-qualeso",
+    "output": "On ne povas acesar la dosieruyo por konservar. Selektez ol itere en la konfiguri."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Ritar út…",
     "confirmLogout": "Rita út og ógilda allar niðurtøkur?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Spyr hvørja ferð"
+    "ask": "Spyr hvørja ferð",
+    "output": "Goymsluskjátta",
+    "outputUnavailable": "Fær ikki atgongd til skjáttuna. Vel hana av nýggjum.",
+    "resetOutput": "Endurstovna vanligu skjáttuna"
   },
   "errors": {
     "launch": "Kundi ikki byrja",
@@ -181,6 +184,7 @@
     "device": "Tónleikaappin kundi ikki spæla hendan sangin. Tryggja tær, at kontan hon brúkar hevur Apple Music-hald.",
     "interrupted": "Niðurtøkan varð avbrotin. Royn aftur.",
     "other": "Okkurt gekk galið: {message}",
-    "quality": "Apple bjóðar ikki hesa ljóðgóðsku"
+    "quality": "Apple bjóðar ikki hesa ljóðgóðsku",
+    "output": "Fær ikki atgongd til goymsluskjáttuna. Vel hana av nýggjum í stillingunum."
   }
 }

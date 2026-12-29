@@ -147,7 +147,10 @@
     "loggingOut": "サインアウト中やで…",
     "confirmLogout": "サインアウトしてダウンロード全部やめてええん？",
     "atmos": "Atmos（768 kbps）",
-    "ask": "毎回聞くわ"
+    "ask": "毎回聞くわ",
+    "output": "保存先のフォルダ",
+    "outputUnavailable": "開かれへんわ。選び直してな。",
+    "resetOutput": "元のフォルダに戻す"
   },
   "errors": {
     "launch": "起動できへんかったわ",
@@ -166,6 +169,7 @@
     "device": "ミュージックアプリで流せへんかったわ。Apple Music入ってるか確認してな",
     "interrupted": "途中で止まってもうた、もう一回な",
     "other": "なんかあかんかったわ：{message}",
-    "quality": "Appleがこの音質くれへんわ"
+    "quality": "Appleがこの音質くれへんわ",
+    "output": "保存先のフォルダが開かれへんわ。設定で選び直してな。"
   }
 }

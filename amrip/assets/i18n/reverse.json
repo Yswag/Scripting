@@ -162,7 +162,10 @@
     "loggingOut": "…tuO gningiS",
     "confirmLogout": "?sdaolnwod lla lecnac dna tuo ngiS",
     "atmos": ")spbk 867( somtA",
-    "ask": "emiT yrevE ksA"
+    "ask": "emiT yrevE ksA",
+    "output": "redloF tuptuO",
+    "outputUnavailable": ".niaga ti esoohC .redlof siht ssecca tonnaC",
+    "resetOutput": "redloF tluafeD esU"
   },
   "errors": {
     "launch": "tratS t’ndluoC",
@@ -181,6 +184,7 @@
     "device": ".noitpircsbus cisuM elppA na sah sesu ti tnuocca eht erus ekaM .gnos siht yalp t’ndluoc ppa cisuM ehT",
     "interrupted": ".niaga yrT .detpurretni saw daolnwod ehT",
     "other": "{message} :gnorw tnew gnihtemoS",
-    "quality": "ytilauq oidua siht reffo t’nseod elppA"
+    "quality": "ytilauq oidua siht reffo t’nseod elppA",
+    "output": ".sgnitteS ni niaga ti esoohC .redlof tuptuo eht ssecca tonnaC"
   }
 }

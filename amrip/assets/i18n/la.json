@@ -162,7 +162,10 @@
     "loggingOut": "Exiens…",
     "confirmLogout": "Exire et omnes receptiones abrogare?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Semper roga"
+    "ask": "Semper roga",
+    "output": "Cista Servandi",
+    "outputUnavailable": "Cista aperiri non potest. Iterum elige.",
+    "resetOutput": "Cistam Praefinitam Restitue"
   },
   "errors": {
     "launch": "Incipere Non Potuit",
@@ -181,6 +184,7 @@
     "device": "Applicatio Music hoc carmen canere non potuit. Vide ut ratio eius subscriptionem Apple Music habeat.",
     "interrupted": "Receptio interrupta est. Rursus tempta.",
     "other": "Aliquid male cessit: {message}",
-    "quality": "Apple hanc qualitatem soni non praebet"
+    "quality": "Apple hanc qualitatem soni non praebet",
+    "output": "Cista servandi aperiri non potest. In praeferentiis iterum elige."
   }
 }

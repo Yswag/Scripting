@@ -147,7 +147,10 @@
     "loggingOut": "Đang đăng xuất…",
     "confirmLogout": "Đăng xuất và hủy tất cả mục đang tải về?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Hỏi mỗi lần"
+    "ask": "Hỏi mỗi lần",
+    "output": "Thư mục lưu",
+    "outputUnavailable": "Không thể truy cập thư mục. Hãy chọn lại.",
+    "resetOutput": "Khôi phục thư mục mặc định"
   },
   "errors": {
     "launch": "Không thể khởi động",
@@ -166,6 +169,7 @@
     "device": "Ứng dụng Nhạc không thể phát bài hát này. Hãy đảm bảo tài khoản đang dùng có đăng ký Apple Music.",
     "interrupted": "Quá trình tải bị gián đoạn. Vui lòng thử lại.",
     "other": "Đã xảy ra lỗi: {message}",
-    "quality": "Apple không cung cấp chất lượng âm thanh này"
+    "quality": "Apple không cung cấp chất lượng âm thanh này",
+    "output": "Không thể truy cập thư mục lưu. Hãy chọn lại trong Cài đặt."
   }
 }

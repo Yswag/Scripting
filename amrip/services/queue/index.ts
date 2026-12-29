@@ -41,7 +41,7 @@ export interface QueueSettings {
 export type SavedListener = (path: string, media: MediaRef) => Promise<void>
 
 export interface DownloadQueueOptions extends QueueSettings {
-  context: DownloadContext
+  context: () => DownloadContext
   onSaved?: SavedListener
 }
 
@@ -159,7 +159,7 @@ export function createDownloadQueue({ context, onSaved, ...initial }: DownloadQu
     controllers.set(id, controller)
     update(id, { status: "preparing", progress: null, message: null, warnings: [], skipReason: null, lyricsFile: null, substituteAlbum: null })
     try {
-      const result = await downloadMedia(context, item.media, {
+      const result = await downloadMedia(context(), item.media, {
         quality: qualities.get(id) ?? settings.quality,
         embeddedLyrics: settings.embeddedLyrics,
         lyricsFile: settings.lyricsFile,

@@ -162,7 +162,10 @@
     "loggingOut": "Çıxış edilir…",
     "confirmLogout": "Çıxış edilib bütün endirmələr ləğv edilsin?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Hər dəfə soruş"
+    "ask": "Hər dəfə soruş",
+    "output": "Çıxış Qovluğu",
+    "outputUnavailable": "Qovluğa giriş mümkün deyil. Yenidən seçin.",
+    "resetOutput": "Standart Qovluğu Bərpa Et"
   },
   "errors": {
     "launch": "Başladıla bilmədi",
@@ -181,6 +184,7 @@
     "device": "Musiqi tətbiqi bu mahnını oxuda bilmədi. İstifadə etdiyi hesabda Apple Music abunəliyinin olduğundan əmin olun.",
     "interrupted": "Endirmə kəsildi. Yenidən cəhd edin.",
     "other": "Xəta baş verdi: {message}",
-    "quality": "Apple bu səs keyfiyyətini təqdim etmir"
+    "quality": "Apple bu səs keyfiyyətini təqdim etmir",
+    "output": "Çıxış qovluğuna giriş mümkün deyil. Parametrlərdə yenidən seçin."
   }
 }

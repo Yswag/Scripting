@@ -162,7 +162,10 @@
     "loggingOut": "Çıkış Yapılıyor…",
     "confirmLogout": "Çıkış yapılıp tüm indirmeler iptal edilsin mi?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Her seferinde sor"
+    "ask": "Her seferinde sor",
+    "output": "Çıktı Klasörü",
+    "outputUnavailable": "Klasöre erişilemiyor. Yeniden seçin.",
+    "resetOutput": "Varsayılan Klasöre Dön"
   },
   "errors": {
     "launch": "Başlatılamadı",
@@ -181,6 +184,7 @@
     "device": "Müzik uygulaması bu şarkıyı çalamadı. Kullandığı hesapta Apple Music aboneliği olduğundan emin olun.",
     "interrupted": "İndirme kesintiye uğradı. Tekrar deneyin.",
     "other": "Bir sorun oluştu: {message}",
-    "quality": "Apple bu ses kalitesini sunmuyor"
+    "quality": "Apple bu ses kalitesini sunmuyor",
+    "output": "Çıktı klasörüne erişilemiyor. Ayarlar’da yeniden seçin."
   }
 }

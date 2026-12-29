@@ -162,7 +162,10 @@
     "loggingOut": "O loʻo saini i fafo…",
     "confirmLogout": "Saini i fafo ma faʻalēaogā uma mea o loʻo laʻuina mai?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Fesili i taimi uma"
+    "ask": "Fesili i taimi uma",
+    "output": "Pusa Faila e Teu ai",
+    "outputUnavailable": "E lē mafai ona ulu i le pusa faila. Toe filifili.",
+    "resetOutput": "Toe faʻafoʻi le pusa faila masani"
   },
   "errors": {
     "launch": "E leʻi mafai ona amata",
@@ -181,6 +184,7 @@
     "device": "E leʻi mafai e le polokalama Music ona tāina lenei pese. Ia mautinoa o loʻo iai i le teugatupe o loʻo ia faʻaaogāina se lesitala Apple Music.",
     "interrupted": "Ua faʻalavelaveina le laʻuina mai. Toe taumafai.",
     "other": "E iai se mea ua sesē: {message}",
-    "quality": "E lē o tuʻuina atu e Apple lenei lelei o le leo"
+    "quality": "E lē o tuʻuina atu e Apple lenei lelei o le leo",
+    "output": "E lē mafai ona ulu i le pusa faila e teu ai. Toe filifili i Faʻatulagaga."
   }
 }

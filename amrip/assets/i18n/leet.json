@@ -162,7 +162,10 @@
     "loggingOut": "519n1n9 0u7…",
     "confirmLogout": "519n 0u7 4nd c4nc3l 4ll d0wnl04d5?",
     "atmos": "A7m05 (768 k8p5)",
-    "ask": "A5k Ev3ry T1m3"
+    "ask": "A5k Ev3ry T1m3",
+    "output": "0u7pu7 F0ld3r",
+    "outputUnavailable": "C4nn07 4cc355 7h15 f0ld3r. Ch0053 17 4941n.",
+    "resetOutput": "U53 D3f4ul7 F0ld3r"
   },
   "errors": {
     "launch": "C0uldn’7 574r7",
@@ -181,6 +184,7 @@
     "device": "7h3 Mu51c 4pp c0uldn’7 pl4y 7h15 50n9. M4k3 5ur3 7h3 4cc0un7 17 u535 h45 4n 4ppl3 Mu51c 5u85cr1p710n.",
     "interrupted": "7h3 d0wnl04d w45 1n73rrup73d. 7ry 4941n.",
     "other": "50m37h1n9 w3n7 wr0n9: {message}",
-    "quality": "Appl3 d035n’7 0ff3r 7h15 4ud10 qu4l17y"
+    "quality": "Appl3 d035n’7 0ff3r 7h15 4ud10 qu4l17y",
+    "output": "C4nn07 4cc355 7h3 0u7pu7 f0ld3r. Ch0053 17 4941n 1n 53771n95."
   }
 }

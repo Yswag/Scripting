@@ -162,7 +162,10 @@
     "loggingOut": "Ń jáde…",
     "confirmLogout": "Jáde kí o sì fagilé gbogbo ìgbàsílẹ̀?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Bèèrè nígbà gbogbo"
+    "ask": "Bèèrè nígbà gbogbo",
+    "output": "Fódà Ìpamọ́",
+    "outputUnavailable": "A kò lè wọ fódà náà. Tún un yàn.",
+    "resetOutput": "Dá Fódà Àtìbẹ̀rẹ̀ Padà"
   },
   "errors": {
     "launch": "Kò lè bẹ̀rẹ̀",
@@ -181,6 +184,7 @@
     "device": "Àpù Music kò lè ṣeré orin yìí. Rí i dájú pé àkọọ́lẹ̀ tó ń lò ní ìforúkọsílẹ̀ Apple Music.",
     "interrupted": "Ìgbàsílẹ̀ ti dáwọ́ dúró. Gbìyànjú lẹ́ẹ̀kan sí i.",
     "other": "Nǹkan kan kò tọ́: {message}",
-    "quality": "Apple kò pèsè ìwọ̀n dídára ohùn yìí"
+    "quality": "Apple kò pèsè ìwọ̀n dídára ohùn yìí",
+    "output": "A kò lè wọ fódà ìpamọ́. Tún un yàn nínú Ètò."
   }
 }

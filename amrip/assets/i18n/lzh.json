@@ -147,7 +147,10 @@
     "loggingOut": "方辭出…",
     "confirmLogout": "辭出並盡罷所擷乎？",
     "atmos": "全景聲（768 kbps）",
-    "ask": "每問之"
+    "ask": "每問之",
+    "output": "藏卷之所",
+    "outputUnavailable": "不得入，請更擇之",
+    "resetOutput": "復歸原所"
   },
   "errors": {
     "launch": "未能啟行",
@@ -166,6 +169,7 @@
     "device": "「音樂」弗能奏此曲，請察其名籍曾訂 Apple Music 否",
     "interrupted": "擷取中輟，請復試",
     "other": "偶生異變：{message}",
-    "quality": "蘋果未授斯音品"
+    "quality": "蘋果未授斯音品",
+    "output": "藏卷之所不得入，請至規制更擇之"
   }
 }

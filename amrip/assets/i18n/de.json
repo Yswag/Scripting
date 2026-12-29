@@ -162,7 +162,10 @@
     "loggingOut": "Abmelden…",
     "confirmLogout": "Abmelden und alle Downloads abbrechen?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Jedes Mal fragen"
+    "ask": "Jedes Mal fragen",
+    "output": "Zielordner",
+    "outputUnavailable": "Kein Zugriff auf den Ordner. Bitte erneut auswählen.",
+    "resetOutput": "Standardordner wiederherstellen"
   },
   "errors": {
     "launch": "Start nicht möglich",
@@ -181,6 +184,7 @@
     "device": "Die Musik-App konnte diesen Titel nicht wiedergeben. Stelle sicher, dass der verwendete Account ein Apple Music-Abo hat.",
     "interrupted": "Der Download wurde unterbrochen. Versuche es erneut.",
     "other": "Etwas ist schiefgelaufen: {message}",
-    "quality": "Apple bietet diese Audioqualität nicht an"
+    "quality": "Apple bietet diese Audioqualität nicht an",
+    "output": "Kein Zugriff auf den Zielordner. Bitte in den Einstellungen erneut auswählen."
   }
 }

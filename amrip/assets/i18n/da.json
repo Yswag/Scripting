@@ -162,7 +162,10 @@
     "loggingOut": "Logger ud…",
     "confirmLogout": "Log ud og annuller alle overførsler?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Spørg hver gang"
+    "ask": "Spørg hver gang",
+    "output": "Destinationsmappe",
+    "outputUnavailable": "Kan ikke få adgang til mappen. Vælg den igen.",
+    "resetOutput": "Gendan standardmappe"
   },
   "errors": {
     "launch": "Kunne ikke starte",
@@ -181,6 +184,7 @@
     "device": "Musik-appen kunne ikke afspille denne sang. Sørg for, at den konto, den bruger, har et Apple Music-abonnement.",
     "interrupted": "Overførslen blev afbrudt. Prøv igen.",
     "other": "Noget gik galt: {message}",
-    "quality": "Apple tilbyder ikke denne lydkvalitet"
+    "quality": "Apple tilbyder ikke denne lydkvalitet",
+    "output": "Kan ikke få adgang til destinationsmappen. Vælg den igen i indstillingerne."
   }
 }

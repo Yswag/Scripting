@@ -162,7 +162,10 @@
     "loggingOut": "S’està tancant la sessió…",
     "confirmLogout": "Vols tancar la sessió i cancel·lar totes les baixades?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Preguntar cada vegada"
+    "ask": "Preguntar cada vegada",
+    "output": "Carpeta de destinació",
+    "outputUnavailable": "No es pot accedir a la carpeta. Torna-la a triar.",
+    "resetOutput": "Restaura la carpeta per defecte"
   },
   "errors": {
     "launch": "No s’ha pogut iniciar",
@@ -181,6 +184,7 @@
     "device": "L’app Música no ha pogut reproduir aquesta cançó. Assegura’t que el compte que utilitza tingui una subscripció a Apple Music.",
     "interrupted": "La baixada s’ha interromput. Torna-ho a provar.",
     "other": "Alguna cosa ha anat malament: {message}",
-    "quality": "Apple no ofereix aquesta qualitat d’àudio"
+    "quality": "Apple no ofereix aquesta qualitat d’àudio",
+    "output": "No es pot accedir a la carpeta de destinació. Torna-la a triar a la configuració."
   }
 }

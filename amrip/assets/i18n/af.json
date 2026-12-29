@@ -162,7 +162,10 @@
     "loggingOut": "Meld af…",
     "confirmLogout": "Meld af en kanselleer alle aflaaie?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Vra elke keer"
+    "ask": "Vra elke keer",
+    "output": "Uitvoervouer",
+    "outputUnavailable": "Kan nie toegang tot die vouer kry nie. Kies dit weer.",
+    "resetOutput": "Herstel verstekvouer"
   },
   "errors": {
     "launch": "Kon nie begin nie",
@@ -181,6 +184,7 @@
     "device": "Die Musiek-toep kon nie hierdie liedjie speel nie. Maak seker die rekening wat dit gebruik het ’n Apple Music-intekening.",
     "interrupted": "Die aflaai is onderbreek. Probeer weer.",
     "other": "Iets het verkeerd gegaan: {message}",
-    "quality": "Apple verskaf nie hierdie oudiokwaliteit nie"
+    "quality": "Apple verskaf nie hierdie oudiokwaliteit nie",
+    "output": "Kan nie toegang tot die uitvoervouer kry nie. Kies dit weer in Instellings."
   }
 }

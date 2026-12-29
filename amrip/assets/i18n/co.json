@@ -162,7 +162,10 @@
     "loggingOut": "Scunnessione…",
     "confirmLogout": "Scunnettasi è annullà tutti i scaricamenti?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Dumanda ogni volta"
+    "ask": "Dumanda ogni volta",
+    "output": "Cartulare di destinazione",
+    "outputUnavailable": "Ùn si pò accede à u cartulare. Sceglitelu torna.",
+    "resetOutput": "Ristabilisce u cartulare predefinitu"
   },
   "errors": {
     "launch": "Impussibule di principià",
@@ -181,6 +184,7 @@
     "device": "L’app Musica ùn hà pussutu leghje sta canzona. Assicuratevi chì u contu ch’ella adopra abbia un abbunamentu Apple Music.",
     "interrupted": "U scaricamentu hè statu interrottu. Pruvà torna.",
     "other": "Qualcosa ùn hà micca marchjatu: {message}",
-    "quality": "Apple ùn offre micca sta qualità audio"
+    "quality": "Apple ùn offre micca sta qualità audio",
+    "output": "Ùn si pò accede à u cartulare di destinazione. Sceglitelu torna in e regulazioni."
   }
 }

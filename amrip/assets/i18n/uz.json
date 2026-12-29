@@ -162,7 +162,10 @@
     "loggingOut": "Chiqilmoqda…",
     "confirmLogout": "Chiqish va barcha yuklanmalarni bekor qilishni xohlaysizmi?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Har safar soʻrash"
+    "ask": "Har safar soʻrash",
+    "output": "Saqlash jildi",
+    "outputUnavailable": "Jildga kirib bo‘lmadi. Uni qayta tanlang.",
+    "resetOutput": "Standart jildni tiklash"
   },
   "errors": {
     "launch": "Ishga tushirib boʻlmadi",
@@ -181,6 +184,7 @@
     "device": "Musiqa ilovasi bu qoʻshiqni ijro eta olmadi. Hisobda Apple Music obunasi borligiga ishonch hosil qiling.",
     "interrupted": "Yuklash uzilib qoldi. Qayta urinib koʻring.",
     "other": "Xatolik yuz berdi: {message}",
-    "quality": "Apple bu ovoz sifatini taqdim etmaydi"
+    "quality": "Apple bu ovoz sifatini taqdim etmaydi",
+    "output": "Saqlash jildiga kirib bo‘lmadi. Uni sozlamalarda qayta tanlang."
   }
 }

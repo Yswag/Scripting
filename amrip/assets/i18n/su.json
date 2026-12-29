@@ -147,7 +147,10 @@
     "loggingOut": "Keur Kaluar…",
     "confirmLogout": "Kaluar jeung batalkeun sadaya unduhan?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Tanya unggal waktos"
+    "ask": "Tanya unggal waktos",
+    "output": "Folder Tujuan",
+    "outputUnavailable": "Folder teu bisa dibuka. Pilih deui.",
+    "resetOutput": "Balikkeun Folder Bawaan"
   },
   "errors": {
     "launch": "Teu Bisa Mimiti",
@@ -166,6 +169,7 @@
     "device": "Aplikasi Musik teu bisa muterkeun lagu ieu. Pastikeun akun nu dipake boga langganan Apple Music.",
     "interrupted": "Unduhan kaganggu. Cobaan deui.",
     "other": "Aya masalah: {message}",
-    "quality": "Apple teu nyadiakeun kualitas audio ieu"
+    "quality": "Apple teu nyadiakeun kualitas audio ieu",
+    "output": "Folder tujuan teu bisa dibuka. Pilih deui dina Setelan."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Uitloggen…",
     "confirmLogout": "Uitloggen en alle downloads annuleren?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Elke keer vragen"
+    "ask": "Elke keer vragen",
+    "output": "Uitvoermap",
+    "outputUnavailable": "Geen toegang tot de map. Kies de map opnieuw.",
+    "resetOutput": "Standaardmap herstellen"
   },
   "errors": {
     "launch": "Starten mislukt",
@@ -181,6 +184,7 @@
     "device": "De app Muziek kon dit nummer niet afspelen. Controleer of het gebruikte account een Apple Music-abonnement heeft.",
     "interrupted": "De download is onderbroken. Probeer het opnieuw.",
     "other": "Er ging iets mis: {message}",
-    "quality": "Apple biedt deze audiokwaliteit niet aan"
+    "quality": "Apple biedt deze audiokwaliteit niet aan",
+    "output": "Geen toegang tot de uitvoermap. Kies de map opnieuw in Instellingen."
   }
 }

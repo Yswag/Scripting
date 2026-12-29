@@ -162,7 +162,10 @@
     "loggingOut": "…ʇnO ƃuıuƃıS",
     "confirmLogout": "¿spɐoןuʍop ןןɐ ןǝɔuɐɔ puɐ ʇno uƃıS",
     "atmos": "(sdqʞ 89ㄥ) soɯʇ∀",
-    "ask": "ǝɯı⊥ ʎɹǝʌƎ ʞs∀"
+    "ask": "ǝɯı⊥ ʎɹǝʌƎ ʞs∀",
+    "output": "ɹǝpןoℲ ʇndʇnO",
+    "outputUnavailable": "˙uıɐƃɐ ʇı ǝsooɥƆ ˙ɹǝpןoɟ sıɥʇ ssǝɔɔɐ ʇouuɐƆ",
+    "resetOutput": "ɹǝpןoℲ ʇןnɐɟǝp ǝs∩"
   },
   "errors": {
     "launch": "ʇɹɐʇS ʇ’upןnoƆ",
@@ -181,6 +184,7 @@
     "device": "˙uoıʇdıɹɔsqns ɔısnW ǝןdd∀ uɐ sɐɥ sǝsn ʇı ʇunoɔɔɐ ǝɥʇ ǝɹns ǝʞɐW ˙ƃuos sıɥʇ ʎɐןd ʇ’upןnoɔ ddɐ ɔısnW ǝɥ┴",
     "interrupted": "˙uıɐƃɐ ʎɹ┴ ˙pǝʇdnɹɹǝʇuı sɐʍ pɐoןuʍop ǝɥ┴",
     "other": "{message} :ƃuoɹʍ ʇuǝʍ ƃuıɥʇǝɯoS",
-    "quality": "ʎʇıןɐnb oıpnɐ sıɥʇ ɹǝɟɟo ʇ’usǝop ǝןdd∀"
+    "quality": "ʎʇıןɐnb oıpnɐ sıɥʇ ɹǝɟɟo ʇ’usǝop ǝןdd∀",
+    "output": "˙sƃuıʇʇǝS uı uıɐƃɐ ʇı ǝsooɥƆ ˙ɹǝpןoɟ ʇndʇno ǝɥʇ ssǝɔɔɐ ʇouuɐƆ"
   }
 }

@@ -169,7 +169,10 @@
     "loggingOut": "Odjavljivanje…",
     "confirmLogout": "Odjaviti se i otkazati sva preuzimanja?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Pitaj svaki put"
+    "ask": "Pitaj svaki put",
+    "output": "Odredišni folder",
+    "outputUnavailable": "Nije moguće pristupiti folderu. Odaberite ga ponovo.",
+    "resetOutput": "Vrati zadani folder"
   },
   "errors": {
     "launch": "Pokretanje nije uspjelo",
@@ -188,6 +191,7 @@
     "device": "Aplikacija Muzika nije mogla pustiti ovu pjesmu. Provjerite ima li račun koji koristi pretplatu na Apple Music.",
     "interrupted": "Preuzimanje je prekinuto. Pokušajte ponovo.",
     "other": "Nešto je pošlo po zlu: {message}",
-    "quality": "Apple ne nudi ovaj kvalitet zvuka"
+    "quality": "Apple ne nudi ovaj kvalitet zvuka",
+    "output": "Nije moguće pristupiti odredišnom folderu. Odaberite ga ponovo u postavkama."
   }
 }

@@ -175,7 +175,10 @@
     "loggingOut": "Atsijungiama…",
     "confirmLogout": "Atsijungti ir atšaukti visus atsisiuntimus?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Klausti kiekvieną kartą"
+    "ask": "Klausti kiekvieną kartą",
+    "output": "Išvesties aplankas",
+    "outputUnavailable": "Aplankas nepasiekiamas. Pasirinkite jį iš naujo.",
+    "resetOutput": "Atkurti numatytąjį aplanką"
   },
   "errors": {
     "launch": "Nepavyko paleisti",
@@ -194,6 +197,7 @@
     "device": "Programai „Muzika“ nepavyko leisti šios dainos. Įsitikinkite, kad naudojama paskyra turi „Apple Music“ prenumeratą.",
     "interrupted": "Atsisiuntimas nutrūko. Bandykite dar kartą.",
     "other": "Kažkas nutiko ne taip: {message}",
-    "quality": "Apple nesiūlo šios garso kokybės"
+    "quality": "Apple nesiūlo šios garso kokybės",
+    "output": "Išvesties aplankas nepasiekiamas. Pasirinkite jį iš naujo nustatymuose."
   }
 }

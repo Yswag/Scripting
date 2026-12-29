@@ -147,7 +147,10 @@
     "loggingOut": "正在回狗屋…",
     "confirmLogout": "登出然後把撿到一半的都放下汪？",
     "atmos": "全景聲肉乾（768 kbps）",
-    "ask": "每次都問汪"
+    "ask": "每次都問汪",
+    "output": "埋骨頭的地方",
+    "outputUnavailable": "進不去汪，再選一次汪",
+    "resetOutput": "回到原本的窩汪"
   },
   "errors": {
     "launch": "起不來嗚嗚",
@@ -166,6 +169,7 @@
     "device": "「音樂」播不出來，主人快看有沒有訂 Apple Music 汪",
     "interrupted": "撿到一半被打斷了，再試一次汪",
     "other": "嗚嗚出錯了：{message}",
-    "quality": "Apple 沒有丟出這個音質汪"
+    "quality": "Apple 沒有丟出這個音質汪",
+    "output": "埋骨頭的地方進不去汪，去設定再選一次汪"
   }
 }

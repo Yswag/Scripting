@@ -162,7 +162,10 @@
     "loggingOut": "Kei te takiputa…",
     "confirmLogout": "Takiputa ka whakakore i ngā tikiake katoa?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Pātai i ia wā"
+    "ask": "Pātai i ia wā",
+    "output": "Kōpaki Putanga",
+    "outputUnavailable": "Kāore e taea te kōpaki. Kōwhiria anō.",
+    "resetOutput": "Whakahokia te kōpaki taunoa"
   },
   "errors": {
     "launch": "Kāore i taea te tīmata",
@@ -181,6 +184,7 @@
     "device": "Kāore i taea e te taupānga Music te whakatangi i tēnei waiata. Me whakarite kei te pūkete e whakamahia ana he ohaurunga Apple Music.",
     "interrupted": "I haukotia te tikiake. Ngana anō.",
     "other": "I hē tētahi mea: {message}",
-    "quality": "Kāore a Apple e tuku i tēnei kounga ororongo"
+    "quality": "Kāore a Apple e tuku i tēnei kounga ororongo",
+    "output": "Kāore e taea te kōpaki putanga. Kōwhiria anō i ngā Tautuhinga."
   }
 }

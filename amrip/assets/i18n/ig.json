@@ -162,7 +162,10 @@
     "loggingOut": "Na-apụ…",
     "confirmLogout": "Pụọ ma kagbuo nbudata niile?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Jụọ oge ọ bụla"
+    "ask": "Jụọ oge ọ bụla",
+    "output": "Folda Nchekwa",
+    "outputUnavailable": "Enweghị ike ịbanye na folda a. Họrọ ya ọzọ.",
+    "resetOutput": "Weghachi Folda Ndabara"
   },
   "errors": {
     "launch": "Enweghị ike ịmalite",
@@ -181,6 +184,7 @@
     "device": "Ngwa Music enweghị ike ịkpọ egwu a. Jide n’aka na akaụntụ ọ na-eji nwere ndenye aha Apple Music.",
     "interrupted": "Nbudata akwụsịla. Nwaa ọzọ.",
     "other": "Ihe adaghị mma: {message}",
-    "quality": "Apple anaghị enye ogo ụda a"
+    "quality": "Apple anaghị enye ogo ụda a",
+    "output": "Enweghị ike ịbanye na folda nchekwa. Họrọ ya ọzọ na Ntọala."
   }
 }

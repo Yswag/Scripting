@@ -162,7 +162,10 @@
     "loggingOut": "Signying Out…",
     "confirmLogout": "Sign out and cancew aww downwoads?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ask Evewy Time"
+    "ask": "Ask Evewy Time",
+    "output": "Output Fowdew uwu",
+    "outputUnavailable": "Can’t open this fowdew >_< Pwease choose it again.",
+    "resetOutput": "Use Defauwt Fowdew uwu"
   },
   "errors": {
     "launch": "Couwdn’t Stawt",
@@ -181,6 +184,7 @@
     "device": "Da Music app couwdn’t pway this song. Make suwe da account it uses has an Appwe Music subscwiption. uwu",
     "interrupted": "Da downwoad was intewwupted. Twy again. uwu",
     "other": "Something went wwong: {message} uwu",
-    "quality": "Appwe doesn’t offew this audio quawity uwu"
+    "quality": "Appwe doesn’t offew this audio quawity uwu",
+    "output": "Can’t open the output fowdew >_< Pwease choose it again in Settings."
   }
 }

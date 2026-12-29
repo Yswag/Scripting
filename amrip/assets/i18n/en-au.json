@@ -162,7 +162,10 @@
     "loggingOut": "Headin’ Out…",
     "confirmLogout": "Sign out and bin all downloads?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Ask every time"
+    "ask": "Ask every time",
+    "output": "Where Ya Chuck It",
+    "outputUnavailable": "Can’t get into this folder, mate. Pick it again.",
+    "resetOutput": "Back to the Usual Folder"
   },
   "errors": {
     "launch": "Wouldn’t Fire Up",
@@ -181,6 +184,7 @@
     "device": "The Music app couldn’t crank this tune. Make sure it’s got an Apple Music sub.",
     "interrupted": "Download dropped out. Have another crack.",
     "other": "Somethin’ went pear-shaped: {message}",
-    "quality": "Apple’s got no such audio quality for this tune"
+    "quality": "Apple’s got no such audio quality for this tune",
+    "output": "Can’t get into the output folder, mate. Pick it again in Settings."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Zarrando sesión…",
     "confirmLogout": "¿Zarrar sesión y encaboxar toles descargues?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Preguntar cada vegada"
+    "ask": "Preguntar cada vegada",
+    "output": "Carpeta de destín",
+    "outputUnavailable": "Nun se pue acceder a la carpeta. Escuéyila otra vuelta.",
+    "resetOutput": "Restaurar la carpeta predeterminada"
   },
   "errors": {
     "launch": "Nun se pudo aniciar",
@@ -181,6 +184,7 @@
     "device": "L’app Música nun pudo reproducir esta canción. Asegúrate de que la cuenta qu’usa tenga una soscripción a Apple Music.",
     "interrupted": "Interrumpióse la descarga. Inténtalo otra vuelta.",
     "other": "Dalgún fallu asocedió: {message}",
-    "quality": "Apple nun ufre esta calidá d’audiu"
+    "quality": "Apple nun ufre esta calidá d’audiu",
+    "output": "Nun se pue acceder a la carpeta de destín. Escuéyila otra vuelta nos axustes."
   }
 }

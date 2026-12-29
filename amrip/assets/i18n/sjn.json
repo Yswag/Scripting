@@ -162,7 +162,10 @@
     "loggingOut": "Gwannol…",
     "confirmLogout": "Ma gwanno a avo pain dadgav?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Maetho bain"
+    "ask": "Maetho bain",
+    "output": "Sam e-Chebin",
+    "outputUnavailable": "Ú-bedin edro i ham. Cilo hen ad.",
+    "resetOutput": "Adchebo i ham iaur"
   },
   "errors": {
     "launch": "Ú-pôl herio",
@@ -181,6 +184,7 @@
     "device": "Music ú-pôl linno glîr hen. Tiro Apple Music.",
     "interrupted": "Dadgav narchnen. Ad-cesto.",
     "other": "Raegad ad-dîn: {message}",
-    "quality": "Apple ú-anna lind-mâr hen"
+    "quality": "Apple ú-anna lind-mâr hen",
+    "output": "Ú-bedin edro ham e-chebin. Cilo hen ad vi Pand."
   }
 }

@@ -162,7 +162,10 @@
     "loggingOut": "Offboarding…",
     "confirmLogout": "Offboard and halt all in-flight deliverables?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Confirm on Each Request"
+    "ask": "Confirm on Each Request",
+    "output": "Deliverables Repository",
+    "outputUnavailable": "We lack visibility into this repository. Please realign.",
+    "resetOutput": "Revert to Baseline Repository"
   },
   "errors": {
     "launch": "Kickoff Blocked",
@@ -181,6 +184,7 @@
     "device": "Music app unable to execute playback. Verify Apple Music license.",
     "interrupted": "Workstream disrupted. Re-engage.",
     "other": "Escalation required: {message}",
-    "quality": "Apple has not provisioned this audio fidelity tier"
+    "quality": "Apple has not provisioned this audio fidelity tier",
+    "output": "We lack visibility into the deliverables repository. Please realign in Governance."
   }
 }

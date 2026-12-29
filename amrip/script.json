@@ -1,5 +1,5 @@
 {
-  "version" : "0.2.0",
+  "version" : "0.2.1",
   "entry" : "index.tsx",
   "color" : "rgba(250, 45, 72, 1)",
   "description" : "Apple Music downloader.",

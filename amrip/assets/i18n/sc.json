@@ -162,7 +162,10 @@
     "loggingOut": "Essende…",
     "confirmLogout": "Essire e annullare totu sos iscarrigamentos?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Domanda cada borta"
+    "ask": "Domanda cada borta",
+    "output": "Cartella de essida",
+    "outputUnavailable": "Non si podet abèrrere sa cartella. Issèbera·la torra.",
+    "resetOutput": "Riprìstina sa cartella predefinida"
   },
   "errors": {
     "launch": "Impossìbile aviare",
@@ -181,6 +184,7 @@
     "device": "S’aplicatzione Mùsica non at pòdidu riprodùere custa cantzone. Assegura chi su contu chi impreat tèngiat un’abbonamentu a Apple Music.",
     "interrupted": "Iscarrigamentu firmadu. Torra a proare.",
     "other": "Calicuna cosa est andada male: {message}",
-    "quality": "Apple non oferit custa calidade àudio"
+    "quality": "Apple non oferit custa calidade àudio",
+    "output": "Non si podet abèrrere sa cartella de essida. Issèbera·la torra in sas impostatziones."
   }
 }

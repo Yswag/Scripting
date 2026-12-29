@@ -162,7 +162,10 @@
     "loggingOut": "Pechando sesión…",
     "confirmLogout": "Queres pechar sesión e cancelar todas as descargas?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Preguntar cada vez"
+    "ask": "Preguntar cada vez",
+    "output": "Cartafol de destino",
+    "outputUnavailable": "Non se pode acceder ao cartafol. Escólleo de novo.",
+    "resetOutput": "Restaurar o cartafol predeterminado"
   },
   "errors": {
     "launch": "Non se puido iniciar",
@@ -181,6 +184,7 @@
     "device": "A app Música non puido reproducir esta canción. Asegúrate de que a conta que usa teña unha subscrición a Apple Music.",
     "interrupted": "Interrompeuse a descarga. Téntao de novo.",
     "other": "Algo foi mal: {message}",
-    "quality": "Apple non ofrece esta calidade de son"
+    "quality": "Apple non ofrece esta calidade de son",
+    "output": "Non se pode acceder ao cartafol de destino. Escólleo de novo nos axustes."
   }
 }

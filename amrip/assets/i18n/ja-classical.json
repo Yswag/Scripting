@@ -162,7 +162,10 @@
     "loggingOut": "退出中に候…",
     "confirmLogout": "退出して悉くの下載を取止め候や",
     "atmos": "Atmos（768 kbps）",
-    "ask": "毎度問ふ"
+    "ask": "毎度問ふ",
+    "output": "納むる文箱",
+    "outputUnavailable": "開くこと能はず。改めて選び給へ。",
+    "resetOutput": "元の文箱に復す"
   },
   "errors": {
     "launch": "起動かなはず候",
@@ -181,6 +184,7 @@
     "device": "Musicにて奏づることかなはず候。Apple Musicの契約あるか検め給へ。",
     "interrupted": "下載中絶致し候。今一度試み給へ。",
     "other": "思はぬ障り生じ候：{message}",
-    "quality": "Appleこの音質を備へず候"
+    "quality": "Appleこの音質を備へず候",
+    "output": "納むる文箱を開くこと能はず。定めにて改めて選び給へ。"
   }
 }

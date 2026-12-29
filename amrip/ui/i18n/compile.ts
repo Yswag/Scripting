@@ -90,6 +90,9 @@ export interface RawLocalePack {
     embed?: string
     file?: string
     off?: string
+    output?: string
+    outputUnavailable?: string
+    resetOutput?: string
     plainText?: string
     wordByWord?: string
     region?: string
@@ -109,6 +112,7 @@ export interface RawLocalePack {
     offline?: string
     timeout?: string
     storage?: string
+    output?: string
     session?: string
     tooMany?: string
     busy?: string
@@ -350,6 +354,9 @@ export function compilePack(raw: RawLocalePack | null | undefined, locale: strin
       embed: textOf(settings?.embed, fallback.settings.embed),
       file: textOf(settings?.file, fallback.settings.file),
       off: textOf(settings?.off, fallback.settings.off),
+      output: textOf(settings?.output, fallback.settings.output),
+      outputUnavailable: textOf(settings?.outputUnavailable, fallback.settings.outputUnavailable),
+      resetOutput: textOf(settings?.resetOutput, fallback.settings.resetOutput),
       plainText: textOf(settings?.plainText, fallback.settings.plainText),
       wordByWord: stringFn(settings?.wordByWord, "format", fallback.settings.wordByWord),
       region: textOf(settings?.region, fallback.settings.region),
@@ -368,6 +375,7 @@ export function compilePack(raw: RawLocalePack | null | undefined, locale: strin
       offline: textOf(errors?.offline, fallback.errors.offline),
       timeout: textOf(errors?.timeout, fallback.errors.timeout),
       storage: textOf(errors?.storage, fallback.errors.storage),
+      output: textOf(errors?.output, fallback.errors.output),
       session: textOf(errors?.session, fallback.errors.session),
       tooMany: textOf(errors?.tooMany, fallback.errors.tooMany),
       busy: textOf(errors?.busy, fallback.errors.busy),

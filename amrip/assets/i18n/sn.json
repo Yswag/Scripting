@@ -162,7 +162,10 @@
     "loggingOut": "Kuri kubuda…",
     "confirmLogout": "Buda ukanzure zvese zviri kudhawunirodhwa?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Bvunza nguva dzose"
+    "ask": "Bvunza nguva dzose",
+    "output": "Forodha Yekuchengetera",
+    "outputUnavailable": "Forodha haisi kuvhurika. Isarudze zvakare.",
+    "resetOutput": "Dzosera Forodha Yekutanga"
   },
   "errors": {
     "launch": "Hazvina kukwanisa kutanga",
@@ -181,6 +184,7 @@
     "device": "App yeMusic haina kukwanisa kuridza rwiyo urwu. Iva nechokwadi chekuti akaundi yairi kushandisa ine kunyoresa kweApple Music.",
     "interrupted": "Kudhawunirodha kwakakanganiswa. Edza zvakare.",
     "other": "Pane zvisina kufamba zvakanaka: {message}",
-    "quality": "Apple haipi hunhu hweruzha uhu"
+    "quality": "Apple haipi hunhu hweruzha uhu",
+    "output": "Forodha yekuchengetera haisi kuvhurika. Isarudze zvakare muMarongero."
   }
 }

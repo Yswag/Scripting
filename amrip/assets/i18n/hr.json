@@ -169,7 +169,10 @@
     "loggingOut": "Odjavljivanje…",
     "confirmLogout": "Odjaviti se i otkazati sva preuzimanja?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Pitaj svaki put"
+    "ask": "Pitaj svaki put",
+    "output": "Odredišna mapa",
+    "outputUnavailable": "Nije moguće pristupiti mapi. Odaberite je ponovno.",
+    "resetOutput": "Vrati zadanu mapu"
   },
   "errors": {
     "launch": "Pokretanje nije uspjelo",
@@ -188,6 +191,7 @@
     "device": "Aplikacija Glazba nije mogla reproducirati ovu pjesmu. Provjerite ima li račun koji koristi pretplatu na Apple Music.",
     "interrupted": "Preuzimanje je prekinuto. Pokušajte ponovno.",
     "other": "Nešto je pošlo po zlu: {message}",
-    "quality": "Apple ne nudi ovu kvalitetu zvuka"
+    "quality": "Apple ne nudi ovu kvalitetu zvuka",
+    "output": "Nije moguće pristupiti odredišnoj mapi. Odaberite je ponovno u postavkama."
   }
 }

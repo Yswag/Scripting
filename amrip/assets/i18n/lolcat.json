@@ -162,7 +162,10 @@
     "loggingOut": "LEAVIN…",
     "confirmLogout": "LEAVE N STAHP ALL GETZ?",
     "atmos": "ATMOS (768 kbps)",
-    "ask": "ASK EBRY TIME"
+    "ask": "ASK EBRY TIME",
+    "output": "WHERE FILEZ GO",
+    "outputUnavailable": "CAN’T GETZ IN FOLDR. PICK AGAIN PLZ.",
+    "resetOutput": "GO BAK 2 NORMAL FOLDR"
   },
   "errors": {
     "launch": "NO STARTZ :(",
@@ -181,6 +184,7 @@
     "device": "MUZIK APP CUDNT PLAY DIS. CHECK UR APPL MUZIK SUB.",
     "interrupted": "GETTIN GOT STAHPED. TRYZ AGEN.",
     "other": "OH NOES: {message}",
-    "quality": "APPL HAZ NO DIS SOUNDZ QUALITEE"
+    "quality": "APPL HAZ NO DIS SOUNDZ QUALITEE",
+    "output": "CAN’T GETZ IN OUTPUT FOLDR. PICK AGAIN IN SETTINZ PLZ."
   }
 }

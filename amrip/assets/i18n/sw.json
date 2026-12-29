@@ -162,7 +162,10 @@
     "loggingOut": "Inaondoka…",
     "confirmLogout": "Ondoka na ughairi vipakuliwa vyote?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Uliza kila wakati"
+    "ask": "Uliza kila wakati",
+    "output": "Folda ya Kuhifadhi",
+    "outputUnavailable": "Folda haiwezi kufikiwa. Ichague tena.",
+    "resetOutput": "Rejesha Folda Chaguomsingi"
   },
   "errors": {
     "launch": "Haikuwezekana Kuanza",
@@ -181,6 +184,7 @@
     "device": "Programu ya Music haikuweza kucheza wimbo huu. Hakikisha akaunti inayotumia ina usajili wa Apple Music.",
     "interrupted": "Upakuaji ulikatizwa. Jaribu tena.",
     "other": "Hitilafu imetokea: {message}",
-    "quality": "Apple haitoi ubora huu wa sauti"
+    "quality": "Apple haitoi ubora huu wa sauti",
+    "output": "Folda ya kuhifadhi haiwezi kufikiwa. Ichague tena kwenye Mipangilio."
   }
 }

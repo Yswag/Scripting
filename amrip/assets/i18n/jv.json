@@ -147,7 +147,10 @@
     "loggingOut": "Lagi Metu…",
     "confirmLogout": "Metu lan batalake kabeh undhuhan?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Takon saben wektu"
+    "ask": "Takon saben wektu",
+    "output": "Folder Tujuan",
+    "outputUnavailable": "Folder ora bisa dibukak. Pilih maneh.",
+    "resetOutput": "Balekake Folder Gawan"
   },
   "errors": {
     "launch": "Ora Bisa Miwiti",
@@ -166,6 +169,7 @@
     "device": "Aplikasi Musik ora bisa muter tembang iki. Priksa manawa akun sing dienggo nduweni langganan Apple Music.",
     "interrupted": "Undhuhan kapotong. Coba maneh.",
     "other": "Ana masalah: {message}",
-    "quality": "Apple ora nyedhiyakake kualitas swara iki"
+    "quality": "Apple ora nyedhiyakake kualitas swara iki",
+    "output": "Folder tujuan ora bisa dibukak. Pilih maneh ing Setelan."
   }
 }

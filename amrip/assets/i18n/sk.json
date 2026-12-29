@@ -169,7 +169,10 @@
     "loggingOut": "Odhlasovanie…",
     "confirmLogout": "Odhlásiť sa a zrušiť všetky sťahovania?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Vždy sa opýtať"
+    "ask": "Vždy sa opýtať",
+    "output": "Cieľový priečinok",
+    "outputUnavailable": "K priečinku sa nedá pristupovať. Vyberte ho znova.",
+    "resetOutput": "Obnoviť predvolený priečinok"
   },
   "errors": {
     "launch": "Nepodarilo sa spustiť",
@@ -188,6 +191,7 @@
     "device": "Aplikácia Hudba nedokázala prehrať túto skladbu. Uistite sa, že účet, ktorý používa, má predplatné Apple Music.",
     "interrupted": "Sťahovanie bolo prerušené. Skúste to znova.",
     "other": "Niečo sa pokazilo: {message}",
-    "quality": "Apple neponúka túto kvalitu zvuku"
+    "quality": "Apple neponúka túto kvalitu zvuku",
+    "output": "K cieľovému priečinku sa nedá pristupovať. Vyberte ho znova v nastaveniach."
   }
 }

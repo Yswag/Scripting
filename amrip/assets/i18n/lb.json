@@ -162,7 +162,10 @@
     "loggingOut": "Gëtt ofgemellt…",
     "confirmLogout": "Ofmellen an all Downloads ofbriechen?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Allkéier froen"
+    "ask": "Allkéier froen",
+    "output": "Zildossier",
+    "outputUnavailable": "Keen Zougrëff op den Dossier. Wielt en nei aus.",
+    "resetOutput": "Standarddossier restauréieren"
   },
   "errors": {
     "launch": "Konnt net starten",
@@ -181,6 +184,7 @@
     "device": "D’Musek-App konnt dëst Lidd net ofspillen. Kuck no, ob de Kont, deen se benotzt, en Apple Music-Abo huet.",
     "interrupted": "Den Download gouf ënnerbrach. Probéier et nach eng Kéier.",
     "other": "Eppes ass schif gaangen: {message}",
-    "quality": "Apple bitt dës Audioqualitéit net un"
+    "quality": "Apple bitt dës Audioqualitéit net un",
+    "output": "Keen Zougrëff op den Zildossier. Wielt en an den Astellungen nei aus."
   }
 }

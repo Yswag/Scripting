@@ -162,7 +162,10 @@
     "loggingOut": "Saioa amaitzen…",
     "confirmLogout": "Saioa amaitu eta deskarga guztiak utzi nahi dituzu?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Galdetu beti"
+    "ask": "Galdetu beti",
+    "output": "Irteerako karpeta",
+    "outputUnavailable": "Ezin da karpeta atzitu. Aukeratu berriro.",
+    "resetOutput": "Berrezarri karpeta lehenetsia"
   },
   "errors": {
     "launch": "Ezin izan da abiarazi",
@@ -181,6 +184,7 @@
     "device": "Musika aplikazioak ezin izan du abesti hau erreproduzitu. Ziurtatu erabiltzen duen kontuak Apple Music harpidetza duela.",
     "interrupted": "Deskarga eten egin da. Saiatu berriro.",
     "other": "Zerbait gaizki joan da: {message}",
-    "quality": "Applek ez du audio-kalitate hau eskaintzen"
+    "quality": "Applek ez du audio-kalitate hau eskaintzen",
+    "output": "Ezin da irteerako karpeta atzitu. Aukeratu berriro ezarpenetan."
   }
 }

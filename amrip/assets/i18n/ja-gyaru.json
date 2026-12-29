@@ -147,7 +147,10 @@
     "loggingOut": "バイバイ中…",
     "confirmLogout": "ログアウトしてダウンロード全部やめる？",
     "atmos": "Atmos（768 kbps）",
-    "ask": "毎回きくぴ"
+    "ask": "毎回きくぴ",
+    "output": "保存するフォルダ",
+    "outputUnavailable": "開けないんだけど〜！選び直して！",
+    "resetOutput": "いつものフォルダに戻す"
   },
   "errors": {
     "launch": "起動ムリぽ",
@@ -166,6 +169,7 @@
     "device": "ミュージックで流せない〜Apple Music課金してる？",
     "interrupted": "途中で途切れた！もっかい！",
     "other": "ヤバいエラーきた：{message}",
-    "quality": "Appleがこの音質くれないのぴえん"
+    "quality": "Appleがこの音質くれないのぴえん",
+    "output": "保存するフォルダ開けないんだけど〜！せっていで選び直して！"
   }
 }

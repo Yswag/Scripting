@@ -2,10 +2,12 @@ import { AppEvents, useEffect, useState, type ScenePhase } from "scripting"
 import { isSignedIn } from "../../services/credentials"
 import type { MediaRef } from "../../services/catalog"
 import type { Downloader, StoreLoginError, StoreLoginFailure } from "../../services/downloader"
-import type { Library } from "../../services/library"
+import type { Library, LibraryOptions } from "../../services/library"
 import { mediaKey } from "../../services/media-key"
+import { locateOutput } from "../../services/output"
 import type { AddOptions, DownloadQueue, QueueItem, QueueSettings } from "../../services/queue"
 import { loadSettings, saveSettings, type Language, type Settings } from "../../services/settings"
+import type { Shelf } from "../../services/shelf"
 import { ampLanguageOf, applyLanguage, currentLanguage } from "../i18n"
 import { explainError } from "../shared/errors"
 import { askQuality } from "../shared/quality"
@@ -17,7 +19,11 @@ export interface AppState {
   region: string | null
   language: Language | null
   playback: boolean
+  outputDirectory: string | null
 }
+
+const OUTPUT_RETRY_MS = 500
+const OUTPUT_RETRIES = 10
 
 export type LoginOutcome =
   | { status: "done" }
@@ -68,22 +74,24 @@ function enqueue(queue: DownloadQueue, media: MediaRef[], options: AddOptions = 
 export function createAppController(options: { root?: string } = {}): AppController {
   let settings: Settings = loadSettings()
   applyLanguage(settings.language)
-  let state: AppState = { signedIn: isSignedIn(), engineError: null, unfinished: 0, region: settings.region, language: settings.language, playback: settings.playback }
+  const locate = (): LibraryOptions & { root: string } | null => options.root === undefined ? locateOutput(settings.output) : { root: options.root }
+  let state: AppState = { signedIn: isSignedIn(), engineError: null, unfinished: 0, region: settings.region, language: settings.language, playback: settings.playback, outputDirectory: locate()?.root ?? null }
   let opening: Promise<Downloader> | null = null
-  let shelving: Promise<Library> | null = null
+  let shelving: Promise<Shelf> | null = null
+  let outputTimer: number | null = null
   let prompt: CodePrompt | null = null
   const listeners = new Set<(state: AppState) => void>()
 
   const update = (patch: Partial<AppState>): void => {
     const next: AppState = { ...state, ...patch }
-    const changed = next.signedIn !== state.signedIn || next.engineError !== state.engineError || next.unfinished !== state.unfinished || next.region !== state.region || next.language !== state.language || next.playback !== state.playback
+    const changed = next.signedIn !== state.signedIn || next.engineError !== state.engineError || next.unfinished !== state.unfinished || next.region !== state.region || next.language !== state.language || next.playback !== state.playback || next.outputDirectory !== state.outputDirectory
     if (!changed) return
     state = next
     for (const listener of listeners) listener(state)
   }
 
   const queueSettings = (): QueueSettings => {
-    const { region: _region, language: _language, playback: _playback, savedOrder: _savedOrder, quality, ...rest } = settings
+    const { region: _region, language: _language, playback: _playback, savedOrder: _savedOrder, output: _output, quality, ...rest } = settings
     return quality === "ask" ? rest : { ...rest, quality }
   }
 
@@ -94,11 +102,37 @@ export function createAppController(options: { root?: string } = {}): AppControl
     setLanguage(ampLanguageOf(currentLanguage()))
   }
 
-  const openShelf = async (): Promise<Library> => {
-    const { openLibrary } = await import("../../services/library")
-    const opened = await openLibrary({ root: options.root })
-    opened.refresh().catch(() => {})
-    return opened
+  const openShelf = async (): Promise<Shelf> => {
+    const { createShelf } = await import("../../services/shelf")
+    const shelf = createShelf()
+    await shelf.move(locate())
+    shelf.refresh().catch(() => {})
+    return shelf
+  }
+
+  const syncOutput = (): void => {
+    const folder = locate()
+    update({ outputDirectory: folder?.root ?? null })
+    shelving?.then(async shelf => {
+      await shelf.move(folder)
+      await shelf.refresh()
+    }).catch(() => {})
+  }
+
+  const awaitOutput = (retries: number): void => {
+    outputTimer = null
+    if (state.outputDirectory !== null || retries <= 0) return
+    outputTimer = setTimeout(() => {
+      syncOutput()
+      awaitOutput(retries - 1)
+    }, OUTPUT_RETRY_MS)
+  }
+  awaitOutput(OUTPUT_RETRIES)
+
+  const outputRoot = (): string => {
+    const folder = locate()
+    if (folder === null) throw new Error("output: folder is not accessible")
+    return folder.root
   }
 
   const library = (): Promise<Library> => {
@@ -112,7 +146,7 @@ export function createAppController(options: { root?: string } = {}): AppControl
   }
 
   const onScenePhase = (phase: ScenePhase): void => {
-    if (phase === "active") shelving?.then(opened => opened.refresh()).catch(() => {})
+    if (phase === "active") syncOutput()
   }
   AppEvents.scenePhase.addListener(onScenePhase)
 
@@ -122,7 +156,7 @@ export function createAppController(options: { root?: string } = {}): AppControl
       ...queueSettings(),
       region: settings.region,
       language: ampLanguageOf(currentLanguage()),
-      root: options.root,
+      root: outputRoot,
       onSaved: async (path: string, media: MediaRef) => (await library()).record(path, media),
       promptCode: async () => prompt === null ? null : prompt(),
     })
@@ -150,11 +184,13 @@ export function createAppController(options: { root?: string } = {}): AppControl
     settings: () => settings,
 
     configure(patch: Partial<Settings>): void {
+      const { output } = settings
       settings = { ...settings, ...patch }
       saveSettings(settings)
       applyLanguage(settings.language)
       opening?.then(apply).catch(() => {})
       update({ region: settings.region, language: settings.language, playback: settings.playback })
+      if (settings.output !== output) syncOutput()
     },
 
     subscribe(listener: (state: AppState) => void): () => void {
@@ -203,6 +239,7 @@ export function createAppController(options: { root?: string } = {}): AppControl
 
     async close(): Promise<void> {
       AppEvents.scenePhase.removeListener(onScenePhase)
+      if (outputTimer !== null) clearTimeout(outputTimer)
       const downloader = await opening?.catch(() => null)
       await downloader?.close()
     },

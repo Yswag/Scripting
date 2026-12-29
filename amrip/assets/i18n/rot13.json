@@ -162,7 +162,10 @@
     "loggingOut": "Fvtavat Bhg…",
     "confirmLogout": "Fvta bhg naq pnapry nyy qbjaybnqf?",
     "atmos": "Ngzbf (768 xocf)",
-    "ask": "Nfx Rirel Gvzr"
+    "ask": "Nfx Rirel Gvzr",
+    "output": "Bhgchg Sbyqre",
+    "outputUnavailable": "Pnaabg npprff guvf sbyqre. Pubbfr vg ntnva.",
+    "resetOutput": "Hfr Qrsnhyg Sbyqre"
   },
   "errors": {
     "launch": "Pbhyqa’g Fgneg",
@@ -181,6 +184,7 @@
     "device": "Gur Zhfvp ncc pbhyqa’g cynl guvf fbat. Znxr fher gur nppbhag vg hfrf unf na Nccyr Zhfvp fhofpevcgvba.",
     "interrupted": "Gur qbjaybnq jnf vagreehcgrq. Gel ntnva.",
     "other": "Fbzrguvat jrag jebat: {message}",
-    "quality": "Nccyr qbrfa’g bssre guvf nhqvb dhnyvgl"
+    "quality": "Nccyr qbrfa’g bssre guvf nhqvb dhnyvgl",
+    "output": "Pnaabg npprff gur bhgchg sbyqre. Pubbfr vg ntnva va Frggvatf."
   }
 }

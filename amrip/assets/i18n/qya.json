@@ -162,7 +162,10 @@
     "loggingOut": "Autuva…",
     "confirmLogout": "Ma auta ar á avá ilya unducami?",
     "atmos": "Atmos (768 kbps)",
-    "ask": "Á·maquetë ilya lúmë"
+    "ask": "Á·maquetë ilya lúmë",
+    "output": "Haura Hehta",
+    "outputUnavailable": "Lá polin latya i haura. Á cile sa ata.",
+    "resetOutput": "Á envinyata i yára haura"
   },
   "errors": {
     "launch": "Ú-polnë yesta",
@@ -181,6 +184,7 @@
     "device": "Music ú-polnë linna sina lírë. Á cen Apple Music.",
     "interrupted": "Unducamë racna. Á entyasta.",
     "other": "Raicë martanë: {message}",
-    "quality": "Apple ú-anta sina lindalë-márë"
+    "quality": "Apple ú-anta sina lindalë-márë",
+    "output": "Lá polin latya i haura hehta. Á cile sa ata mi Panar."
   }
 }
