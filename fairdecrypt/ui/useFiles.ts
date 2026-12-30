@@ -14,11 +14,25 @@ function entries(files: IpaFile[]): FileEntry[] {
   return files.map(file => ({ ...file, id: file.path }))
 }
 
+function sameEntries(left: FileEntry[], right: FileEntry[]): boolean {
+  if (left.length !== right.length) return false
+  return left.every((entry, index) => {
+    const other = right[index]
+    return (
+      entry.id === other.id &&
+      entry.path === other.path &&
+      entry.bytes === other.bytes &&
+      entry.modified === other.modified
+    )
+  })
+}
+
 export function useFiles(list: () => IpaFile[]): FileList {
   const items = useObservable<FileEntry[]>(entries(list()))
 
   function refresh(): void {
-    items.setValue(entries(list()))
+    const next = entries(list())
+    if (!sameEntries(items.value, next)) items.setValue(next)
   }
 
   function animateRefresh(): void {

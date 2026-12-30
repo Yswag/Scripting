@@ -4,7 +4,7 @@ import type { DecryptJob } from "../lib/service"
 import { DecryptView, type ActionSpec } from "./DecryptView"
 import { t } from "./i18n"
 import { useMeta } from "./parts"
-import { filesLocation, formatSize, statFile, versionLine, type IpaFile } from "./store"
+import { filesLocation, formatSize, patchEngineOf, platformLabel, statFile, versionLine, type IpaFile } from "./store"
 import { useDecrypt } from "./useDecrypt"
 
 interface Settle {
@@ -20,7 +20,8 @@ function DecryptPage({ job, settle }: { job: DecryptJob; settle: Settle }) {
   const [output, setOutput] = useState<string>(job.output)
 
   const patchedPath = job.output.replace(/(?:-decrypted)?\.ipa$/i, "-patched.ipa")
-  const canPatch = meta?.netflixSdk === true
+  const engine = patchEngineOf(meta)
+  const canPatch = engine !== null
 
   useEffect(() => {
     run.start(job.ipa, job.output).then(settle.resolve, error => {
@@ -30,8 +31,9 @@ function DecryptPage({ job, settle }: { job: DecryptJob; settle: Settle }) {
   }, [])
 
   function patch(): void {
+    if (!engine) return
     setOutput(patchedPath)
-    void run.start(job.output, patchedPath, { decrypt: false, patch: true }).catch(() => undefined)
+    void run.start(job.output, patchedPath, { decrypt: false, patch: engine }).catch(() => undefined)
   }
 
   function share(path: string, kind: "primary" | "secondary"): ActionSpec {
@@ -56,6 +58,7 @@ function DecryptPage({ job, settle }: { job: DecryptJob; settle: Settle }) {
         facts={versionLine(meta)}
         size={formatSize(file.bytes)}
         iconPath={meta?.iconPath ?? null}
+        tag={platformLabel(meta)}
         encrypted={meta?.encrypted ?? null}
         phase={run.phase}
         steps={run.steps}
@@ -65,6 +68,7 @@ function DecryptPage({ job, settle }: { job: DecryptJob; settle: Settle }) {
         timed
         caption={run.caption ?? " "}
         savedTo={filesLocation(output)}
+        savedToShort={filesLocation(output, true)}
         cancelling={run.cancelling}
         actions={actions()}
         onCancel={run.cancel}

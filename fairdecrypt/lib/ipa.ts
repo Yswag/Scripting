@@ -25,6 +25,8 @@ export interface DecryptResult {
   seconds: Record<string, number>
 }
 
+export type IpaPlatform = "tvos" | "visionos"
+
 export interface RawMeta {
   name: string
   bundleId: string
@@ -33,6 +35,8 @@ export interface RawMeta {
   icon: boolean
   encrypted: boolean | null
   netflixSdk: boolean
+  mutube: boolean
+  platform: IpaPlatform | null
 }
 
 interface JobResult {
@@ -55,6 +59,12 @@ export function cancelDecrypt(): void {
 
 function uniqueWorkName(): string {
   return `work-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+}
+
+function workPath(dir: string): string {
+  // fairplayd runs as _fpsd and must traverse the extracted .app/SINF tree.
+  // The script container under /Users/... is not readable by _fpsd.
+  return Device.isMac ? `/private/tmp/FairDecrypt/${uniqueWorkName()}` : `${dir}/${uniqueWorkName()}`
 }
 
 function sleep(milliseconds: number): Promise<void> {
@@ -93,8 +103,8 @@ async function runJob<T extends JobResult>(
     let finished = false
     let seen = 0
     const job = Python.runFile(scriptPath, {
-      cwd: dir,
-      queryParameters: { ...params, work: `${dir}/${uniqueWorkName()}`, log: logPath, result: resultPath, cancel: cancelPath() },
+      cwd: Device.isMac ? Script.directory : dir,
+      queryParameters: { ...params, work: workPath(dir), log: logPath, result: resultPath, cancel: cancelPath() },
     }).then(result => {
       finished = true
       return result

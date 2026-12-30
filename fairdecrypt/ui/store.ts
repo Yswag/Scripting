@@ -1,5 +1,7 @@
-import { readMeta, type RawMeta } from "../lib/ipa"
+import { readMeta, type IpaPlatform, type RawMeta } from "../lib/ipa"
+import type { PatchEngine } from "../lib/patch"
 import { t } from "./i18n"
+import { IS_MAC } from "./platform"
 
 const META_KEY = "ipa-meta"
 
@@ -32,10 +34,19 @@ function under(path: string, root: string): string | null {
   return target === base || target.startsWith(base + "/") ? target.slice(base.length) : null
 }
 
-export function filesLocation(path: string): string {
+export function filesLocation(path: string, short = false): string {
   const folder = path.slice(0, path.lastIndexOf("/"))
+  if (IS_MAC) {
+    if (!short) return folder
+    const documents = FileManager.documentsDirectory.replace(/\/+$/, "")
+    const home = documents.replace(/\/Documents$/, "")
+    if (home !== documents && (folder === home || folder.startsWith(home + "/"))) {
+      return "~" + folder.slice(home.length)
+    }
+    return folder
+  }
   const roots: [string | null, string][] = [
-    [FileManager.documentsDirectory, t(Device.model.toLowerCase().includes("ipad") ? "place.ipad" : "place.iphone")],
+    [FileManager.documentsDirectory, t(IS_MAC ? "place.mac" : Device.model.toLowerCase().includes("ipad") ? "place.ipad" : "place.iphone")],
     [FileManager.isiCloudEnabled ? FileManager.iCloudDocumentsDirectory : null, t("place.icloud")],
   ]
   for (const [root, place] of roots) {
@@ -149,6 +160,21 @@ export interface IpaMeta {
   iconPath: string | null
   encrypted: boolean | null
   netflixSdk: boolean
+  mutube: boolean
+  platform: IpaPlatform | null
+}
+
+export function platformLabel(meta: IpaMeta | null): string | undefined {
+  if (meta?.platform === "tvos") return "tvOS"
+  if (meta?.platform === "visionos") return "visionOS"
+  return undefined
+}
+
+export function patchEngineOf(meta: IpaMeta | null): PatchEngine | null {
+  if (!meta) return null
+  if (meta.netflixSdk) return "netflix"
+  if (meta.mutube) return "mutube"
+  return null
 }
 
 function metaKey(file: IpaFile): string {
@@ -161,7 +187,7 @@ function hashOf(text: string): string {
   return (hash >>> 0).toString(16)
 }
 
-const META_VERSION = 4
+const META_VERSION = 9
 
 let table: Record<string, IpaMeta> | null = null
 
@@ -233,6 +259,8 @@ function toMeta(file: IpaFile, raw: RawMeta | null): IpaMeta {
       iconPath: null,
       encrypted: null,
       netflixSdk: false,
+      mutube: false,
+      platform: null,
     }
   }
   return {
@@ -243,6 +271,8 @@ function toMeta(file: IpaFile, raw: RawMeta | null): IpaMeta {
     iconPath: raw.icon ? iconPathFor(file) : null,
     encrypted: raw.encrypted,
     netflixSdk: raw.netflixSdk,
+    mutube: raw.mutube,
+    platform: raw.platform ?? null,
   }
 }
 

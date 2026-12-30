@@ -1,8 +1,8 @@
-import { Button, Circle, HStack, Image, ProgressView, Rectangle, Spacer, Text, VStack, ZStack, useEffect, useState, type Color } from "scripting"
+import { Button, Capsule, Circle, HStack, Image, ProgressView, Rectangle, Spacer, Text, VStack, ZStack, useEffect, useState, type Color } from "scripting"
 import { AccentWash, accentColor, paletteFor } from "./accent"
 import { t } from "./i18n"
 import { loadImage } from "./images"
-import { cachedMeta, loadMeta, type IpaFile, type IpaMeta } from "./store"
+import { cachedMeta, loadMeta, platformLabel, type IpaFile, type IpaMeta } from "./store"
 import { ActionButton, BRAND, Badge, GLASS } from "./theme"
 
 export const CLEAR_ROW = <Rectangle fill="clear" />
@@ -49,10 +49,35 @@ export function EncryptionBadge({ encrypted, decrypted, patched }: { encrypted: 
   )
 }
 
-export function AppIcon({ path, size }: { path: string | null; size: number }) {
+function IconBadge({ label, size }: { label: string; size: number }) {
+  const font = Math.max(8, Math.round(size * 0.1))
+  return (
+    <HStack
+      spacing={0}
+      padding={{ horizontal: Math.max(5, Math.round(font * 0.55)), vertical: Math.max(2, Math.round(font * 0.22)) }}
+      background={<Capsule fill="label" />}
+      overlay={<Capsule stroke={{ shapeStyle: "systemBackground", strokeStyle: { lineWidth: Math.max(2, size * 0.022) } }} />}
+      offset={{ x: 0, y: Math.round(font * 0.85) }}
+      fixedSize
+    >
+      <Text
+        font={font}
+        fontDesign="monospaced"
+        fontWeight="heavy"
+        kerning={font * 0.05}
+        foregroundStyle="systemBackground"
+        lineLimit={1}
+      >
+        {label}
+      </Text>
+    </HStack>
+  )
+}
+
+export function AppIcon({ path, size, tag }: { path: string | null; size: number; tag?: string }) {
   const shape = { type: "rect", cornerRadius: size * 0.225, style: "continuous" } as const
   const image = path ? loadImage(path) : null
-  return (
+  const icon = (
     <VStack frame={{ width: size, height: size }} clipShape={shape}>
       {image ? (
         <Image image={image} resizable frame={{ width: size, height: size }} />
@@ -68,6 +93,12 @@ export function AppIcon({ path, size }: { path: string | null; size: number }) {
         </VStack>
       )}
     </VStack>
+  )
+  return (
+    <ZStack frame={{ width: size, height: size }} alignment="bottom">
+      {icon}
+      {tag ? <IconBadge label={tag} size={size} /> : null}
+    </ZStack>
   )
 }
 
@@ -90,7 +121,7 @@ export function IpaCard({ file, meta, subtitle, note, trailing }: {
   return (
     <HStack spacing={14} padding={{ vertical: 6 }} frame={{ maxWidth: "infinity", alignment: "leading" }} contentShape="rect">
       <VStack shadow={{ color: "rgba(0,0,0,0.18)", radius: 8, y: 4 }}>
-        <AppIcon path={meta?.iconPath ?? null} size={58} />
+        <AppIcon path={meta?.iconPath ?? null} size={58} tag={platformLabel(meta)} />
       </VStack>
       <VStack alignment="leading" spacing={4}>
         <Text font="headline" foregroundStyle="label" lineLimit={1}>

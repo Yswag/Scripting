@@ -2,7 +2,10 @@ import { Script } from "scripting"
 
 export type PatchStage = "detect" | "patch" | "pack"
 
+export type PatchEngine = "netflix" | "mutube"
+
 export interface PatchOptions {
+  engine: PatchEngine
   ipaPath: string
   outputPath: string
   onStage?: (stage: PatchStage) => void
@@ -35,6 +38,11 @@ interface WorkerResult {
 
 const SHIMS = ["gen2_unity", "gen0_unity", "gen2_objc", "gen0_objc"]
 
+const ENGINES: Record<PatchEngine, { script: string; assets: string[]; shims: boolean }> = {
+  netflix: { script: "lib/patcher.py", assets: [], shims: true },
+  mutube: { script: "lib/mutube/patcher.py", assets: ["lib/mutube/inject.js"], shims: false },
+}
+
 function jobsRoot(): string {
   return FileManager.appGroupDocumentsDirectory + "/FairDecrypt/patch-jobs"
 }
@@ -65,11 +73,17 @@ export function patchIPA(options: PatchOptions): Promise<PatchResult> {
 
     const dir = jobsRoot()
     if (FileManager.existsSync(dir)) await FileManager.remove(dir)
+    const engine = ENGINES[options.engine]
     await FileManager.createDirectory(dir, true)
     FileManager.copyFileSync(Script.directory + "/lib/worker.py", dir + "/worker.py")
-    FileManager.copyFileSync(Script.directory + "/lib/patcher.py", dir + "/patcher.py")
-    for (const shim of SHIMS) {
-      FileManager.copyFileSync(Script.directory + "/lib/shims/" + shim + ".bin", dir + "/" + shim + ".bin")
+    FileManager.copyFileSync(Script.directory + "/" + engine.script, dir + "/patcher.py")
+    for (const asset of engine.assets) {
+      FileManager.copyFileSync(Script.directory + "/" + asset, dir + "/" + asset.slice(asset.lastIndexOf("/") + 1))
+    }
+    if (engine.shims) {
+      for (const shim of SHIMS) {
+        FileManager.copyFileSync(Script.directory + "/lib/shims/" + shim + ".bin", dir + "/" + shim + ".bin")
+      }
     }
 
     const logPath = dir + "/progress.log"
@@ -79,7 +93,7 @@ export function patchIPA(options: PatchOptions): Promise<PatchResult> {
       let finished = false
       let seen = 0
       const job = Python.runFile(dir + "/worker.py", {
-        cwd: dir,
+        cwd: Device.isMac ? Script.directory : dir,
         queryParameters: {
           ipa: options.ipaPath,
           output: options.outputPath,

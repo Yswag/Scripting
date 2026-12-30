@@ -114,6 +114,47 @@ def align_up(value):
     return (value + PAGE - 1) & ~(PAGE - 1)
 
 
+FAIRPLAY_WORK_ROOT = "/private/tmp/FairDecrypt"
+
+
+def fairplay_work(work):
+    return isinstance(work, str) and os.path.abspath(work).startswith(FAIRPLAY_WORK_ROOT + "/")
+
+
+def prepare_work(work):
+    if not fairplay_work(work):
+        return
+    os.makedirs(work, exist_ok=True)
+    for directory in (FAIRPLAY_WORK_ROOT, os.path.abspath(work)):
+        try:
+            os.chmod(directory, 0o755)
+        except OSError:
+            pass
+
+
+def make_readable(root):
+    for current, _dirs, files in os.walk(root):
+        try:
+            os.chmod(current, 0o755)
+        except OSError:
+            pass
+        for name in files:
+            try:
+                os.chmod(os.path.join(current, name), 0o644)
+            except OSError:
+                pass
+
+
+def cleanup_work(work):
+    if not fairplay_work(work):
+        return
+    shutil.rmtree(work, ignore_errors=True)
+    try:
+        os.rmdir(FAIRPLAY_WORK_ROOT)
+    except OSError:
+        pass
+
+
 def entropy_bytes(data):
     if not data:
         return 0.0
@@ -619,6 +660,191 @@ def icon_entry(names, prefix, info):
     return prefix + found[0]
 
 
+def car_blocks(raw):
+    if len(raw) < 32 or raw[:8] != b"BOMStore":
+        raise ValueError("not a BOM store")
+    pointer = struct.unpack_from(">I", raw, 16)[0]
+    if pointer + 4 > len(raw):
+        raise ValueError("BOM block table truncated")
+    count = struct.unpack_from(">I", raw, pointer)[0]
+    if pointer + 4 + count * 8 > len(raw):
+        raise ValueError("BOM block table truncated")
+    blocks = []
+    for index in range(count):
+        offset, size = struct.unpack_from(">II", raw, pointer + 4 + index * 8)
+        if (offset, size) == (0xFFFFFFFF, 0xFFFFFFFF) or size == 0:
+            blocks.append(b"")
+        elif offset + size <= len(raw):
+            blocks.append(raw[offset:offset + size])
+        else:
+            raise ValueError("BOM block outside file")
+    vars_offset = struct.unpack_from(">I", raw, 24)[0]
+    count = struct.unpack_from(">I", raw, vars_offset)[0]
+    cursor = vars_offset + 4
+    named = {}
+    for _ in range(count):
+        block, length = struct.unpack_from(">IB", raw, cursor)
+        cursor += 5
+        named[raw[cursor:cursor + length].decode("utf-8")] = block
+        cursor += length
+    return blocks, named
+
+
+def car_tree(blocks, named, name):
+    if name not in named or named[name] >= len(blocks):
+        return
+    header = blocks[named[name]]
+    if len(header) < 12:
+        return
+    node = struct.unpack_from(">I", header, 8)[0]
+    if node >= len(blocks):
+        return
+    data = blocks[node]
+    if len(data) < 12:
+        return
+    leaf, _count = struct.unpack_from(">HH", data)
+    if leaf == 0:
+        node = struct.unpack_from(">I", data, 12)[0]
+    seen = set()
+    while node and node < len(blocks) and node not in seen:
+        seen.add(node)
+        data = blocks[node]
+        if len(data) < 12:
+            break
+        leaf, count = struct.unpack_from(">HH", data)
+        if leaf == 0:
+            break
+        for index in range(count):
+            offset = 12 + index * 8
+            if offset + 8 > len(data):
+                break
+            value, key = struct.unpack_from(">II", data, offset)
+            yield value, key
+        node = struct.unpack_from(">I", data, 4)[0]
+
+
+def car_attributes(blocks, block):
+    if block >= len(blocks):
+        return {}
+    data = blocks[block]
+    if len(data) < 6:
+        return {}
+    count = struct.unpack_from("<H", data, 4)[0]
+    if 6 + count * 4 > len(data):
+        return {}
+    return dict(struct.unpack_from("<HH", data, 6 + index * 4) for index in range(count))
+
+
+def png_encode(width, height, pixels):
+    def chunk(kind, payload):
+        return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload) & 0xFFFFFFFF)
+
+    stride = width * 4
+    raw = b"".join(b"\0" + pixels[y * stride:(y + 1) * stride] for y in range(height))
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
+
+
+def car_decode_image(blob):
+    if len(blob) < 184 or blob[:4] != b"ISTC":
+        return None
+    width, height, scale = struct.unpack_from("<III", blob, 12)
+    if blob[24:28] != b"BGRA" or width == 0 or height == 0 or width * height > 16777216:
+        return None
+    tlv = struct.unpack_from("<I", blob, 168)[0]
+    if 184 + tlv > len(blob):
+        return None
+    data = blob[184 + tlv:]
+    if len(data) < 16 or data[:4] != b"MLEC" or struct.unpack_from("<I", data, 8)[0] != 4:
+        return None
+    count = struct.unpack_from("<I", data, 12)[0]
+    cursor = 16
+    parts = []
+    for _ in range(count):
+        if cursor + 20 > len(data):
+            return None
+        tag, _first, _second, rows, size = struct.unpack_from("<4s4I", data, cursor)
+        cursor += 20
+        if tag != b"KCBC" or cursor + size > len(data) or rows == 0 or rows > height:
+            return None
+        parts.append(lzfse_decode(data[cursor:cursor + size], rows * width * 4))
+        cursor += size
+    raw_pixels = b"".join(parts)
+    if len(raw_pixels) != width * height * 4:
+        return None
+    pixels = bytearray(len(raw_pixels))
+    if min(raw_pixels[3::4]) == 255:
+        pixels[0::4] = raw_pixels[2::4]
+        pixels[1::4] = raw_pixels[1::4]
+        pixels[2::4] = raw_pixels[0::4]
+        pixels[3::4] = raw_pixels[3::4]
+    else:
+        for index in range(0, len(raw_pixels), 4):
+            blue, green, red, alpha = raw_pixels[index:index + 4]
+            if alpha:
+                pixels[index] = min(255, (red * 255 + alpha // 2) // alpha)
+                pixels[index + 1] = min(255, (green * 255 + alpha // 2) // alpha)
+                pixels[index + 2] = min(255, (blue * 255 + alpha // 2) // alpha)
+                pixels[index + 3] = alpha
+    return width, height, scale, png_encode(width, height, bytes(pixels))
+
+
+def car_icon_png(raw, bases):
+    blocks, named = car_blocks(raw)
+    facets = {}
+    for token, key in car_tree(blocks, named, "FACETKEYS"):
+        if key < len(blocks):
+            name = blocks[key].rstrip(b"\0").decode("utf-8", "replace").lower()
+            facets[name] = car_attributes(blocks, token)
+    target = None
+    for base in bases:
+        if base in facets:
+            target = facets[base]
+            break
+    if target is None:
+        for base in bases:
+            matches = [attrs for name, attrs in facets.items() if name.startswith(base) and "/" not in name]
+            if matches:
+                target = matches[0]
+                break
+    if target is None or 17 not in target:
+        return None
+    identifier = target[17]
+    if "KEYFORMAT" not in named or "RENDITIONS" not in named:
+        return None
+    format_block = blocks[named["KEYFORMAT"]]
+    if len(format_block) < 12:
+        return None
+    type_count = struct.unpack_from("<I", format_block, 8)[0]
+    if 12 + type_count * 4 > len(format_block):
+        return None
+    key_types = struct.unpack_from("<" + "I" * type_count, format_block, 12)
+    best = None
+    best_score = None
+    for value, key in car_tree(blocks, named, "RENDITIONS"):
+        if value >= len(blocks) or key >= len(blocks):
+            continue
+        key_block = blocks[key]
+        if len(key_block) < type_count * 2:
+            continue
+        attrs = dict(zip(key_types, struct.unpack_from("<" + "H" * type_count, key_block)))
+        if attrs.get(17) != identifier:
+            continue
+        decoded = car_decode_image(blocks[value])
+        if decoded is None:
+            continue
+        width, height, scale, png = decoded
+        score = (width * height, scale)
+        if best_score is None or score > best_score:
+            best = png
+            best_score = score
+    return best
+
+
 def read_meta(ipa, icon_path):
     with zipfile.ZipFile(ipa) as archive:
         names = archive.namelist()
@@ -628,15 +854,28 @@ def read_meta(ipa, icon_path):
             raise RuntimeError("Info.plist 不是字典")
 
         icon = False
-        try:
-            entry = icon_entry(names, prefix, info)
-            if entry and icon_path:
-                os.makedirs(os.path.dirname(icon_path), exist_ok=True)
-                with open_member(archive, archive.getinfo(entry)) as source, open(icon_path, "wb") as target:
-                    shutil.copyfileobj(source, target)
-                icon = True
-        except Exception:
-            icon = False
+        if icon_path:
+            try:
+                entry = icon_entry(names, prefix, info)
+                if entry:
+                    os.makedirs(os.path.dirname(icon_path), exist_ok=True)
+                    with open_member(archive, archive.getinfo(entry)) as source, open(icon_path, "wb") as target:
+                        shutil.copyfileobj(source, target)
+                    icon = True
+            except Exception:
+                icon = False
+            if not icon:
+                try:
+                    car = prefix + "Assets.car"
+                    if car in names:
+                        png = car_icon_png(member_bytes(archive, archive.getinfo(car)), icon_bases(info))
+                        if png:
+                            os.makedirs(os.path.dirname(icon_path), exist_ok=True)
+                            with open(icon_path, "wb") as target:
+                                target.write(png)
+                            icon = True
+                except Exception:
+                    icon = False
 
         encrypted = None
         try:
@@ -658,14 +897,27 @@ def read_meta(ipa, icon_path):
             value = info.get(key)
             return value if isinstance(value, str) else None
 
+        bundle_id = text("CFBundleIdentifier") or "—"
+        short_version = text("CFBundleShortVersionString") or ""
+        family = info.get("UIDeviceFamily")
+        families = family if isinstance(family, list) else []
+        supported = info.get("CFBundleSupportedPlatforms")
+        platforms = [str(item).lower() for item in supported] if isinstance(supported, list) else []
+        device_platform = (text("DTPlatformName") or "").lower()
+        tvos = device_platform == "appletvos" or 3 in families
+        visionos = device_platform in ("xros", "visionos") or "xros" in platforms or 7 in families
+        mutube = tvos and bundle_id == "com.google.ios.youtube" and short_version == "4.54.01"
+
         return {
             "name": text("CFBundleDisplayName") or text("CFBundleName") or prefix[len("Payload/"):-len(".app/")],
-            "bundleId": text("CFBundleIdentifier") or "—",
-            "shortVersion": text("CFBundleShortVersionString") or "",
+            "bundleId": bundle_id,
+            "shortVersion": short_version,
             "build": text("CFBundleVersion") or "",
             "icon": icon,
             "encrypted": encrypted,
             "netflixSdk": netflix,
+            "mutube": mutube,
+            "platform": "tvos" if tvos else "visionos" if visionos else None,
         }
 
 
@@ -805,6 +1057,7 @@ def relax_install_restrictions(archive, work, name, logger):
 def run_decrypt(params, logger):
     ipa = params["ipa"]
     work = params["work"]
+    prepare_work(work)
     output = params["output"]
     level = int(params.get("level", 1))
     progress = Progress(logger, params.get("cancel"))
@@ -847,6 +1100,8 @@ def run_decrypt(params, logger):
         replicated = replicate_sinf(app_dir)
         if replicated:
             logger("複製 sinf ×%d" % replicated)
+        if fairplay_work(work):
+            make_readable(work)
         logger("掃到 %d 個 Mach-O" % len(extracted))
         changed = set()
         for name in sorted(extracted):
@@ -911,6 +1166,7 @@ def main():
     finally:
         if isinstance(logger, Logger):
             logger.close()
+        cleanup_work(params.get("work"))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ import { useState } from "scripting"
 import { DecryptView, type ActionSpec } from "./DecryptView"
 import { t } from "./i18n"
 import { useMeta } from "./parts"
-import { filesLocation, formatSize, patchedOutputPath, versionLine, type IpaFile } from "./store"
+import { filesLocation, formatSize, patchEngineOf, patchedOutputPath, platformLabel, versionLine, type IpaFile } from "./store"
 import { useDecrypt } from "./useDecrypt"
 
 export function LibraryDetail({ file }: { file: IpaFile }) {
@@ -10,8 +10,9 @@ export function LibraryDetail({ file }: { file: IpaFile }) {
   const run = useDecrypt()
   const [output, setOutput] = useState<string | null>(null)
 
+  const engine = patchEngineOf(meta)
   const isPatched = /-patched\.ipa$/i.test(file.fileName)
-  const canPatch = meta?.netflixSdk === true && !isPatched
+  const canPatch = engine !== null && !isPatched
   const patchedPath = meta ? patchedOutputPath(meta) : null
   const hasPatched = patchedPath !== null && FileManager.existsSync(patchedPath)
 
@@ -20,9 +21,9 @@ export function LibraryDetail({ file }: { file: IpaFile }) {
   const sharePath = run.phase === "done" ? output : file.path
 
   function patch(): void {
-    if (!patchedPath) return
+    if (!patchedPath || !engine) return
     setOutput(patchedPath)
-    void run.start(file.path, patchedPath, { decrypt: false, patch: true }).catch(() => undefined)
+    void run.start(file.path, patchedPath, { decrypt: false, patch: engine }).catch(() => undefined)
   }
 
   function share(path: string, kind: "primary" | "secondary"): ActionSpec {
@@ -46,6 +47,7 @@ export function LibraryDetail({ file }: { file: IpaFile }) {
       facts={versionLine(meta)}
       size={formatSize(file.bytes)}
       iconPath={meta?.iconPath ?? null}
+      tag={platformLabel(meta)}
       encrypted={false}
       phase={phase}
       steps={run.steps}
@@ -55,6 +57,7 @@ export function LibraryDetail({ file }: { file: IpaFile }) {
       timed={!resting}
       caption={run.caption ?? meta?.bundleId ?? " "}
       savedTo={sharePath ? filesLocation(sharePath) : ""}
+      savedToShort={sharePath ? filesLocation(sharePath, true) : ""}
       cancelling={run.cancelling}
       actions={actions()}
       onCancel={run.cancel}

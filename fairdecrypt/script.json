@@ -1,6 +1,6 @@
 {
   "runInApp" : true,
-  "version" : "0.3.2",
+  "version" : "0.4.0",
   "localizedDescriptions" : {
     "zh" : "在裝置上直接解密 App Store IPA 的 FairPlay 加密。"
   },

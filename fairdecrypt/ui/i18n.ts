@@ -49,6 +49,7 @@ const EN = {
   "page.savedTo": "Saved to {path}",
   "place.iphone": "On My iPhone",
   "place.ipad": "On My iPad",
+  "place.mac": "On My Mac",
   "place.icloud": "iCloud Drive",
 
   "library.empty": "Nothing Decrypted Yet",
@@ -106,6 +107,7 @@ const ZH_HANT: Table = {
   "page.savedTo": "已保存到 {path}",
   "place.iphone": "我的 iPhone",
   "place.ipad": "我的 iPad",
+  "place.mac": "我的 Mac",
   "place.icloud": "iCloud 雲碟",
 
   "library.empty": "還沒有解密過的 IPA",
@@ -160,6 +162,7 @@ const ZH_HANS: Table = {
   "page.savedTo": "已保存到 {path}",
   "place.iphone": "我的 iPhone",
   "place.ipad": "我的 iPad",
+  "place.mac": "我的 Mac",
   "place.icloud": "iCloud 云盘",
 
   "library.empty": "还没有解密过的 IPA",

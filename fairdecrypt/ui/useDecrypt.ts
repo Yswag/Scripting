@@ -1,6 +1,6 @@
 import { useEffect, useState } from "scripting"
 import { DecryptCancelled, cancelDecrypt, decryptIPA, type DecryptResult } from "../lib/ipa"
-import { patchIPA } from "../lib/patch"
+import { patchIPA, type PatchEngine } from "../lib/patch"
 import { t } from "./i18n"
 import { nextFrame } from "./parts"
 
@@ -15,7 +15,7 @@ const DECRYPT_SHARE = 0.5
 
 export interface Pipeline {
   decrypt: boolean
-  patch: boolean
+  patch: PatchEngine | null
 }
 
 export function isBusy(phase: Phase): boolean {
@@ -80,7 +80,7 @@ export function useDecrypt(initial: Phase = "idle"): DecryptRun {
   async function start(
     ipa: string,
     output: string,
-    pipeline: Pipeline = { decrypt: true, patch: false }
+    pipeline: Pipeline = { decrypt: true, patch: null }
   ): Promise<DecryptResult> {
     const active = stepsFor(pipeline)
     setSteps(active)
@@ -116,6 +116,7 @@ export function useDecrypt(initial: Phase = "idle"): DecryptRun {
         const base = pipeline.decrypt ? DECRYPT_SHARE : 0
         const span = 1 - base
         await patchIPA({
+          engine: pipeline.patch,
           ipaPath: patchSource,
           outputPath: output,
           onStage: stage => enter(stage === "detect" && pipeline.decrypt ? "patch" : stage, active),

@@ -1,18 +1,29 @@
-import { Button, ForEach, List, Menu, NavigationLink, NavigationStack, Picker, ProgressView, Section, Text, VStack, useEffect, useState } from "scripting"
+import { Button, EmptyView, ForEach, List, Menu, NavigationLink, NavigationStack, Picker, ProgressView, Section, Text, VStack, useEffect, useState } from "scripting"
 import { LANGUAGE_MENU, LANGUAGE_NAMES, languageChoice, t, type Language, type LanguageChoice } from "./i18n"
 import { EmptyState, EncryptionBadge, IpaCard, ROW_INSETS, RowSurface, deleteSwipe, useMeta } from "./parts"
+import { IS_MAC } from "./platform"
 import { SourceDetail } from "./SourceDetail"
 import { useFiles, type FileEntry } from "./useFiles"
 import { duplicatePaths, existingOutput, factsLine, importSources, listSources, loadMeta, removeFile, type IpaFile } from "./store"
 
-function SourceRow({ file, duplicate, onRemove }: {
+function SourceRow({ file, duplicate, onRemove, onOpen }: {
   file: IpaFile
   duplicate: boolean
   onRemove: (file: IpaFile) => void
+  onOpen?: () => void
 }) {
   const meta = useMeta(file)
   const product = existingOutput(meta)
   const patched = product !== null && product.endsWith("-patched.ipa")
+  const card = (
+    <IpaCard
+      file={file}
+      meta={meta}
+      subtitle={factsLine(meta, file.bytes)}
+      note={duplicate ? file.fileName : undefined}
+      trailing={<EncryptionBadge encrypted={meta?.encrypted ?? null} decrypted={product !== null} patched={patched} />}
+    />
+  )
   return (
       <VStack
         listRowBackground={<RowSurface iconPath={meta?.iconPath ?? null} />}
@@ -22,15 +33,13 @@ function SourceRow({ file, duplicate, onRemove }: {
           menuItems: <Button title={t("common.delete")} systemImage="trash" role="destructive" action={() => onRemove(file)} />,
         }}
       >
-        <NavigationLink destination={<SourceDetail file={file} />}>
-          <IpaCard
-            file={file}
-            meta={meta}
-            subtitle={factsLine(meta, file.bytes)}
-            note={duplicate ? file.fileName : undefined}
-            trailing={<EncryptionBadge encrypted={meta?.encrypted ?? null} decrypted={product !== null} patched={patched} />}
-          />
-        </NavigationLink>
+        {IS_MAC ? (
+          <VStack frame={{ maxWidth: "infinity", alignment: "leading" }} contentShape="rect" onTapGesture={onOpen}>
+            {card}
+          </VStack>
+        ) : (
+          <NavigationLink destination={<SourceDetail file={file} />}>{card}</NavigationLink>
+        )}
       </VStack>
   )
 }
@@ -42,6 +51,7 @@ export function SourcesTab({ onClose, onLanguageChange }: {
   onLanguageChange: (choice: LanguageChoice) => void
 }) {
   const { items, files, refresh, animateRefresh } = useFiles(listSources)
+  const [selected, setSelected] = useState<IpaFile | null>(null)
   const [busy, setBusy] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
   const [, setMetaReady] = useState<number>(0)
@@ -106,6 +116,13 @@ export function SourcesTab({ onClose, onLanguageChange }: {
         listRowSpacing={12}
         refreshable={async () => refresh()}
         onAppear={refresh}
+        navigationDestination={IS_MAC ? {
+          isPresented: selected !== null,
+          onChanged: (shown: boolean) => {
+            if (!shown) setSelected(null)
+          },
+          content: selected ? <SourceDetail file={selected} /> : <EmptyView />,
+        } : undefined}
         toast={{
           message: error ?? "",
           isPresented: error !== null,
@@ -136,7 +153,7 @@ export function SourcesTab({ onClose, onLanguageChange }: {
           <ForEach
             data={items}
             builder={(file: FileEntry) => (
-              <SourceRow key={file.id} file={file} duplicate={duplicates.has(file.path)} onRemove={file => void remove(file)} />
+              <SourceRow key={file.id} file={file} duplicate={duplicates.has(file.path)} onRemove={file => void remove(file)} onOpen={IS_MAC ? () => setSelected(file) : undefined} />
             )}
           />
         </Section>

@@ -1,6 +1,7 @@
 import {
   Button,
   Circle,
+  GeometryReader,
   HStack,
   Image,
   ProgressView,
@@ -15,6 +16,7 @@ import {
 } from "scripting"
 import { AccentWash } from "./accent"
 import { loadImage } from "./images"
+import { IS_MAC } from "./platform"
 
 export const BRAND: Color = "rgba(88,86,214,1)"
 export const GLASS = Number.parseInt(Device.systemVersion, 10) >= 26
@@ -40,15 +42,36 @@ export function Backdrop({ iconPath, colors }: { iconPath?: string | null; color
       <Rectangle fill="systemBackground" />
       {colors && colors.length > 0 ? <AccentWash colors={colors} /> : null}
       {image ? (
-        <Image
-          image={image}
-          resizable
-          aspectRatio={{ contentMode: "fill" }}
-          frame={{ width: 420, height: 420 }}
-          blur={90}
-          opacity={0.55}
-          offset={{ x: 0, y: -120 }}
-        />
+        IS_MAC ? (
+          <GeometryReader>
+            {(proxy) => {
+              const side = Math.min(680, Math.max(300, Math.min(proxy.size.width, proxy.size.height) * 1.25))
+              return (
+                <ZStack alignment="top" frame={{ width: proxy.size.width, height: proxy.size.height }}>
+                  <Image
+                    image={image}
+                    resizable
+                    aspectRatio={{ contentMode: "fill" }}
+                    frame={{ width: side, height: side }}
+                    blur={90}
+                    opacity={0.55}
+                    offset={{ x: 0, y: -Math.max(40, proxy.size.height * 0.16) }}
+                  />
+                </ZStack>
+              )
+            }}
+          </GeometryReader>
+        ) : (
+          <Image
+            image={image}
+            resizable
+            aspectRatio={{ contentMode: "fill" }}
+            frame={{ width: 420, height: 420 }}
+            blur={90}
+            opacity={0.55}
+            offset={{ x: 0, y: -120 }}
+          />
+        )
       ) : null}
       <Rectangle
         fill={gradient("linear", {
