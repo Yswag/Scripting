@@ -1,6 +1,6 @@
 import { runPython } from "../util"
 import { discoverTvAt, type TvServiceInfo } from "./discovery"
-import { probeTvPort, type TvPortProbe } from "./scan"
+import { askTvPort, type TvPortProbe } from "./scan"
 
 export type ManualDiscoveryStage = "mdns" | "scanning" | "probing"
 
@@ -18,10 +18,18 @@ export interface ManualDiscoveryOptions {
   concurrency?: number
   chunkSize?: number
   skipMdns?: boolean
+  scanLimitMs?: number
+}
+
+export interface ManualDiscoveryTools {
+  announced: typeof discoverTvAt
+  ask: typeof askTvPort
+  scan: typeof scanChunk
 }
 
 export type ManualPortDiscovery =
   | { kind: "found", port: number, probe: TvPortProbe }
+  | { kind: "refused", port: number }
   | { kind: "unreachable" }
   | { kind: "notFound" }
   | { kind: "cancelled" }
@@ -31,6 +39,9 @@ const PORT_LAST = 65535
 const CHUNK_PORTS = 256
 const DIAL_CONCURRENCY = 128
 const DIAL_TIMEOUT_MS = 1500
+const DIALS_PER_SLOT = 2
+const REFUSED_RETRY_MS = 300
+const CANCEL_POLL_MS = 200
 
 const CHUNK_MARK = "TVCHUNK:"
 
@@ -183,7 +194,33 @@ async function scanChunk(
 
 type DiscoveryWant = "manual" | "tunnel"
 
-async function discoverManualPort(address: string, want: DiscoveryWant, options: ManualDiscoveryOptions): Promise<ManualPortDiscovery> {
+function wait(ms: number): Promise<void> {
+  return new Promise<void>(resolve => { setTimeout(() => resolve(), ms) })
+}
+
+export async function discoverManualPort(
+  address: string, want: DiscoveryWant, options: ManualDiscoveryOptions = {},
+  tools: ManualDiscoveryTools = { announced: discoverTvAt, ask: askTvPort, scan: scanChunk },
+): Promise<ManualPortDiscovery> {
+  const isCancelled = options.isCancelled
+  const search = searchManualPort(address, want, options, tools)
+  if (isCancelled === undefined) return search
+  let searching = true
+  const cancelled = (async (): Promise<ManualPortDiscovery> => {
+    while (searching && !isCancelled()) await wait(CANCEL_POLL_MS)
+    return { kind: "cancelled" }
+  })()
+  try {
+    return await Promise.race([search, cancelled])
+  } finally {
+    searching = false
+    search.catch(() => {})
+  }
+}
+
+async function searchManualPort(
+  address: string, want: DiscoveryWant, options: ManualDiscoveryOptions, tools: ManualDiscoveryTools,
+): Promise<ManualPortDiscovery> {
   const ip = address.trim()
   const report = options.onProgress ?? (() => {})
   const cancelled = options.isCancelled ?? (() => false)
@@ -200,22 +237,30 @@ async function discoverManualPort(address: string, want: DiscoveryWant, options:
 
   if (options.skipMdns !== true && !isOverlayAddress(ip)) {
     report({ stage: "mdns", percent: 0 })
-    const announced = await discoverTvAt(ip, mdnsTimeoutMs).catch((): TvServiceInfo[] => [])
+    const announced = await tools.announced(ip, mdnsTimeoutMs).catch((): TvServiceInfo[] => [])
     for (const service of announced) {
       if (cancelled()) return cancelledResult()
       if (service.kind !== want || service.port <= 0) continue
       report({ stage: "probing", percent: 0 })
-      const probe = await probeTvPort(ip, service.port, probeTimeoutMs)
-      if (probe !== null && probe.kind === want) return { kind: "found", port: service.port, probe }
+      let answer = await tools.ask(ip, service.port, probeTimeoutMs)
+      if (answer.kind === "refused") {
+        await wait(REFUSED_RETRY_MS)
+        answer = await tools.ask(ip, service.port, probeTimeoutMs)
+      }
+      if (answer.kind === "refused") return { kind: "refused", port: service.port }
+      if (answer.kind === "answered" && answer.probe.kind === want) return { kind: "found", port: service.port, probe: answer.probe }
     }
   }
 
   let answeredAny = false
-  for (let first = PORT_FIRST; first <= PORT_LAST; first += chunkSize) {
+  const deadline = options.scanLimitMs === undefined ? Infinity : Date.now() + options.scanLimitMs
+  let last = PORT_FIRST - 1
+  while (last < PORT_LAST && Date.now() < deadline) {
     if (cancelled()) return cancelledResult()
-    const last = Math.min(first + chunkSize - 1, PORT_LAST)
+    const first = last + 1
+    last = Math.min(first + Math.min(chunkSize, concurrency * DIALS_PER_SLOT) - 1, PORT_LAST)
     report({ stage: "scanning", percent: Math.floor(((first - PORT_FIRST) / total) * 100) })
-    const chunk = await scanChunk(ip, first, last, concurrency, dialTimeoutMs, first === PORT_FIRST)
+    const chunk = await tools.scan(ip, first, last, concurrency, dialTimeoutMs, first === PORT_FIRST)
     if (cancelled()) return cancelledResult()
     if (chunk.unreachable && !answeredAny) return { kind: "unreachable" }
     if (chunk.answered > 0) answeredAny = true
@@ -224,9 +269,10 @@ async function discoverManualPort(address: string, want: DiscoveryWant, options:
     if (chunk.ports.length > 0) {
       for (const port of chunk.ports) {
         if (cancelled()) return cancelledResult()
+        if (Date.now() >= deadline) break
         report({ stage: "probing", percent })
-        const probe = await probeTvPort(ip, port, probeTimeoutMs)
-        if (probe !== null && probe.kind === want) return { kind: "found", port, probe }
+        const answer = await tools.ask(ip, port, probeTimeoutMs)
+        if (answer.kind === "answered" && answer.probe.kind === want) return { kind: "found", port, probe: answer.probe }
       }
     }
     report({ stage: "scanning", percent })

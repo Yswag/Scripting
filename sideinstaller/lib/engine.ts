@@ -8,25 +8,26 @@ import { Script, fetch } from "scripting"
 import type { TranslationKey } from "./i18n"
 import {
   AnisetteNotProvisionedError, AnisetteServer, AppleHttpError, AppleRefusals, GSA_CLIENT_INFO, GSA_USER_AGENT,
-  GrandSlam, GrandSlamError, PortalClient, PortalError, SIDECONF_FILE_NAME, MACHINE_NAME, anisetteCandidates, claimFits, clearSession,
+  GrandSlam, GrandSlamError, PortalClient, PortalError, SIDECONF_FILE_NAME, MACHINE_NAME, anisetteCandidates, claimFits, expireSession, needsSignIn,
+  SessionAnisetteError, openSessionAnisette, sessionAnisetteHost,
   ensureSigningIdentity, fetchAnisetteServers, fetchUrlBag, isCredentialRejection, isSessionUsable,
   importsAccountConfigSilently, loadOrCreateSigningKey, loadSession, rememberedClaim, saveAnisettePick, saveClaim,
   saveSession, savedAnisettePick,
-  selectIdentity, sideconfBytes, readMachineProfile, selectedMachine,
+  selectIdentity, sideconfBytes, selectedMachine,
   localAnisetteIsRunning, startLocalAnisette, stopLocalAnisette, isLocalAnisette,
   activeAccount, dropAccount, forgetTeam, loadAccounts, loadAppIdQuota, loadIneligibleCapabilities, loadTeam,
   rememberAccount, saveAppIdQuota, saveIneligibleCapabilities, saveTeam,
   signInForDeveloperToken, verdictFor, outcomeOf, recordSignIn,
   AccountLockedError, CodeAttemptsExhaustedError, NoCodeError, SignInExpiredError, SmsNotSentError,
-  type AnisetteClaim, type AnisetteIdentity, type AnisetteServerEntry, type AppGroup, type AppId, type AppIdListing, type AppIdQuota, type AppToken, type CodePrompt, type DeveloperCertificate,
+  type AnisetteClaim, type AnisetteIdentity, type AnisetteServerEntry, type AppGroup, type AppId, type AppIdListing, type AppIdQuota, type AppToken, type CodePrompt, type DeveloperCertificate, type DevicePlatform,
   type MachineProfile, type ProvisioningUrls, type RsaJwk, type Team,
 } from "./apple"
 import {
   capabilitiesHeldBy, capabilitiesIn, capabilityName, remoteCapabilityEnabled,
 } from "./entitlements"
 import {
-  fetchRenewedProfile, readableProfiles, refreshEach, removeSupersededProfiles, summarizeRefresh,
-  type AccountKey, type RefreshSummary,
+  accountOnce, appGroupFinder, fetchRenewedProfile, readableProfiles, refreshEach, removeSupersededProfiles, summarizeRefresh,
+  type AccountKey, type AppGroupFinder, type ProfileStore, type RefreshSummary,
 } from "./refresh"
 import type { ExpiryReminders } from "./reminders"
 import { MachOTooLargeError, signBundle, parseProvisioningProfile, supportsPlatform, entitlementsFor, isPersonalTeamProfile, buildPkcs12, keyFromJwk, type BundleSource, type ProvisioningProfile, type ParsedPkcs12 } from "./sign"
@@ -43,7 +44,7 @@ import {
   missingRecords, recordOfInstall, refreshableOnDevice, rememberInstalled, saveRefreshScope, splitApplicationIdentifier,
   updateCertificateStatus, updateDeviceStates, updateInstalledDates, updateRefreshFailure,
   type DeviceApp, type DeviceFacts, type DeviceProfile, type DeviceState,
-  type InstalledRecord, type InstallFacts, type ListedCertificate, type RefreshScope,
+  type CertificateStatus, type InstalledRecord, type InstallFacts, type ListedCertificate, type RefreshScope,
 } from "./apps"
 import {
   InstallationProxy, InstallUnconfirmedError, MisagentClient, REMOTED_PORT, SERVICES, StreamInstallError, documentsPrefix,
@@ -51,8 +52,8 @@ import {
   type DeliveryStage, type DeviceLink, type InstallProgress, type PairingTarget, type SeedOutcome, type TcpProbe,
 } from "./rsd"
 import {
-  TvInstalledStore, TvRecordStore, TvTunnelPortError, installAppOnTv, openTvLink, openTvProfileStore, openTvSession,
-  preflightTvInstall, readTvFacts, tvRecordOfInstall, uninstallFromTv,
+  TvInstalledStore, TvLinkCancelledError, TvRecordStore, TvRefusedError, TvTunnelPortError, installAppOnTv, openTvLink, openTvProfileStore, openTvSession,
+  preflightTvInstall, readTvApps, readTvFacts, tvRecordOfInstall, uninstallFromTv,
   type TvInstalledRecord, type TvRecord, type TvSession,
 } from "./atv"
 import {
@@ -289,6 +290,30 @@ interface RefreshAccount {
   client: PortalClient
   appIds: AppId[]
   certificates: ListedCertificate[]
+  appGroup: AppGroupFinder
+}
+
+interface RefreshPort {
+  udid: string | null
+  name: string
+  platform: DevicePlatform
+  onlyLocalProfiles: boolean
+  apps: DeviceApp[]
+  withProfiles<T>(use: (store: ProfileStore) => Promise<T>): Promise<T>
+  markForeign(identifier: string): void
+  markCertificate(identifier: string, status: CertificateStatus): void
+  markRenewed(record: InstalledRecord, profile: ProvisioningProfile): void
+}
+
+class Stopwatch {
+  private last = Date.now()
+
+  lap(): string {
+    const now = Date.now()
+    const seconds = ((now - this.last) / 1000).toFixed(1)
+    this.last = now
+    return seconds
+  }
 }
 
 /** What one look at the device said about the records. */
@@ -367,6 +392,7 @@ export class Engine {
   private readonly progressListeners = new Set<() => void>()
   /** A sign-in started from Settings, which is not a gate; see `useAccount`. */
   private accountSignIn = false
+  private accountFailure: string | null = null
 
   // What to install. Read from `Storage` on first use rather than here: this module is imported
   // before `Script.requestAccess` has settled, and until it has, `Storage` hands out an empty store.
@@ -388,10 +414,7 @@ export class Engine {
     this.directory = options.directory ?? Script.directory
     this.surface = options.surface ?? null
     this.reminders = options.reminders ?? null
-    this.openPortal = options.openPortal ?? (async email => {
-      const bag = await fetchUrlBag(GSA_CLIENT_INFO, GSA_USER_AGENT)
-      return openSavedSession(email, this.sayFor, bag, provisioningFrom(bag))
-    })
+    this.openPortal = options.openPortal ?? (email => openSavedSession(email, this.sayFor))
     for (const step of steps) this.state.set(step.id, "pending")
   }
 
@@ -704,6 +727,14 @@ export class Engine {
     return loadAccounts()
   }
 
+  accountNeedsSignIn(email: string): boolean {
+    return needsSignIn(email)
+  }
+
+  get signInFailure(): string | null {
+    return this.accountFailure
+  }
+
   /** Imported `.p12` + `.mobileprovision` custom certificates. */
   get customCertificates(): CustomCertificateRecord[] {
     return loadCustomCertificates()
@@ -782,6 +813,7 @@ export class Engine {
    * reset, because what they hold (the team, the signed app) is the previous account's.
    */
   async useAccount(email: string): Promise<boolean> {
+    this.accountFailure = null
     if (this.isRunning || this.accountSignIn) {
       this.say("log.busy", undefined, "warn")
       return false
@@ -797,7 +829,9 @@ export class Engine {
     try {
       await signInAs(this.context(), address)
     } catch (error) {
-      this.say("settings.account.failed", { email: address, message: this.describe(error) }, "error")
+      const message = this.describe(error)
+      if (!(error instanceof StepError && error.key === "signin.cancelled")) this.accountFailure = message
+      this.say("settings.account.failed", { email: address, message }, "error")
       return false
     } finally {
       this.accountSignIn = false
@@ -816,6 +850,7 @@ export class Engine {
 
   /** Asks for an Apple ID, then signs in as it. See `useAccount`. */
   async addAccount(): Promise<void> {
+    this.accountFailure = null
     if (this.isRunning || this.accountSignIn) {
       this.say("log.busy", undefined, "warn")
       return
@@ -824,6 +859,7 @@ export class Engine {
     const email = (typed ?? "").trim()
     if (email === "") return
     if (!/^[^@\s]+@[^@\s]+$/.test(email)) {
+      this.accountFailure = this.t("settings.account.add.invalid", { email })
       this.say("settings.account.add.invalid", { email }, "warn")
       return
     }
@@ -1227,12 +1263,13 @@ export class Engine {
     this.say("apps.refreshBegin", { count: this.jobs.length })
 
     let aborted: string | null = null
+    const accounts = new RunCache()
     try {
-      const bag = await fetchUrlBag(GSA_CLIENT_INFO, GSA_USER_AGENT)
+      this.openAccountsEarly(devices, accounts)
       for (const device of devices) {
         if (this.refreshStop) break
-        if (device.kind === "iphone") await this.refreshPhoneDevice(device.records, bag, options)
-        else await this.refreshTvDevice(device.tv, bag, device.records)
+        if (device.kind === "iphone") await this.refreshPhoneDevice(device.records, options, accounts)
+        else await this.refreshTvDevice(device.tv, device.records, accounts)
       }
     } catch (error) {
       aborted = this.describe(error)
@@ -1254,14 +1291,36 @@ export class Engine {
     return summary
   }
 
-  private async refreshPhoneDevice(targets: InstalledRecord[], bag: Record<string, string>, options: RefreshOptions): Promise<void> {
+  private openAccountsEarly(devices: RefreshDevice[], accounts: RunCache): void {
+    for (const record of devices.flatMap((device): InstalledRecord[] => device.records)) {
+      const key = this.accountKeyOf(record)
+      if (key !== null) accountOnce(accounts, key, this.openRefreshAccount).catch(() => {})
+    }
+  }
+
+  private async refreshPhoneDevice(targets: InstalledRecord[], options: RefreshOptions, accounts: RunCache): Promise<void> {
+    const watch = new Stopwatch()
     try {
       const plan = await deviceLinkPlan(this.context(), options.background === true)
       if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
       else this.say("apps.addressDirect", { name: plan.label })
       const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
       try {
-        await this.refreshOver(device, bag, targets)
+        const link = watch.lap()
+        const apps = await this.readApps(device, [...this.installedApps, ...targets].map(record => record.identifier))
+        this.forgetMissing(apps)
+        this.say("apps.linkTiming", { name: this.pairedDevice?.name ?? "iPhone", link, apps: watch.lap() })
+        await this.refreshOn({
+          udid: null, name: this.pairedDevice?.name ?? "iPhone", platform: "ios", onlyLocalProfiles: true, apps,
+          withProfiles: use => this.withProfileStore(device, use),
+          markForeign: identifier => updateDeviceStates([{ identifier, state: "foreign" }]),
+          markCertificate: (identifier, status) => updateCertificateStatus(identifier, status),
+          markRenewed: (record, profile) => {
+            updateInstalledDates(record.identifier, profile)
+            if (record.certificateSerial !== null) updateCertificateStatus(record.identifier, "valid")
+            if (record.deviceState === "stale") updateDeviceStates([{ identifier: record.identifier, state: "ours" }])
+          },
+        }, targets, accounts)
       } finally {
         await device.close().catch((error: unknown) => this.sayRaw(this.describe(error), "warn"))
       }
@@ -1272,14 +1331,19 @@ export class Engine {
     }
   }
 
-  private async refreshTvDevice(tv: TvRecord, bag: Record<string, string>, targets: TvInstalledRecord[]): Promise<void> {
+  private async refreshTvDevice(tv: TvRecord, targets: TvInstalledRecord[], accounts: RunCache): Promise<void> {
+    const watch = new Stopwatch()
     let session: TvSession | null = null
     try {
-      const tvSession = await openTvLink(tv, { onStep: message => this.sayRaw(message) })
+      const tvSession = await openTvLink(tv, {
+        onStep: message => this.sayRaw(message), isCancelled: () => this.refreshStop,
+      })
       session = tvSession
+      const link = watch.lap()
       const store = new TvInstalledStore()
-      const facts = await readTvFacts(tvSession)
-      const gone = missingRecords(targets, facts.apps)
+      const apps = await readTvApps(tvSession, targets.map(record => record.identifier))
+      this.say("apps.linkTiming", { name: tv.name, link, apps: watch.lap() })
+      const gone = missingRecords(targets, apps)
       for (const record of gone) {
         store.forget(tv.udid, record.identifier)
         this.say("apps.forgotten", { name: record.name })
@@ -1289,63 +1353,27 @@ export class Engine {
         this.jobs = this.jobs.filter(job => !(job.device === tv.udid && goneIds.has(job.bundleId)))
         this.notify()
       }
-      const renewed: string[] = []
-      await refreshEach<RefreshAccount>(targets.filter(record => !goneIds.has(record.identifier)), {
-        isStopped: () => this.refreshStop,
-        isListed: identifier => this.jobs.some(job => job.device === tv.udid && job.bundleId === identifier),
-        accountOf: record => this.refreshTvAccountOf(tv.udid, record, facts.apps),
-        open: key => this.openRefreshAccount(key, bag),
-        renew: async (record, { teamId }, { client, appIds, certificates }) => {
-          const profile = await fetchRenewedProfile({
-            record,
-            signed: facts.apps.find(app => app.bundleIdentifier === record.identifier)?.entitlements ?? {},
-            teamId, client, appIds, certificates, say: this.sayFor,
-            platform: "tvos",
-            onCertificateStatus: status => store.setCertificateStatus(tv.udid, record.identifier, status),
-          })
+      await this.refreshOn({
+        udid: tv.udid, name: tv.name, platform: "tvos", onlyLocalProfiles: false, apps,
+        withProfiles: async use => {
           const profiles = await openTvProfileStore(tvSession)
           try {
-            await profiles.install(profile.raw)
+            return await use(profiles)
           } finally {
             await profiles.close()
           }
+        },
+        markForeign: identifier => store.setDeviceStates(tv.udid, [{ identifier, state: "foreign" }]),
+        markCertificate: (identifier, status) => store.setCertificateStatus(tv.udid, identifier, status),
+        markRenewed: (record, profile) => {
           store.updateDates(tv.udid, record.identifier, profile)
           if (record.certificateSerial !== null) store.setCertificateStatus(tv.udid, record.identifier, "valid")
           if (record.deviceState === "stale") store.setDeviceStates(tv.udid, [{ identifier: record.identifier, state: "ours" }])
-          if (profile.applicationIdentifier !== null) renewed.push(profile.applicationIdentifier)
         },
-        onStart: record => {
-          this.setJob(tv.udid, record.identifier, { state: "working" })
-          this.say("apps.refreshing", { name: record.name })
-        },
-        onDone: record => {
-          this.setJob(tv.udid, record.identifier, { state: "done" })
-          this.say("apps.refreshed", { name: record.name }, "ok")
-        },
-        onFailed: (record, error) => {
-          const reason = this.describe(error)
-          this.failJob(tv.udid, record.identifier, reason)
-          this.say("apps.refreshFailed", { name: record.name, message: reason }, "error")
-        },
-      })
-      if (renewed.length > 0) {
-        try {
-          const profiles = await openTvProfileStore(tvSession)
-          let count = 0
-          try {
-            count = await removeSupersededProfiles(profiles, renewed, false)
-          } finally {
-            await profiles.close()
-          }
-          if (count > 0) this.say("apps.profilesTidied", { count })
-        } catch (error) {
-          this.say("apps.profilesTidyFailed", { message: this.describe(error) }, "warn")
-        }
-      }
-      await this.syncReminders()
+      }, targets.filter(record => !goneIds.has(record.identifier)), accounts)
     } catch (error) {
-      const wrapped = error instanceof TvTunnelPortError ? new StepError("install.tvTunnelNotFound", { ip: error.ip }) : error
-      const reason = this.describe(wrapped)
+      if (error instanceof TvLinkCancelledError) return
+      const reason = this.describe(tvLinkFailure(error))
       for (const job of this.jobs.filter(job => job.device === tv.udid && job.state === "pending")) this.failJob(job.device, job.bundleId, reason)
       this.say("apps.refreshAborted", { message: reason }, "error")
     } finally {
@@ -1353,18 +1381,12 @@ export class Engine {
     }
   }
 
-  private refreshTvAccountOf(tvUdid: string, record: InstalledRecord, apps: DeviceApp[]): AccountKey {
-    const app = apps.find(candidate => candidate.bundleIdentifier === record.identifier)
-    if (app === undefined) throw new StepError("apps.forgotten", { name: record.name })
-    if (isSignedElsewhere(record, app)) {
-      new TvInstalledStore().setDeviceStates(tvUdid, [{ identifier: record.identifier, state: "foreign" }])
-      throw new StepError("apps.signedElsewhere", { name: record.name })
-    }
+  private accountKeyOf(record: InstalledRecord): AccountKey | null {
     const account = record.account.trim() || this.savedAccount || ""
     const teamId = record.teamId.trim() || loadTeam(account)
-    if (account === "" || teamId === "") throw new StepError("apps.refreshNoTeam")
-    return { account, teamId }
+    return account === "" || teamId === "" ? null : { account, teamId }
   }
+
   get refreshSummary(): RefreshSummary {
     return summarizeRefresh(this.jobs)
   }
@@ -1388,67 +1410,76 @@ export class Engine {
     this.setJob(device, bundleId, { state: "failed", reason })
   }
 
-  private async refreshOver(device: DeviceLink, bag: Record<string, string>, targets: InstalledRecord[]): Promise<void> {
-    const apps = await this.readApps(device)
-    this.forgetMissing(apps)
-    const renewed: string[] = []
-    await refreshEach<RefreshAccount>(targets, {
+  private async refreshOn(port: RefreshPort, targets: InstalledRecord[], accounts: RunCache): Promise<void> {
+    if (targets.length === 0) {
+      await this.syncReminders()
+      return
+    }
+    const watch = new Stopwatch()
+    const held = port.withProfiles(store => store.copyAll())
+    held.catch(() => {})
+    const renewed: ProvisioningProfile[] = []
+    await refreshEach<RefreshAccount, ProvisioningProfile>(targets, {
       isStopped: () => this.refreshStop,
-      isListed: identifier => this.jobs.some(job => job.bundleId === identifier),
-      accountOf: record => this.refreshAccountOf(record, apps),
-      open: key => this.openRefreshAccount(key, bag),
-      renew: async (record, { teamId }, { client, appIds, certificates }) => {
-        const profile = await fetchRenewedProfile({
-          record, signed: apps.find(app => app.bundleIdentifier === record.identifier)?.entitlements ?? {},
-          teamId, client, appIds, certificates, say: this.sayFor,
-        })
-        await this.withProfileStore(device, store => store.install(profile.raw))
-        updateInstalledDates(record.identifier, profile)
-        if (record.certificateSerial !== null) updateCertificateStatus(record.identifier, "valid")
-        if (record.deviceState === "stale") updateDeviceStates([{ identifier: record.identifier, state: "ours" }])
-        if (profile.applicationIdentifier !== null) renewed.push(profile.applicationIdentifier)
+      isListed: identifier => this.jobs.some(job => job.device === port.udid && job.bundleId === identifier),
+      accountOf: record => this.refreshAccountOf(record, port),
+      open: this.openRefreshAccount,
+      prepare: (record, { teamId }, account) => fetchRenewedProfile({
+        record, signed: port.apps.find(app => app.bundleIdentifier === record.identifier)?.entitlements ?? {},
+        teamId, ...account, say: this.sayFor, platform: port.platform,
+        onCertificateStatus: status => port.markCertificate(record.identifier, status),
+      }),
+      apply: async (record, profile) => {
+        await port.withProfiles(store => store.install(profile.raw))
+        port.markRenewed(record, profile)
+        renewed.push(profile)
       },
       onStart: record => {
-        this.setJob(null, record.identifier, { state: "working" })
+        this.setJob(port.udid, record.identifier, { state: "working" })
         this.say("apps.refreshing", { name: record.name })
       },
       onDone: record => {
-        this.setJob(null, record.identifier, { state: "done" })
+        this.setJob(port.udid, record.identifier, { state: "done" })
         this.say("apps.refreshed", { name: record.name }, "ok")
       },
       onFailed: (record, error) => {
         const reason = this.describe(error)
-        this.failJob(null, record.identifier, reason)
+        this.failJob(port.udid, record.identifier, reason)
         this.say("apps.refreshFailed", { name: record.name, message: reason }, "error")
       },
-    })
+    }, accounts)
+    const renew = watch.lap()
     await this.syncReminders()
-    if (renewed.length > 0) await this.tidyProfiles(device, renewed)
+    await this.tidyProfiles(port, held, renewed)
+    this.say("apps.renewTiming", { name: port.name, renew, tidy: watch.lap() })
   }
 
-  private refreshAccountOf(record: InstalledRecord, apps: DeviceApp[]): AccountKey {
-    const app = apps.find(candidate => candidate.bundleIdentifier === record.identifier)
+  private refreshAccountOf(record: InstalledRecord, port: RefreshPort): AccountKey {
+    const app = port.apps.find(candidate => candidate.bundleIdentifier === record.identifier)
     if (app === undefined) throw new StepError("apps.forgotten", { name: record.name })
     if (isSignedElsewhere(record, app)) {
-      updateDeviceStates([{ identifier: record.identifier, state: "foreign" }])
+      port.markForeign(record.identifier)
       throw new StepError("apps.signedElsewhere", { name: record.name })
     }
-    const account = record.account.trim() || this.savedAccount || ""
-    const teamId = record.teamId.trim() || loadTeam(account)
-    if (account === "" || teamId === "") throw new StepError("apps.refreshNoTeam")
-    return { account, teamId }
+    const key = this.accountKeyOf(record)
+    if (key === null) throw new StepError("apps.refreshNoTeam")
+    return key
   }
 
-  private async openRefreshAccount({ account, teamId }: AccountKey, bag: Record<string, string>): Promise<RefreshAccount> {
-    const client = await openSavedSession(account, this.sayFor, bag, provisioningFrom(bag))
+  private readonly openRefreshAccount = async ({ account, teamId }: AccountKey): Promise<RefreshAccount> => {
+    const watch = new Stopwatch()
+    const client = await openSavedSession(account, this.sayFor)
     if (client === null) throw new StepError("identity.noSession", { email: account })
     this.say("apps.session", { email: account })
-    const { appIds, maxQuantity } = await client.listAppIds(teamId)
+    const appGroup = appGroupFinder(client, teamId)
+    const [{ appIds, maxQuantity }, certificates] = await Promise.all([
+      client.listAppIds(teamId), client.listCertificates(teamId),
+    ])
     saveAppIdQuota(account, { used: appIds.length, total: maxQuantity ?? 10, updatedAt: new Date().toISOString() })
     this.say("apps.listing", { count: appIds.length })
-    const certificates = await client.listCertificates(teamId)
     this.say("apps.certificates", { count: certificates.length })
-    return { client, appIds, certificates }
+    this.say("apps.accountTiming", { email: account, seconds: watch.lap() })
+    return { client, appIds, certificates, appGroup }
   }
 
   /** Stops the run after the app being refreshed; a profile install is not interrupted. */
@@ -1569,11 +1600,11 @@ export class Engine {
     }
   }
 
-  private async readApps(device: DeviceLink): Promise<DeviceApp[]> {
+  private async readApps(device: DeviceLink, bundleIds: string[] = []): Promise<DeviceApp[]> {
     const installer = await InstallationProxy.connect(
       await device.open(SERVICES.installationProxy), "installer")
     try {
-      const apps = Object.entries(await installer.lookup()).map(([identifier, info]) => deviceAppFrom(identifier, info))
+      const apps = Object.entries(await installer.lookupNamed(bundleIds)).map(([identifier, info]) => deviceAppFrom(identifier, info))
       if (apps.length === 0) throw new StepError("apps.deviceListEmpty")
       return apps
     } finally {
@@ -1590,9 +1621,11 @@ export class Engine {
     }
   }
 
-  private async tidyProfiles(device: DeviceLink, applicationIdentifiers: string[]): Promise<void> {
+  private async tidyProfiles(port: RefreshPort, copying: Promise<Bytes[]>, renewed: ProvisioningProfile[]): Promise<void> {
     try {
-      const count = await this.withProfileStore(device, store => removeSupersededProfiles(store, applicationIdentifiers))
+      const held = await copying
+      if (renewed.length === 0) return
+      const count = await port.withProfiles(store => removeSupersededProfiles(store, held, renewed, port.onlyLocalProfiles))
       if (count > 0) this.say("apps.profilesTidied", { count })
     } catch (error) {
       this.say("apps.profilesTidyFailed", { message: this.describe(error) }, "warn")
@@ -1887,6 +1920,7 @@ export class Engine {
   /** An error as the log shows it: a step's key translated, anything else its own message. */
   private describe(error: unknown): string {
     if (error instanceof StepError) return this.t(error.key, error.params)
+    if (error instanceof PortalError && verdictFor(error) === "expired") return this.t("signin.expired")
     return error instanceof Error ? error.message : String(error)
   }
 
@@ -1900,10 +1934,19 @@ export class Engine {
     return (key, params, level) => this.say(key, params, level)
   }
 
+  private reopenExpiredSignIn(): void {
+    if (this.isRunning || this.stateOf("signin") !== "done") return
+    const signer = this.activeSigner
+    if (signer?.kind === "customCert") return
+    const email = this.savedAccount
+    if (email === null || needsSignIn(email)) this.reset("signin")
+  }
+
   /** Runs every gate in order, stopping at the first failure or unavailable gate. */
   async runAll(): Promise<void> {
     this.batch += 1
     if (this.batch === 1) this.runCache = new RunCache()
+    this.reopenExpiredSignIn()
     try {
       for (const step of this.steps) {
         if (this.stateOf(step.id) === "done") {
@@ -2003,58 +2046,12 @@ async function connectAnisette(
   provisioning: ProvisioningUrls,
   url: string,
   machine: MachineProfile,
-  identityKey = "",
   claim: AnisetteClaim = "advertised",
 ): Promise<AnisetteServer> {
   ctx.say("signin.connectingAnisette", { server: url })
   const server = await AnisetteServer.connect(url, undefined, claim, machine)
-  await selectIdentity(server, provisioning, new GrandSlam(bag, server).postPlist, undefined, false, identityKey)
+  await selectIdentity(server, provisioning, new GrandSlam(bag, server).postPlist)
   return server
-}
-
-/**
- * Bring up an anisette server with a usable identity, preferring the one a saved token
- * belongs to. `selectIdentity` does the interesting part: it reloads a remembered identity
- * for that server, reuses one that still works, or provisions a fresh one.
- *
- * The order is the app's (`AnisetteServer.candidates`): the pick, the rest of its ADI library,
- * then the Windows servers, then the Android ones — the macOS servers last, since Apple asked an
- * account with trusted devices for a code by text through them and then refused to send one.
- */
-async function bringUpAnisette(
-  ctx: { say: EngineContext["say"] },
-  bag: Record<string, string>,
-  provisioning: ProvisioningUrls,
-  preferred: string,
-  machine: MachineProfile,
-  /** The identity the saved token was issued to, which the table is not allowed to overrule. */
-  identityKey = "",
-): Promise<AnisetteServer> {
-  const servers = await loadAnisetteServers(ctx)
-  // A saved token belongs to the machine it was issued to, so a call that names a server keeps
-  // that server first; the local machine only has to be running if it is the one named.
-  if (isLocalAnisette(preferred)) {
-    try {
-      await startLocalAnisette()
-    } catch (error) {
-      ctx.say("signin.anisetteLocalFailed", { message: error instanceof Error ? error.message : String(error) }, "warn")
-    }
-  }
-  const candidates = anisetteCandidates(preferred, servers)
-  let lastError = ""
-
-  for (const url of candidates) {
-    try {
-      return await connectAnisette(
-        ctx, bag, provisioning, url, machine, url === preferred ? identityKey : "",
-        rememberedClaim(url) ?? "advertised",
-      )
-    } catch (error) {
-      lastError = error instanceof Error ? error.message : String(error)
-      ctx.say("signin.anisetteFailed", { server: url, message: lastError }, "warn")
-    }
-  }
-  throw new StepError("signin.noAnisette", { message: lastError })
 }
 
 // MARK: - what a failed attempt means
@@ -2126,16 +2123,6 @@ function textOf(error: unknown): string {
 
 // MARK: - the saved session, and the portal it opens
 
-/** The two anisette provisioning endpoints, which live in the URL bag. */
-export function provisioningFrom(bag: Record<string, string>): ProvisioningUrls {
-  const start = bag["midStartProvisioning"]
-  const finish = bag["midFinishProvisioning"]
-  if (start === undefined || finish === undefined) {
-    throw new Error("the URL bag carried no anisette provisioning endpoints")
-  }
-  return { midStartProvisioning: start, midFinishProvisioning: finish }
-}
-
 /**
  * The portal client for a saved session, or null when the account has none that is still usable.
  *
@@ -2147,15 +2134,22 @@ export function provisioningFrom(bag: Record<string, string>): ProvisioningUrls 
 export async function openSavedSession(
   email: string,
   say: EngineContext["say"],
-  bag: Record<string, string>,
-  provisioning: ProvisioningUrls,
 ): Promise<PortalClient | null> {
   const saved = loadSession(email)
   if (saved === null || !isSessionUsable(saved)) return null
-  const anisette = await bringUpAnisette(
-    { say }, bag, provisioning, saved.anisette.server, readMachineProfile(saved.anisette.machine), saved.anisette.identityKey,
-  )
-  return new PortalClient(anisette, saved.token, saved.adsid)
+  let anisette: AnisetteServer
+  try {
+    anisette = await openSessionAnisette(saved.anisette, sessionAnisetteHost(() => loadAnisetteServers({ say })))
+  } catch (error) {
+    if (!(error instanceof SessionAnisetteError)) throw error
+    recordSignIn("identity", error.problem === "identityLost" ? "lost" : "unreachable", saved.anisette.server)
+    throw error.problem === "identityLost"
+      ? new StepError("identity.noSession", { email })
+      : new StepError("signin.identityUnreachable", { message: error.detail })
+  }
+  return new PortalClient(anisette, saved.token, saved.adsid, undefined, () => {
+    if (expireSession(email, saved.token)) recordSignIn("portal", "expired, same identity", anisette.url)
+  })
 }
 
 function cacheOf(ctx: EngineContext): RunCache {
@@ -2171,9 +2165,8 @@ function portalKey(email: string): string {
   return `portal:${email.toLowerCase()}:${loadSession(email)?.token ?? ""}`
 }
 
-async function savedPortal(ctx: EngineContext, email: string): Promise<PortalClient | null> {
-  const bag = await urlBag(ctx)
-  return cacheOf(ctx).once(portalKey(email), () => openSavedSession(email, ctx.say, bag, provisioningFrom(bag)))
+function savedPortal(ctx: EngineContext, email: string): Promise<PortalClient | null> {
+  return cacheOf(ctx).once(portalKey(email), () => openSavedSession(email, ctx.say))
 }
 
 function teamsOf(ctx: EngineContext, client: PortalClient): Promise<Team[]> {
@@ -2850,7 +2843,7 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
    *
    * Nothing is asked here on purpose: the token, the address it belongs to and the anisette
    * identity it was issued to are all already stored, so a sign-in that is still valid is not a
-   * question. The token belongs to that identity, so `bringUpAnisette` has to bring the same one
+   * question. The token belongs to that identity, so `openSessionAnisette` has to bring the same one
    * back — if its slot is gone the call fails, the session is reported as stale, and the caller
    * falls through to a full sign-in rather than guessing.
    */
@@ -2866,11 +2859,8 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
       recordSignIn("session", "reused", saved.anisette.server)
       return true
     } catch (error) {
-      ctx.say("signin.staleSession", { message: error instanceof Error ? error.message : String(error) }, "warn")
-      // 1100, or an HTTP 401, is Apple having forgotten the token: drop it, or every later run
-      // pays for the same refusal. 1102 and 2160 are the account refusing outright, which
-      // signing in again cannot change either — so that session is kept.
-      if (verdictFor(error) === "expired") clearSession(email)
+      const message = error instanceof StepError ? ctx.t(error.key, error.params) : textOf(error)
+      ctx.say("signin.staleSession", { message }, "warn")
       recordSignIn("session", verdictFor(error) === "expired" ? "expired" : outcomeOf(error), saved.anisette.server)
       return false
     }
@@ -2893,7 +2883,8 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
     const machine = selectedMachine()
     const candidates = [...new Set([
       ...(await localAnisetteCandidate(ctx)),
-      ...anisetteCandidates(loadSession(email)?.anisette.server ?? savedAnisettePick(), servers),
+      ...anisetteCandidates(loadSession(email)?.anisette.server ?? savedAnisettePick(), servers)
+        .filter(url => !isLocalAnisette(url)),
     ])]
     const refusals = new AppleRefusals(servers, machine.platform)
     const askCode = async (prompt: CodePrompt): Promise<string> => {
@@ -2934,7 +2925,7 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
       let switchedClaim = false
       let server: AnisetteServer
       try {
-        server = await connectAnisette(ctx, bag, provisioning, url, machine, "", claim)
+        server = await connectAnisette(ctx, bag, provisioning, url, machine, claim)
       } catch (error) {
         lastAnisetteError = textOf(error)
         ctx.say("signin.anisetteFailed", { server: url, message: lastAnisetteError }, "warn")
@@ -2994,7 +2985,7 @@ async function signInAs(ctx: EngineContext, email: string): Promise<void> {
             if (!switchedClaim && server.machine === null && claimFits(server.clientInfo, other)) {
               switchedClaim = true
               try {
-                const swapped = await connectAnisette(ctx, bag, provisioning, url, machine, "", other)
+                const swapped = await connectAnisette(ctx, bag, provisioning, url, machine, other)
                 if (swapped.claim === other) {
                   ctx.say("signin.claimSwitch", { server: url })
                   server = swapped
@@ -3713,16 +3704,21 @@ async function openTvFor(tv: TvRecord, ctx: EngineContext): Promise<Awaited<Retu
     return await openTvLink(tv, { onStep: message => ctx.sayRaw(message) })
   } catch (error) {
     if (tv.manual && tv.ip === null) throw new StepError("install.tvNotPaired", { udid: tv.udid })
-    if (error instanceof TvTunnelPortError) throw new StepError("install.tvTunnelNotFound", { ip: error.ip })
-    throw error
+    throw tvLinkFailure(error)
   }
+}
+
+function tvLinkFailure(error: unknown): unknown {
+  if (error instanceof TvTunnelPortError) return new StepError("install.tvTunnelNotFound", { ip: error.ip })
+  if (error instanceof TvRefusedError) return new StepError("install.tvRefused", { ip: error.ip })
+  return error
 }
 
 async function openTvForInstall(tv: TvRecord, ctx: EngineContext): Promise<Awaited<ReturnType<typeof openTvSession>>> {
   try {
     return await openTvFor(tv, ctx)
   } catch (error) {
-    if (error instanceof StepError && error.key === "install.tvNotPaired") throw error
+    if (error instanceof StepError && (error.key === "install.tvNotPaired" || error.key === "install.tvRefused")) throw error
     ctx.say("install.tvRetrying", undefined, "warn")
     await waitMs(TV_LINK_RETRY_MS)
     return openTvFor(tv, ctx)

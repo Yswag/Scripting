@@ -57,7 +57,9 @@ export type { AppGroup, AppId, AppIdListing, CapabilityResult, DeveloperCertific
 
 // --- the signing identity: the key we keep, and the certificate Apple issues for it -------------
 
-export { ensureSigningIdentity, loadOrCreateSigningKey, MACHINE_NAME } from "./identity"
+export {
+  ensureSigningIdentity, isOurCertificate, loadOrCreateSigningKey, MACHINE_NAME, savedSigningKey,
+} from "./identity"
 
 // --- what the sign-in got from Apple, in a file that holds no personal data ---------------------
 
@@ -65,7 +67,10 @@ export { logHost, outcomeOf, recentSignInLines, recordSignIn, signInLogPath, tri
 
 // --- the session between runs ------------------------------------------------------------------
 
-export { clearSession, isSessionUsable, loadSession, migrateSessionsToKeychain, saveSession, verdictFor } from "./session"
+export {
+  clearSession, expireSession, isSessionUsable, loadSession, migrateSessionsToKeychain, needsSignIn, saveSession, verdictFor,
+} from "./session"
+export { SessionAnisetteError, openSessionAnisette, sessionAnisetteHost } from "./session-anisette"
 
 // --- the Apple IDs this device knows, and which one is in use ----------------------------------
 

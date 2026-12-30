@@ -269,6 +269,11 @@ export function AppleTvSection({ onPaired }: { onPaired?: (record: TvRecord) => 
       manualFailure.setValue(t("pairing.appleTv.unreachable"))
       return
     }
+    if (result.kind === "refused") {
+      manualStage.setValue("failed")
+      manualFailure.setValue(t("install.tvRefused", { ip }))
+      return
+    }
     if (result.kind === "notFound") {
       manualStage.setValue("failed")
       manualFailure.setValue(t("pairing.appleTv.portNotFound"))

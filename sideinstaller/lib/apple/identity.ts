@@ -43,14 +43,20 @@ export function signingKeyStorageKey(email: string): string {
 export async function loadOrCreateSigningKey(
   email: string, store: KeyValueStore = keychainStore(),
 ): Promise<{ key: RsaKey, jwk: RsaJwk, created: boolean }> {
-  const storageKey = signingKeyStorageKey(email)
-  const saved = store.get<RsaJwk>(storageKey)
-  if (saved !== null && typeof saved === "object" && typeof saved.d === "string") {
+  const saved = savedSigningKey(email, store)
+  if (saved !== null) {
     return { key: keyFromJwk(saved), jwk: saved, created: false }
   }
   const jwk = await generateRsaKeyJwk()
-  store.set(storageKey, jwk)
+  store.set(signingKeyStorageKey(email), jwk)
   return { key: keyFromJwk(jwk), jwk, created: true }
+}
+
+/** The key this Apple ID already holds on this device, or null — never makes one. */
+export function savedSigningKey(email: string, store: KeyValueStore = keychainStore()): RsaJwk | null {
+  const saved = store.get<RsaJwk>(signingKeyStorageKey(email))
+  if (saved !== null && typeof saved === "object" && typeof saved.d === "string") return saved
+  return null
 }
 
 /** Throws the key away. Only right when the account is being started over, deliberately. */

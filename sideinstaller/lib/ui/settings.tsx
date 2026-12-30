@@ -16,6 +16,7 @@ import { startReflector, stopReflector } from "../reflector"
 import { startPythonHost } from "../pyhost"
 import type { RefreshScope } from "../apps"
 import type { Bytes } from "../util"
+import { signInWithAccount, signInWithNewAccount } from "./account-sign-in"
 import { Caption } from "./design"
 import { engine, useLiveTick } from "./engine"
 import { LogPage } from "./log"
@@ -32,9 +33,10 @@ function Initial({ email }: { email: string }) {
   )
 }
 
-function AccountRow({ email, active, disabled, onUse }: {
+function AccountRow({ email, active, needsSignIn, disabled, onUse }: {
   email: string
   active: boolean
+  needsSignIn: boolean
   disabled: boolean
   onUse: () => void
 }) {
@@ -43,12 +45,14 @@ function AccountRow({ email, active, disabled, onUse }: {
       <Initial email={email} />
       <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
         <Text font="body" foregroundStyle="label" lineLimit={1} truncationMode="middle">{email}</Text>
-        {active ? <Caption color="systemGreen">{t("settings.account.inUse")}</Caption> : null}
+        {needsSignIn
+          ? <Caption color="systemOrange">{t("settings.account.needsSignIn")}</Caption>
+          : active ? <Caption color="systemGreen">{t("settings.account.inUse")}</Caption> : null}
       </VStack>
       {active ? <Image systemName="checkmark" font="subheadline" fontWeight="semibold" foregroundStyle="label" /> : null}
     </HStack>
   )
-  return active ? row : <Button action={onUse} disabled={disabled}>{row}</Button>
+  return <Button action={onUse} disabled={disabled}>{row}</Button>
 }
 
 function LogRow() {
@@ -256,8 +260,9 @@ export function SettingsPage() {
                 key={email}
                 email={email}
                 active={activeSigner?.kind === "appleId" && email === account}
+                needsSignIn={engine.accountNeedsSignIn(email)}
                 disabled={locked}
-                onUse={() => { void engine.useAccount(email) }}
+                onUse={() => { void signInWithAccount(email) }}
               />
             ))}
           {engine.accountBusy
@@ -267,7 +272,7 @@ export function SettingsPage() {
                 <Text font="subheadline" foregroundStyle="secondaryLabel">{t("settings.account.signingIn")}</Text>
               </HStack>
             )
-            : <Button title={t("settings.account.add")} action={() => { void engine.addAccount() }} disabled={locked} />}
+            : <Button title={t("settings.account.add")} action={() => { void signInWithNewAccount() }} disabled={locked} />}
           {account === null
             ? null
             : <Button title={t("settings.account.forget")} role="destructive" action={() => engine.forgetAccount()} disabled={locked} />}

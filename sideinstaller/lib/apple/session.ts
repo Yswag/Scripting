@@ -9,7 +9,7 @@ import { toHex } from "../util"
 import { hashWith } from "../util"
 import { AnisetteIdentityRef } from "./anisette"
 import { AppToken } from "./grandslam"
-import { PortalError } from "./http"
+import { PortalError, SESSION_EXPIRED_CODE } from "./http"
 
 const sha256 = hashWith("SHA-256")
 
@@ -126,6 +126,12 @@ export function clearSession(email: string): void {
   Storage.remove(key)
 }
 
+export function expireSession(email: string, token: string): boolean {
+  if (loadSession(email)?.token !== token) return false
+  clearSession(email)
+  return true
+}
+
 /** Moves every session still sitting in `Storage` into the Keychain. Returns how many moved. */
 export function migrateSessionsToKeychain(): number {
   let keys: string[]
@@ -158,6 +164,11 @@ export function isSessionUsable(session: SavedSession, nowSeconds = Math.floor(D
   return nowSeconds < session.expiresAt - EXPIRY_MARGIN_SECONDS
 }
 
+export function needsSignIn(email: string): boolean {
+  const session = loadSession(email)
+  return session === null || !isSessionUsable(session)
+}
+
 /**
  * What a portal failure means for the saved session. `1100` (and an HTTP 401) is "ask again",
  * so the session is dropped; `1102` and `2160` are the account refusing outright, and
@@ -167,7 +178,7 @@ export type SessionVerdict = "usable" | "expired" | "refused"
 
 export function verdictFor(error: unknown): SessionVerdict {
   if (error instanceof PortalError) {
-    if (error.code === 1100) return "expired"
+    if (error.code === SESSION_EXPIRED_CODE) return "expired"
     if (error.code === 1102 || error.code === 2160) return "refused"
     return "usable"
   }

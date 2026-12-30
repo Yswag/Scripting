@@ -27,6 +27,8 @@ export class GrandSlamError extends Error {
   }
 }
 
+export const SESSION_EXPIRED_CODE = 1100
+
 /** The developer portal's top-level `resultCode` / `resultString` / `userString`. */
 export class PortalError extends Error {
   constructor(readonly code: number, readonly userString: string) {

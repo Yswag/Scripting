@@ -193,6 +193,11 @@ export class InstallationProxy {
     return result as Record<string, PlistDict>
   }
 
+  async lookupNamed(bundleIds: string[]): Promise<Record<string, PlistDict>> {
+    const named = bundleIds.length === 0 ? {} : await this.lookup(bundleIds)
+    return Object.keys(named).length > 0 ? named : await this.lookup()
+  }
+
   /** True when the bundle identifier is installed. */
   async isInstalled(bundleId: string): Promise<boolean> {
     const apps = await this.lookup([bundleId])

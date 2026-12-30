@@ -15,11 +15,13 @@ async function confirmRevoke(name: string): Promise<boolean> {
   }) === true
 }
 
-function CertRowView({ row, revoking, disabled, onRevoke }: {
+function CertRowView({ row, revoking, disabled, exportable, onRevoke, onExport }: {
   row: CertRow
   revoking: boolean
   disabled: boolean
+  exportable: boolean
   onRevoke: () => void
+  onExport: () => void
 }) {
   const certificate = row.certificate
   const named = certificateName(certificate)
@@ -30,23 +32,38 @@ function CertRowView({ row, revoking, disabled, onRevoke }: {
   ].filter(part => part.length > 0).join("  ·  ")
 
   return (
-    <HStack spacing={14} padding={{ vertical: 16 }} alignment="center">
-      <VStack alignment="leading" spacing={5} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-        <Text font="body" fontWeight="semibold" lineLimit={2} multilineTextAlignment="leading">
-          {named === "" ? t("certs.unnamed") : named}
-        </Text>
-        {details.length > 0 ? <Text font="footnote" foregroundStyle="secondaryLabel" lineLimit={1}>{details}</Text> : null}
-        {certificate.serialNumber !== null && certificate.serialNumber !== ""
-          ? <Caption verbatim>{certificate.serialNumber}</Caption>
-          : null}
-        {row.expired ? <Caption color="systemOrange">{t("certs.expired")}</Caption> : null}
-      </VStack>
-      <Button action={onRevoke} buttonStyle="plain" disabled={revoking || disabled}>
-        {revoking
-          ? <ProgressView controlSize="small" />
-          : <Text font="subheadline" fontWeight="semibold" foregroundStyle="systemRed" opacity={disabled ? 0.35 : 1}>{t("certs.revoke")}</Text>}
-      </Button>
-    </HStack>
+    <VStack
+      alignment="leading"
+      spacing={0}
+      contentShape="rect"
+      contextMenu={exportable
+        ? {
+          menuItems: (
+            <VStack>
+              <Button title={t("certs.export")} systemImage="square.and.arrow.up" action={onExport} />
+            </VStack>
+          ),
+        }
+        : undefined}
+    >
+      <HStack spacing={14} padding={{ vertical: 16 }} alignment="center">
+        <VStack alignment="leading" spacing={5} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+          <Text font="body" fontWeight="semibold" lineLimit={2} multilineTextAlignment="leading">
+            {named === "" ? t("certs.unnamed") : named}
+          </Text>
+          {details.length > 0 ? <Text font="footnote" foregroundStyle="secondaryLabel" lineLimit={1}>{details}</Text> : null}
+          {certificate.serialNumber !== null && certificate.serialNumber !== ""
+            ? <Caption verbatim>{certificate.serialNumber}</Caption>
+            : null}
+          {row.expired ? <Caption color="systemOrange">{t("certs.expired")}</Caption> : null}
+        </VStack>
+        <Button action={onRevoke} buttonStyle="plain" disabled={revoking || disabled}>
+          {revoking
+            ? <ProgressView controlSize="small" />
+            : <Text font="subheadline" fontWeight="semibold" foregroundStyle="systemRed" opacity={disabled ? 0.35 : 1}>{t("certs.revoke")}</Text>}
+        </Button>
+      </HStack>
+    </VStack>
   )
 }
 
@@ -65,6 +82,53 @@ export function CertsPage() {
   const revoke = async (row: CertRow) => {
     const named = certificateName(row.certificate)
     if (await confirmRevoke(named === "" ? t("certs.unnamed") : named)) void manager.revoke(row)
+  }
+
+  const exportCert = async (row: CertRow) => {
+    const password = await Dialog.prompt({ title: t("certs.exportPassword") })
+    if (password === null) return
+    const choice = await Dialog.actionSheet({
+      title: t("certs.exportProfile.title"),
+      actions: [{ label: t("certs.exportProfile.only") }, { label: t("certs.exportProfile.include") }],
+    })
+    if (typeof choice !== "number" || choice < 0 || choice > 1) return
+    let appIdId: string | null = null
+    if (choice === 1) {
+      const apps = await manager.appIdChoices()
+      if (apps === null) return
+      if (apps.length === 0) {
+        await Dialog.alert(t("certs.exportNoAppIds"))
+        return
+      }
+      if (apps.length === 1) appIdId = apps[0].appIdId
+      else {
+        const picked = await Dialog.actionSheet({
+          title: t("certs.exportAppId"),
+          actions: apps.map(app => ({ label: app.name === "" ? app.identifier : `${app.name} · ${app.identifier}` })),
+        })
+        if (typeof picked !== "number" || picked < 0 || picked >= apps.length) return
+        appIdId = apps[picked].appIdId
+      }
+    }
+    const output = await manager.exportCertificate(row, password, appIdId)
+    if (output === null) return
+    try {
+      const data = Data.fromUint8Array(output.p12)
+      if (data === null) throw new Error("Could not encode certificate")
+      const files = [{ data, name: output.fileName }]
+      if (output.profile !== null) {
+        const profileData = Data.fromUint8Array(output.profile.bytes)
+        if (profileData === null) throw new Error("Could not encode profile")
+        files.push({ data: profileData, name: output.profile.fileName })
+      }
+      await DocumentPicker.exportFiles({ files })
+      await Dialog.alert(t("certs.exported", {
+        name: certificateName(row.certificate),
+        password: output.password,
+      }))
+    } catch (error) {
+      await Dialog.alert(t("certs.exportFailed", { message: error instanceof Error ? error.message : String(error) }))
+    }
   }
 
   return (
@@ -108,7 +172,9 @@ export function CertsPage() {
                     row={row}
                     revoking={manager.revoking === certificateKey(row.certificate)}
                     disabled={busy}
+                    exportable={manager.canExport(row)}
                     onRevoke={() => { void revoke(row) }}
+                    onExport={() => { void exportCert(row) }}
                   />
                 </VStack>
               ))}

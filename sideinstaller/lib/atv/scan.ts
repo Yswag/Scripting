@@ -108,12 +108,22 @@ function peerFromHandshake(handshake: ManualHandshake): TvProbePeer | null {
   }
 }
 
+export type TvPortAnswer =
+  | { kind: "answered", probe: TvPortProbe }
+  | { kind: "refused" }
+  | { kind: "silent" }
+
 export async function probeTvPort(address: string, port: number, timeoutMs = 2000): Promise<TvPortProbe | null> {
+  const answer = await askTvPort(address, port, timeoutMs)
+  return answer.kind === "answered" ? answer.probe : null
+}
+
+export async function askTvPort(address: string, port: number, timeoutMs = 2000): Promise<TvPortAnswer> {
   let socket: any
   try {
     socket = await connectTcp(address, port, timeoutMs)
   } catch {
-    return null
+    return { kind: "silent" }
   }
   try {
     const handshake = await within(timeoutMs, "the handshake", probeHandshake(new SocketPeer(socket)))
@@ -122,15 +132,18 @@ export async function probeTvPort(address: string, port: number, timeoutMs = 200
       ? "manual"
       : options.allowsIncomingTunnelConnections === true ? "tunnel" : "other"
     return {
-      port,
-      kind,
-      wireProtocolVersion: handshake.wireProtocolVersion,
-      minimumSupportedWireProtocolVersion: handshake.minimumSupportedWireProtocolVersion,
-      deviceOptions: options,
-      peer: peerFromHandshake(handshake),
+      kind: "answered",
+      probe: {
+        port,
+        kind,
+        wireProtocolVersion: handshake.wireProtocolVersion,
+        minimumSupportedWireProtocolVersion: handshake.minimumSupportedWireProtocolVersion,
+        deviceOptions: options,
+        peer: peerFromHandshake(handshake),
+      },
     }
   } catch {
-    return null
+    return { kind: "refused" }
   } finally {
     try { socket.destroy() } catch { }
   }

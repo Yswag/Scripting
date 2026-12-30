@@ -7,8 +7,10 @@
 // cannot keep a password: what it has is the saved session, and the app behind `CertsHost` is asked
 // for the password when there is none to reuse.
 import type { TranslationKey } from "./i18n"
-import type { DeveloperCertificate, PortalClient, Team } from "./apple"
+import { isOurCertificate, type AppId, type DeveloperCertificate, type PortalClient, type Team } from "./apple"
+import { buildPkcs12, keyFromJwk, type RsaJwk } from "./sign"
 import { StepError, type LogLevel } from "./engine"
+import type { Bytes } from "./util"
 
 /** What the tool needs from the app it runs in. Injected, so a test can answer without a portal. */
 export interface CertsHost {
@@ -21,6 +23,7 @@ export interface CertsHost {
   savedPortal(email: string): Promise<PortalClient | null>
   /** Signs `email` in — password, then the second factor — and saves the session. */
   signIn(email: string): Promise<boolean>
+  signingKey(email: string): RsaJwk | null
   say(key: TranslationKey, params?: Record<string, string | number>, level?: LogLevel): void
 }
 
@@ -28,6 +31,24 @@ export interface CertsHost {
 export interface CertRow {
   certificate: DeveloperCertificate
   expired: boolean
+}
+
+export interface CertExport {
+  p12: Bytes
+  fileName: string
+  profile: { bytes: Bytes, fileName: string } | null
+  password: string
+}
+
+export function exportFileName(certificate: DeveloperCertificate): string {
+  const serial = certificate.serialNumber
+  const label = serial !== null && serial !== "" ? serial : certificate.certificateId ?? certificateName(certificate)
+  return `Signet-${label.replace(/[^A-Za-z0-9_-]/g, "-")}.p12`
+}
+
+export function exportProfileFileName(name: string): string {
+  const base = name.replace(/\.mobileprovision$/i, "").replace(/[^A-Za-z0-9_-]/g, "-")
+  return `${base === "" ? "Signet-profile" : `Signet-${base}`}.mobileprovision`
 }
 
 /** What identifies a certificate in the list: the serial revocation keys on, else its id. */
@@ -64,6 +85,7 @@ export class Certificates {
   working = false
   /** The `certificateKey` of the certificate being revoked, or null. */
   revoking: string | null = null
+  exporting: string | null = null
   /** True once a list has arrived — tells "not loaded" apart from "no certificates". */
   loaded = false
   /** Why the last action failed, as a key the page resolves. */
@@ -93,7 +115,7 @@ export class Certificates {
 
   /** Whether something is in flight: the page disables its controls while one is. */
   get busy(): boolean {
-    return this.working || this.revoking !== null
+    return this.working || this.revoking !== null || this.exporting !== null
   }
 
   closeFailure() {
@@ -184,6 +206,75 @@ export class Certificates {
       this.fail(this.wrap(error, "certs.listFailed"))
     } finally {
       this.revoking = null
+      this.notify()
+    }
+  }
+
+  canExport(row: CertRow): boolean {
+    const email = this.host.account()
+    if (email === null || row.certificate.content === null) return false
+    try {
+      const jwk = this.host.signingKey(email)
+      return jwk !== null && isOurCertificate(row.certificate, keyFromJwk(jwk))
+    } catch {
+      return false
+    }
+  }
+
+  async appIdChoices(): Promise<AppId[] | null> {
+    if (this.busy) return null
+    if (this.client === null || this.teamId === null) {
+      this.fail(new StepError("certs.noSession", { email: this.host.account() ?? "" }))
+      return null
+    }
+    try {
+      return (await this.client.listAppIds(this.teamId)).appIds
+    } catch (error) {
+      this.fail(this.wrap(error, "certs.exportFailed"))
+      return null
+    }
+  }
+
+  async exportCertificate(
+    row: CertRow, password: string, appIdId: string | null = null,
+  ): Promise<CertExport | null> {
+    if (this.busy) return null
+    this.exporting = certificateKey(row.certificate)
+    this.failure = null
+    this.notify()
+    try {
+      if (password.length === 0) {
+        this.fail(new StepError("certs.exportPasswordEmpty"))
+        return null
+      }
+      const email = this.host.account()
+      if (email === null) {
+        this.fail(new StepError("certs.noAccount"))
+        return null
+      }
+      const jwk = this.host.signingKey(email)
+      const der = row.certificate.content
+      if (jwk === null || der === null || !isOurCertificate(row.certificate, keyFromJwk(jwk))) {
+        this.fail(new StepError("certs.exportUnavailable"))
+        return null
+      }
+      const p12 = buildPkcs12({ certificateDer: der, jwk, password })
+      let profile: { bytes: Bytes, fileName: string } | null = null
+      if (appIdId !== null) {
+        if (this.client === null || this.teamId === null) {
+          this.fail(new StepError("certs.noSession", { email }))
+          return null
+        }
+        const reply = await this.client.downloadTeamProvisioningProfile(this.teamId, appIdId)
+        profile = { bytes: reply.encodedProfile, fileName: exportProfileFileName(reply.filename) }
+      }
+      this.host.say("certs.log.exported", { name: certificateName(row.certificate) }, "ok")
+      return { p12, fileName: exportFileName(row.certificate), profile, password }
+    } catch (error) {
+      this.fail(this.wrap(error, "certs.exportFailed"))
+      return null
+    } finally {
+      this.exporting = null
       this.notify()
     }
   }

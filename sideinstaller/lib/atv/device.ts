@@ -26,11 +26,11 @@ export async function uninstallFromTv(session: TvSession, bundleId: string): Pro
   }
 }
 
-export async function readTvApps(session: TvSession): Promise<DeviceApp[]> {
+export async function readTvApps(session: TvSession, bundleIds: string[] = []): Promise<DeviceApp[]> {
   const stream = await session.open(SERVICES.installationProxy)
   const proxy = await InstallationProxy.connect(stream, "installer")
   try {
-    const apps = Object.entries(await proxy.lookup()).map(([identifier, info]) => deviceAppFrom(identifier, info))
+    const apps = Object.entries(await proxy.lookupNamed(bundleIds)).map(([identifier, info]) => deviceAppFrom(identifier, info))
     if (apps.length === 0) throw new Error("Apple TV reported no apps")
     return apps
   } finally {

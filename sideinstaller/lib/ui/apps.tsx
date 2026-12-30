@@ -7,6 +7,7 @@ import { daysLeft, expiryOf, urgencyOf, type InstalledRecord } from "../apps"
 import { TvInstalledStore, TvRecordStore } from "../atv"
 import type { RefreshJob } from "../engine"
 import { t } from "../i18n"
+import { signInWithAccount } from "./account-sign-in"
 import { lookOf } from "./app-icons"
 import {
   AppIcon, Caption, DayGauge, EmptyState, Hairline, MARGIN, WideButton, lifeColor, type Palette,
@@ -195,18 +196,21 @@ function GroupHeader({ group, switching, onSwitch }: { group: Group, switching: 
   const title = group.account.length > 0 ? group.account : group.teamId.length > 0 ? `Team ${group.teamId}` : t("apps.unknownAccount")
   const isCustomCert = group.entries.every(entry => entry.record.signerKind === "customCert")
   const saved = !isCustomCert && engine.savedAccounts.some(account => account.toLowerCase() === group.account.toLowerCase())
+  const needsSignIn = saved && engine.accountNeedsSignIn(group.account)
+  const idle = needsSignIn ? t("settings.account.signInAgain") : t("apps.switchAccount")
+  const busy = needsSignIn ? t("settings.account.signingIn") : t("apps.switchingAccount")
   return (
     <HStack padding={{ top: 26, bottom: 10 }}>
       <Caption color="secondaryLabel" verbatim>{title}</Caption>
       <Spacer />
       {isCustomCert
         ? <Caption color="secondaryLabel">{t("apps.customCertBadge")}</Caption>
-        : group.current
+        : group.current && !needsSignIn
           ? <Caption color="systemGreen">{t("settings.account.inUse")}</Caption>
           : saved
             ? (
-              <Button action={() => onSwitch(group.account)} buttonStyle="plain" disabled={switching || engine.isRunning || engine.accountBusy}>
-                <Caption color="label">{switching ? t("apps.switchingAccount") : t("apps.switchAccount")}</Caption>
+              <Button action={() => onSwitch(group.account)} buttonStyle="plain" disabled={switching || engine.isRunning || engine.isRefreshing || engine.accountBusy}>
+                <Caption color={needsSignIn ? "systemOrange" : "label"}>{switching ? busy : idle}</Caption>
               </Button>
             )
             : <Caption>{t("apps.otherAccountBadge")}</Caption>}
@@ -266,9 +270,9 @@ export function AppsPage({ onSettings, onShowInstall }: { onSettings: () => void
   const groups = groupsOf(entries, engine.savedAccount, refreshableKeys)
 
   const switchTo = (account: string) => {
-    if (switching.value !== null || engine.isRunning || engine.accountBusy) return
+    if (switching.value !== null || engine.isRunning || engine.isRefreshing || engine.accountBusy) return
     switching.setValue(account)
-    void engine.useAccount(account).finally(() => switching.setValue(null))
+    void signInWithAccount(account).finally(() => switching.setValue(null))
   }
 
   return (

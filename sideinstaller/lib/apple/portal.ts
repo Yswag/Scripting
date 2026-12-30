@@ -3,7 +3,7 @@ import { Bytes, fromUtf8, randomBytes, toHex } from "../util"
 import { PlistDict, str } from "../util"
 import { AnisetteServer } from "./anisette"
 import {
-  AppleHttpError, AppleRequest, AppleResponse, HeaderMap, HeaderSource, PortalError, bytesField,
+  AppleHttpError, AppleRequest, AppleResponse, HeaderMap, HeaderSource, PortalError, SESSION_EXPIRED_CODE, bytesField,
   checkPortalResult, dateField, dictField, intField, listField, parseBarePlist, requireStr, send, xmlBytes,
 } from "./http"
 
@@ -33,7 +33,7 @@ export function portalUrl(endpoint: string, deviceType = "ios/"): string {
  * `addAppId`, so the callers that can see either pass their own gloss instead of relying on this.
  */
 export const PORTAL_ERRORS: Record<number, string> = {
-  1100: "Your session has expired. Please log in.",
+  [SESSION_EXPIRED_CODE]: "Your session has expired. Please log in.",
   1102: "This account's owner is under age.",
   2160: "This email address has not been verified.",
   35: "This device is already registered with the team.",
@@ -336,7 +336,14 @@ export class PortalClient {
     readonly token: string,
     readonly adsid: string,
     readonly transport: PortalTransport = send,
+    private readonly onExpired: () => void = () => {},
   ) {}
+
+  private async exchange(request: AppleRequest, anisette: HeaderSource): Promise<AppleResponse> {
+    const response = await this.transport(request, anisette)
+    if (response.status === 401) this.onExpired()
+    return response
+  }
 
   /**
    * The portal credential is the pair (token, adsid), sent under `X-Apple-GS-Token` and
@@ -363,7 +370,7 @@ export class PortalClient {
     gloss: (code: number, message: string) => string = describePortalError,
   ): Promise<PlistDict> {
     const url = portalUrl(endpoint, deviceType)
-    const res = await this.transport({
+    const res = await this.exchange({
       method: "POST",
       url,
       headers: this.headers(),
@@ -372,7 +379,12 @@ export class PortalClient {
       label: `portal ${endpoint}`,
     }, this.anisette)
     if (res.status !== 200) throw new AppleHttpError(res.status, url)
-    return checkPortalResult(parseBarePlist(res.body), gloss)
+    try {
+      return checkPortalResult(parseBarePlist(res.body), gloss)
+    } catch (error) {
+      if (error instanceof PortalError && error.code === SESSION_EXPIRED_CODE) this.onExpired()
+      throw error
+    }
   }
 
   /** One endpoint's reply, already unwrapped from the key it hides under. */
@@ -510,7 +522,7 @@ export class PortalClient {
     headers["Content-Type"] = "application/vnd.api+json"
     headers["Accept"] = "application/vnd.api+json"
     headers["X-HTTP-Method-Override"] = "DELETE"
-    const response = await this.transport({
+    const response = await this.exchange({
       method: "POST",
       url,
       headers,
@@ -645,7 +657,7 @@ export class PortalClient {
       headers["Content-Type"] = JSON_API
       headers["Accept"] = JSON_API
       try {
-        const response = await this.transport({
+        const response = await this.exchange({
           method: "PATCH",
           url,
           headers,

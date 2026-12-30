@@ -1,4 +1,4 @@
-import type { AppId, DevicePlatform, PortalClient } from "./apple"
+import type { AppGroup, AppId, DevicePlatform, PortalClient } from "./apple"
 import {
   appGroupsOf, certificateBlocksRefresh, lackingEntitlements, listsCertificate, statusOfRecord, supersededProfiles,
   updateCertificateStatus, type CertificateStatus, type InstalledRecord, type ListedCertificate,
@@ -7,16 +7,18 @@ import { StepError, type EngineContext, type RefreshJob, type Translate } from "
 import { capabilitiesClaimedBy, capabilitiesToRestore, capabilityName, entitlementName } from "./entitlements"
 import { RunCache } from "./run-cache"
 import { certificateSerialsOf, parseProvisioningProfile, type ProvisioningProfile } from "./sign"
-import type { Bytes, PlistDict } from "./util"
+import { utf8, type Bytes, type PlistDict } from "./util"
 
 export type RenewalPortal = Pick<PortalClient,
-  "addAppId" | "ensureAppGroup" | "ensureAppGroupCapability" | "assignAppGroup" | "enableCapabilities" | "downloadTeamProvisioningProfile">
+  "addAppId" | "ensureAppGroupCapability" | "assignAppGroup" | "enableCapabilities" | "downloadTeamProvisioningProfile">
 
 export interface ProfileStore {
   install(profile: Bytes): Promise<void>
   copyAll(): Promise<Bytes[]>
   remove(profileId: string): Promise<void>
 }
+
+export type AppGroupFinder = (identifier: string, name: string) => Promise<AppGroup>
 
 export interface Renewal {
   record: InstalledRecord
@@ -25,6 +27,7 @@ export interface Renewal {
   client: RenewalPortal
   appIds: AppId[]
   certificates: ListedCertificate[]
+  appGroup: AppGroupFinder
   say: EngineContext["say"]
   platform?: DevicePlatform
   onCertificateStatus?: (status: CertificateStatus) => void
@@ -35,32 +38,64 @@ export interface AccountKey {
   teamId: string
 }
 
-export interface RefreshHost<Account> {
+export interface RefreshHost<Account, Prepared> {
   isStopped(): boolean
   isListed(identifier: string): boolean
   accountOf(record: InstalledRecord): AccountKey
   open(key: AccountKey): Promise<Account>
-  renew(record: InstalledRecord, key: AccountKey, account: Account): Promise<void>
+  prepare(record: InstalledRecord, key: AccountKey, account: Account): Promise<Prepared>
+  apply(record: InstalledRecord, prepared: Prepared): Promise<void>
   onStart(record: InstalledRecord): void
   onDone(record: InstalledRecord): void
   onFailed(record: InstalledRecord, error: unknown): void
 }
 
-export async function refreshEach<Account>(records: readonly InstalledRecord[], host: RefreshHost<Account>): Promise<void> {
-  const accounts = new RunCache()
-  for (const record of records) {
-    if (host.isStopped()) return
-    if (!host.isListed(record.identifier)) continue
-    host.onStart(record)
-    try {
-      const key = host.accountOf(record)
-      const account = await accounts.once(`${key.account.toLowerCase()}|${key.teamId}`, () => host.open(key))
-      await host.renew(record, key, account)
-      host.onDone(record)
-    } catch (error) {
-      host.onFailed(record, error)
+const PREPARE_LIMIT = 3
+
+export function accountOnce<Account>(
+  accounts: RunCache, key: AccountKey, open: (key: AccountKey) => Promise<Account>,
+): Promise<Account> {
+  return accounts.once(`${key.account.toLowerCase()}|${key.teamId}`, () => open(key))
+}
+
+export async function refreshEach<Account, Prepared>(
+  records: readonly InstalledRecord[], host: RefreshHost<Account, Prepared>, accounts: RunCache = new RunCache(),
+): Promise<void> {
+  const waiting = [...records]
+  let device: Promise<void> = Promise.resolve()
+  const onDevice = (work: () => Promise<void>): Promise<void> => {
+    const turn = device.then(work)
+    device = turn.catch(() => {})
+    return turn
+  }
+  const worker = async (): Promise<void> => {
+    for (let record = waiting.shift(); record !== undefined; record = waiting.shift()) {
+      const current = record
+      if (host.isStopped()) return
+      if (!host.isListed(current.identifier)) continue
+      host.onStart(current)
+      try {
+        const key = host.accountOf(current)
+        const account = await accountOnce(accounts, key, host.open)
+        const prepared = await host.prepare(current, key, account)
+        await onDevice(() => host.apply(current, prepared))
+        host.onDone(current)
+      } catch (error) {
+        host.onFailed(current, error)
+      }
     }
   }
+  await Promise.all(Array.from({ length: Math.min(PREPARE_LIMIT, records.length) }, worker))
+}
+
+export function appGroupFinder(
+  client: Pick<PortalClient, "listAppGroups" | "addAppGroup">, teamId: string,
+): AppGroupFinder {
+  const found = new RunCache()
+  const listed = (): Promise<AppGroup[]> => found.once("list", () => client.listAppGroups(teamId))
+  listed().catch(() => {})
+  return (identifier, name) => found.once(`group:${identifier}`, async () =>
+    (await listed()).find(group => group.identifier === identifier) ?? await client.addAppGroup(teamId, identifier, name))
 }
 
 export interface RefreshSummary {
@@ -108,11 +143,12 @@ async function registeredAppId({ record, teamId, client, appIds, say }: Renewal)
   return added
 }
 
-async function restoreAppGroup({ record, signed, teamId, client }: Renewal, appId: AppId): Promise<void> {
+async function restoreAppGroup({ record, signed, teamId, client, appGroup }: Renewal, appId: AppId): Promise<void> {
   const identifier = record.appGroup ?? appGroupsOf(signed)[0]
   if (identifier === undefined) return
-  const group = await client.ensureAppGroup(teamId, record.name, identifier)
-  const { appIdId } = await client.ensureAppGroupCapability(teamId, appId)
+  const [group, { appIdId }] = await Promise.all([
+    appGroup(identifier, record.name), client.ensureAppGroupCapability(teamId, appId),
+  ])
   await client.assignAppGroup(teamId, group, appIdId)
 }
 
@@ -163,10 +199,22 @@ export function readableProfiles(raw: readonly Bytes[]): ProvisioningProfile[] {
   })
 }
 
+function contains(bytes: Bytes, wanted: Bytes): boolean {
+  for (let at = bytes.indexOf(wanted[0]); at !== -1; at = bytes.indexOf(wanted[0], at + 1)) {
+    let length = 1
+    while (length < wanted.length && bytes[at + length] === wanted[length]) length++
+    if (length === wanted.length) return true
+  }
+  return false
+}
+
 export async function removeSupersededProfiles(
-  store: ProfileStore, applicationIdentifiers: readonly string[], onlyLocalProfiles = true,
+  store: Pick<ProfileStore, "remove">, held: readonly Bytes[], renewed: readonly ProvisioningProfile[], onlyLocalProfiles = true,
 ): Promise<number> {
-  const superseded = supersededProfiles(readableProfiles(await store.copyAll()), applicationIdentifiers, onlyLocalProfiles)
+  const identifiers = renewed.flatMap(({ applicationIdentifier }) => applicationIdentifier === null ? [] : [applicationIdentifier])
+  const wanted = identifiers.map(utf8)
+  const related = held.filter(bytes => wanted.some(identifier => contains(bytes, identifier)))
+  const superseded = supersededProfiles([...readableProfiles(related), ...renewed], identifiers, onlyLocalProfiles)
   for (const uuid of superseded) await store.remove(uuid)
   return superseded.length
 }
