@@ -17,7 +17,7 @@ import { applyGroupOrder, reorderSourceGroups as reorderGroups } from "./groups"
 import * as aidoku from "./aidoku"
 import { aidokuIndexSchema, parseAidokuIndex } from "./aidokuIndex"
 import * as mihon from "./mihon"
-import { loadMihonIndex, mihonIndexSchema } from "./mihonIndex"
+import { jsonMarker, loadMihonIndex, mihonIndexSchema } from "./mihonIndex"
 import * as repositoryStore from "./repository"
 import type { RepositoryKind, RepositoryMeta, StoredRepository } from "./repository"
 import * as store from "./store"
@@ -188,27 +188,31 @@ function loadVenera(rawEntry: store.StoredSource): InstalledSource {
     return { stored: entry, enabled, error: t("sources.codeMissing") }
   }
   try {
-    const loaded = loadSource(
-      code,
-      createHostContext(entry.key, {
-        settings: entry.settings ?? {},
-        locale: sourceLocale(),
-        loggedIn: entry.loggedIn === true,
-        ui: hostUI,
-      })
-    )
-    const { defaults, specs } = extractSettings(loaded.instance, text => sourceText(loaded.instance, text))
-    const merged = mergeSettings(defaults, entry.settings)
+    const build = (settings: Record<string, unknown>) =>
+      loadSource(
+        code,
+        createHostContext(entry.key, {
+          settings,
+          locale: sourceLocale(),
+          loggedIn: entry.loggedIn === true,
+          ui: hostUI,
+        })
+      )
+    const loaded = build(entry.settings ?? {})
+    const { specs } = extractSettings(loaded.instance, text => sourceText(loaded.instance, text))
+    const merged = mergeSettings(specs, entry.settings)
+    let current = loaded
     if (JSON.stringify(merged) !== JSON.stringify(entry.settings ?? {})) {
       store.updateSettings(entry.key, merged)
       entry = { ...entry, settings: merged }
+      current = build(merged)
     }
     return {
       stored: entry,
       enabled,
-      instance: loaded.instance,
-      meta: loaded.meta,
-      capabilities: loaded.capabilities,
+      instance: current.instance,
+      meta: current.meta,
+      capabilities: current.capabilities,
       settingsSpecs: specs,
     }
   } catch (error) {
@@ -224,24 +228,6 @@ export function setSourceEnabled(key: string, enabled: boolean) {
   else if (source && mihon.isMihon(source)) mihon.setEnabled(key, enabled)
   else store.setEnabled(key, enabled)
   reloadSource(key)
-}
-
-export function reorderSources(keys: string[]): boolean {
-  if (!store.reorderSources(keys)) return false
-  const byKey = new Map(current.map(entry => [entry.stored.key, entry]))
-  const ordered: InstalledSource[] = []
-  for (const key of keys) {
-    const entry = byKey.get(key)
-    if (!entry) continue
-    ordered.push(entry)
-    byKey.delete(key)
-  }
-  for (const entry of current) {
-    if (byKey.has(entry.stored.key)) ordered.push(entry)
-  }
-  if (ordered.length === current.length) current = ordered
-  bus.emit()
-  return true
 }
 
 export function reorderSourceGroups(ids: string[]): boolean {
@@ -372,9 +358,10 @@ export function installSourceCode(code: string, origin: string | null, expectedK
   if (expectedKey && probe.meta.key !== expectedKey) {
     throw new Error(t("sources.catalog.keyMismatch", { expected: expectedKey, actual: probe.meta.key }))
   }
-  const existed = store.hasSource(probe.meta.key)
-  const { defaults } = extractSettings(probe.instance)
-  const settings = mergeSettings(defaults, store.getSource(probe.meta.key)?.settings)
+  const existing = store.getSource(probe.meta.key)
+  const existed = existing !== undefined
+  const { specs } = extractSettings(probe.instance)
+  const settings = mergeSettings(specs, existing?.settings)
   store.saveSource(
     {
       key: probe.meta.key,
@@ -384,6 +371,8 @@ export function installSourceCode(code: string, origin: string | null, expectedK
       homeUrl: probe.meta.url,
       origin,
       settings,
+      ...(existing?.loggedIn !== undefined ? { loggedIn: existing.loggedIn } : {}),
+      ...(existing?.accountName !== undefined ? { accountName: existing.accountName } : {}),
     },
     code
   )
@@ -504,15 +493,14 @@ async function fetchIndexBody(url: string): Promise<Uint8Array> {
 
 function parseIndexBody(body: Uint8Array): unknown {
   try {
-    return JSON.parse(new TextDecoder().decode(body))
+    return JSON.parse(new TextDecoder().decode(body).replace(/^\uFEFF/, "").trimStart())
   } catch {
     throw new Error(t("sources.catalog.repositoryNotArray"))
   }
 }
 
 function kindOfBody(body: Uint8Array): RepositoryKind {
-  const first = body[0]
-  if (first !== 0x5b && first !== 0x7b) return "mihon-index"
+  if (jsonMarker(body) === null) return "mihon-index"
   return detectRepositoryKind(parseIndexBody(body))
 }
 
@@ -546,12 +534,18 @@ export async function addRepository(url: string, kind?: RepositoryKind): Promise
   if (!target) throw new Error(t("sources.repository.urlRequired"))
   const existing = repositoryStore.getRepository(target)
   const loaded = await loadIndex(target, kind ?? existing?.kind)
+  const current = repositoryStore.getRepository(target)
+  if (existing && !current) throw new Error(t("sources.repository.notFound"))
+  const base = current ?? existing
   const now = Date.now()
   const repository: StoredRepository = {
-    url: target,
+    url: base?.url ?? target,
     kind: loaded.kind,
-    name: loaded.name ?? existing?.name ?? repositoryStore.repositoryNameFor(target),
-    addedAt: existing?.addedAt ?? now,
+    name:
+      base && repositoryStore.isCustomRepositoryName(base)
+        ? base.name
+        : loaded.name ?? base?.name ?? repositoryStore.repositoryNameFor(target),
+    addedAt: base?.addedAt ?? now,
     fetchedAt: now,
     entries: loaded.entries,
   }
@@ -568,8 +562,13 @@ export async function refreshRepository(url: string): Promise<StoredRepository> 
     return await addRepository(url)
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
-    repositoryStore.saveRepository({ ...existing, error: message })
-    log("warning", "sources", `倉庫 ${existing.name} 重新整理失敗`, message)
+    const current = repositoryStore.getRepository(url)
+    if (current) {
+      repositoryStore.saveRepository({ ...current, error: message })
+      log("warning", "sources", `倉庫 ${current.name} 重新整理失敗`, message)
+    } else {
+      log("info", "sources", `倉庫 ${existing.name} 已刪除，丟棄重新整理結果`)
+    }
     throw error
   }
 }

@@ -8,10 +8,13 @@ import { requirePro } from "../pro"
 import { isCloudflareChallenge } from "../cloudflareDetect"
 import { dexvmAssets } from "../mihon/dexvm"
 import { mihonUserAgent } from "../mihon/network"
-import { timerAfter, timerEvery, type TimerHandle } from "../timers"
+import { delay, timerAfter, timerEvery, type TimerHandle } from "../timers"
+import { closeWebViews, handleWebViewRequest, openWebViews, webViewTime } from "./webviewSession"
 
 const CALL_TIMEOUT_MS = 15_000
 const LOAD_TIMEOUT_MS = 30_000
+const WEBVIEW_TASK_LIMIT_MS = 60_000
+const WEBVIEW_RECHECK_MS = 1_000
 const PROXY_TIMEOUT_MS = 15_000
 const START_TIMEOUT_MS = 5_000
 const IMAGE_TIMEOUT_MS = 30_000
@@ -22,26 +25,31 @@ const WORKER_MEMORY_BUDGET = 384 * 1024 * 1024
 export type SourceWorkerKind = "aidoku" | "mihon"
 
 export class SourceHostError extends Error {
-  constructor(message: string) {
+  readonly workerEpoch?: number
+
+  constructor(message: string, workerEpoch?: number) {
     super(message)
     this.name = "SourceHostError"
+    this.workerEpoch = workerEpoch
   }
 }
 
 export class SourceWorkerError extends SourceHostError {
-  constructor(message: string) {
-    super(message)
+  constructor(message: string, workerEpoch?: number) {
+    super(message, workerEpoch)
     this.name = "SourceWorkerError"
   }
 }
 
 export class SourceCallError extends Error {
   readonly javaStack?: string
+  readonly workerEpoch?: number
 
-  constructor(message: string, javaStack?: string) {
+  constructor(message: string, javaStack?: string, workerEpoch?: number) {
     super(message)
     this.name = "SourceCallError"
     this.javaStack = javaStack
+    this.workerEpoch = workerEpoch
   }
 }
 
@@ -62,20 +70,30 @@ export function isSourceWorkerError(error: unknown): boolean {
   return error instanceof SourceWorkerError
 }
 
+export function sourceWorkerEpochOf(error: unknown): number | undefined {
+  if (error instanceof SourceHostError || error instanceof SourceCallError) return error.workerEpoch
+  return undefined
+}
+
 function hostError(error: unknown): SourceHostError {
   if (error instanceof SourceHostError) return error
   return new SourceHostError(error instanceof Error ? error.message : String(error ?? ""))
 }
 
 let nextTaskId = 1
-const taskWaiters = new Map<number, { resolve: (value: any) => void; reject: (error: Error) => void }>()
+interface TaskWaiter {
+  resolve: (value: any) => void
+  reject: (error: Error) => void
+  epoch?: number
+}
+const taskWaiters = new Map<number, TaskWaiter>()
 
 interface PageJob {
   bytes: Uint8Array | null
   served: boolean
   resolve: (bytes: Uint8Array) => void
   reject: (error: Error) => void
-  timer: number | null
+  timer: TimerHandle | null
 }
 
 const pageJobs = new Map<string, PageJob>()
@@ -89,8 +107,10 @@ let port = 0
 interface WorkerSlot {
   key: string
   lastUsed: number
+  epoch: number
 }
 
+let nextWorkerEpoch = 1
 const slots = new Map<string, WorkerSlot>()
 const pendingCounts = new Map<string, number>()
 const loadedKeys = new Set<string>()
@@ -110,7 +130,7 @@ export function setSourceSettingWriter(writer: (key: string, name: string, value
 let generation = 0
 let idleTimeoutMs = DEFAULT_IDLE_TIMEOUT_MS
 let workerLimit = DEFAULT_WORKER_LIMIT
-let idleTimer: number | null = null
+let idleTimer: TimerHandle | null = null
 let lastActivity = 0
 
 
@@ -145,9 +165,18 @@ const slotWaiters: (() => void)[] = []
 function slotOf(key: string): WorkerSlot {
   const existing = slots.get(key)
   if (existing) return existing
-  const created: WorkerSlot = { key, lastUsed: Date.now() }
+  const created: WorkerSlot = { key, lastUsed: Date.now(), epoch: nextWorkerEpoch++ }
   slots.set(key, created)
   return created
+}
+
+function workerEpochOfSlot(sourceKey: string): number | undefined {
+  return slots.get(sourceKey)?.epoch
+}
+
+function matchesWorkerEpoch(sourceKey: string, workerEpoch?: number): boolean {
+  if (workerEpoch === undefined) return true
+  return workerEpochOfSlot(sourceKey) === workerEpoch
 }
 
 function busyCount(sourceKey: string): number {
@@ -221,6 +250,8 @@ async function execute(sourceKey: string, entry: QueuedCall): Promise<void> {
     try {
       entry.resolve(await entry.task())
     } finally {
+      const barrier = sourceBarriers.get(sourceKey)
+      if (barrier) await barrier
       running -= 1
       bumpPending(sourceKey, -1)
       wake()
@@ -231,6 +262,21 @@ async function execute(sourceKey: string, entry: QueuedCall): Promise<void> {
     busySources.delete(sourceKey)
     pumpSource(sourceKey)
   }
+}
+
+const sourceBarriers = new Map<string, Promise<void>>()
+
+function holdSourceBarrier(sourceKey: string, task: Promise<unknown>): void {
+  const done = task.then(
+    () => undefined,
+    () => undefined
+  )
+  const previous = sourceBarriers.get(sourceKey)
+  const barrier = previous ? previous.then(() => done) : done
+  sourceBarriers.set(sourceKey, barrier)
+  void barrier.then(() => {
+    if (sourceBarriers.get(sourceKey) === barrier) sourceBarriers.delete(sourceKey)
+  })
 }
 
 function wake(): void {
@@ -281,7 +327,7 @@ function touch(sourceKey?: string): void {
 
 function scheduleIdle(): void {
   if (idleTimer !== null) {
-    clearTimeout(idleTimer)
+    idleTimer.cancel()
     idleTimer = null
   }
   if (!controller && !server) return
@@ -289,14 +335,10 @@ function scheduleIdle(): void {
   let due = lastActivity + idleTimeoutMs
   for (const slot of slots.values()) due = Math.min(due, slot.lastUsed + idleTimeoutMs)
   const remaining = Math.max(0, due - now)
-  try {
-    idleTimer = setTimeout(() => {
-      idleTimer = null
-      void disposeWhenIdle()
-    }, remaining)
-  } catch {
+  idleTimer = timerAfter(() => {
     idleTimer = null
-  }
+    void disposeWhenIdle()
+  }, remaining)
 }
 
 async function disposeWhenIdle(): Promise<void> {
@@ -390,11 +432,28 @@ function dexvmAssetResponse(pick: "wasm" | "host"): HttpResponse {
 
 function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    try {
-      setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)
-    } catch {
+    let settled = false
+    const timer = timerAfter(() => {
+      if (settled) return
+      settled = true
+      reject(new Error(`${label} timed out after ${ms}ms`))
+    }, ms)
+    if (timer === null) {
+      promise.catch(() => {})
+      settled = true
+      reject(new Error(`${label} timed out after ${ms}ms`))
+      return
     }
-    promise.then(resolve, reject)
+    const finish = (fn: () => void): void => {
+      if (settled) return
+      settled = true
+      timer.cancel()
+      fn()
+    }
+    promise.then(
+      value => finish(() => resolve(value)),
+      error => finish(() => reject(error))
+    )
   })
 }
 
@@ -469,18 +528,14 @@ export interface SourceChallenge {
 
 const CHALLENGE_TTL_MS = 120_000
 
-let pendingChallenge: SourceChallenge | null = null
+const pendingChallenges = new Map<string, SourceChallenge>()
 
 export function takeSourceChallenge(sourceKey: string): SourceChallenge | null {
-  if (!pendingChallenge) return null
-  if (Date.now() - pendingChallenge.at > CHALLENGE_TTL_MS) {
-    pendingChallenge = null
-    return null
-  }
-  if (pendingChallenge.sourceKey !== sourceKey) return null
-  const value = pendingChallenge
-  pendingChallenge = null
-  return value
+  const pending = pendingChallenges.get(sourceKey)
+  if (!pending) return null
+  pendingChallenges.delete(sourceKey)
+  if (Date.now() - pending.at > CHALLENGE_TTL_MS) return null
+  return pending
 }
 
 function headerOf(headers: Record<string, string>, name: string): string {
@@ -532,12 +587,16 @@ export async function performProxy(
   }
 
   if (sourceKey && isCloudflareChallenge(response.status, outHeaders, buffer)) {
-    pendingChallenge = {
+    const now = Date.now()
+    for (const [key, value] of pendingChallenges) {
+      if (now - value.at > CHALLENGE_TTL_MS) pendingChallenges.delete(key)
+    }
+    pendingChallenges.set(sourceKey, {
       sourceKey,
       url: finalUrl,
       userAgent: headerOf(headers, "user-agent") || (request.engine === "mihon" ? mihonUserAgent() : ""),
-      at: Date.now(),
-    }
+      at: now,
+    })
     log("info", "sourcehost", `${sourceKey} 的代理請求遇到 Cloudflare 挑戰，交給呼叫端過盾`)
   }
 
@@ -657,12 +716,23 @@ async function mihonSleepResponse(request: HttpRequest): Promise<HttpResponse> {
   const requested = Number(jsonBody(request)?.ms)
   const ms = Number.isFinite(requested) ? Math.min(Math.max(0, requested), MIHON_SLEEP_CAP_MS) : 0
   mihonSleeps += 1
-  if (ms > 0) await new Promise<void>(resolve => setTimeout(() => resolve(), ms))
+  if (ms > 0) await delay(ms)
   return staticResponse(new Uint8Array(0), "application/octet-stream")
 }
 
 export function mihonSleepTotal(): number {
   return mihonSleeps
+}
+
+async function mihonWebViewResponse(request: HttpRequest): Promise<HttpResponse> {
+  const payload = jsonBody(request)
+  const sourceKey = sourceKeyOf(payload)
+  if (!sourceKey || !slots.has(sourceKey) || !payload.request || typeof payload.request !== "object") {
+    return HttpResponse.badRequest()
+  }
+  const reply = await handleWebViewRequest(sourceKey, payload.request)
+  if (!slots.has(sourceKey)) void closeWebViews(sourceKey)
+  return staticResponse(new TextEncoder().encode(JSON.stringify(reply)), "application/json; charset=utf-8")
 }
 
 const BATCH_CONCURRENCY = 6
@@ -723,7 +793,7 @@ async function waitForHostReady(target: WebViewController): Promise<void> {
       if (ready === true) return
     } catch {
     }
-    await new Promise<void>((resolve) => setTimeout(() => resolve(), 100))
+    await delay(100)
   }
   throw new Error("source host page did not become ready")
 }
@@ -779,6 +849,7 @@ async function ensureServer(): Promise<number> {
   })
   instance.registerAsyncHandler("/proxy", proxyResponse)
   instance.registerAsyncHandler("/mihon/sleep", mihonSleepResponse)
+  instance.registerAsyncHandler("/mihon/webview", mihonWebViewResponse)
   instance.registerAsyncHandler("/proxy-batch", proxyBatchResponse)
   instance.registerAsyncHandler("/settings", async request => {
     const payload = jsonBody(request)
@@ -829,13 +900,17 @@ async function createHost(): Promise<WebViewController> {
         noteFootprint(String(payload.sourceKey ?? ""), Number(payload.bytes) || 0)
         return true
       }
-      if (payload?.fatal === true) forgetLostWorker(String(payload.sourceKey ?? ""))
+      const sourceKey = String(payload?.sourceKey ?? "")
+      const workerEpoch = typeof payload?.workerEpoch === "number" ? payload.workerEpoch : workerEpochOfSlot(sourceKey)
+      if (payload?.fatal === true) forgetLostWorker(sourceKey, workerEpoch)
       const waiter = taskWaiters.get(payload?.id)
       if (!waiter) return true
-      taskWaiters.delete(payload.id)
       if (payload.ok === true) waiter.resolve(payload.value)
-      else if (payload.fatal === true) waiter.reject(new SourceWorkerError(String(payload.error ?? "source worker failed")))
-      else waiter.reject(new SourceCallError(String(payload.error ?? "source error"), javaStackOf(payload.javaStack)))
+      else if (payload.fatal === true) {
+        waiter.reject(new SourceWorkerError(String(payload.error ?? "source worker failed"), workerEpoch))
+      } else {
+        waiter.reject(new SourceCallError(String(payload.error ?? "source error"), javaStackOf(payload.javaStack), workerEpoch))
+      }
       return true
     })
     await target.loadURL(`http://127.0.0.1:${listening}/`)
@@ -864,59 +939,125 @@ async function createHost(): Promise<WebViewController> {
 
 const AWAKE_INTERVAL_MS = 500
 let awakeCount = 0
-let awakeTimer: number | null = null
+let awakeTimer: TimerHandle | null = null
 
-function keepAwake(): void {
+function keepAwake(): boolean {
   awakeCount += 1
-  if (awakeTimer !== null) return
-  awakeTimer = setInterval(() => {
-    const page = controller
-    if (page) Promise.resolve(page.evaluateJavaScript("return 0")).catch(() => {})
-  }, AWAKE_INTERVAL_MS) as unknown as number
+  if (awakeTimer === null) {
+    awakeTimer = timerEvery(() => {
+      const page = controller
+      if (page) Promise.resolve(page.evaluateJavaScript("return 0")).catch(() => {})
+    }, AWAKE_INTERVAL_MS)
+    if (awakeTimer === null) {
+      awakeCount -= 1
+      return false
+    }
+  }
+  return true
 }
 
 function releaseAwake(): void {
   awakeCount = Math.max(0, awakeCount - 1)
   if (awakeCount > 0 || awakeTimer === null) return
-  clearInterval(awakeTimer)
+  awakeTimer.cancel()
   awakeTimer = null
 }
 
 async function runTask(sourceKey: string, startScript: (id: number) => string, timeoutMs: number, label: string): Promise<any> {
+  const pendingBarrier = sourceBarriers.get(sourceKey)
+  if (pendingBarrier) await pendingBarrier
   const id = nextTaskId++
-  const result = new Promise<any>((resolve, reject) => {
-    taskWaiters.set(id, { resolve, reject })
-    try {
-      setTimeout(() => {
-        if (taskWaiters.delete(id)) reject(new SourceWorkerError(`${label} timed out after ${timeoutMs}ms`))
-      }, timeoutMs)
-      keepAwake()
-    } catch {
-    }
+  let timer: TimerHandle | null = null
+  let awake = false
+  let settled = false
+  let signalSettled: (() => void) | null = null
+  const settledSignal = new Promise<void>(resolve => {
+    signalSettled = resolve
   })
-  result.then(releaseAwake, releaseAwake)
-
-  let target: WebViewController
-  try {
-    target = await ensureHost()
-    await acquireSlot(sourceKey)
-  } catch (failure) {
+  let resolveResult: (value: any) => void = () => {}
+  let rejectResult: (error: Error) => void = () => {}
+  const result = new Promise<any>((resolve, reject) => {
+    resolveResult = resolve
+    rejectResult = reject
+  })
+  const cleanup = (): void => {
+    if (timer !== null) {
+      timer.cancel()
+      timer = null
+    }
     taskWaiters.delete(id)
-    throw hostError(failure)
+    if (awake) {
+      awake = false
+      releaseAwake()
+    }
+    wake()
   }
-
+  const complete = (error: Error | null, value?: any): void => {
+    if (settled) return
+    settled = true
+    cleanup()
+    signalSettled?.()
+    if (error) rejectResult(error)
+    else resolveResult(value)
+  }
+  const waiter: TaskWaiter = {
+    resolve: value => complete(null, value),
+    reject: error => complete(error),
+  }
+  taskWaiters.set(id, waiter)
+  const startedAt = Date.now()
+  const webViewBefore = webViewTime(sourceKey)
+  const timeLeft = (): number => {
+    const webViewSpent = webViewTime(sourceKey) - webViewBefore
+    if (webViewSpent === 0) return 0
+    const limit = Math.max(timeoutMs, WEBVIEW_TASK_LIMIT_MS)
+    const allowed = Math.min(limit, timeoutMs + webViewSpent)
+    const left = startedAt + allowed - Date.now()
+    if (left > 0 || openWebViews(sourceKey) === 0) return left
+    return Math.min(WEBVIEW_RECHECK_MS, startedAt + limit - Date.now())
+  }
+  const watch = (ms: number): void => {
+    timer = timerAfter(() => {
+      const left = timeLeft()
+      if (left > 0) watch(left)
+      else complete(new SourceWorkerError(`${label} timed out after ${timeoutMs}ms`, waiter.epoch))
+    }, ms)
+    if (timer === null) complete(new SourceWorkerError(`${label} timed out after ${timeoutMs}ms`, waiter.epoch))
+  }
+  watch(timeoutMs)
+  if (settled) return await result
+  awake = keepAwake()
+  function untilSettled<T>(operation: Promise<T>): Promise<T> {
+    return Promise.race([
+      operation,
+      settledSignal.then(() => {
+        throw new Error("source task settled")
+      }),
+    ])
+  }
   try {
-    await withTimeout(Promise.resolve(target.evaluateJavaScript(startScript(id))), START_TIMEOUT_MS, `${label} start`)
+    const target = await untilSettled(ensureHost())
+    if (settled) return await result
+    const acquired = await untilSettled(acquireSlot(sourceKey, () => settled))
+    if (settled || !acquired) return await result
+    waiter.epoch = workerEpochOfSlot(sourceKey)
+    const script = `window.__sourceHost.setWorkerEpoch(${JSON.stringify(sourceKey)}, ${JSON.stringify(waiter.epoch)}); ${startScript(id)}`
+    try {
+      await untilSettled(withTimeout(Promise.resolve(target.evaluateJavaScript(script)), START_TIMEOUT_MS, `${label} start`))
+    } catch (failure) {
+      throw hostError(failure)
+    }
+    return await result
   } catch (failure) {
-    taskWaiters.delete(id)
-    throw hostError(failure)
+    complete(hostError(failure))
+    return await result
   }
-  return await result
 }
 
-async function acquireSlot(sourceKey: string): Promise<void> {
+async function acquireSlot(sourceKey: string, aborted: () => boolean = () => false): Promise<boolean> {
   for (;;) {
-    if (slots.has(sourceKey)) return
+    if (aborted()) return false
+    if (slots.has(sourceKey)) return true
     const heavy = nextBudgetVictim(victimCandidates(), WORKER_MEMORY_BUDGET)
     if (heavy) {
       log("info", "sourcehost", `worker 記憶體超過預算，回收佔最多的 ${heavy}（${Math.round(sourceWorkerFootprint(heavy) / 1048576)}MB）`)
@@ -925,7 +1066,7 @@ async function acquireSlot(sourceKey: string): Promise<void> {
     }
     if (slots.size < workerLimit) {
       slotOf(sourceKey)
-      return
+      return true
     }
     const victim = pickVictim()
     if (victim) {
@@ -1002,9 +1143,11 @@ function pickVictim(): string | null {
   return nextWorkerVictim(victimCandidates())
 }
 
-async function dropWorker(sourceKey: string): Promise<void> {
+async function dropWorker(sourceKey: string, workerEpoch?: number): Promise<void> {
+  if (!matchesWorkerEpoch(sourceKey, workerEpoch)) return
   const droppedJobs = sourcePendingJobs(sourceKey)
   slots.delete(sourceKey)
+  void closeWebViews(sourceKey)
   loadedKeys.delete(sourceKey)
   loadingKeys.delete(sourceKey)
   pendingJobs.delete(sourceKey)
@@ -1028,9 +1171,14 @@ async function dropWorker(sourceKey: string): Promise<void> {
   }
 }
 
-function forgetLostWorker(sourceKey: string): void {
+function forgetLostWorker(sourceKey: string, workerEpoch?: number): void {
   if (!sourceKey) return
+  if (workerEpoch !== undefined) {
+    const slot = slots.get(sourceKey)
+    if (slot && slot.epoch !== workerEpoch) return
+  }
   slots.delete(sourceKey)
+  void closeWebViews(sourceKey)
   loadedKeys.delete(sourceKey)
   pendingJobs.delete(sourceKey)
   footprints.delete(sourceKey)
@@ -1046,10 +1194,11 @@ export function forgetSource(sourceKey: string): void {
   scheduleIdle()
 }
 
-export function dropSource(sourceKey: string): Promise<void> {
+export function dropSource(sourceKey: string, workerEpoch?: number): Promise<void> {
+  if (!matchesWorkerEpoch(sourceKey, workerEpoch)) return Promise.resolve()
   forgetSource(sourceKey)
   return runPageTask(async () => {
-    await dropWorker(sourceKey)
+    await dropWorker(sourceKey, workerEpoch)
   }, false)
 }
 
@@ -1161,7 +1310,7 @@ export async function fetchMihonImage(
   timeoutMs: number = IMAGE_TIMEOUT_MS
 ): Promise<Uint8Array> {
   const token = createSourcePageJob(null)
-  const result = waitSourcePageJob(token, timeoutMs)
+  const result = waitSourcePageJob(token, timeoutMs, apkKey, "mihon fetchImage")
   const task = runTask(
     apkKey,
     (id) =>
@@ -1169,7 +1318,8 @@ export async function fetchMihonImage(
     timeoutMs,
     "mihon fetchImage"
   )
-  task.catch(failure => failSourcePageJob(token, failure instanceof Error ? failure.message : String(failure)))
+  holdSourceBarrier(apkKey, task)
+  task.catch(failure => failSourcePageJob(token, failure instanceof Error ? failure : new Error(String(failure))))
   return await result
 }
 
@@ -1261,22 +1411,32 @@ export function createSourcePageJob(bytes: Uint8Array | null): string {
   return token
 }
 
-export function waitSourcePageJob(token: string, timeoutMs: number = IMAGE_TIMEOUT_MS): Promise<Uint8Array> {
+export function waitSourcePageJob(
+  token: string,
+  timeoutMs: number = IMAGE_TIMEOUT_MS,
+  sourceKey?: string,
+  label: string = "source processPageImage"
+): Promise<Uint8Array> {
   const job = pageJobs.get(token)
   if (!job) return Promise.reject(new SourceHostError("source page job not found"))
   return new Promise<Uint8Array>((resolve, reject) => {
     job.resolve = resolve
     job.reject = reject
     job.timer = timerAfter(() => {
-      discardPageJob(token, new Error(`source processPageImage timed out after ${timeoutMs}ms`))
+      const workerEpoch = sourceKey ? workerEpochOfSlot(sourceKey) : undefined
+      discardPageJob(token, new SourceWorkerError(`${label} timed out after ${timeoutMs}ms`, workerEpoch))
     }, timeoutMs)
+    if (job.timer === null) {
+      const workerEpoch = sourceKey ? workerEpochOfSlot(sourceKey) : undefined
+      discardPageJob(token, new SourceWorkerError(`${label} timed out after ${timeoutMs}ms`, workerEpoch))
+    }
   })
 }
 
 function discardPageJob(token: string, error: Error): void {
   const job = pageJobs.get(token)
   if (!job) return
-  if (job.timer !== null) clearTimeout(job.timer)
+  if (job.timer !== null) job.timer.cancel()
   pageJobs.delete(token)
   job.reject(error)
 }
@@ -1284,13 +1444,13 @@ function discardPageJob(token: string, error: Error): void {
 function finishPageJob(token: string, bytes: Uint8Array): void {
   const job = pageJobs.get(token)
   if (!job) return
-  if (job.timer !== null) clearTimeout(job.timer)
+  if (job.timer !== null) job.timer.cancel()
   pageJobs.delete(token)
   job.resolve(bytes)
 }
 
-export function failSourcePageJob(token: string, reason: string): void {
-  discardPageJob(token, new Error(reason))
+export function failSourcePageJob(token: string, reason: string | Error): void {
+  discardPageJob(token, reason instanceof Error ? reason : new Error(reason))
 }
 
 export function sourcePageJobCount(): number {
@@ -1317,7 +1477,7 @@ export async function processAidokuPageImage(
   timeoutMs: number = IMAGE_TIMEOUT_MS
 ): Promise<Uint8Array> {
   const token = createSourcePageJob(bytes)
-  const result = waitSourcePageJob(token, timeoutMs)
+  const result = waitSourcePageJob(token, timeoutMs, sourceKey)
   const task = runTask(
     sourceKey,
     id =>
@@ -1325,7 +1485,8 @@ export async function processAidokuPageImage(
     timeoutMs,
     "source processPageImage"
   )
-  task.catch(failure => failSourcePageJob(token, failure instanceof Error ? failure.message : String(failure)))
+  holdSourceBarrier(sourceKey, task)
+  task.catch(failure => failSourcePageJob(token, failure instanceof Error ? failure : new Error(String(failure))))
   return await result
 }
 
@@ -1349,7 +1510,7 @@ function failPageJobs(message: string): void {
 }
 
 function failPending(message: string): void {
-  for (const waiter of taskWaiters.values()) waiter.reject(new SourceHostError(message))
+  for (const waiter of [...taskWaiters.values()]) waiter.reject(new SourceHostError(message))
   taskWaiters.clear()
 }
 
@@ -1359,6 +1520,7 @@ export function resetSourceHost(): Promise<void> {
 
 function teardown(): void {
   slots.clear()
+  void closeWebViews()
   loadedKeys.clear()
   loadingKeys.clear()
   pendingJobs.clear()

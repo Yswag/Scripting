@@ -2,7 +2,6 @@ import { Divider, Text, VStack, useEffect, useState } from "scripting"
 import { CardGroup, PageScroll } from "../../design/layout"
 import { FieldRow, IconRow, OptionRow, ToggleRow, rowSeparatorInset } from "../../design/rows"
 import { EmptyState, NoticeBanner, statusTone, type StatusNotice } from "../../design/status"
-import { SkeletonCardGroups } from "../../design/skeleton"
 import { toneText } from "../../design/tokens"
 import { hostFeedbackCount } from "../../app/hostUI"
 import { useTint } from "../../app/theme"
@@ -11,12 +10,12 @@ import { useSubscription } from "../../app/useSubscription"
 import { subscribe as subscribeLocale, t } from "../../i18n"
 import {
   findSource,
-  reloadRegistry,
   resetSourceSetting,
   runSourceSettingCallback,
+  subscribeSources,
   updateSourceSetting,
-  type InstalledSource,
 } from "../../sources/registry"
+import { SourceNotFound } from "./SourceNotFound"
 
 const SPEC_STYLE: Record<string, { icon: string }> = {
   input: { icon: "character.cursor.ibeam" },
@@ -29,20 +28,21 @@ function specStyle(type: string): { icon: string } {
   return SPEC_STYLE[type] ?? SPEC_STYLE.input
 }
 
+export function settingValue(spec: SettingSpec | undefined, value: unknown): unknown {
+  if (spec?.type === "switch") return value === true
+  return String(value).trim()
+}
+
 export function SourceSettingsScreen({ sourceKey }: { sourceKey: string }) {
-  useSubscription(subscribeLocale)
-  const [source, setSource] = useState<InstalledSource | undefined>(undefined)
-  const [loaded, setLoaded] = useState(false)
+  useSubscription(subscribeLocale, subscribeSources)
+  const source = findSource(sourceKey)
   const [draft, setDraft] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<StatusNotice | null>(null)
   const [runningId, setRunningId] = useState<string | null>(null)
 
   useEffect(() => {
-    reloadRegistry()
-    setSource(findSource(sourceKey))
     setDraft({})
     setStatus(null)
-    setLoaded(true)
   }, [sourceKey])
 
   const specs = source?.settingsSpecs ?? []
@@ -56,15 +56,11 @@ export function SourceSettingsScreen({ sourceKey }: { sourceKey: string }) {
     }
   }
 
-  function refresh() {
-    setSource(findSource(sourceKey))
-  }
-
   function apply(id: string, value: unknown) {
     const spec = specs.find(item => item.id === id)
-    const raw = String(value).trim()
-    if (spec) {
-      const error = validate(spec, raw)
+    const next = settingValue(spec, value)
+    if (spec && typeof next === "string") {
+      const error = validate(spec, next)
       if (error) {
         setStatus({
           kind: "error",
@@ -73,8 +69,12 @@ export function SourceSettingsScreen({ sourceKey }: { sourceKey: string }) {
         return
       }
     }
-    updateSourceSetting(sourceKey, id, raw)
-    refresh()
+    updateSourceSetting(sourceKey, id, next)
+    setDraft(current => {
+      const copy = { ...current }
+      delete copy[id]
+      return copy
+    })
     setStatus({ kind: "ready", text: t("settings.sourceSettings.saved") })
   }
 
@@ -85,7 +85,6 @@ export function SourceSettingsScreen({ sourceKey }: { sourceKey: string }) {
       delete next[id]
       return next
     })
-    refresh()
     setStatus({ kind: "ready", text: t("settings.sourceSettings.resetDone") })
   }
 
@@ -104,11 +103,18 @@ export function SourceSettingsScreen({ sourceKey }: { sourceKey: string }) {
     }
   }
 
+  if (!source) {
+    return (
+      <PageScroll title={t("settings.sourceSettings.title")}>
+        <SourceNotFound />
+      </PageScroll>
+    )
+  }
+
   return (
     <SourceSettingsView
-      loading={!loaded}
       specs={specs}
-      values={source?.stored.settings ?? {}}
+      values={source.stored.settings ?? {}}
       draft={draft}
       status={status}
       runningId={runningId}
@@ -121,7 +127,6 @@ export function SourceSettingsScreen({ sourceKey }: { sourceKey: string }) {
 }
 
 export interface SourceSettingsViewProps {
-  loading?: boolean
   specs: SettingSpec[]
   values: Record<string, unknown>
   draft: Record<string, string>
@@ -134,7 +139,6 @@ export interface SourceSettingsViewProps {
 }
 
 export function SourceSettingsView({
-  loading = false,
   specs,
   values,
   draft,
@@ -151,9 +155,7 @@ export function SourceSettingsView({
     <PageScroll title={t("settings.sourceSettings.title")}>
       {status ? <NoticeBanner tone={statusTone(status.kind)} text={status.text} /> : null}
 
-      {loading ? (
-        <SkeletonCardGroups />
-      ) : specs.length === 0 ? (
+      {specs.length === 0 ? (
         <EmptyState variant="page" icon="slider.horizontal.3" title={t("settings.sourceSettings.empty")} />
       ) : (
         specs.map(spec => (

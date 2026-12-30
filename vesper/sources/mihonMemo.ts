@@ -1,7 +1,7 @@
 import { Convert } from "../engine/convert"
-import { join, listDir, readText, remove, writeText } from "../engine/fs"
+import { exists, join, listDir, readText, remove, writeText } from "../engine/fs"
 import { log } from "../engine/log"
-import { timerAfter } from "../engine/timers"
+import { timerAfter, type TimerHandle } from "../engine/timers"
 import { isFavorite } from "../library/bookshelf"
 
 import type { MihonChapter, MihonManga } from "./mihon"
@@ -37,7 +37,38 @@ const writes = new Map<string, number>()
 const knownBytes = new Map<string, number>()
 const usedTable = new Map<string, Map<string, number>>()
 const dirtyIndex = new Set<string>()
-const flushTimers = new Map<string, number>()
+const flushTimers = new Map<string, TimerHandle>()
+const sealedPackages = new Set<string>()
+const sealedDirs = new Set<string>()
+
+function normalizedDir(dir: string): string {
+  return dir.replace(/\/+$/, "")
+}
+
+function withinDir(path: string, root: string): boolean {
+  return path === root || path.startsWith(`${root}/`)
+}
+
+function isSealedDir(dir: string): boolean {
+  if (sealedDirs.has(dir)) return true
+  for (const root of sealedDirs) if (dir.startsWith(`${root}/`)) return true
+  return false
+}
+
+function isSealedSource(sourceKey: string): boolean {
+  if (sealedPackages.has(sourceKey)) return true
+  for (const packageKey of sealedPackages) if (sourceKey.startsWith(`${packageKey}:`)) return true
+  return false
+}
+
+function sourceKeyOfMemoryKey(key: string): string {
+  const at = key.indexOf("\n")
+  return at >= 0 ? key.slice(0, at) : key
+}
+
+function belongsToPackage(sourceKey: string, packageKey: string): boolean {
+  return sourceKey === packageKey || sourceKey.startsWith(`${packageKey}:`)
+}
 
 function memoryKey(sourceKey: string, comicId: string): string {
   return `${sourceKey}\n${comicId}`
@@ -84,6 +115,7 @@ function usedOf(dir: string): Map<string, number> {
 }
 
 function markUsed(dir: string, comicId: string): void {
+  if (isSealedDir(dir) || !exists(dir)) return
   usedOf(dir).set(comicId, Date.now())
   dirtyIndex.add(dir)
   if (flushTimers.has(dir)) return
@@ -97,6 +129,7 @@ function markUsed(dir: string, comicId: string): void {
 
 function flushIndex(dir: string): void {
   if (!dirtyIndex.delete(dir)) return
+  if (isSealedDir(dir) || !exists(dir)) return
   const used: Record<string, number> = {}
   for (const [comicId, at] of usedOf(dir)) used[comicId] = at
   const payload: StoredIndex = { v: 1, used }
@@ -119,7 +152,7 @@ function read(dir: string, comicId: string): ComicRecord | null {
 }
 
 export function rememberManga(sourceKey: string, manga: MihonManga): void {
-  if (!manga.url) return
+  if (!manga.url || isSealedSource(sourceKey)) return
   const key = memoryKey(sourceKey, manga.url)
   browsed.delete(key)
   browsed.set(key, manga)
@@ -132,10 +165,18 @@ export function rememberManga(sourceKey: string, manga: MihonManga): void {
   if (known) memory.set(key, { ...known, manga })
 }
 
-function withBrowsedCover(sourceKey: string, manga: MihonManga): MihonManga {
-  if (manga.thumbnailUrl) return manga
-  const listed = browsed.get(memoryKey(sourceKey, manga.url))
-  return listed?.thumbnailUrl ? { ...manga, thumbnailUrl: listed.thumbnailUrl } : manga
+export function completeManga(manga: MihonManga, known: MihonManga | undefined, comicId: string): MihonManga {
+  return {
+    ...manga,
+    url: comicId || manga.url,
+    title: manga.title || known?.title || "",
+    author: manga.author || known?.author || "",
+    artist: manga.artist || known?.artist || "",
+    description: manga.description || known?.description || "",
+    genre: manga.genre || known?.genre || "",
+    thumbnailUrl: manga.thumbnailUrl || known?.thumbnailUrl || "",
+    memo: manga.memo || known?.memo,
+  }
 }
 
 export function rememberComic(
@@ -145,6 +186,7 @@ export function rememberComic(
   manga: MihonManga,
   chapters: MihonChapter[]
 ): void {
+  if (isSealedDir(dir) || isSealedSource(sourceKey)) return
   const record: ComicRecord = { comicId, manga, chapters }
   remember(sourceKey, record)
   const stored: StoredRecord = { v: 1, at: Date.now(), ...record }
@@ -165,13 +207,13 @@ export function mangaOf(dir: string, sourceKey: string, comicId: string): MihonM
     memory.delete(key)
     memory.set(key, hit)
     markUsed(dir, comicId)
-    return withBrowsedCover(sourceKey, hit.manga)
+    return completeManga(hit.manga, browsed.get(key), comicId)
   }
   const stored = read(dir, comicId)
   if (stored) {
     remember(sourceKey, stored)
     markUsed(dir, comicId)
-    return withBrowsedCover(sourceKey, stored.manga)
+    return completeManga(stored.manga, browsed.get(key), comicId)
   }
   const listed = browsed.get(key)
   if (listed) return listed
@@ -242,6 +284,7 @@ function measure(dir: string): number {
 }
 
 function sweep(dir: string, sourceKey: string): void {
+  if (isSealedDir(dir)) return
   flushIndex(dir)
   const names = storedComics(dir)
   if (names.length <= COMIC_LIMIT && bytesOf(dir) <= BYTES_LIMIT) return
@@ -295,6 +338,38 @@ export function forget(sourceKey: string): void {
       if (key.startsWith(`${sourceKey}\n`)) table.delete(key)
     }
   }
+}
+
+export function forgetPackage(packageKey: string, rootDir: string): void {
+  const root = normalizedDir(rootDir)
+  clearPackageState(packageKey, root)
+  sealedPackages.add(packageKey)
+  sealedDirs.add(root)
+}
+
+export function reopenPackage(packageKey: string, rootDir: string): void {
+  const root = normalizedDir(rootDir)
+  if (!sealedPackages.has(packageKey) && !sealedDirs.has(root)) return
+  clearPackageState(packageKey, root)
+  sealedPackages.delete(packageKey)
+  sealedDirs.delete(root)
+}
+
+function clearPackageState(packageKey: string, rootDir: string): void {
+  for (const table of [memory, browsed]) {
+    for (const key of [...table.keys()]) {
+      if (belongsToPackage(sourceKeyOfMemoryKey(key), packageKey)) table.delete(key)
+    }
+  }
+  for (const [dir, timer] of [...flushTimers]) {
+    if (!withinDir(dir, rootDir)) continue
+    timer.cancel()
+    flushTimers.delete(dir)
+  }
+  for (const dir of [...dirtyIndex]) if (withinDir(dir, rootDir)) dirtyIndex.delete(dir)
+  for (const dir of [...writes.keys()]) if (withinDir(dir, rootDir)) writes.delete(dir)
+  for (const dir of [...knownBytes.keys()]) if (withinDir(dir, rootDir)) knownBytes.delete(dir)
+  for (const dir of [...usedTable.keys()]) if (withinDir(dir, rootDir)) usedTable.delete(dir)
 }
 
 export function sweepNow(dir: string, sourceKey: string): void {

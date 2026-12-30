@@ -3,7 +3,7 @@ import { log } from "../engine/log"
 import { mihonUserAgent } from "../engine/mihon/network"
 
 import { clearCookiesFor, headersOf, refOf, replaceSiteCookies, siteCookies } from "./mihon"
-import { scopeOfDomain, type JarCookie } from "./mihonCookies"
+import { scopeMatches, scopeOfDomain, type JarCookie } from "./mihonCookies"
 import type { InstalledSource } from "./registry"
 
 export interface WebCookie {
@@ -97,12 +97,42 @@ export async function closeWebSession(session: MihonWebSession, cookies: readonl
   await replaceSiteCookies(session.apkKey, session.url, entries)
 }
 
+type StoredCookie = Awaited<ReturnType<WebViewController["getAllCookies"]>>[number]
+
+function cookieId(cookie: StoredCookie): string {
+  return JSON.stringify([cookie.name, cookie.domain, cookie.path, cookie.value])
+}
+
+function cookiesToKeep(
+  cookies: readonly StoredCookie[],
+  baseline: ReadonlySet<string>,
+  host: string
+): StoredCookie[] {
+  const changed = cookies.filter(cookie => !baseline.has(cookieId(cookie)))
+  const unchanged = cookies.filter(
+    cookie => baseline.has(cookieId(cookie)) && scopeMatches(scopeOfDomain(cookie.domain), host)
+  )
+  return [...unchanged, ...changed]
+}
+
+const CLEAR_STORAGE_SCRIPT = `
+  try { localStorage.clear() } catch (error) {}
+  try { sessionStorage.clear() } catch (error) {}
+  try {
+    for (const database of await indexedDB.databases()) if (database.name) indexedDB.deleteDatabase(database.name)
+  } catch (error) {}
+  return true
+`
+
 function isWebUrl(url: string | null | undefined): url is string {
   return typeof url === "string" && /^https?:\/\//i.test(url)
 }
 
 export class MihonWebView {
   private session: MihonWebSession | null = null
+  private closed = false
+  private closing: Promise<void> | null = null
+  private baseline: ReadonlySet<string> | null = null
   private readonly pending = new Set<string>()
 
   constructor(readonly controller: WebViewController) {
@@ -114,26 +144,56 @@ export class MihonWebView {
   }
 
   currentUrl(): string {
+    if (this.closed) return ""
     const url = this.controller.url
     return isWebUrl(url) ? url : this.homeUrl
   }
 
   async start(source: InstalledSource): Promise<void> {
-    const session = await openWebSession(source)
-    await this.controller.setSettings({ customUserAgent: session.userAgent })
-    for (const cookie of session.cookies) {
-      await this.controller.setCookie({
-        name: cookie.name,
-        value: cookie.value,
-        domain: cookie.domain,
-        path: "/",
-        isSecure: false,
-        isHTTPOnly: false,
-        isSessionOnly: true,
-      })
+    if (this.closed) return
+    let session: MihonWebSession
+    try {
+      session = await openWebSession(source)
+    } catch (failure) {
+      if (this.closed) return
+      throw failure
     }
-    this.session = session
-    await this.load(session.url)
+    if (this.closed) return
+    try {
+      await this.controller.setSettings({ customUserAgent: session.userAgent })
+      if (this.closed) return
+      const existing = await this.controller.getAllCookies()
+      for (const cookie of session.cookies) {
+        const same = existing.filter(item => item.name === cookie.name && scopeOfDomain(item.domain) === cookie.domain)
+        for (const item of same) {
+          if (item.value === cookie.value) continue
+          if (this.closed) return
+          await this.controller.deleteCookie({ name: item.name, domain: item.domain, path: item.path })
+        }
+        if (same.some(item => item.value === cookie.value)) continue
+        if (this.closed) return
+        await this.controller.setCookie({
+          name: cookie.name,
+          value: cookie.value,
+          domain: cookie.domain,
+          path: "/",
+          isSecure: false,
+          isHTTPOnly: false,
+          isSessionOnly: true,
+        })
+      }
+      if (this.closed) return
+      if (!this.baseline) {
+        const seeded = await this.controller.getAllCookies()
+        if (this.closed) return
+        this.baseline = new Set(seeded.map(cookieId))
+      }
+      this.session = session
+      await this.load(session.url)
+    } catch (failure) {
+      if (this.closed) return
+      throw failure
+    }
   }
 
   private headersFor(url: string): Record<string, string> {
@@ -142,6 +202,7 @@ export class MihonWebView {
   }
 
   private async load(url: string): Promise<boolean> {
+    if (this.closed) return false
     const headers = this.headersFor(url)
     if (Object.keys(headers).length > 0) this.pending.add(url)
     return await this.controller.loadRequest({ url, headers })
@@ -149,6 +210,7 @@ export class MihonWebView {
 
   private decide(action: WebViewNavigationAction): WebViewNavigationPolicy {
     const url = action.url
+    if (this.closed) return "allow"
     if (action.isMainFrame === false || action.method.toUpperCase() !== "GET" || !isWebUrl(url)) return "allow"
     if (this.pending.delete(url)) return "allow"
     if (Object.keys(this.headersFor(url)).length === 0) return "allow"
@@ -160,18 +222,37 @@ export class MihonWebView {
 
   async clearCookies(url: string = this.currentUrl()): Promise<number> {
     const session = this.session
-    if (!session || !url) return 0
-    for (const cookie of await this.controller.getCookies(url)) {
-      await this.controller.deleteCookie({ name: cookie.name, domain: cookie.domain, path: cookie.path })
+    if (this.closed || !session || !url) return 0
+    try {
+      if (isWebUrl(this.controller.url)) await this.controller.callAsyncJavaScript(CLEAR_STORAGE_SCRIPT)
+      if (this.closed) return 0
+      const cookies = await this.controller.getCookies(url)
+      if (this.closed) return 0
+      for (const cookie of cookies) {
+        if (this.closed) return 0
+        await this.controller.deleteCookie({ name: cookie.name, domain: cookie.domain, path: cookie.path })
+      }
+      if (this.closed) return 0
+      return await clearCookiesFor(session.apkKey, url)
+    } catch (failure) {
+      if (this.closed) return 0
+      throw failure
     }
-    return await clearCookiesFor(session.apkKey, url)
   }
 
-  async finish(): Promise<void> {
+  finish(): Promise<void> {
+    if (this.closing) return this.closing
+    this.closed = true
     const session = this.session
     this.session = null
     this.pending.clear()
     this.controller.onNavigationAction = undefined
-    if (session) await closeWebSession(session, await this.controller.getAllCookies())
+    this.closing = session ? this.flushSession(session) : Promise.resolve()
+    return this.closing
+  }
+
+  private async flushSession(session: MihonWebSession): Promise<void> {
+    const cookies = await this.controller.getAllCookies()
+    await closeWebSession(session, cookiesToKeep(cookies, this.baseline ?? new Set<string>(), session.host))
   }
 }

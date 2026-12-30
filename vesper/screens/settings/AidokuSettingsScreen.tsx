@@ -15,27 +15,27 @@ import {
   rowSeparatorInset,
 } from "../../design/rows"
 import { EmptyState, NoticeBanner, statusTone, type StatusNotice } from "../../design/status"
-import { SkeletonCardGroups } from "../../design/skeleton"
 import { rowPadding } from "../../design/tokens"
 import { hostOf } from "../../engine/cookies"
 import { useSubscription } from "../../app/useSubscription"
 import { subscribe as subscribeLocale, t } from "../../i18n"
 import type { AidokuSettingControl, AidokuSettingGroup, AidokuSettingItem, AidokuSettingsSpec } from "../../sources/aidoku"
 import { isWebLoginMethod } from "../../sources/aidoku"
+import { hasOAuthToken } from "../../sources/aidokuOAuth"
 import {
   findSource,
   loginAidokuBasic,
   logoutAidokuBasic,
   logoutAidokuOAuth,
   logoutAidokuWebview,
-  reloadRegistry,
+  reloadSource,
   resetAidokuSettings,
   notifyAidokuSource,
   subscribeSources,
   updateAidokuSetting,
-  type InstalledSource,
 } from "../../sources/registry"
 import { AidokuWebLoginScreen } from "./AidokuWebLoginScreen"
+import { SourceNotFound } from "./SourceNotFound"
 import { AidokuOAuthScreen } from "./AidokuOAuthScreen"
 import { AidokuLanguageScreen } from "./AidokuLanguageScreen"
 import { AidokuEditableList, AidokuListScreen, listValuesOf } from "./AidokuListScreen"
@@ -73,40 +73,54 @@ function languageDetail(spec: AidokuSettingsSpec, overrides: Record<string, unkn
   return selected.length > 2 ? `${names.join("、")} +${selected.length - 2}` : names.join("、")
 }
 
+export interface NumberPlan {
+  min: number
+  max: number
+  step: number
+  value: number
+  drawable: boolean
+}
+
+export function clampNumber(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value))
+}
+
+export function numberPlan(
+  item: Pick<AidokuSettingItem, "control" | "min" | "max" | "step">,
+  value?: number
+): NumberPlan {
+  const min = item.min ?? 0
+  const max = item.max ?? (item.control === "stepper" ? 10 : 1)
+  if (!(max > min)) return { min, max, step: 1, value: min, drawable: false }
+  const range = max - min
+  const requested = item.step !== undefined && item.step > 0 ? item.step : 1
+  const step = item.control === "stepper" || requested < range ? requested : range / 10
+  const initial = typeof value === "number" && Number.isFinite(value) ? value : min
+  return { min, max, step, value: clampNumber(initial, min, max), drawable: true }
+}
+
 export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
-  useSubscription(subscribeLocale)
-  const [source, setSource] = useState<InstalledSource | undefined>(undefined)
-  const [loaded, setLoaded] = useState(false)
+  useSubscription(subscribeLocale, subscribeSources)
+  const source = findSource(sourceKey)
   const [status, setStatus] = useState<StatusNotice | null>(null)
   const [runningKey, setRunningKey] = useState<string | null>(null)
 
   useEffect(() => {
-    reloadRegistry()
-    setSource(findSource(sourceKey))
     setStatus(null)
-    setLoaded(true)
   }, [sourceKey])
-
-  useEffect(() => subscribeSources(() => setSource(findSource(sourceKey))), [sourceKey])
 
   const spec = source?.settingsSpec
   const overrides = source?.stored.settings ?? {}
   const hasContent = Boolean(spec && (spec.groups.length > 0 || spec.languages.length > 1))
 
-  function refresh() {
-    setSource(findSource(sourceKey))
-  }
-
   function apply(id: string, value: unknown) {
     if (value === overrides[id]) return
     updateAidokuSetting(sourceKey, id, value)
-    refresh()
     setStatus({ kind: "ready", text: t("settings.aidokuSettings.saved") })
   }
 
   function login(settingKey: string, username: string, password: string) {
     loginAidokuBasic(sourceKey, settingKey, username, password)
-    refresh()
     setStatus({ kind: "ready", text: t("settings.aidokuSettings.loggedIn") })
   }
 
@@ -124,8 +138,7 @@ export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
     setStatus({ kind: "loading", text: t("common.inProgress", { label: item.title }) })
     try {
       if (item.notification) await notifyAidokuSource(sourceKey, item.notification)
-      reloadRegistry()
-      refresh()
+      reloadSource(sourceKey)
       setStatus({ kind: "ready", text: t("settings.shared.done", { label: item.title }) })
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
@@ -146,7 +159,6 @@ export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
       ),
       modalPresentationStyle: "fullScreen",
     })
-    refresh()
     const next = findSource(sourceKey)
     if (next?.stored.settings?.[item.key] === "logged_in") {
       setStatus({ kind: "ready", text: t("settings.aidokuSettings.loggedIn") })
@@ -162,9 +174,8 @@ export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
       ),
       modalPresentationStyle: "fullScreen",
     })
-    refresh()
     const next = findSource(sourceKey)
-    if (typeof next?.stored.settings?.[item.key] === "string") {
+    if (hasOAuthToken(next?.stored.settings?.[item.key])) {
       setStatus({ kind: "ready", text: t("settings.aidokuSettings.loggedIn") })
     }
   }
@@ -173,7 +184,6 @@ export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
     if (isWebLoginMethod(method)) logoutAidokuWebview(sourceKey, settingKey)
     else if (method === "oauth") logoutAidokuOAuth(sourceKey, settingKey)
     else logoutAidokuBasic(sourceKey, settingKey)
-    refresh()
     setStatus({ kind: "ready", text: t("settings.aidokuSettings.loggedOut") })
   }
 
@@ -185,8 +195,15 @@ export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
     })
     if (!ok) return
     resetAidokuSettings(sourceKey)
-    refresh()
     setStatus({ kind: "ready", text: t("settings.aidokuSettings.resetDone") })
+  }
+
+  if (!source) {
+    return (
+      <PageScroll title={t("settings.aidokuSettings.title")}>
+        <SourceNotFound />
+      </PageScroll>
+    )
   }
 
   return (
@@ -206,9 +223,7 @@ export function AidokuSettingsScreen({ sourceKey }: { sourceKey: string }) {
         </CardGroup>
       ) : null}
 
-      {!loaded ? (
-        <SkeletonCardGroups />
-      ) : !hasContent || !spec ? (
+      {!hasContent || !spec ? (
         <EmptyState variant="page" icon="slider.horizontal.3" title={t("settings.aidokuSettings.empty")} />
       ) : (
         spec.groups.map((group, index) => (
@@ -370,7 +385,7 @@ function ItemRows({
     const keys = loginKeys(item.key)
     const loggedIn =
       item.method === "oauth"
-        ? typeof overrides[item.key] === "string" && String(overrides[item.key]).length > 0
+        ? hasOAuthToken(overrides[item.key])
         : overrides[keys.state] === "logged_in"
 
     if (item.method === "oauth") {
@@ -643,11 +658,12 @@ function NumberItem({
   value?: number
   onApply: (value: unknown) => void
 }) {
-  const min = item.min ?? 0
-  const max = item.max ?? (item.control === "stepper" ? 10 : 1)
-  const step = item.step && item.step > 0 ? item.step : 1
-  const current = value ?? min
-  const clamp = (next: number) => Math.min(max, Math.max(min, next))
+  const plan = numberPlan(item, value)
+  const icon = item.control === "slider" ? CONTROL_ICON.slider : CONTROL_ICON.stepper
+
+  if (!plan.drawable) {
+    return <IconRow icon={icon} title={item.title} detail={String(plan.value)} />
+  }
 
   if (item.control === "slider") {
     return (
@@ -659,10 +675,16 @@ function NumberItem({
           </Text>
           <Spacer />
           <Text font="subheadline" foregroundStyle="secondaryLabel">
-            {String(current)}
+            {String(plan.value)}
           </Text>
         </HStack>
-        <Slider min={min} max={max} step={step} value={current} onChanged={next => onApply(clamp(next))} />
+        <Slider
+          min={plan.min}
+          max={plan.max}
+          step={plan.step}
+          value={plan.value}
+          onChanged={next => onApply(clampNumber(next, plan.min, plan.max))}
+        />
       </VStack>
     )
   }
@@ -674,9 +696,12 @@ function NumberItem({
         {item.title}
       </Text>
       <Spacer />
-      <Stepper onIncrement={() => onApply(clamp(current + step))} onDecrement={() => onApply(clamp(current - step))}>
+      <Stepper
+        onIncrement={() => onApply(clampNumber(plan.value + plan.step, plan.min, plan.max))}
+        onDecrement={() => onApply(clampNumber(plan.value - plan.step, plan.min, plan.max))}
+      >
         <Text font="subheadline" foregroundStyle="secondaryLabel">
-          {String(current)}
+          {String(plan.value)}
         </Text>
       </Stepper>
     </HStack>

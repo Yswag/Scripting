@@ -1,7 +1,8 @@
 import type { Cookie } from "../engine/convert-types"
-import { domainMatchesHost, getCookies, hostOf, setCookies } from "../engine/cookies"
+import { bareHost, domainMatchesHost, getCookies, hostOf, setCookies } from "../engine/cookies"
 import { writeSourceData } from "../engine/host"
 import { log } from "../engine/log"
+import { timerAfter, type TimerHandle } from "../engine/timers"
 import { t } from "../i18n"
 
 export interface WebLoginSpec {
@@ -22,20 +23,22 @@ const CALLBACK_TIMEOUT_MS = 10000
 
 let running = false
 
-export function webLoginRunning(): boolean {
-  return running
-}
-
 function withTimeout<T>(task: Promise<T>, ms: number, what: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(t("sources.login.timeout", { subject: what, seconds: ms / 1000 }))), ms)
+    const expire = (): void => reject(new Error(t("sources.login.timeout", { subject: what, seconds: ms / 1000 })))
+    const timer = timerAfter(expire, ms)
+    if (timer === null) {
+      task.catch(() => {})
+      expire()
+      return
+    }
     task.then(
       value => {
-        clearTimeout(timer)
+        timer.cancel()
         resolve(value)
       },
       error => {
-        clearTimeout(timer)
+        timer.cancel()
         reject(error)
       }
     )
@@ -47,11 +50,11 @@ function messageOf(error: unknown): string {
 }
 
 
-function toBrowserCookie(cookie: Cookie) {
+function toBrowserCookie(cookie: Cookie, host: string) {
   return {
     name: cookie.name,
     value: cookie.value,
-    domain: cookie.domain,
+    domain: cookie.domain === host ? cookie.domain : `.${cookie.domain}`,
     path: "/",
     isSecure: false,
     isHTTPOnly: false,
@@ -61,10 +64,11 @@ function toBrowserCookie(cookie: Cookie) {
 }
 
 export async function seedCookies(controller: WebViewController, sourceKey: string, url: string): Promise<number> {
+  const host = bareHost(hostOf(url))
   let count = 0
   for (const cookie of getCookies(sourceKey, url)) {
     try {
-      if (await controller.setCookie(toBrowserCookie(cookie))) count++
+      if (await controller.setCookie(toBrowserCookie(cookie, host))) count++
     } catch (error) {
       log("warning", "account", `${sourceKey} 播種 cookie 失敗：${cookie.name}`, error)
     }
@@ -72,20 +76,30 @@ export async function seedCookies(controller: WebViewController, sourceKey: stri
   return count
 }
 
-export async function harvestCookies(controller: WebViewController, urls: string[]): Promise<Cookie[]> {
+export async function harvestCookies(
+  controller: WebViewController,
+  urls: string[],
+  seeded: readonly Cookie[] = []
+): Promise<Cookie[]> {
   const hosts = urls.map(hostOf).filter(Boolean)
   const all = await controller.getAllCookies()
   const out: Cookie[] = []
-  const seen = new Set<string>()
+  const at = new Map<string, number>()
   for (const raw of all ?? []) {
     const name = raw?.name
     if (!name) continue
-    const domain = raw.domain || ""
+    const domain = bareHost(raw.domain || "")
     if (hosts.length > 0 && !hosts.some(host => domainMatchesHost(domain, host))) continue
+    const cookie: Cookie = { name, value: raw.value ?? "", domain }
     const id = `${name}\u0000${domain}`
-    if (seen.has(id)) continue
-    seen.add(id)
-    out.push({ name, value: raw.value ?? "", domain })
+    const index = at.get(id)
+    if (index !== undefined) {
+      const stale = seeded.some(old => old.name === name && old.domain === domain && old.value === cookie.value)
+      if (!stale) out[index] = cookie
+      continue
+    }
+    at.set(id, out.length)
+    out.push(cookie)
   }
   return out
 }
@@ -119,8 +133,9 @@ export async function runWebLogin(params: {
 
   const { sourceKey, sourceName, spec } = params
   const controller = new WebViewController({ ephemeral: true })
+  const previous = getCookies(sourceKey, spec.url)
 
-  let timer: number | null = null
+  let timer: TimerHandle | null = null
   let polling = false
   let handlingSuccess = false
   let checkCalls = 0
@@ -135,16 +150,22 @@ export async function runWebLogin(params: {
   function stopPolling() {
     polling = false
     if (timer !== null) {
-      clearTimeout(timer)
+      timer.cancel()
       timer = null
     }
   }
 
   function schedule() {
     if (!polling || handlingSuccess) return
-    timer = setTimeout(() => {
+    const next = timerAfter(() => {
+      timer = null
       void tick()
     }, POLL_MS)
+    if (next === null) {
+      polling = false
+      return
+    }
+    timer = next
   }
 
   function isLoggedIn(url: string, title: string): boolean {
@@ -171,7 +192,7 @@ export async function runWebLogin(params: {
   async function finishSuccess(url: string) {
     const storage = await dumpLocalStorage(controller)
     if (Object.keys(storage).length > 0) writeSourceData(sourceKey, "_localStorage", storage)
-    const cookies = await harvestCookies(controller, [url, spec.url])
+    const cookies = await harvestCookies(controller, [url, spec.url], previous)
     captured = cookies.map(cookie => cookie.name)
     setCookies(sourceKey, url, cookies)
     if (typeof spec.onLoginSuccess === "function") {
@@ -253,7 +274,7 @@ export async function runWebLogin(params: {
     if (successTask) {
       await successTask
     } else {
-      const cookies = await harvestCookies(controller, [lastUrl ?? spec.url, spec.url])
+      const cookies = await harvestCookies(controller, [lastUrl ?? spec.url, spec.url], previous)
       if (cookies.length === 0) {
         result = { outcome: "cancelled", cookies: 0, checkCalls }
       } else {

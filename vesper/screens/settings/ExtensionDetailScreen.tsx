@@ -12,26 +12,23 @@ import {
   Toggle,
   VStack,
   ZStack,
-  useEffect,
   useState,
   type VirtualNode,
 } from "scripting"
 
 import { compareContentLanguage, contentLanguageName, getContentLanguages, isContentLanguage, subscribeContentLanguages } from "../../app/contentLanguages"
-import { availableSourceUpdates, checkSourceUpdates, subscribeSourceUpdates, updateSource } from "../../app/sourceUpdates"
+import { availableSourceUpdates, checkSourceUpdates, subscribeSourceUpdates, updateSource, type SourceCheckResult } from "../../app/sourceUpdates"
 import { useTint } from "../../app/theme"
 import { useSubscription } from "../../app/useSubscription"
 import { Card, CardGroup, PageScroll } from "../../design/layout"
 import { IconRow, InfoRow, rowSeparatorInset, toggleTint } from "../../design/rows"
 import { EmptyState, NoticeBanner } from "../../design/status"
-import { SkeletonCardGroups } from "../../design/skeleton"
 import { palette, rowPadding } from "../../design/tokens"
 import { subscribe as subscribeLocale, t } from "../../i18n"
 import { packageIdOf } from "../../sources/mihon"
 import {
   allSources,
   hasMihonSettings,
-  reloadRegistry,
   setSourceEnabled,
   subscribeSources,
   uninstallSource,
@@ -39,6 +36,7 @@ import {
 import { getRepository, repositoryNameFor } from "../../sources/repository"
 import { sourceGroups, type SourceGroup } from "../../sources/groups"
 import { MihonSettingsScreen } from "./MihonSettingsScreen"
+import { sourceCheckNotice } from "./SourceListScreen"
 
 function groupOf(packageKey: string): SourceGroup | undefined {
   return sourceGroups(allSources()).find(group => group.id === packageKey)
@@ -47,24 +45,10 @@ function groupOf(packageKey: string): SourceGroup | undefined {
 export function ExtensionDetailScreen({ packageKey }: { packageKey: string }) {
   useSubscription(subscribeLocale, subscribeContentLanguages, subscribeSources, subscribeSourceUpdates)
   const dismiss = Navigation.useDismiss()
-  const [loaded, setLoaded] = useState(false)
   const [busy, setBusy] = useState<"check" | "update" | "remove" | null>(null)
-  const [message, setMessage] = useState<{ kind: "ready" | "error"; text: string } | null>(null)
-
-  useEffect(() => {
-    reloadRegistry()
-    setLoaded(true)
-  }, [packageKey])
+  const [message, setMessage] = useState<ExtensionCheckMessage | null>(null)
 
   const group = groupOf(packageKey)
-
-  if (!loaded) {
-    return (
-      <PageScroll title={t("settings.extensionDetail.title")}>
-        <SkeletonCardGroups />
-      </PageScroll>
-    )
-  }
 
   if (!group) {
     return (
@@ -90,8 +74,9 @@ export function ExtensionDetailScreen({ packageKey }: { packageKey: string }) {
     if (busy !== null) return
     setBusy("check")
     try {
-      await checkSourceUpdates({ force: true })
-      setMessage({ kind: "ready", text: t("settings.extensionDetail.upToDate") })
+      const result = await checkSourceUpdates({ force: true, repositories: current.origin ? [current.origin] : undefined })
+      const hasUpdate = availableSourceUpdates().some(item => packageIdOf(item.source.stored.key) === packageIdOf(packageKey))
+      setMessage(extensionCheckMessage(result, hasUpdate))
     } catch (error) {
       setMessage({ kind: "error", text: error instanceof Error ? error.message : String(error) })
     } finally {
@@ -124,8 +109,14 @@ export function ExtensionDetailScreen({ packageKey }: { packageKey: string }) {
     })
     if (!ok) return
     setBusy("remove")
-    uninstallSource(packageKey)
-    dismiss()
+    try {
+      uninstallSource(packageKey)
+      dismiss()
+    } catch (error) {
+      setMessage({ kind: "error", text: error instanceof Error ? error.message : String(error) })
+    } finally {
+      setBusy(null)
+    }
   }
 
   return (
@@ -142,6 +133,19 @@ export function ExtensionDetailScreen({ packageKey }: { packageKey: string }) {
       onToggle={(key, enabled) => setSourceEnabled(key, enabled)}
     />
   )
+}
+
+export interface ExtensionCheckMessage {
+  kind: "ready" | "error"
+  text: string
+  detail?: string
+}
+
+export function extensionCheckMessage(result: SourceCheckResult, hasUpdate: boolean): ExtensionCheckMessage | null {
+  const notice = sourceCheckNotice(result, hasUpdate)
+  if (!notice) return null
+  if (notice.tone === "error") return { kind: "error", text: notice.text, detail: notice.detail }
+  return { kind: "ready", text: t("settings.extensionDetail.upToDate") }
 }
 
 export function ExtensionDetailView({
@@ -161,7 +165,7 @@ export function ExtensionDetailView({
   originName: string
   updateVersion?: string
   busy: "check" | "update" | "remove" | null
-  message: { kind: "ready" | "error"; text: string } | null
+  message: ExtensionCheckMessage | null
   onCheck: () => void
   onUpdate: () => void
   onRemove: () => void
@@ -336,7 +340,7 @@ export function ExtensionDetailView({
         )}
 
         {message ? (
-          <NoticeBanner tone={message.kind === "error" ? "error" : "success"} text={message.text} />
+          <NoticeBanner tone={message.kind === "error" ? "error" : "success"} text={message.text} detail={message.detail} />
         ) : null}
       </PageScroll>
     </ZStack>

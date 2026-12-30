@@ -1,7 +1,9 @@
 import { Script } from "scripting"
 import { join, readBytes } from "./fs"
 import { log } from "./log"
+import { ortRuntimeFiles } from "./ortRuntime"
 import { requirePro } from "./pro"
+import { timerEvery, type TimerHandle } from "./timers"
 import { coreMLAvailable, isBackgroundGpuError, upscaleWithCoreML } from "./upscaleCoreML"
 import { MAX_OUTPUT_PIXELS, type UpscaleTarget } from "./upscalePlan"
 
@@ -368,25 +370,18 @@ function staticResponse(bytes: Uint8Array, contentType: string, extraHeaders: Re
   })
 }
 
-const GZIP_ASSETS: { route: string; file: string; contentType: string }[] = [
-  { route: "/ort.min.js", file: "ort.min.js.gz", contentType: "text/javascript" },
-  { route: "/ort-wasm-simd-threaded.wasm", file: "ort-wasm-simd-threaded.wasm.gz", contentType: "application/wasm" },
-  { route: "/ort-wasm-simd.wasm", file: "ort-wasm-simd.wasm.gz", contentType: "application/wasm" },
-]
-
 export function registerACNetAssets(server: HttpServer): void {
-  const dir = join(Script.directory, "assets/acnet")
-  const acnetBytes = readBytes(join(dir, "anime4k_acnet.onnx"))
-  const gzipped = GZIP_ASSETS.map(asset => ({ ...asset, bytes: readBytes(join(dir, asset.file)) }))
+  const acnetBytes = readBytes(join(Script.directory, "assets/acnet", "anime4k_acnet.onnx"))
+  const gzipped = ortRuntimeFiles().map(file => ({ ...file, bytes: readBytes(file.path) }))
 
   if (!acnetBytes || gzipped.some(asset => !asset.bytes)) {
-    throw new Error("ACNet 資源檔案丟失 (請確認 assets/acnet 目錄完整)")
+    throw new Error("ACNet 資源檔案丟失 (請確認 assets/acnet 與 assets/ort 目錄完整)")
   }
 
   server.registerHandler("/anime4k_acnet.onnx", () => HttpResponse.ok(HttpResponseBody.data(Data.fromArrayBuffer(acnetBytes.buffer as ArrayBuffer)!)))
   for (const asset of gzipped) {
     const bytes = asset.bytes!
-    server.registerHandler(asset.route, () => staticResponse(bytes, asset.contentType, { "Content-Encoding": "gzip" }))
+    server.registerHandler(asset.route, () => staticResponse(bytes, asset.type, { "Content-Encoding": "gzip" }))
   }
 }
 
@@ -491,12 +486,14 @@ async function executeInference(
   uploadedBuffer = null
 
   const inferStart = Date.now()
-  let cancelPoll: number | null = null
+  let cancelPoll: TimerHandle | null = null
   if (isCancelled) {
-    cancelPoll = setInterval(() => {
+    cancelPoll = timerEvery(() => {
       if (!isCancelled()) return
-      if (cancelPoll !== null) clearInterval(cancelPoll)
-      cancelPoll = null
+      if (cancelPoll !== null) {
+        cancelPoll.cancel()
+        cancelPoll = null
+      }
       void controller.evaluateJavaScript(`window.cancelRun = true; return true;`).catch(() => {})
     }, 100)
   }
@@ -506,7 +503,7 @@ async function executeInference(
       `return window.runACNet("http://127.0.0.1:${currentPort}/feed.jpg", ${runOptions(target)});`
     )
   } finally {
-    if (cancelPoll !== null) clearInterval(cancelPoll)
+    if (cancelPoll !== null) cancelPoll.cancel()
   }
 
   if (status === "cancelled" || (isCancelled && isCancelled())) {

@@ -15,7 +15,7 @@ import {
   type OfflineKey,
   type OfflineStatus,
 } from "../engine/offline"
-import { createPageCache } from "../engine/pageimages"
+import { createPageCache, type PageCache } from "../engine/pageimages"
 import * as aidoku from "./aidoku"
 import * as mihon from "./mihon"
 import { imageRetryFor, loadChapterImages } from "./operations"
@@ -59,8 +59,10 @@ interface FinishedTask extends TaskInfo {
 interface Task extends TaskInfo {
   source: InstalledSource
   deps: Required<DownloadDeps>
+  pageCache: PageCache
   state: "queued" | "running"
-  cancelled: boolean
+  chapter: OfflineChapter | null
+  closed: boolean
   finished: Promise<void>
   resolve: () => void
 }
@@ -68,8 +70,6 @@ interface Task extends TaskInfo {
 type AnyTask = Task | FinishedTask
 
 const MAX_PARALLEL = 2
-
-const pageCache = createPageCache()
 
 const tasks = new Map<string, AnyTask>()
 const waiting: Task[] = []
@@ -112,10 +112,22 @@ function chapterStateOf(task: AnyTask | undefined, offline: OfflineStatus): Chap
   return { state: "none", completed: offline.completed, total: offline.total }
 }
 
-export function activeDownloadCount(): number {
-  let count = 0
-  for (const task of tasks.values()) if (isActive(task.state)) count += 1
-  return count
+export type ComicKey = Pick<OfflineKey, "sourceKey" | "comicId">
+
+function belongsTo(key: OfflineKey, comic: ComicKey): boolean {
+  return key.sourceKey === comic.sourceKey && key.comicId === comic.comicId
+}
+
+function activeTasks(comic?: ComicKey): Task[] {
+  const active: Task[] = []
+  for (const task of tasks.values()) {
+    if (task.state !== "finished" && (!comic || belongsTo(task.key, comic))) active.push(task)
+  }
+  return active
+}
+
+export function activeDownloadCount(comic?: ComicKey): number {
+  return activeTasks(comic).length
 }
 
 export function undownloadedChapters(sourceKey: string, comicId: string, epIds: string[]): string[] {
@@ -191,6 +203,7 @@ function comicModuleOf(source: InstalledSource) {
 }
 
 async function fetchPageBytes(
+  pageCache: PageCache,
   source: InstalledSource,
   comicId: string,
   epId: string,
@@ -222,14 +235,20 @@ export function startChapterDownload(
   const finished = new Promise<void>(done => {
     resolve = done
   })
+  const pageCache = createPageCache()
   const task: Task = {
     key,
     source,
     meta,
-    deps: { loadImages: deps.loadImages ?? loadChapterImages, fetchPage: deps.fetchPage ?? fetchPageBytes },
+    deps: {
+      loadImages: deps.loadImages ?? loadChapterImages,
+      fetchPage: deps.fetchPage ?? ((...page) => fetchPageBytes(pageCache, ...page)),
+    },
+    pageCache,
     state: "queued",
     total: 0,
-    cancelled: false,
+    chapter: null,
+    closed: false,
     finished,
     resolve,
   }
@@ -266,27 +285,53 @@ export function downloadChapters(
 }
 
 export function cancelChapterDownload(key: OfflineKey): void {
-  const id = idOf(key)
-  const task = tasks.get(id)
-  if (!task || task.state === "finished") return
-  task.cancelled = true
-  if (task.state === "queued") {
-    const at = waiting.indexOf(task)
-    if (at >= 0) waiting.splice(at, 1)
+  const task = tasks.get(idOf(key))
+  if (task && task.state !== "finished") cancelTasks([task])
+}
+
+export function cancelComicDownloads(comic: ComicKey): void {
+  cancelTasks(activeTasks(comic))
+}
+
+export async function deleteChapterDownload(key: OfflineKey): Promise<void> {
+  cancelChapterDownload(key)
+  tasks.delete(idOf(key))
+  removeChapter(key)
+}
+
+export async function deleteComicDownloads(comic: ComicKey): Promise<void> {
+  const keys = new Map<string, OfflineKey>()
+  for (const item of [...tasks.values(), ...listChapters()]) {
+    if (belongsTo(item.key, comic)) keys.set(idOf(item.key), item.key)
+  }
+  cancelComicDownloads(comic)
+  for (const [id, key] of keys) {
     tasks.delete(id)
-    task.resolve()
-    bus.emitDebounced()
-    return
+    removeChapter(key)
   }
   bus.emitDebounced()
 }
 
-export async function deleteChapterDownload(key: OfflineKey): Promise<void> {
-  const task = tasks.get(idOf(key))
-  cancelChapterDownload(key)
-  if (task && task.state !== "finished") await task.finished
-  tasks.delete(idOf(key))
-  removeChapter(key)
+function cancelTasks(targets: Task[]): void {
+  for (const task of targets) closeTask(task)
+  pump()
+}
+
+function closeTask(task: Task, error?: string): void {
+  if (task.closed) return
+  task.closed = true
+  if (task.state === "running") running--
+  else {
+    const at = waiting.indexOf(task)
+    if (at >= 0) waiting.splice(at, 1)
+  }
+  task.pageCache.clear()
+  if (task.chapter) flushChapter(task.chapter)
+  const id = idOf(task.key)
+  if (error === undefined) tasks.delete(id)
+  else tasks.set(id, { key: task.key, meta: task.meta, total: task.total, state: "finished", error })
+  task.resolve()
+  bus.emitDebounced()
 }
 
 export function debugRetainedSourceCount(): number {
@@ -307,23 +352,23 @@ function pump() {
 async function runTask(task: Task) {
   task.state = "running"
   bus.emitDebounced()
-  let chapter: OfflineChapter | null = null
   try {
     const images = await task.deps.loadImages(task.source, task.key.comicId, task.key.epId)
-    if (task.cancelled) return
+    if (task.closed) return
     const opened = beginChapter(task.key, images, task.meta)
-    chapter = opened
+    task.chapter = opened
     task.total = images.length
     bus.emitDebounced()
 
     for (let index = 0; index < images.length; index++) {
-      if (task.cancelled) break
       const imageKey = images[index]
       if (offlinePagePath(task.key, index, imageKey)) continue
       try {
         const bytes = await task.deps.fetchPage(task.source, task.key.comicId, task.key.epId, imageKey)
+        if (task.closed) return
         savePage(opened, index, imageKey, bytes)
       } catch (error) {
+        if (task.closed) return
         task.error = error instanceof Error ? error.message : String(error)
         log("warning", "download", `${task.key.epId} 第 ${index + 1} 張失敗`, error)
       }
@@ -331,24 +376,10 @@ async function runTask(task: Task) {
     }
     if (isComplete(task.key)) task.error = undefined
   } catch (error) {
+    if (task.closed) return
     task.error = error instanceof Error ? error.message : String(error)
     log("error", "download", `${task.key.epId} 下載失敗`, error)
-  } finally {
-    if (chapter) flushChapter(chapter)
-    running--
-    if (task.error) {
-      tasks.set(idOf(task.key), {
-        key: task.key,
-        meta: task.meta,
-        total: task.total,
-        state: "finished",
-        error: task.error,
-      })
-    } else {
-      tasks.delete(idOf(task.key))
-    }
-    task.resolve()
-    bus.emitDebounced()
-    pump()
   }
+  closeTask(task, task.error)
+  pump()
 }

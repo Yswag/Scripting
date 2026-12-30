@@ -2,10 +2,10 @@ import { Script } from "scripting"
 
 import { join, readBytes } from "../fs"
 
-export const DEXVM_VERSION = "v0.2.14"
+export const DEXVM_VERSION = "v0.2.22"
 
-export const DEXVM_WASM_SHA256 = "80d3dcedee0883795dd5d251b0825f0fe0f82b19359fc80ec3cb10d214c7af0e"
-export const DEXVM_HOST_SHA256 = "64d97f8759b660e33a92d4a746c10dbf5729959aa49c4e22691c46eff4c3356d"
+export const DEXVM_WASM_SHA256 = "560e571571b9245a68e95198cb7556ce97cf576135e1e7436d0bd2685400340d"
+export const DEXVM_HOST_SHA256 = "47eec67bae4ae9ab574455b75e08b7dd6e5b50c3c26c3f5a549a76248404030c"
 
 export type DexvmAssetName = "dexvm_bridge.wasm" | "dexvm-host.js"
 

@@ -1,4 +1,4 @@
-import { Divider, Navigation, NavigationLink, Text, VStack, useEffect, useState } from "scripting"
+import { Divider, Navigation, NavigationLink, Text, VStack, useEffect, useRef, useState } from "scripting"
 
 import { ThemedNavigationStack } from "../../app/theme"
 
@@ -7,6 +7,7 @@ import { Card, CardGroup, PageScroll } from "../../design/layout"
 import { ActionRow, FieldRow, IconRow, OptionRow, SelectRow, ToggleRow, rowSeparatorInset } from "../../design/rows"
 import { EmptyState, NoticeBanner, statusTone, type StatusNotice } from "../../design/status"
 import { SkeletonCardGroups } from "../../design/skeleton"
+import { log } from "../../engine/log"
 import { subscribe as subscribeLocale, t } from "../../i18n"
 import * as mihon from "../../sources/mihon"
 import {
@@ -25,8 +26,9 @@ import {
   type MihonPreference,
   type MihonPreferenceValues,
 } from "../../sources/mihonPrefs"
-import { findSource, reloadRegistry, type InstalledSource } from "../../sources/registry"
+import { findSource, subscribeSources, type InstalledSource } from "../../sources/registry"
 import { MihonDialogSheet } from "./MihonDialogSheet"
+import { SourceNotFound } from "./SourceNotFound"
 
 const ICON: Record<string, string> = {
   select: "list.bullet",
@@ -43,66 +45,130 @@ type Apply = (key: string, value: unknown) => void
 
 type Act = (node: MihonPreference) => void
 
+interface PreferenceSession {
+  source: InstalledSource | undefined
+  open: boolean
+  writing: boolean
+  queue: Array<{ key: string; value: unknown }>
+  values: MihonPreferenceValues
+  confirmed: MihonPreferenceValues
+}
+
+function createSession(source: InstalledSource | undefined): PreferenceSession {
+  return { source, open: true, writing: false, queue: [], values: {}, confirmed: {} }
+}
+
 export function MihonSettingsScreen({ sourceKey }: { sourceKey: string }) {
-  useSubscription(subscribeLocale)
-  const [source, setSource] = useState<InstalledSource | undefined>(undefined)
-  const [loaded, setLoaded] = useState(false)
+  useSubscription(subscribeLocale, subscribeSources)
+  const source = findSource(sourceKey)
+  const present = source !== undefined
   const [nodes, setNodes] = useState<MihonPreference[] | null>(null)
   const [values, setValues] = useState<MihonPreferenceValues>({})
   const [status, setStatus] = useState<StatusNotice | null>(null)
   const [busy, setBusy] = useState(false)
+  const sessionRef = useRef<PreferenceSession>(createSession(undefined))
 
-  async function load(current: InstalledSource) {
+  async function load(session: PreferenceSession) {
+    if (!session.source || !session.open) return
     setStatus(null)
     setBusy(true)
     try {
-      const result = await mihon.preferencesOf(current)
+      const result = await mihon.preferencesOf(session.source)
+      if (!session.open) return
+      session.values = result.values
+      session.confirmed = result.values
       setNodes(result.nodes)
       setValues(result.values)
     } catch (error) {
+      if (!session.open) return
+      session.values = {}
+      session.confirmed = {}
       setNodes([])
       setStatus({ kind: "error", text: error instanceof Error ? error.message : String(error) })
     } finally {
-      setBusy(false)
-      setLoaded(true)
+      if (session.open) setBusy(false)
     }
   }
 
   useEffect(() => {
-    reloadRegistry()
     const current = findSource(sourceKey)
-    setSource(current)
+    const session = createSession(current)
+    sessionRef.current = session
     setNodes(null)
     setValues({})
-    setLoaded(false)
-    if (current) void load(current)
-    else setLoaded(true)
-  }, [sourceKey])
+    setStatus(null)
+    setBusy(false)
+    if (current) void load(session)
+    return () => {
+      session.open = false
+    }
+  }, [sourceKey, present])
 
-  const apply: Apply = (key, value) => {
-    if (!source || busy) return
-    setBusy(true)
-    setStatus({ kind: "loading", text: t("settings.mihonSettings.saving") })
+  useEffect(() => {
+    const session = sessionRef.current
+    if (session.open && session.source !== source) session.source = source
+  }, [source])
+
+  function pumpWrites(session: PreferenceSession): void {
+    if (session.writing || !session.source) return
+    const next = session.queue.shift()
+    if (!next) return
+    session.writing = true
+    if (session.open) {
+      setBusy(true)
+      setStatus({ kind: "loading", text: t("settings.mihonSettings.saving") })
+    }
     void mihon
-      .setPreferenceValue(source, key, value)
-      .then(next => {
-        setValues(next)
+      .setPreferenceValue(session.source, next.key, next.value)
+      .then(stored => {
+        session.confirmed = stored
+        session.values = session.queue.reduce<MihonPreferenceValues>(
+          (desired, pending) => ({ ...desired, [pending.key]: pending.value }),
+          stored
+        )
+        session.writing = false
+        if (session.open) setValues(session.values)
+        if (session.queue.length > 0) {
+          pumpWrites(session)
+          return
+        }
+        if (!session.open) return
+        setBusy(false)
         setStatus({ kind: "ready", text: t("settings.mihonSettings.saved") })
       })
       .catch((error: unknown) => {
+        session.queue = []
+        session.writing = false
+        session.values = session.confirmed
+        if (!session.open) {
+          log("warning", "mihon", `${sourceKey} 的設定沒有存入`, error)
+          return
+        }
+        setValues(session.confirmed)
+        setBusy(false)
         setStatus({ kind: "error", text: error instanceof Error ? error.message : String(error) })
       })
-      .finally(() => setBusy(false))
+  }
+
+  const apply: Apply = (key, value) => {
+    const session = sessionRef.current
+    if (!session.source || !session.open) return
+    session.values = { ...session.values, [key]: value }
+    setValues(session.values)
+    session.queue.push({ key, value })
+    pumpWrites(session)
   }
 
   const act: Act = node => {
-    if (!source || busy || !node.key) return
-    const current = source
+    const session = sessionRef.current
+    const current = session.source
+    if (!current || !session.open || busy || session.writing || !node.key) return
     setBusy(true)
     setStatus(null)
     void mihon
       .clickPreference(current, node.key)
       .then(async step => {
+        if (!session.open) return
         let toasts = step.toasts
         if (step.dialog) {
           const dialog = step.dialog
@@ -114,12 +180,15 @@ export function MihonSettingsScreen({ sourceKey }: { sourceKey: string }) {
             ),
             modalPresentationStyle: "pageSheet",
           })
+          if (!session.open) return
         }
         setBusy(false)
-        await load(current)
+        await load(session)
+        if (!session.open) return
         if (toasts.length > 0) setStatus({ kind: "ready", text: toasts.join("\n") })
       })
       .catch((error: unknown) => {
+        if (!session.open) return
         setBusy(false)
         setStatus({ kind: "error", text: error instanceof Error ? error.message : String(error) })
       })
@@ -128,23 +197,13 @@ export function MihonSettingsScreen({ sourceKey }: { sourceKey: string }) {
   const total = nodes ? countOf(nodes) : 0
 
   function content() {
-    if (!loaded) return <SkeletonCardGroups />
-    if (!source) {
-      return (
-        <EmptyState
-          variant="page"
-          icon="questionmark.circle"
-          title={t("settings.sourceDetail.notFound")}
-          detail={t("settings.sourceDetail.notFoundDetail")}
-        />
-      )
-    }
+    if (!source) return <SourceNotFound />
     if (!nodes) return <SkeletonCardGroups />
     if (nodes.length === 0) {
       if (status?.kind === "error") {
         return (
           <Card>
-            <ActionRow icon="arrow.clockwise" title={t("common.retry")} onTap={() => void load(source)} />
+            <ActionRow icon="arrow.clockwise" title={t("common.retry")} onTap={() => void load(sessionRef.current)} />
           </Card>
         )
       }
@@ -152,7 +211,7 @@ export function MihonSettingsScreen({ sourceKey }: { sourceKey: string }) {
     }
     return (
       <>
-        <PreferenceCards sourceKey={sourceKey} nodes={nodes} values={values} apply={apply} act={act} />
+        <PreferenceCards sourceKey={sourceKey} nodes={nodes} values={values} apply={apply} act={act} notice={status} />
         <Text font="caption2" foregroundStyle="tertiaryLabel" padding={{ leading: 6, top: 2 }}>
           {t("settings.mihonSettings.footer", { n: total })}
         </Text>
@@ -174,12 +233,14 @@ function PreferenceCards({
   values,
   apply,
   act,
+  notice,
 }: {
   sourceKey: string
   nodes: MihonPreference[]
   values: MihonPreferenceValues
   apply: Apply
   act: Act
+  notice: StatusNotice | null
 }) {
   return (
     <>
@@ -188,7 +249,7 @@ function PreferenceCards({
           {section.nodes.map((node, at) => (
             <VStack key={`${index}:${at}:${node.key ?? node.title ?? ""}`} spacing={0}>
               {at > 0 ? <Divider padding={{ leading: rowSeparatorInset }} /> : null}
-              <PreferenceRow sourceKey={sourceKey} node={node} values={values} apply={apply} act={act} />
+              <PreferenceRow sourceKey={sourceKey} node={node} values={values} apply={apply} act={act} notice={notice} />
             </VStack>
           ))}
         </CardGroup>
@@ -203,12 +264,14 @@ function PreferenceRow({
   values,
   apply,
   act,
+  notice,
 }: {
   sourceKey: string
   node: MihonPreference
   values: MihonPreferenceValues
   apply: Apply
   act: Act
+  notice: StatusNotice | null
 }) {
   const control = controlOf(node)
   const icon = ICON[control] ?? ICON.info
@@ -269,6 +332,7 @@ function PreferenceRow({
                 title={node.title ?? ""}
                 node={node}
                 selected={multiValuesOf(node, values)}
+                notice={notice}
                 onChange={next => node.key && apply(node.key, multiStoredValue(next))}
               />
             }
@@ -292,6 +356,7 @@ function PreferenceRow({
                 values={values}
                 apply={apply}
                 act={act}
+                notice={notice}
               />
             }
           >
@@ -320,6 +385,7 @@ function MihonPreferenceSubScreen({
   values,
   apply,
   act,
+  notice,
 }: {
   title: string
   sourceKey: string
@@ -327,37 +393,50 @@ function MihonPreferenceSubScreen({
   values: MihonPreferenceValues
   apply: Apply
   act: Act
+  notice: StatusNotice | null
 }) {
   return (
     <PageScroll title={title}>
-      <PreferenceCards sourceKey={sourceKey} nodes={nodes} values={values} apply={apply} act={act} />
+      {notice ? <NoticeBanner tone={statusTone(notice.kind)} text={notice.text} /> : null}
+      <PreferenceCards sourceKey={sourceKey} nodes={nodes} values={values} apply={apply} act={act} notice={notice} />
     </PageScroll>
   )
 }
 
-function MihonMultiSelectScreen({
+export function MihonMultiSelectScreen({
   title,
   node,
   selected,
+  notice,
   onChange,
 }: {
   title: string
   node: MihonPreference
   selected: string[]
+  notice?: StatusNotice | null
   onChange: (values: string[]) => void
 }) {
   useSubscription(subscribeLocale)
-  const [picked, setPicked] = useState<string[]>(selected)
+  const [picked, setPickedState] = useState<string[]>(selected)
+  const pickedRef = useRef<string[]>(selected)
+  const signature = selected.join("\u0000")
+  useEffect(() => {
+    pickedRef.current = selected
+    setPickedState(selected)
+  }, [signature])
   const options = optionsOf(node)
 
   function toggle(value: string) {
-    const next = picked.includes(value) ? picked.filter(item => item !== value) : [...picked, value]
-    setPicked(next)
+    const current = pickedRef.current
+    const next = current.includes(value) ? current.filter(item => item !== value) : [...current, value]
+    pickedRef.current = next
+    setPickedState(next)
     onChange(next)
   }
 
   return (
     <PageScroll title={title}>
+      {notice ? <NoticeBanner tone={statusTone(notice.kind)} text={notice.text} /> : null}
       <CardGroup title={title} footnote={summaryOf(node, {}) || undefined}>
         {options.map((option, index) => (
           <VStack key={option.value} spacing={0}>

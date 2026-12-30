@@ -1,6 +1,5 @@
 import type { HostContext } from "./globals"
 import { createGlobals } from "./globals"
-import { log } from "./log"
 
 const CLASS_PATTERN = /^\s*class\s+([a-zA-Z_$][\w$]*)\s+extends\s+ComicSource\b/m
 
@@ -84,14 +83,27 @@ function normalizeOptions(raw: unknown, translate: (text: string) => string): Se
 }
 
 export function mergeSettings(
-  defaults: Record<string, unknown>,
+  specs: SettingSpec[],
   saved: Record<string, unknown> | undefined
 ): Record<string, unknown> {
   const out: Record<string, unknown> = {}
-  for (const [id, value] of Object.entries(defaults)) {
-    out[id] = saved && id in saved ? saved[id] : value
+  for (const spec of specs) {
+    if (spec.type === "callback") continue
+    const hasSaved = saved !== undefined && spec.id in saved
+    if (hasSaved) {
+      out[spec.id] = normalizeSetting(spec, saved[spec.id])
+    } else if (spec.default !== undefined) {
+      out[spec.id] = normalizeSetting(spec, spec.default)
+    }
   }
   return out
+}
+
+function normalizeSetting(spec: SettingSpec, value: unknown): unknown {
+  if (spec.type !== "switch") return value
+  if (value === "true") return true
+  if (value === "false") return false
+  return value
 }
 
 export interface SourceCapabilities {  search: boolean
@@ -177,8 +189,4 @@ export function detectCapabilities(code: string, instance: any): SourceCapabilit
     loginWithCookies: !!account.loginWithCookies,
     translation: !!instance?.translation && Object.keys(instance.translation ?? {}).length > 0,
   }
-}
-
-export function logLoad(meta: SourceMeta) {
-  log("info", "source", `已載入 ${meta.name} (${meta.key}) v${meta.version}`)
 }

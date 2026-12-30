@@ -26,13 +26,14 @@ import {
 } from "scripting"
 
 import type { ChapterRef as LibraryChapterRef, ChapterSession, ReaderChapter } from "../../app/comic"
+import { createPageTranslations, type PageTranslations, type ReadingFlow } from "../../app/pageTranslation"
 import { comicLibrary } from "../../app/services"
 import { useSubscription } from "../../app/useSubscription"
 import { describeError } from "../../engine/errors"
 import { log } from "../../engine/log"
 import { buildChainedSlots, chainSlotId, isWideAspect, rightHalfFirst, type ChainedChapter } from "../../engine/pageslots"
 import { hasPro } from "../../engine/pro"
-import { subscribe as subscribeLocale, t } from "../../i18n"
+import { getLocale, subscribe as subscribeLocale, t } from "../../i18n"
 import { ChapterImage } from "../../components/ChapterImage"
 import { createPageSignal, usePageSignal, type PageSignal } from "../../components/pageSignal"
 import { ChapterDrawer } from "../../components/ChapterDrawer"
@@ -63,6 +64,7 @@ const NEXT_CHAPTER_PAGES = 3
 const SHORT_CHAPTER_PAGES = 2
 const CHAIN_WARM_PAGES = 4
 const CHAIN_KEEP_WARM = 2
+const END_TOLERANCE = 2
 
 interface FollowupChapter {
   epId: string
@@ -110,6 +112,7 @@ export interface ReaderProps {
   comicCover?: string
   initialPage?: number
   viewer?: SourceViewer
+  onChapterChange?: (epId: string) => void
 }
 
 type ReaderLayout = {
@@ -166,6 +169,8 @@ export function ReaderStatusOverlay({
 
 function ReaderPageTracker({
   leadingPage,
+  translations,
+  flow,
   session,
   pageCount,
   ready,
@@ -177,6 +182,8 @@ function ReaderPageTracker({
   safeAreaInsets,
 }: {
   leadingPage: PageSignal
+  translations: PageTranslations
+  flow: ReadingFlow
   session: ChapterSession | undefined
   pageCount: number
   ready: boolean
@@ -202,6 +209,10 @@ function ReaderPageTracker({
     if (!session || pageCount === 0) return
     session.warm(page)
   }, [session, page, pageCount])
+
+  useEffect(() => {
+    translations.focus(session, page, flow)
+  }, [translations, session, page, flow])
 
   const prefetchedEpId = useRef<string | null>(null)
   useEffect(() => {
@@ -371,6 +382,7 @@ function ReaderContent({
   comicCover,
   initialPage,
   viewer,
+  onChapterChange,
   viewport,
   safeAreaInsets,
   hudVisible,
@@ -380,11 +392,17 @@ function ReaderContent({
   const dismiss = Navigation.useDismiss()
   const [session, setSession] = useState<ChapterSession | undefined>(undefined)
   const sessionEpId = useRef<string | null>(null)
+  const adoptedSession = useRef<{ epId: string; session: ChapterSession } | null>(null)
   const [followups, setFollowups] = useState<FollowupChapter[]>([])
   const followupsRef = useRef<FollowupChapter[]>([])
   const [focusEpId, setFocusEpId] = useState(epId)
   const focusEpRef = useRef(epId)
   focusEpRef.current = focusEpId
+  const onChapterChangeRef = useRef(onChapterChange)
+  onChapterChangeRef.current = onChapterChange
+  useEffect(() => {
+    onChapterChangeRef.current?.(focusEpId)
+  }, [focusEpId])
   const loadingNext = useRef<string | null>(null)
   const failedPreload = useRef<Set<string>>(new Set())
   const chainOnRef = useRef(false)
@@ -422,6 +440,17 @@ function ReaderContent({
   const [initialSettings] = useState(() => resolveReaderSettings(scope, viewer))
   const [settings, setSettings] = useState<ReaderSettings>(initialSettings.settings)
   const [canUpscale] = useState(() => hasPro())
+  const [translationHost] = useState(() => new Translation())
+  const fallbackShown = useObservable(false)
+  const [translations] = useState(() =>
+    createPageTranslations({
+      scope,
+      host: translationHost,
+      onFallback: () => fallbackShown.setValue(true),
+    })
+  )
+  const locale = getLocale()
+  useEffect(() => translations.refresh(), [locale])
   const [perComic, setPerComic] = useState(initialSettings.perComic)
   const settingsRef = useRef(settings)
   settingsRef.current = settings
@@ -463,6 +492,12 @@ function ReaderContent({
   const scrubTarget = useRef<number | null>(null)
   const turnTarget = useRef<number | null>(null)
   const scrollOffset = useRef({ x: 0, y: 0 })
+  const visiblePages = useRef<{ first: number; last: number } | null>(null)
+  const scrollExtent = useRef<{ offset: number; content: number; container: number } | null>(null)
+  function resetScrollReports() {
+    visiblePages.current = null
+    scrollExtent.current = null
+  }
   const pageSizeRef = useRef({ width: 0, height: 0 })
   const restoreTimer = useRef<number | null>(null)
   const scrubTimer = useRef<number | null>(null)
@@ -484,8 +519,10 @@ function ReaderContent({
   const seamlessHold = useRef(0)
 
   const [zoomed, setZoomed] = useState(false)
+  const zoomedRef = useRef(false)
   const [zoomEpoch, setZoomEpoch] = useState(0)
   const handleZoomChange = useCallback((value: boolean) => {
+    zoomedRef.current = value
     setZoomed(value)
     if (value) {
       turnTarget.current = null
@@ -493,7 +530,8 @@ function ReaderContent({
     }
   }, [])
   function releaseZoom() {
-    if (!zoomed) return
+    if (!zoomedRef.current) return
+    zoomedRef.current = false
     setZoomed(false)
     setZoomEpoch(epoch => epoch + 1)
   }
@@ -525,56 +563,67 @@ function ReaderContent({
     let alive = true
     let opened: ChapterSession | undefined
     failedPreload.current.clear()
-    setSession(undefined)
-    setStatus({ kind: "loading" })
-    setLeadingPage(restoringEntry ? entryRestore : null)
-    restored.current = !restoringEntry
-    void (async () => {
-      try {
-        const result = await comicLibrary().chapter(
-          { sourceKey, comicId, epId: currentEpId },
-          { preferCachedList: true }
-        )
-        opened = result
-        if (!alive) {
-          result.dispose()
-          return
-        }
-        sessionEpId.current = currentEpId
-        result.warm(restoringEntry && entryPage.current !== undefined ? entryPage.current : 0)
-        const wanted = restoringEntry ? entryPage.current : undefined
-        const target = wanted !== undefined && wanted > 0 && wanted < result.pageCount ? wanted : null
-        pendingScroll.current = target
-        anchorSlotId.current = null
-        setLeadingPage(target)
-        setSession(result)
-        result.setHardwareSharpen(settingsRef.current.hardwareSharpen)
-        setStatus(result.pageCount === 0 ? { kind: "empty" } : null)
-        if (target === null) {
-          restored.current = true
-        } else {
-          clearGate(restoreTimer)
-          restoreTimer.current = setTimeout(() => {
-            restoreTimer.current = null
-            if (alive) restored.current = true
-          }, 800)
-        }
-        setProgress({
-          sourceKey,
-          comicId,
-          title: comicTitle,
-          cover: comicCover,
-          epId: currentEpId,
-          epTitle: title,
-          pageCount: result.pageCount,
-          offline: result.local ? true : undefined,
-        }, { notify: false })
-      } catch (error) {
-        if (alive) {
-          setStatus({ kind: "error", message: error instanceof Error ? error.message : String(error) })
-        }
+    resetScrollReports()
+    const takeover = adoptedSession.current
+    adoptedSession.current = null
+    if (takeover && takeover.epId === currentEpId) {
+      opened = takeover.session
+      sessionEpId.current = currentEpId
+      setSession(opened)
+      opened.setHardwareSharpen(settingsRef.current.hardwareSharpen)
+      setStatus(opened.pageCount === 0 ? { kind: "empty" } : null)
+      clearGate(restoreTimer)
+      if (restoringEntry && entryRestore !== null) {
+        restored.current = false
+        restoreTimer.current = setTimeout(() => {
+          restoreTimer.current = null
+          if (alive) restored.current = true
+        }, 800)
+      } else {
+        restored.current = true
       }
-    })()
+    } else {
+      setSession(undefined)
+      setStatus({ kind: "loading" })
+      setLeadingPage(restoringEntry ? entryRestore : null)
+      restored.current = !restoringEntry
+      void (async () => {
+        try {
+          const result = await comicLibrary().chapter(
+            { sourceKey, comicId, epId: currentEpId },
+            { preferCachedList: true }
+          )
+          opened = result
+          if (!alive) {
+            result.dispose()
+            return
+          }
+          sessionEpId.current = currentEpId
+          result.warm(restoringEntry && entryPage.current !== undefined ? entryPage.current : 0)
+          const wanted = restoringEntry ? entryPage.current : undefined
+          const target = wanted !== undefined && wanted > 0 && wanted < result.pageCount ? wanted : null
+          pendingScroll.current = target
+          anchorSlotId.current = null
+          setLeadingPage(target)
+          setSession(result)
+          result.setHardwareSharpen(settingsRef.current.hardwareSharpen)
+          setStatus(result.pageCount === 0 ? { kind: "empty" } : null)
+          if (target === null) {
+            restored.current = true
+          } else {
+            clearGate(restoreTimer)
+            restoreTimer.current = setTimeout(() => {
+              restoreTimer.current = null
+              if (alive) restored.current = true
+            }, 800)
+          }
+        } catch (error) {
+          if (alive) {
+            setStatus({ kind: "error", message: error instanceof Error ? error.message : String(error) })
+          }
+        }
+      })()
+    }
     return () => {
       alive = false
       clearGate(restoreTimer)
@@ -595,7 +644,8 @@ function ReaderContent({
   useEffect(() => {
     if (!session) return
     return session.subscribeOutdated(() => {
-      const page = focusEpRef.current === currentEpId ? leadingPageRef.current : null
+      if (focusEpRef.current !== currentEpId) return
+      const page = leadingPageRef.current
       entryEpId.current = currentEpId
       entryPage.current = page ?? undefined
       entryPending.current = true
@@ -606,6 +656,7 @@ function ReaderContent({
 
   useEffect(() => {
     return () => {
+      translations.dispose()
       disposeUpscaleEngine()
       comicLibrary().releasePrefetched()
       notifyLibrary()
@@ -643,6 +694,7 @@ function ReaderContent({
     scrubTimer.current = setTimeout(() => {
       scrubTimer.current = null
       if (scrubTarget.current === slot) scrubTarget.current = null
+      syncContinuousPage()
     }, 600)
   }
 
@@ -662,13 +714,13 @@ function ReaderContent({
     setShowChapterSheet(false)
     if (chapters.find(chapter => chapter.id === id)?.locked) return
     if (chainOnRef.current && (id === currentEpId || followupsRef.current.some(item => item.epId === id))) {
+      releaseZoom()
       if (id === focusEpRef.current) return
+      const slot = slotsRef.current.firstSlotOf(id, 0)
+      if (slot < 0) return
       focusEpRef.current = id
       setFocusEpId(id)
       setLeadingPage(0)
-      const slot = slotsRef.current.firstSlotOf(id, 0)
-      if (slot < 0) return
-      releaseZoom()
       if (paginated) holdSlot(slot)
       scrollToSlot(slot)
       return
@@ -679,7 +731,7 @@ function ReaderContent({
     focusEpRef.current = id
     setFocusEpId(id)
     entryPending.current = false
-    setZoomed(false)
+    releaseZoom()
     clearGate(restoreTimer)
     clearGate(scrubTimer)
     clearGate(turnTimer)
@@ -745,9 +797,10 @@ function ReaderContent({
     }, PREPARE_DELAY)
   }
 
-  function turnBase(): number | null {
+  function turnBase(delta: 1 | -1): number | null {
     const commanded = turnTarget.current ?? scrubTarget.current
     if (commanded !== null) return commanded
+    if (tracksEnd && delta < 0 && restored.current && visiblePages.current) return visiblePages.current.first
     const leading = leadingPageRef.current === null ? null : focusSlotOf(leadingPageRef.current)
     if (!restored.current) return leading
     return displayedSlot() ?? leading
@@ -759,6 +812,7 @@ function ReaderContent({
     turnTimer.current = setTimeout(() => {
       turnTimer.current = null
       if (turnTarget.current === slot) turnTarget.current = null
+      syncContinuousPage()
     }, 600)
   }
 
@@ -769,10 +823,37 @@ function ReaderContent({
     setLeadingSlot(slot)
   }
 
+  function pageLength(page: number): number | null {
+    const aspect = session?.aspectOf(page) ?? null
+    if (aspect === null) return null
+    return vertical ? pageSizeRef.current.width / aspect : pageSizeRef.current.height * aspect
+  }
+
+  function reachedEnd(): boolean {
+    const visible = visiblePages.current
+    const extent = scrollExtent.current
+    if (!visible || !extent || visible.last !== pageCount - 1) return false
+    if (extent.offset + extent.container < extent.content - END_TOLERANCE) return false
+    let loaded = 0
+    for (let page = visible.first; page <= visible.last; page++) {
+      const length = pageLength(page)
+      if (length === null) return false
+      loaded += length
+    }
+    return extent.content >= loaded - END_TOLERANCE
+  }
+
+  function syncContinuousPage() {
+    if (!tracksEnd || status !== null || pageCount === 0) return
+    if (!restored.current || turnTarget.current !== null || scrubTarget.current !== null) return
+    if (!visiblePages.current) return
+    setLeadingSlot(reachedEnd() ? pageCount - 1 : visiblePages.current.first)
+  }
+
   function turnPage(delta: 1 | -1) {
     const count = slotsRef.current.slots.length
     if (count === 0) return
-    const base = turnBase()
+    const base = turnBase(delta)
     if (base === null) return
     const target = Math.min(Math.max(base + delta, 0), count - 1)
     if (target === base) return
@@ -816,6 +897,13 @@ function ReaderContent({
   const paginated = settings.mode === "gallery"
   const chainOn = settings.seamlessNext
   chainOnRef.current = chainOn
+  const tracksEnd = !paginated && !chainOn
+  const syncContinuousRef = useRef(syncContinuousPage)
+  syncContinuousRef.current = syncContinuousPage
+  useEffect(() => {
+    if (!session) return
+    return session.subscribeAspects(() => syncContinuousRef.current())
+  }, [session])
   const focusEntry = chainOn ? followups.find(item => item.epId === focusEpId) : undefined
   const focusSession = focusEntry?.session ?? session
   const focusPageCount = focusEntry ? focusEntry.session.pageCount : pageCount
@@ -916,6 +1004,7 @@ function ReaderContent({
       setFocusEpId(currentEpId)
       setLeadingPage(0)
     }
+    syncContinuousRef.current()
   }, [chainOn, currentEpId])
 
   const splitActive = paginated && settings.splitWide
@@ -998,27 +1087,68 @@ function ReaderContent({
 
   const [renderGeneration, setRenderGeneration] = useState(0)
 
+  function switchView(page: number) {
+    releaseZoom()
+    clearGate(turnTimer)
+    clearGate(scrubTimer)
+    turnTarget.current = null
+    scrubTarget.current = null
+    resetScrollReports()
+    setLeadingPage(page)
+    pendingScroll.current = page
+    anchorSlotId.current = null
+    clearGate(restoreTimer)
+    if (page > 0) {
+      restored.current = false
+      restoreTimer.current = setTimeout(() => {
+        restoreTimer.current = null
+        restored.current = true
+      }, 800)
+    } else {
+      restored.current = true
+    }
+  }
+
+  function promoteFollowup(entry: FollowupChapter, page: number, hardwareSharpen: boolean) {
+    const others = followupsRef.current.filter(item => item.epId !== entry.epId)
+    followupsRef.current = []
+    setFollowups([])
+    for (const item of others) item.session.dispose()
+    entry.session.setHardwareSharpen(hardwareSharpen)
+    adoptedSession.current = { epId: entry.epId, session: entry.session }
+    entryEpId.current = entry.epId
+    entryPage.current = page
+    entryPending.current = true
+    sessionEpId.current = entry.epId
+    focusEpRef.current = entry.epId
+    setSession(entry.session)
+    setCurrentEpId(entry.epId)
+  }
+
+  function applySettingsChange(next: ReaderSettings) {
+    const modeChanged = next.mode !== settings.mode || next.direction !== settings.direction
+    const chainEnding = settings.seamlessNext && !next.seamlessNext
+    if (!modeChanged && !chainEnding) return
+    const page = displayedPage() ?? leadingPageRef.current ?? 0
+    const promoted = chainEnding ? followupsRef.current.find(item => item.epId === focusEpRef.current) : undefined
+    if (chainEnding) {
+      if (promoted) promoteFollowup(promoted, page, next.hardwareSharpen)
+      else disposeFollowups()
+    }
+    if (modeChanged || promoted) {
+      switchView(page)
+      return
+    }
+    releaseZoom()
+    clearGate(turnTimer)
+    clearGate(scrubTimer)
+    turnTarget.current = null
+    scrubTarget.current = null
+  }
+
   function updateSettings(patch: Partial<ReaderSettings>) {
     const next = { ...settings, ...patch }
-    if (next.mode !== settings.mode || next.direction !== settings.direction) {
-      const page = displayedPage() ?? leadingPageRef.current ?? 0
-      clearGate(turnTimer)
-      clearGate(scrubTimer)
-      turnTarget.current = null
-      scrubTarget.current = null
-      setZoomed(false)
-      setLeadingPage(page)
-      pendingScroll.current = page
-      anchorSlotId.current = null
-      if (page > 0) {
-        restored.current = false
-        clearGate(restoreTimer)
-        restoreTimer.current = setTimeout(() => {
-          restoreTimer.current = null
-          restored.current = true
-        }, 800)
-      }
-    }
+    applySettingsChange(next)
     setSettings(next)
     if (perComic) savePerComicSettings(scope, next)
     else if (!viewer) setReaderSettings(next)
@@ -1038,6 +1168,7 @@ function ReaderContent({
     clearPerComicSettings(scope)
     setPerComic(false)
     const fallback = resolveReaderSettings(scope, viewer).settings
+    applySettingsChange(fallback)
     setSettings(fallback)
     if (session) {
       session.setHardwareSharpen(fallback.hardwareSharpen)
@@ -1068,6 +1199,7 @@ function ReaderContent({
                       index={slot.page}
                       half={slot.half}
                       size={{ width: pageSize.width, height: pageSize.height, zoom: MAX_ZOOM }}
+                      translations={translations}
                     />
                   </ZoomableView>
                 </ZStack>
@@ -1083,6 +1215,7 @@ function ReaderContent({
                       session={session}
                       index={i}
                       size={{ height: pageSize.height }}
+                      translations={translations}
                     />
                   </HStack>
                 )
@@ -1094,6 +1227,7 @@ function ReaderContent({
                     session={session}
                     index={i}
                     size={{ width: pageSize.width }}
+                    translations={translations}
                   />
                 </VStack>
               )
@@ -1116,6 +1250,7 @@ function ReaderContent({
                       session={item.session}
                       index={i}
                       size={{ height: pageSize.height }}
+                      translations={translations}
                     />
                   </HStack>
                 )
@@ -1127,6 +1262,7 @@ function ReaderContent({
                     session={item.session}
                     index={i}
                     size={{ width: pageSize.width }}
+                    translations={translations}
                   />
                 </VStack>
               )
@@ -1207,6 +1343,13 @@ function ReaderContent({
       ignoresSafeArea={true}
       environments={{ colorScheme: "dark" }}
       background={fill.canvas}
+      translationHost={translationHost}
+      toast={{
+        message: t("reader.translateFallback"),
+        isPresented: fallbackShown,
+        duration: 2.5,
+        position: "top",
+      }}
       sheet={{
         isPresented: showChapterSheet,
         onChanged: setShowChapterSheet,
@@ -1249,6 +1392,12 @@ function ReaderContent({
                   idType: "string",
                   threshold: 0.0,
                   onChanged: ids => {
+                    const indexes = (ids as string[])
+                      .map(value => slotsRef.current.indexOf(value))
+                      .filter(value => value >= 0)
+                    if (!paginated && indexes.length > 0) {
+                      visiblePages.current = { first: Math.min(...indexes), last: Math.max(...indexes) }
+                    }
                     if (!restored.current) return
                     if (chainOn && !paginated) {
                       const visible = (ids as string[])
@@ -1282,9 +1431,6 @@ function ReaderContent({
                       if (leadingPageRef.current !== best.page) setLeadingPage(best.page)
                       return
                     }
-                    const indexes = (ids as string[])
-                      .map(value => slotsRef.current.indexOf(value))
-                      .filter(value => value >= 0)
                     if (indexes.length === 0) return
                     const leading = Math.min(...indexes)
                     const pending = scrubTarget.current ?? turnTarget.current
@@ -1295,7 +1441,8 @@ function ReaderContent({
                       }
                       return
                     }
-                    setLeadingSlot(leading)
+                    if (tracksEnd) syncContinuousPage()
+                    else setLeadingSlot(leading)
                   },
                 }}
                 environments={rtl ? { layoutDirection: "rightToLeft" } : undefined}
@@ -1308,9 +1455,14 @@ function ReaderContent({
                   of: "geometry",
                   onChanged: (_, geo) => {
                     scrollOffset.current = { x: geo.contentOffset.x, y: geo.contentOffset.y }
-                    syncPageFromGeometry()
+                    const offset = vertical ? geo.contentOffset.y : geo.contentOffset.x
+                    const content = vertical ? geo.contentSize.height : geo.contentSize.width
+                    const container = vertical ? geo.containerSize.height : geo.containerSize.width
+                    scrollExtent.current = { offset, content, container }
+                    if (tracksEnd) syncContinuousPage()
+                    else syncPageFromGeometry()
                     if (!next) return
-                    if (pageCount > 0 && leadingPageRef.current !== null && leadingPageRef.current < lastPage - 1) {
+                    if (!tracksEnd && pageCount > 0 && leadingPageRef.current !== null && leadingPageRef.current < lastPage - 1) {
                       if (pullRef.current !== null) {
                         setPull(null)
                         overscrollRef.current = 0
@@ -1318,22 +1470,7 @@ function ReaderContent({
                       return
                     }
 
-                    let overscroll = 0
-                    let maxScroll = 0
-                    let offset = 0
-                    if (vertical) {
-                      maxScroll = Math.max(0, geo.contentSize.height - geo.containerSize.height)
-                      offset = geo.contentOffset.y
-                      overscroll = offset - maxScroll
-                    } else if (rtl) {
-                      maxScroll = Math.max(0, geo.contentSize.width - geo.containerSize.width)
-                      offset = Math.abs(geo.contentOffset.x)
-                      overscroll = offset - maxScroll
-                    } else {
-                      maxScroll = Math.max(0, geo.contentSize.width - geo.containerSize.width)
-                      offset = geo.contentOffset.x
-                      overscroll = offset - maxScroll
-                    }
+                    const overscroll = offset - Math.max(0, content - container)
                     overscrollRef.current = overscroll
 
                     if (overscroll > 2) {
@@ -1422,6 +1559,8 @@ function ReaderContent({
         {}
         <ReaderPageTracker
           leadingPage={leadingPage}
+          translations={translations}
+          flow={paginated ? "page" : vertical ? "strip" : "row"}
           session={focusSession}
           pageCount={focusPageCount}
           ready={focusEntry ? true : sessionEpId.current === currentEpId}
@@ -1451,6 +1590,7 @@ function ReaderContent({
           onUpdateSettings={updateSettings}
           perComic={perComic}
           onTogglePerComic={togglePerComic}
+          translations={translations}
           onDismiss={dismiss}
           onOpenChapterSheet={() => setShowChapterSheet(true)}
           onToggleHUD={toggleHUD}

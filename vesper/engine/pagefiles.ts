@@ -157,16 +157,7 @@ function writeInto(
   if (extension === "bin") {
     log("warning", "reader", `${name}${suffix} 的格式認不出來（落 .bin），可能畫不出來`)
   }
-  const temp = `${path}.part`
-  if (!writePayload(temp, bytes)) return null
-  try {
-    if (exists(path)) remove(path)
-    FileManager.renameSync(temp, path)
-  } catch {
-    remove(temp)
-    return null
-  }
-  return { path, aspect }
+  return writePayload(path, bytes) ? { path, aspect } : null
 }
 
 function prefixOf(bytes: PagePayload): Uint8Array {
@@ -192,7 +183,8 @@ const liveDirs = new Set<string>()
 let sequence = 0
 
 export function openRenderDir(epId: string, root: string = readerRenderRoot()): string {
-  const dir = join(root, `${epId || "page"}-${++sequence}`)
+  const tag = epId ? Convert.hexEncode(Convert.md5(Convert.encodeUtf8(epId))).slice(0, 16) : "page"
+  const dir = join(root, `${tag}-${++sequence}`)
   liveDirs.add(dir)
   sweepOrphans(root, dir)
   return dir

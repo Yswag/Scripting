@@ -1,4 +1,5 @@
 import { kv } from "../engine/storage"
+import { isSourceLanguage, type SourceLanguage } from "../engine/translate/language"
 
 export type ReaderMode = "gallery" | "continuous"
 export type ReaderDirection = "ltr" | "rtl" | "ttb"
@@ -36,8 +37,15 @@ const DEFAULT: ReaderSettings = {
 const KEY = "venera:readerSettings"
 const PER_COMIC_PREFIX = `${KEY}:comic:`
 
+const TRANSLATE_PREFIX = "vesper:readerTranslate:comic:"
+const TRANSLATE_LANGUAGE_PREFIX = "vesper:readerTranslate:language:"
+
+function scopeId(scope: ReaderScope): string {
+  return `${encodeURIComponent(scope.sourceKey)}:${encodeURIComponent(scope.comicId)}`
+}
+
 function perComicKey(scope: ReaderScope): string {
-  return `${PER_COMIC_PREFIX}${encodeURIComponent(scope.sourceKey)}:${encodeURIComponent(scope.comicId)}`
+  return `${PER_COMIC_PREFIX}${scopeId(scope)}`
 }
 
 function readSettings(raw: unknown): ReaderSettings | null {
@@ -127,6 +135,27 @@ export function savePerComicSettings(scope: ReaderScope, settings: ReaderSetting
 export function clearPerComicSettings(scope: ReaderScope): void {
   const key = perComicKey(scope)
   if (kv.contains(key)) kv.remove(key)
+}
+
+export function isTranslateEnabled(scope: ReaderScope): boolean {
+  return kv.get(`${TRANSLATE_PREFIX}${scopeId(scope)}`) === true
+}
+
+export function setTranslateEnabled(scope: ReaderScope, enabled: boolean): void {
+  const key: string = `${TRANSLATE_PREFIX}${scopeId(scope)}`
+  if (enabled) kv.set(key, true)
+  else if (kv.contains(key)) kv.remove(key)
+}
+
+export function getTranslateLanguage(scope: ReaderScope): SourceLanguage | null {
+  const value: unknown = kv.get(`${TRANSLATE_LANGUAGE_PREFIX}${scopeId(scope)}`)
+  return isSourceLanguage(value) ? value : null
+}
+
+export function setTranslateLanguage(scope: ReaderScope, language: SourceLanguage | null): void {
+  const key: string = `${TRANSLATE_LANGUAGE_PREFIX}${scopeId(scope)}`
+  if (language) kv.set(key, language)
+  else if (kv.contains(key)) kv.remove(key)
 }
 
 const PREFETCH_KEY = "venera:readerPrefetch"

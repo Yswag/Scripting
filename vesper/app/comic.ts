@@ -40,7 +40,7 @@ import {
   type PageFrame,
   type PageRender,
 } from "../engine/pagefiles"
-import { cachedPageList, openChapterCache, sweepPageCache } from "../engine/pagecache"
+import { cachedPageList, createActiveChapters, openChapterCache, sweepPageCache } from "../engine/pagecache"
 import { createEmitter } from "../engine/emitter"
 import { readBytes } from "../engine/fs"
 import { createPageCache } from "../engine/pageimages"
@@ -58,7 +58,9 @@ import {
   activeDownloadCount,
   cancelChapterDownload,
   chapterDownloadState,
+  cancelComicDownloads,
   deleteChapterDownload,
+  deleteComicDownloads,
   downloadChapters,
   isActive,
   listDownloads,
@@ -102,9 +104,9 @@ import {
   type RankingOption,
   type SourceHandle,
 } from "../sources/runner"
-import { searchAll, searchOne, type SearchProgress, type SourceSearchResult } from "../sources/search"
+import { searchAll, searchOne, type SearchProgress, type SourceSearchOptions, type SourceSearchResult } from "../sources/search"
 import { searchOptionRows, type SearchOptionRow } from "../sources/searchOptions"
-import { canResumeOffline, createOfflineSession, isOfflineReadable } from "./offlineReading"
+import { createOfflineSession, isOfflineReadable } from "./offlineReading"
 
 export { isActive }
 export type {
@@ -338,7 +340,7 @@ export interface ComicLibrary {
     sourceKey: string,
     keyword: string,
     options: Array<string | null>,
-    opts?: { signal?: AbortSignal; filters?: unknown[] }
+    opts?: SourceSearchOptions
   ): Promise<SourceSearchResult>
   explore(sourceKey: string): Promise<ExploreEntry[]>
   hasHome(sourceKey: string): boolean
@@ -436,7 +438,7 @@ function offlineComics(): OfflineComic[] {
         sourceName: sourceNameOf(chapter.key.sourceKey),
         chapters: 0,
         completed: 0,
-        active: 0,
+        active: activeDownloadCount(chapter.key),
         bytes: 0,
         updatedAt: 0,
       }
@@ -445,7 +447,6 @@ function offlineComics(): OfflineComic[] {
     const status = statusOf(chapter.key)
     group.chapters++
     if (status.state === "done") group.completed++
-    if (isActive(chapterDownloadState(chapter.key).state)) group.active++
     group.bytes += status.bytes
     group.updatedAt = Math.max(group.updatedAt, chapter.updatedAt)
     group.title ??= chapter.comicTitle
@@ -491,7 +492,7 @@ export async function resumePlan(
   const resumed = resumePointOf(ref)
   const wantedEpId = resumed?.chapter.epId
 
-  if (wantedEpId !== undefined && canResumeOffline({ ...ref, epId: wantedEpId }, resumed?.offline)) {
+  if (wantedEpId !== undefined && isOfflineReadable({ ...ref, epId: wantedEpId })) {
     return {
       epId: wantedEpId,
       page: resumed?.page,
@@ -621,7 +622,7 @@ export function createComicLibrary(): ComicLibrary {
     }
   }
 
-  let activeChapterDir: string | null = null
+  const activeChapters = createActiveChapters()
   const refreshedLists = new Map<string, string[]>()
 
   async function openChapter(ref: ChapterRef, opts?: { preferCachedList?: boolean }): Promise<ChapterSession> {
@@ -642,11 +643,10 @@ export function createComicLibrary(): ComicLibrary {
     const chapterCache = openChapterCache(key, openedKeys)
     const renderDir = chapterCache.dir
     const pageIndex = chapterCache.pages
-    activeChapterDir = renderDir
     let sweepAfterFirstPage: (() => void) | null = () => {
       sweepAfterFirstPage = null
       setTimeout(() => {
-        void sweepPageCache(() => activeChapterDir, {
+        void sweepPageCache(() => activeChapters.list(), {
           chapters: getPageCacheChapters(),
           bytes: getPageCacheBytes(),
         })
@@ -833,7 +833,8 @@ export function createComicLibrary(): ComicLibrary {
       )
     }
 
-    return {
+    let releaseActive: () => void = () => {}
+    const session: ChapterSession = {
       ref,
       title: ref.epId,
       comicTitle: "",
@@ -873,10 +874,12 @@ export function createComicLibrary(): ComicLibrary {
         pageCache.clear()
         chapterCache.close()
         pageIndex.clear()
-        if (activeChapterDir === renderDir) activeChapterDir = null
+        releaseActive()
       },
       dropCache: () => pageCache.dropBytes(),
     }
+    releaseActive = activeChapters.hold(renderDir)
+    return session
   }
 
   let handoff: {
@@ -910,7 +913,11 @@ export function createComicLibrary(): ComicLibrary {
       ),
 
     searchSource: (sourceKey, keyword, options, opts) =>
-      searchOne(requireSource(sourceKey), keyword, options, { signal: opts?.signal, filters: opts?.filters }),
+      searchOne(requireSource(sourceKey), keyword, options, {
+        signal: opts?.signal,
+        filters: opts?.filters,
+        page: opts?.page,
+      }),
 
     explore: async sourceKey => {
       const { handle } = handleOf(sourceKey)
@@ -1025,8 +1032,18 @@ export function createComicLibrary(): ComicLibrary {
       }
       for (const group of groups.values()) {
         const source = requireSource(group.sourceKey)
-        const incomplete = meta?.comicTitle === undefined || group.requests.some(request => request.title === undefined)
-        const detail = incomplete ? await openSource(source).detail(group.comicId) : undefined
+        const untitled = meta?.comicTitle === undefined || group.requests.some(request => request.title === undefined)
+        const unlisted = cachedChapterList(group.sourceKey, group.comicId) === null
+        const detail =
+          untitled || unlisted
+            ? await openSource(source)
+                .detail(group.comicId)
+                .catch((error: unknown) => {
+                  if (untitled) throw error
+                  log("warning", "download", `${group.comicId} 讀不到章節清單，仍繼續下載`, error)
+                  return undefined
+                })
+            : undefined
         if (detail) saveChapterList(group.sourceKey, group.comicId, chapterListOf(detail.chapters))
         await downloadChapters(
           source,
@@ -1054,17 +1071,11 @@ export function createComicLibrary(): ComicLibrary {
 
       readerChapters: ref => mergeChapterList(cachedChapterList(ref.sourceKey, ref.comicId), ref.sourceKey, ref.comicId),
 
-      deleteComic: async ref => {
-        for (const row of offlineChapterRows(ref)) await deleteChapterDownload(row.ref)
-      },
+      deleteComic: ref => deleteComicDownloads(ref),
 
       deleteChapter: ref => deleteChapterDownload(ref),
 
-      cancelComic: ref => {
-        for (const row of offlineChapterRows(ref)) {
-          if (isActive(row.state.state)) cancelChapterDownload(row.ref)
-        }
-      },
+      cancelComic: ref => cancelComicDownloads(ref),
 
       comicCount: () => comicCount(),
 
