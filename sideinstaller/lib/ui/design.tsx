@@ -1,4 +1,4 @@
-import { Button, Capsule, HStack, Image, ProgressView, Rectangle, RoundedRectangle, Text, VStack, ZStack, useEffect, useObservable } from "scripting"
+import { Button, Capsule, HStack, Image, ProgressView, Rectangle, RoundedRectangle, Text, VStack, ZStack, useColorScheme, useEffect, useObservable } from "scripting"
 import type { Color } from "scripting"
 
 export const MARGIN = 24
@@ -26,6 +26,11 @@ export function paletteOf(tint: string | undefined, scheme: "light" | "dark"): P
   const light = luminance(tint)
   if (scheme === "dark" ? light < 0.03 : light > 0.75) return NEUTRAL
   return { fill: tint as Color, onFill: light > 0.5 ? "black" : "white", text: tint as Color }
+}
+
+export function usePalette(tint: string | undefined): Palette {
+  const scheme = useColorScheme()
+  return paletteOf(tint, scheme === "dark" ? "dark" : "light")
 }
 
 export function squircle(size: number) {
@@ -146,12 +151,20 @@ export interface ReadoutCell {
   label: string
   value: string
   warn?: boolean
+  fills?: boolean
   action?: () => void
 }
 
-function ReadoutValue({ cell, leading }: { cell: ReadoutCell, leading: number }) {
+function ReadoutValue({ cell, leading, trailing, compact }: { cell: ReadoutCell, leading: number, trailing: number, compact: boolean }) {
   const body = (
-    <VStack alignment="leading" spacing={5} padding={{ leading }} frame={{ maxWidth: "infinity", alignment: "leading" }} contentShape="rect">
+    <VStack
+      alignment="leading"
+      spacing={5}
+      padding={{ leading, trailing }}
+      frame={compact ? undefined : { maxWidth: "infinity", alignment: "leading" }}
+      fixedSize={compact}
+      contentShape="rect"
+    >
       <Caption>{cell.label}</Caption>
       <Text font="subheadline" fontWeight="semibold" monospacedDigit lineLimit={1} minScaleFactor={0.85} truncationMode="middle" foregroundStyle={cell.warn === true ? "systemOrange" : "label"}>
         {cell.value}
@@ -163,19 +176,24 @@ function ReadoutValue({ cell, leading }: { cell: ReadoutCell, leading: number })
 }
 
 export function Readout({ cells }: { cells: ReadoutCell[] }) {
+  const weighted = cells.some(cell => cell.fills === true)
   return (
-    <VStack spacing={0}>
-      <Hairline />
-      <HStack alignment="top" spacing={0} padding={{ vertical: 14 }}>
-        {cells.map((cell, index) => (
-          <HStack key={cell.label} spacing={0} frame={{ maxWidth: "infinity" }}>
+    <HStack alignment="top" spacing={0}>
+      {cells.map((cell, index) => {
+        const compact = weighted && cell.fills !== true
+        return (
+          <HStack key={cell.label} spacing={0} frame={compact ? undefined : { maxWidth: "infinity" }}>
             {index > 0 ? <Rectangle fill="separator" frame={{ width: 0.5, height: 34 }} /> : null}
-            <ReadoutValue cell={cell} leading={index > 0 ? 14 : 0} />
+            <ReadoutValue
+              cell={cell}
+              leading={index > 0 ? 14 : 0}
+              trailing={weighted && index < cells.length - 1 ? 14 : 0}
+              compact={compact}
+            />
           </HStack>
-        ))}
-      </HStack>
-      <Hairline />
-    </VStack>
+        )
+      })}
+    </HStack>
   )
 }
 

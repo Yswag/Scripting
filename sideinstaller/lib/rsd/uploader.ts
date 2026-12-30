@@ -1,10 +1,10 @@
-import type { AfcSession } from "../tunnel"
+import type { AfcSession, ConnectionLender } from "../tunnel"
 import type { LendOperation } from "../pyhost"
 import { fileSize, rangesLength, readFileChunks, readFileRanges, temporaryRoot, writeFileRanges, type Bytes, type FileRange } from "../util"
 import { AFC_MODE, AFC_OPCODE, AfcClient, AfcError } from "./afc"
 import type { DeviceLink, NativeServiceSession } from "./device"
 import { requireService } from "./rsd"
-import { SERVICES, TunnelStream } from "./stream"
+import { SERVICES, TunnelStream, type ByteStream } from "./stream"
 
 const LENT_PROGRESS_MS = 250
 
@@ -217,17 +217,27 @@ function sessionUploader(session: AfcSession, close: () => Promise<void>): Bundl
   }
 }
 
+export interface ServiceLink {
+  open(serviceName: string): Promise<ByteStream>
+  lender?: ConnectionLender
+  openAfcSession?: () => Promise<AfcSession>
+}
+
 export async function openBundleUploader(device: DeviceLink, label: string): Promise<BundleUploader> {
   if (device.hasNativeSession) return openNativeAfcUploader(device)
-  if (device.openAfcSession !== undefined) {
-    const session = await device.openAfcSession()
+  return openServiceUploader(device, label)
+}
+
+export async function openServiceUploader(link: ServiceLink, label: string): Promise<BundleUploader> {
+  if (link.openAfcSession !== undefined) {
+    const session = await link.openAfcSession()
     return sessionUploader(session, async () => { await session.end() })
   }
-  const stream = await device.open(SERVICES.afc)
+  const stream = await link.open(SERVICES.afc)
   const client = await AfcClient.connect(stream, label)
-  if (device.lender !== undefined && stream instanceof TunnelStream) {
+  if (link.lender !== undefined && stream instanceof TunnelStream) {
     try {
-      return lentAfcUploader(client, await device.lender.lendAfc(stream.connection, client.packetNumber))
+      return lentAfcUploader(client, await link.lender.lendAfc(stream.connection, client.packetNumber))
     } catch {
       return afcUploader(client)
     }
@@ -238,7 +248,7 @@ export async function openBundleUploader(device: DeviceLink, label: string): Pro
 export async function openNativeAfcUploader(device: DeviceLink): Promise<BundleUploader> {
   const { port } = requireService(device.handshake, SERVICES.afc)
   const session = await device.nativeSession()
-  const service = await session.openService({ port, serviceName: SERVICES.afc, label: "sideinstaller-upload" })
+  const service = await session.openService({ port, serviceName: SERVICES.afc, label: "signet-upload" })
   try {
     return nativeAfcUploader(service, await service.connection.openAFC())
   } catch (error) {

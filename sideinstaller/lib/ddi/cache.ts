@@ -19,7 +19,7 @@ export interface DdiFile {
 const BASE = "https://github.com/doronz88/DeveloperDiskImage/raw/refs/heads/main/PersonalizedImages/Xcode_iOS_DDI_Cryptex"
 
 /** One queue for these files, so a transfer is not scheduled twice. */
-const QUEUE_IDENTIFIER = "sideinstaller-ddi"
+const QUEUE_IDENTIFIER = "signet-ddi"
 
 export const DDI_FILES: DdiFile[] = [
   { name: "build manifest", file: "BuildManifest.plist", url: `${BASE}/BuildManifest.plist` },

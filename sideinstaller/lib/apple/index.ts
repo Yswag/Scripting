@@ -53,7 +53,7 @@ export type { AccountWays, AppToken, AskCode, CodeFailure, CodePrompt, CodeWay, 
 // --- the developer portal, opened with a token --------------------------------------------------
 
 export { APP_GROUP_FEATURE, PortalClient } from "./portal"
-export type { AppGroup, AppId, CapabilityResult, DeveloperCertificate, Team } from "./portal"
+export type { AppGroup, AppId, AppIdListing, CapabilityResult, DeveloperCertificate, DevicePlatform, Team } from "./portal"
 
 // --- the signing identity: the key we keep, and the certificate Apple issues for it -------------
 

@@ -23,7 +23,8 @@ import { accountHash } from "./session"
  * whole budget. The key inside the certificate is the other half, and the one that makes the check
  * trustworthy.
  */
-export const MACHINE_NAME = "SideInstaller"
+export const MACHINE_NAME = "Signet"
+const LEGACY_MACHINE_NAMES: readonly string[] = ["SideInstaller"]
 
 const KEY_PREFIX = "apple.signing_key"
 
@@ -64,11 +65,16 @@ export function forgetSigningKey(email: string, store: KeyValueStore = keychainS
  * and a certificate for a key we do not hold is worse than no certificate, because it looks like
  * one and fails at the device.
  */
+function matchesMachineName(actual: string | null | undefined, expected: string): boolean {
+  if (actual === expected) return true
+  return expected === MACHINE_NAME && typeof actual === "string" && LEGACY_MACHINE_NAMES.includes(actual)
+}
+
 export function isOurCertificate(
   certificate: DeveloperCertificate, key: RsaKey, machineName = MACHINE_NAME,
 ): boolean {
   if (certificate.content === null) return false
-  if (certificate.machineName !== machineName) return false
+  if (!matchesMachineName(certificate.machineName, machineName)) return false
   try {
     return certificatePublicKey(certificate.content).modulus === key.modulus
   } catch {

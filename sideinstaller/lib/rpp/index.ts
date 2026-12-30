@@ -2,10 +2,18 @@
 // channel, and Bonjour discovery. Internal encoding (TLV/OPACK/ChaCha20-Poly1305/XPC) is hidden.
 
 export { PairSetupHost, PINLESS_PIN, type RPPeer, SocketPeer } from "./pairsetup"
+export {
+  PairSetupClient, probeHandshake,
+  type DeviceIdentity,
+  type ManualHandshake,
+  type ManualHandshakePeer,
+  type PairSetupChallenge,
+  type PairSetupClientOptions,
+} from "./pairsetupclient"
 export { PairVerifyClient } from "./pairverify"
 export {
-  PairStore, pairingFileToXml, pairingFileFromXml, parsePairingRecord, exportPairingRecord,
-  type PairingFile, type PairingExportFormat,
+  PairStore, pairingFileToXml, pairingFileFromXml, parsePairingRecord, exportPairingRecord, signingKeyFor,
+  type HostIdentity, type PairingFile, type PairingExportFormat,
 } from "./pairstore"
 export { StreamChannel, createListenerPort } from "./stream"
 export {

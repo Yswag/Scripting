@@ -36,7 +36,7 @@ export async function watchHomeScreen(
     }
   }
   try {
-    await rsdCheckin(stream, "sideinstaller-home-screen")
+    await rsdCheckin(stream, "signet-home-screen")
   } catch (error) {
     await stream.close?.()
     throw error

@@ -36,7 +36,7 @@ export interface HostDeviceInfo {
 }
 
 export const DEFAULT_HOST_DEVICE_INFO: HostDeviceInfo = {
-  name: "SideInstaller",
+  name: "Signet",
   model: "Mac17,7",
   udid: "",
 }

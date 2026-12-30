@@ -1,7 +1,7 @@
-import type { AppId, PortalClient } from "./apple"
+import type { AppId, DevicePlatform, PortalClient } from "./apple"
 import {
   appGroupsOf, certificateBlocksRefresh, lackingEntitlements, listsCertificate, statusOfRecord, supersededProfiles,
-  updateCertificateStatus, type InstalledRecord, type ListedCertificate,
+  updateCertificateStatus, type CertificateStatus, type InstalledRecord, type ListedCertificate,
 } from "./apps"
 import { StepError, type EngineContext, type RefreshJob, type Translate } from "./engine"
 import { capabilitiesClaimedBy, capabilitiesToRestore, capabilityName, entitlementName } from "./entitlements"
@@ -26,6 +26,8 @@ export interface Renewal {
   appIds: AppId[]
   certificates: ListedCertificate[]
   say: EngineContext["say"]
+  platform?: DevicePlatform
+  onCertificateStatus?: (status: CertificateStatus) => void
 }
 
 export interface AccountKey {
@@ -89,10 +91,11 @@ export function refreshReport(summary: RefreshSummary, t: Translate): string {
   return [count, ...summary.failures.map(({ name, reason }) => t("apps.refreshFailed", { name, message: reason }))].join("\n")
 }
 
-function requireCertificate({ record, certificates }: Renewal): void {
+function requireCertificate({ record, certificates, onCertificateStatus }: Renewal): void {
   const status = statusOfRecord(record, certificates)
   if (!certificateBlocksRefresh(status)) return
-  updateCertificateStatus(record.identifier, status)
+  if (onCertificateStatus !== undefined) onCertificateStatus(status)
+  else updateCertificateStatus(record.identifier, status)
   throw new StepError(status === "revoked" ? "apps.certificateRevoked" : "apps.certificateExpired", { name: record.name })
 }
 
@@ -144,7 +147,7 @@ export async function fetchRenewedProfile(renewal: Renewal): Promise<Provisionin
   const appId = await registeredAppId(renewal)
   await restoreAppGroup(renewal, appId)
   await restoreCapabilities(renewal, appId)
-  const reply = await renewal.client.downloadTeamProvisioningProfile(renewal.teamId, appId.appIdId)
+  const reply = await renewal.client.downloadTeamProvisioningProfile(renewal.teamId, appId.appIdId, renewal.platform)
   const profile = parseProvisioningProfile(reply.encodedProfile)
   requireMatch(renewal, profile)
   return profile
@@ -161,9 +164,9 @@ export function readableProfiles(raw: readonly Bytes[]): ProvisioningProfile[] {
 }
 
 export async function removeSupersededProfiles(
-  store: ProfileStore, applicationIdentifiers: readonly string[],
+  store: ProfileStore, applicationIdentifiers: readonly string[], onlyLocalProfiles = true,
 ): Promise<number> {
-  const superseded = supersededProfiles(readableProfiles(await store.copyAll()), applicationIdentifiers)
+  const superseded = supersededProfiles(readableProfiles(await store.copyAll()), applicationIdentifiers, onlyLocalProfiles)
   for (const uuid of superseded) await store.remove(uuid)
   return superseded.length
 }

@@ -18,7 +18,7 @@ import {
   rememberAccount, saveAppIdQuota, saveIneligibleCapabilities, saveTeam,
   signInForDeveloperToken, verdictFor, outcomeOf, recordSignIn,
   AccountLockedError, CodeAttemptsExhaustedError, NoCodeError, SignInExpiredError, SmsNotSentError,
-  type AnisetteClaim, type AnisetteIdentity, type AnisetteServerEntry, type AppGroup, type AppId, type AppIdQuota, type AppToken, type CodePrompt, type DeveloperCertificate,
+  type AnisetteClaim, type AnisetteIdentity, type AnisetteServerEntry, type AppGroup, type AppId, type AppIdListing, type AppIdQuota, type AppToken, type CodePrompt, type DeveloperCertificate,
   type MachineProfile, type ProvisioningUrls, type RsaJwk, type Team,
 } from "./apple"
 import {
@@ -29,7 +29,7 @@ import {
   type AccountKey, type RefreshSummary,
 } from "./refresh"
 import type { ExpiryReminders } from "./reminders"
-import { MachOTooLargeError, signBundle, parseProvisioningProfile, entitlementsFor, isPersonalTeamProfile, buildPkcs12, keyFromJwk, type BundleSource, type ProvisioningProfile, type ParsedPkcs12 } from "./sign"
+import { MachOTooLargeError, signBundle, parseProvisioningProfile, supportsPlatform, entitlementsFor, isPersonalTeamProfile, buildPkcs12, keyFromJwk, type BundleSource, type ProvisioningProfile, type ParsedPkcs12 } from "./sign"
 import {
   loadActiveSigner, loadCustomCertificateBundle, loadCustomCertificates, removeCustomCertificate,
   saveActiveSigner, saveImportedCertificate,
@@ -43,13 +43,18 @@ import {
   missingRecords, recordOfInstall, refreshableOnDevice, rememberInstalled, saveRefreshScope, splitApplicationIdentifier,
   updateCertificateStatus, updateDeviceStates, updateInstalledDates, updateRefreshFailure,
   type DeviceApp, type DeviceFacts, type DeviceProfile, type DeviceState,
-  type InstalledRecord, type ListedCertificate, type RefreshScope,
+  type InstalledRecord, type InstallFacts, type ListedCertificate, type RefreshScope,
 } from "./apps"
 import {
-  InstallationProxy, MisagentClient, REMOTED_PORT, SERVICES, StreamInstallError, documentsPrefix,
+  InstallationProxy, InstallUnconfirmedError, MisagentClient, REMOTED_PORT, SERVICES, StreamInstallError, documentsPrefix,
   openDeviceLink, pairingTargetFor, preferencesPath, probeTcp, seedPairingFile, handoffRecord,
   type DeliveryStage, type DeviceLink, type InstallProgress, type PairingTarget, type SeedOutcome, type TcpProbe,
 } from "./rsd"
+import {
+  TvInstalledStore, TvRecordStore, TvTunnelPortError, installAppOnTv, openTvLink, openTvProfileStore, openTvSession,
+  preflightTvInstall, readTvFacts, tvRecordOfInstall, uninstallFromTv,
+  type TvInstalledRecord, type TvRecord, type TvSession,
+} from "./atv"
 import {
   PairSetupHost, PINLESS_PIN, PairStore, SocketPeer,
   pairingFileToXml, parsePairingRecord, exportPairingRecord, publishPairableHost, seesOwnPairableHost,
@@ -68,8 +73,9 @@ import { extractIpaIcon, placeholderIcon } from "./icons"
 import { RunCache } from "./run-cache"
 import { deliverApp, prepareBundle, type DeliveryKind, type DeliveryRetry, type PreparedBundle } from "./install"
 import {
-  asDict, archivePath, holdBackground, parsePlist, readIpaManifest, readUnpackedManifest, removeUnpackedDirectory, str,
-  unpackDirectory, yieldToRuntime, type BackgroundHold, type Bytes, type IpaManifest, type PlistDict,
+  asDict, archivePath, holdBackground, isValidBundleIdentifier, parsePlist, readIpaManifest, readUnpackedManifest,
+  removeUnpackedDirectory, str, unpackDirectory, yieldToRuntime,
+  type AppPlatform, type BackgroundHold, type Bytes, type IpaManifest, type PlistDict,
 } from "./util"
 import {
   INSTALL_SOURCES, RELEASE_CHANNELS, channelName, displayName as buildDisplayName, fileSha256,
@@ -133,6 +139,9 @@ export interface EngineContext {
   build?: BuildChoice | { source: "import", ipa: DownloadedIpa | null } | { source: "source", target: SourceTarget }
   /** A manual request to pair again rather than reuse the saved record. */
   forcePairing?: boolean
+  /** The Apple TV to target, by its pairing record's UDID. Absent means this iPhone. */
+  tvUdid?: string
+  customBundleId?: string
   requestMoreMemory?: boolean
   progress?: (update: StepProgress | null) => void
   cache?: RunCache
@@ -175,7 +184,16 @@ export interface EngineOptions {
   /** Defaults to none: the pairing step still works, it just logs the code. */
   surface?: PairingCodeSurface
   reminders?: ExpiryReminders
+  openPortal?: (email: string) => Promise<Pick<PortalClient, "listAppIds"> | null>
 }
+
+export interface AppIdStatus {
+  listing: AppIdListing | null
+  loading: boolean
+  failure: string | null
+}
+
+const NO_APP_ID_STATUS: AppIdStatus = { listing: null, loading: false, failure: null }
 
 // MARK: - errors
 
@@ -216,6 +234,8 @@ export function redact(text: string): string {
 const SOURCE_KEY = "install.source"
 const CHANNEL_KEY = "install.channel"
 const MORE_MEMORY_KEY = "install.moreMemory"
+const CUSTOM_BUNDLE_KEY = "install.customBundleId"
+const TV_TARGET_KEY = "atv.target"
 
 /** How long a fetched release list is reused, as the Swift app does. */
 const CATALOG_TTL_MS = 15 * 60 * 1000
@@ -241,6 +261,8 @@ export type RefreshState = "pending" | "working" | "done" | "failed"
 
 /** One app in a refresh run, and how it went. */
 export interface RefreshJob {
+  /** Null for this iPhone; the Apple TV udid otherwise. */
+  device: string | null
   /** The record's identifier, which is also the app's bundle id on the device. */
   bundleId: string
   name: string
@@ -248,6 +270,10 @@ export interface RefreshJob {
   /** Why it failed, in the reader's language. */
   reason: string
 }
+
+type RefreshDevice =
+  | { kind: "iphone", records: InstalledRecord[] }
+  | { kind: "appleTv", tv: TvRecord, records: TvInstalledRecord[] }
 
 /** How a run is run. */
 export interface RefreshOptions {
@@ -322,11 +348,14 @@ const DELIVERY_STAGE: Record<DeliveryStage, TranslationKey> = {
 }
 
 export class Engine {
-  readonly steps: StepDefinition[]
+  private readonly allSteps: StepDefinition[]
   private readonly t: Translate
   readonly directory: string
   private readonly surface: PairingCodeSurface | null
   private readonly reminders: ExpiryReminders | null
+  private readonly openPortal: NonNullable<EngineOptions["openPortal"]>
+  private readonly appIdStatuses = new Map<string, AppIdStatus>()
+  private readonly appIdRequests = new Map<string, Promise<void>>()
   private readonly state = new Map<StepId, StepState>()
   private readonly details = new Map<StepId, string>()
   /** The catalogue key a step failed with, for the pages that answer to one particular failure. */
@@ -341,6 +370,8 @@ export class Engine {
 
   // What to install. Read from `Storage` on first use rather than here: this module is imported
   // before `Script.requestAccess` has settled, and until it has, `Storage` hands out an empty store.
+  private tvTargetLoaded = false
+  private tvTarget: string | null = null
   private selectionLoaded = false
   private source: InstallSource | "import" = "sideStore"
   private importedIpa: DownloadedIpa | null = null
@@ -352,12 +383,21 @@ export class Engine {
   private readonly catalogFailures = new Map<InstallSource, string>()
 
   constructor(steps: StepDefinition[], options: EngineOptions = {}) {
-    this.steps = steps
+    this.allSteps = steps
     this.t = options.t ?? passthrough
     this.directory = options.directory ?? Script.directory
     this.surface = options.surface ?? null
     this.reminders = options.reminders ?? null
+    this.openPortal = options.openPortal ?? (async email => {
+      const bag = await fetchUrlBag(GSA_CLIENT_INFO, GSA_USER_AGENT)
+      return openSavedSession(email, this.sayFor, bag, provisioningFrom(bag))
+    })
     for (const step of steps) this.state.set(step.id, "pending")
+  }
+
+  get steps(): StepDefinition[] {
+    if (this.tvTargetUdid === null) return this.allSteps
+    return this.allSteps.filter(step => step.id !== "reflection" && step.id !== "pair")
   }
 
   // MARK: observation
@@ -506,6 +546,21 @@ export class Engine {
     if (previous !== undefined && previous !== ipa.path) FileManager.removeSync(previous)
   }
 
+  get hasImportedIpa(): boolean {
+    return this.importedIpa !== null
+  }
+
+  private discardImportedIpa(): void {
+    const path: string | undefined = this.importedIpa?.path
+    this.importedIpa = null
+    if (path === undefined) return
+    try {
+      if (FileManager.existsSync(path)) FileManager.removeSync(path)
+    } catch (error) {
+      this.sayRaw(error instanceof Error ? error.message : String(error), "warn")
+    }
+  }
+
   private importedName: string | null = null
   private importedIconPath: string | null = null
 
@@ -524,11 +579,45 @@ export class Engine {
     this.notify()
   }
 
+  get customBundleId(): string | null {
+    const saved = Storage.get<string>(CUSTOM_BUNDLE_KEY)
+    return typeof saved === "string" ? saved : null
+  }
+
+  setCustomBundleId(value: string | null) {
+    const next = value === null ? null : value.trim()
+    if (this.customBundleId === next) return
+    if (next === null) Storage.remove(CUSTOM_BUNDLE_KEY)
+    else Storage.set(CUSTOM_BUNDLE_KEY, next)
+    this.notify()
+  }
+
   setReleaseChannel(channel: ReleaseChannel) {
     this.loadSelection()
     if (this.channel === channel) return
     this.channel = channel
     Storage.set(CHANNEL_KEY, channel)
+    if (this.stateOf("install") !== "pending") this.reset("install")
+    this.notify()
+  }
+
+  get tvTargetUdid(): string | null {
+    if (!this.tvTargetLoaded) {
+      this.tvTargetLoaded = true
+      const saved = Storage.get<string>(TV_TARGET_KEY)
+      this.tvTarget = typeof saved === "string" && saved.length > 0 ? saved : null
+    }
+    return this.tvTarget
+  }
+
+  setTvTargetUdid(udid: string | null) {
+    if (this.tvTargetUdid === udid) return
+    if (this.inRun) {
+      this.say("log.busy", undefined, "warn")
+      return
+    }
+    this.tvTarget = udid
+    Storage.set(TV_TARGET_KEY, udid ?? "")
     if (this.stateOf("install") !== "pending") this.reset("install")
     this.notify()
   }
@@ -790,10 +879,30 @@ export class Engine {
     const record = this.installedApps.find(candidate => candidate.identifier === identifier)
     if (record === undefined) return
     forgetInstalled(identifier)
-    this.jobs = this.jobs.filter(job => job.bundleId !== identifier)
+    this.jobs = this.jobs.filter(job => job.device !== null || job.bundleId !== identifier)
     this.say("apps.removed", { name: record.name }, "ok")
     this.notify()
     void this.syncReminders()
+  }
+
+  /** Uninstalls one recorded app from an Apple TV and drops its record. */
+  async uninstallTvApp(tvUdid: string, identifier: string): Promise<void> {
+    const store = new TvInstalledStore()
+    const record = store.list(tvUdid).find(candidate => candidate.identifier === identifier)
+    if (record === undefined) return
+    const tv = new TvRecordStore().get(tvUdid)
+    if (tv === null) throw new StepError("install.tvNotPaired", { udid: tvUdid })
+    const session = await openTvFor(tv, this.context())
+    try {
+      await uninstallFromTv(session, identifier)
+    } finally {
+      await session.close().catch(() => {})
+    }
+    store.forget(tvUdid, identifier)
+    this.jobs = this.jobs.filter(job => !(job.device === tvUdid && job.bundleId === identifier))
+    this.say("apps.removed", { name: record.name }, "ok")
+    this.notify()
+    await this.syncReminders()
   }
 
   private forgetMissing(apps: DeviceApp[]): void {
@@ -803,7 +912,7 @@ export class Engine {
       this.say("apps.forgotten", { name: record.name })
     }
     const identifiers = new Set(gone.map(record => record.identifier))
-    this.jobs = this.jobs.filter(job => !identifiers.has(job.bundleId))
+    this.jobs = this.jobs.filter(job => job.device !== null || !identifiers.has(job.bundleId))
     if (gone.length > 0) this.notify()
   }
 
@@ -925,21 +1034,33 @@ export class Engine {
     // to apply to: asking Apple for one would spend a request and change nothing.
     const present = this.installedApps.filter(record =>
       record.signerKind !== "customCert" && refreshableOnDevice(record.deviceState))
+    return present.filter(record => this.refreshableAccount(record))
+  }
+
+  /** The recorded Apple TV apps this account can renew. */
+  get installedTvApps(): TvInstalledRecord[] {
+    return new TvInstalledStore().list()
+  }
+
+  refreshableTvApps(tvUdid?: string): TvInstalledRecord[] {
+    return this.installedTvApps.filter(record =>
+      record.signerKind !== "customCert"
+      && refreshableOnDevice(record.deviceState)
+      && (tvUdid === undefined || record.tvUdid === tvUdid)
+      && this.refreshableAccount(record))
+  }
+
+  private refreshableAccount(record: InstalledRecord): boolean {
     const scope = this.refreshScope
     if (scope === "allAccounts") {
       const saved = this.savedAccounts.map(a => a.toLowerCase())
-      return present.filter(record => {
-        const acc = record.account.trim().toLowerCase()
-        const team = record.teamId.trim()
-        if (acc.length > 0 && saved.includes(acc)) {
-          return loadTeam(record.account) !== ""
-        }
-        return this.savedAccounts.some(account => loadTeam(account) === team)
-      })
+      const acc = record.account.trim().toLowerCase()
+      const team = record.teamId.trim()
+      if (acc.length > 0 && saved.includes(acc)) return loadTeam(record.account) !== ""
+      return this.savedAccounts.some(account => loadTeam(account) === team)
     }
     const teamId = loadTeam(this.savedAccount ?? "")
-    if (teamId === "") return []
-    return present.filter(record => record.teamId === teamId)
+    return teamId !== "" && record.teamId === teamId
   }
 
   get isRefreshing(): boolean {
@@ -957,28 +1078,43 @@ export class Engine {
     return loadAppIdQuota(email)
   }
 
-  /** Queries Apple Developer Portal for the active account's App ID quota and caches it. */
-  async refreshAppIdQuota(): Promise<AppIdQuota | null> {
+  get appIdStatus(): AppIdStatus {
     const email = this.savedAccount
-    if (email === null) return null
-    const teamId = loadTeam(email)
-    if (teamId === "") return null
+    if (email === null) return NO_APP_ID_STATUS
+    return this.appIdStatuses.get(email.toLowerCase()) ?? NO_APP_ID_STATUS
+  }
+
+  refreshAppIds(): Promise<void> {
+    const email = this.savedAccount
+    if (email === null) return Promise.resolve()
+    const key = email.toLowerCase()
+    const running = this.appIdRequests.get(key)
+    if (running !== undefined) return running
+    const request = this.queryAppIds(email, key).finally(() => { this.appIdRequests.delete(key) })
+    this.appIdRequests.set(key, request)
+    return request
+  }
+
+  private async queryAppIds(email: string, key: string): Promise<void> {
+    const previous = this.appIdStatuses.get(key)?.listing ?? null
+    this.appIdStatuses.set(key, { listing: previous, loading: true, failure: null })
+    this.notify()
     try {
-      const bag = await fetchUrlBag(GSA_CLIENT_INFO, GSA_USER_AGENT)
-      const client = await openSavedSession(email, this.sayFor, bag, provisioningFrom(bag))
-      if (client === null) return null
-      const listed = await client.listAppIds(teamId)
-      const quota: AppIdQuota = {
-        used: listed.appIds.length,
-        total: listed.maxQuantity ?? 10,
+      const teamId = loadTeam(email)
+      if (teamId === "") throw new StepError("install.noTeam")
+      const client = await this.openPortal(email)
+      if (client === null) throw new StepError("identity.noSession", { email })
+      const listing = await client.listAppIds(teamId)
+      saveAppIdQuota(email, {
+        used: listing.appIds.length,
+        total: listing.maxQuantity ?? 10,
         updatedAt: new Date().toISOString(),
-      }
-      saveAppIdQuota(email, quota)
-      this.notify()
-      return quota
-    } catch {
-      return null
+      })
+      this.appIdStatuses.set(key, { listing, loading: false, failure: null })
+    } catch (error) {
+      this.appIdStatuses.set(key, { listing: previous, loading: false, failure: this.describe(error) })
     }
+    this.notify()
   }
 
   /** The number of apps installed under the active account (or all apps if none is active). */
@@ -1029,41 +1165,78 @@ export class Engine {
    * Shortcut runs it with `options.background`.
    */
   async refreshApps(bundleIds?: string[], options: RefreshOptions = {}): Promise<RefreshSummary> {
-    const nothing = (key: TranslationKey): RefreshSummary => {
-      this.say(key, undefined, "warn")
-      return summarizeRefresh([], this.t(key))
-    }
-    if (this.refreshing || this.isRunning) return nothing("log.busy")
-    const refreshable = this.refreshableApps
-    const targets = bundleIds === undefined
-      ? refreshable
-      : refreshable.filter(record => bundleIds.includes(record.identifier))
-    if (targets.length === 0) {
-      const email = this.savedAccount ?? ""
-      return nothing(email === "" || loadTeam(email) === "" ? "apps.refreshNoTeam" : "apps.nothingToRefresh")
-    }
+    if (this.refreshing || this.isRunning) return this.refreshRefusal("log.busy")
+    const targets = this.pickApps(this.refreshableApps, bundleIds)
+    if (targets.length === 0) return this.refreshNothing()
+    return this.runRefresh([{ kind: "iphone", records: targets }], options)
+  }
 
+  /** Renews the recorded apps on Apple TV: one TV when named, every paired TV otherwise. */
+  async refreshTvApps(tvUdid?: string, bundleIds?: string[]): Promise<RefreshSummary> {
+    if (this.refreshing || this.isRunning) return this.refreshRefusal("log.busy")
+    if (tvUdid !== undefined && new TvRecordStore().get(tvUdid) === null) return this.refreshRefusal("install.tvNotPaired")
+    const devices: RefreshDevice[] = []
+    for (const tv of new TvRecordStore().list()) {
+      if (tvUdid !== undefined && tv.udid !== tvUdid) continue
+      const records = this.pickApps(this.refreshableTvApps(tv.udid), bundleIds)
+      if (records.length > 0) devices.push({ kind: "appleTv", tv, records })
+    }
+    if (devices.length === 0) return this.refreshNothing()
+    return this.runRefresh(devices, {})
+  }
+
+  /** Renews every refreshable app: this iPhone first, then each Apple TV in turn. */
+  async refreshAll(bundleIds?: string[], options: RefreshOptions = {}): Promise<RefreshSummary> {
+    if (this.refreshing || this.isRunning) return this.refreshRefusal("log.busy")
+    const devices: RefreshDevice[] = []
+    const phone = this.pickApps(this.refreshableApps, bundleIds)
+    if (phone.length > 0) devices.push({ kind: "iphone", records: phone })
+    for (const tv of new TvRecordStore().list()) {
+      const records = this.pickApps(this.refreshableTvApps(tv.udid), bundleIds)
+      if (records.length > 0) devices.push({ kind: "appleTv", tv, records })
+    }
+    if (devices.length === 0) return this.refreshNothing()
+    return this.runRefresh(devices, options)
+  }
+
+  private pickApps<T extends InstalledRecord>(records: T[], bundleIds?: string[]): T[] {
+    return bundleIds === undefined ? records : records.filter(record => bundleIds.includes(record.identifier))
+  }
+
+  private refreshRefusal(key: TranslationKey): RefreshSummary {
+    this.say(key, undefined, "warn")
+    return summarizeRefresh([], this.t(key))
+  }
+
+  private refreshNothing(): RefreshSummary {
+    const email = this.savedAccount ?? ""
+    return this.refreshRefusal(email === "" || loadTeam(email) === "" ? "apps.refreshNoTeam" : "apps.nothingToRefresh")
+  }
+
+  private async runRefresh(devices: RefreshDevice[], options: RefreshOptions): Promise<RefreshSummary> {
     this.refreshing = true
     this.refreshStop = false
-    this.jobs = targets.map(({ identifier, name }) => ({ bundleId: identifier, name, state: "pending", reason: "" }))
+    this.jobs = devices.flatMap(device => device.records.map(({ identifier, name }) => ({
+      device: device.kind === "iphone" ? null : device.tv.udid,
+      bundleId: identifier,
+      name,
+      state: "pending" as const,
+      reason: "",
+    })))
     this.notify()
-    this.say("apps.refreshBegin", { count: targets.length })
+    this.say("apps.refreshBegin", { count: this.jobs.length })
 
     let aborted: string | null = null
     try {
       const bag = await fetchUrlBag(GSA_CLIENT_INFO, GSA_USER_AGENT)
-      const plan = await deviceLinkPlan(this.context(), options.background === true)
-      if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
-      else this.say("apps.addressDirect", { name: plan.label })
-      const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
-      try {
-        await this.refreshOver(device, bag, targets)
-      } finally {
-        await device.close().catch((error: unknown) => this.sayRaw(this.describe(error), "warn"))
+      for (const device of devices) {
+        if (this.refreshStop) break
+        if (device.kind === "iphone") await this.refreshPhoneDevice(device.records, bag, options)
+        else await this.refreshTvDevice(device.tv, bag, device.records)
       }
     } catch (error) {
       aborted = this.describe(error)
-      for (const job of this.jobs.filter(job => job.state === "pending")) this.failJob(job.bundleId, aborted)
+      for (const job of this.jobs.filter(job => job.state === "pending")) this.failJob(job.device, job.bundleId, aborted)
       this.say("apps.refreshAborted", { message: aborted }, "error")
     } finally {
       this.refreshing = false
@@ -1081,26 +1254,138 @@ export class Engine {
     return summary
   }
 
+  private async refreshPhoneDevice(targets: InstalledRecord[], bag: Record<string, string>, options: RefreshOptions): Promise<void> {
+    try {
+      const plan = await deviceLinkPlan(this.context(), options.background === true)
+      if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
+      else this.say("apps.addressDirect", { name: plan.label })
+      const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
+      try {
+        await this.refreshOver(device, bag, targets)
+      } finally {
+        await device.close().catch((error: unknown) => this.sayRaw(this.describe(error), "warn"))
+      }
+    } catch (error) {
+      const reason = this.describe(error)
+      for (const job of this.jobs.filter(job => job.device === null && job.state === "pending")) this.failJob(job.device, job.bundleId, reason)
+      this.say("apps.refreshAborted", { message: reason }, "error")
+    }
+  }
+
+  private async refreshTvDevice(tv: TvRecord, bag: Record<string, string>, targets: TvInstalledRecord[]): Promise<void> {
+    let session: TvSession | null = null
+    try {
+      const tvSession = await openTvLink(tv, { onStep: message => this.sayRaw(message) })
+      session = tvSession
+      const store = new TvInstalledStore()
+      const facts = await readTvFacts(tvSession)
+      const gone = missingRecords(targets, facts.apps)
+      for (const record of gone) {
+        store.forget(tv.udid, record.identifier)
+        this.say("apps.forgotten", { name: record.name })
+      }
+      const goneIds = new Set(gone.map(record => record.identifier))
+      if (gone.length > 0) {
+        this.jobs = this.jobs.filter(job => !(job.device === tv.udid && goneIds.has(job.bundleId)))
+        this.notify()
+      }
+      const renewed: string[] = []
+      await refreshEach<RefreshAccount>(targets.filter(record => !goneIds.has(record.identifier)), {
+        isStopped: () => this.refreshStop,
+        isListed: identifier => this.jobs.some(job => job.device === tv.udid && job.bundleId === identifier),
+        accountOf: record => this.refreshTvAccountOf(tv.udid, record, facts.apps),
+        open: key => this.openRefreshAccount(key, bag),
+        renew: async (record, { teamId }, { client, appIds, certificates }) => {
+          const profile = await fetchRenewedProfile({
+            record,
+            signed: facts.apps.find(app => app.bundleIdentifier === record.identifier)?.entitlements ?? {},
+            teamId, client, appIds, certificates, say: this.sayFor,
+            platform: "tvos",
+            onCertificateStatus: status => store.setCertificateStatus(tv.udid, record.identifier, status),
+          })
+          const profiles = await openTvProfileStore(tvSession)
+          try {
+            await profiles.install(profile.raw)
+          } finally {
+            await profiles.close()
+          }
+          store.updateDates(tv.udid, record.identifier, profile)
+          if (record.certificateSerial !== null) store.setCertificateStatus(tv.udid, record.identifier, "valid")
+          if (record.deviceState === "stale") store.setDeviceStates(tv.udid, [{ identifier: record.identifier, state: "ours" }])
+          if (profile.applicationIdentifier !== null) renewed.push(profile.applicationIdentifier)
+        },
+        onStart: record => {
+          this.setJob(tv.udid, record.identifier, { state: "working" })
+          this.say("apps.refreshing", { name: record.name })
+        },
+        onDone: record => {
+          this.setJob(tv.udid, record.identifier, { state: "done" })
+          this.say("apps.refreshed", { name: record.name }, "ok")
+        },
+        onFailed: (record, error) => {
+          const reason = this.describe(error)
+          this.failJob(tv.udid, record.identifier, reason)
+          this.say("apps.refreshFailed", { name: record.name, message: reason }, "error")
+        },
+      })
+      if (renewed.length > 0) {
+        try {
+          const profiles = await openTvProfileStore(tvSession)
+          let count = 0
+          try {
+            count = await removeSupersededProfiles(profiles, renewed, false)
+          } finally {
+            await profiles.close()
+          }
+          if (count > 0) this.say("apps.profilesTidied", { count })
+        } catch (error) {
+          this.say("apps.profilesTidyFailed", { message: this.describe(error) }, "warn")
+        }
+      }
+      await this.syncReminders()
+    } catch (error) {
+      const wrapped = error instanceof TvTunnelPortError ? new StepError("install.tvTunnelNotFound", { ip: error.ip }) : error
+      const reason = this.describe(wrapped)
+      for (const job of this.jobs.filter(job => job.device === tv.udid && job.state === "pending")) this.failJob(job.device, job.bundleId, reason)
+      this.say("apps.refreshAborted", { message: reason }, "error")
+    } finally {
+      if (session !== null) await session.close().catch(() => {})
+    }
+  }
+
+  private refreshTvAccountOf(tvUdid: string, record: InstalledRecord, apps: DeviceApp[]): AccountKey {
+    const app = apps.find(candidate => candidate.bundleIdentifier === record.identifier)
+    if (app === undefined) throw new StepError("apps.forgotten", { name: record.name })
+    if (isSignedElsewhere(record, app)) {
+      new TvInstalledStore().setDeviceStates(tvUdid, [{ identifier: record.identifier, state: "foreign" }])
+      throw new StepError("apps.signedElsewhere", { name: record.name })
+    }
+    const account = record.account.trim() || this.savedAccount || ""
+    const teamId = record.teamId.trim() || loadTeam(account)
+    if (account === "" || teamId === "") throw new StepError("apps.refreshNoTeam")
+    return { account, teamId }
+  }
   get refreshSummary(): RefreshSummary {
     return summarizeRefresh(this.jobs)
   }
 
   async syncReminders(): Promise<void> {
     try {
-      await this.reminders?.sync(this.installedApps)
+      await this.reminders?.sync([...this.installedApps, ...this.installedTvApps])
     } catch (error) {
       this.say("reminder.failed", { message: this.describe(error) }, "warn")
     }
   }
 
-  private setJob(bundleId: string, patch: Partial<RefreshJob>): void {
-    this.jobs = this.jobs.map(job => job.bundleId === bundleId ? { ...job, ...patch } : job)
+  private setJob(device: string | null, bundleId: string, patch: Partial<RefreshJob>): void {
+    this.jobs = this.jobs.map(job => job.device === device && job.bundleId === bundleId ? { ...job, ...patch } : job)
     this.notify()
   }
 
-  private failJob(bundleId: string, reason: string): void {
-    updateRefreshFailure(bundleId, reason)
-    this.setJob(bundleId, { state: "failed", reason })
+  private failJob(device: string | null, bundleId: string, reason: string): void {
+    if (device === null) updateRefreshFailure(bundleId, reason)
+    else new TvInstalledStore().setRefreshFailure(device, bundleId, reason)
+    this.setJob(device, bundleId, { state: "failed", reason })
   }
 
   private async refreshOver(device: DeviceLink, bag: Record<string, string>, targets: InstalledRecord[]): Promise<void> {
@@ -1124,16 +1409,16 @@ export class Engine {
         if (profile.applicationIdentifier !== null) renewed.push(profile.applicationIdentifier)
       },
       onStart: record => {
-        this.setJob(record.identifier, { state: "working" })
+        this.setJob(null, record.identifier, { state: "working" })
         this.say("apps.refreshing", { name: record.name })
       },
       onDone: record => {
-        this.setJob(record.identifier, { state: "done" })
+        this.setJob(null, record.identifier, { state: "done" })
         this.say("apps.refreshed", { name: record.name }, "ok")
       },
       onFailed: (record, error) => {
         const reason = this.describe(error)
-        this.failJob(record.identifier, reason)
+        this.failJob(null, record.identifier, reason)
         this.say("apps.refreshFailed", { name: record.name, message: reason }, "error")
       },
     })
@@ -1189,45 +1474,98 @@ export class Engine {
       this.say("log.busy", undefined, "warn")
       return nothing("log.busy")
     }
-    const records = this.installedApps
-    if (records.length === 0) return nothing("apps.empty")
+    const phone = this.installedApps
+    const tvStore = new TvInstalledStore()
+    const tvRecords = tvStore.list()
+    if (phone.length === 0 && tvRecords.length === 0) return nothing("apps.empty")
 
     this.checkingDevice = true
     this.notify()
-    this.say("apps.checkBegin", { count: records.length })
+    this.say("apps.checkBegin", { count: phone.length + tvRecords.length })
+    const checked: { identifier: string, state: DeviceState }[] = []
+    const failures: string[] = []
     try {
-      const plan = await deviceLinkPlan(this.context(), false, "apps.checkNeedsDevice")
-      if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
-      else this.say("apps.addressDirect", { name: plan.label })
-      const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
-      let facts: DeviceFacts
-      try {
-        facts = await this.readDevice(device)
-      } finally {
-        await device.close()
+      if (phone.length > 0) {
+        try {
+          checked.push(...await this.checkPhoneRecords(phone))
+        } catch (error) {
+          const reason = this.describe(error)
+          failures.push(reason)
+          this.say("apps.checkFailed", { message: reason }, "error")
+        }
       }
-
-      const states = records.map(record => ({
-        identifier: record.identifier,
-        state: deviceStateOf(record, facts),
-      }))
-      updateDeviceStates(states)
-      this.forgetMissing(facts.apps)
+      for (const tvUdid of [...new Set(tvRecords.map(record => record.tvUdid))]) {
+        const records = tvRecords.filter(record => record.tvUdid === tvUdid)
+        const tv = new TvRecordStore().get(tvUdid)
+        try {
+          if (tv === null) throw new StepError("install.tvNotPaired", { udid: tvUdid })
+          checked.push(...await this.checkTvRecords(tv, records))
+        } catch (error) {
+          const reason = `${tv?.name ?? tvUdid}: ${this.describe(error)}`
+          failures.push(reason)
+          this.say("apps.checkFailed", { message: reason }, "error")
+        }
+      }
       await this.syncReminders()
-      const count = (state: DeviceState) => states.filter(entry => entry.state === state).length
-      const ours = count("ours")
-      const missing = count("missing")
-      const foreign = count("foreign")
-      const stale = count("stale")
-      this.say("apps.checkDone", { ours, missing, foreign, stale }, "ok")
-      return { ok: true, total: states.length, ours, missing, foreign, stale, message: null }
-    } catch (error) {
-      const reason = this.describe(error)
-      this.say("apps.checkFailed", { message: reason }, "error")
-      return { ok: false, total: 0, ours: 0, missing: 0, foreign: 0, stale: 0, message: reason }
+      const count = (state: DeviceState) => checked.filter(entry => entry.state === state).length
+      const summary: DeviceCheckSummary = {
+        ok: failures.length === 0,
+        total: checked.length,
+        ours: count("ours"),
+        missing: count("missing"),
+        foreign: count("foreign"),
+        stale: count("stale"),
+        message: failures.length > 0 ? failures.join("; ") : null,
+      }
+      if (checked.length > 0) {
+        this.say("apps.checkDone", {
+          ours: summary.ours, missing: summary.missing, foreign: summary.foreign, stale: summary.stale,
+        }, failures.length === 0 ? "ok" : "warn")
+      }
+      return summary
     } finally {
       this.checkingDevice = false
       this.notify()
+    }
+  }
+
+  private async checkPhoneRecords(records: InstalledRecord[]): Promise<{ identifier: string, state: DeviceState }[]> {
+    const plan = await deviceLinkPlan(this.context(), false, "apps.checkNeedsDevice")
+    if (plan.kind === "rp") this.say("apps.address", { address: plan.address })
+    else this.say("apps.addressDirect", { name: plan.label })
+    const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
+    let facts: DeviceFacts
+    try {
+      facts = await this.readDevice(device)
+    } finally {
+      await device.close()
+    }
+    const states = records.map(record => ({ identifier: record.identifier, state: deviceStateOf(record, facts) }))
+    updateDeviceStates(states)
+    this.forgetMissing(facts.apps)
+    return states
+  }
+
+  private async checkTvRecords(tv: TvRecord, records: TvInstalledRecord[]): Promise<{ identifier: string, state: DeviceState }[]> {
+    const session = await openTvFor(tv, this.context())
+    try {
+      const facts = await readTvFacts(session)
+      const states = records.map(record => ({ identifier: record.identifier, state: deviceStateOf(record, facts) }))
+      const store = new TvInstalledStore()
+      store.setDeviceStates(tv.udid, states)
+      const gone = missingRecords(records, facts.apps)
+      for (const record of gone) {
+        store.forget(tv.udid, record.identifier)
+        this.say("apps.forgotten", { name: record.name })
+      }
+      const goneIds = new Set(gone.map(record => record.identifier))
+      if (gone.length > 0) {
+        this.jobs = this.jobs.filter(job => !(job.device === tv.udid && goneIds.has(job.bundleId)))
+        this.notify()
+      }
+      return states
+    } finally {
+      await session.close().catch(() => {})
     }
   }
 
@@ -1509,6 +1847,7 @@ export class Engine {
     const t0 = Date.now()
     try {
       await step.run(ctx)
+      if (id === "install" && ctx.build?.source === "import") this.discardImportedIpa()
       const seconds = ((Date.now() - t0) / 1000).toFixed(1)
       this.setState(id, "done", this.t("log.stepFinishedIn", { title: this.titleOf(step), seconds }))
       this.say("log.stepDone", { title: this.titleOf(step) }, "ok")
@@ -1528,6 +1867,8 @@ export class Engine {
     return {
       forcePairing,
       requestMoreMemory: this.requestMoreMemory,
+      customBundleId: this.customBundleId ?? undefined,
+      tvUdid: this.tvTargetUdid ?? undefined,
       cache: this.runCache ?? new RunCache(),
       ...(step === null ? {} : { progress: (update: StepProgress | null) => this.setProgress(step, update) }),
       say: (key, params, level) => this.say(key, params, level),
@@ -1577,6 +1918,10 @@ export class Engine {
         }
       }
       this.say("log.allDone", undefined, "ok")
+      if (this.stateOf("install") === "done" && this.customBundleId !== null) {
+        Storage.remove(CUSTOM_BUNDLE_KEY)
+        this.notify()
+      }
     } finally {
       this.batch -= 1
       if (this.batch === 0) this.runCache = null
@@ -1913,7 +2258,7 @@ type InstallTalk = Pick<EngineContext, "t" | "say">
 type AppLink = Pick<DeviceLink, "open">
 
 async function withInstaller<T>(device: AppLink, body: (proxy: InstallationProxy) => Promise<T>): Promise<T> {
-  const proxy = await InstallationProxy.connect(await device.open(SERVICES.installationProxy), "sideinstaller-installed")
+  const proxy = await InstallationProxy.connect(await device.open(SERVICES.installationProxy), "signet-installed")
   try {
     return await body(proxy)
   } finally {
@@ -2861,7 +3206,7 @@ export const pairStep: StepDefinition = {
       ctx.say("step.pair.publishing")
       try {
         published = await publishPairableHost({
-          info: { name: "SideInstaller", identifier: identity.identifier, model: "Mac17,7", altIrk: identity.altIrk },
+          info: { name: "Signet", identifier: identity.identifier, model: "Mac17,7", altIrk: identity.altIrk },
           port,
           includePeerToPeer: true,
         })
@@ -2964,6 +3309,7 @@ interface AppInfo {
   version: string
   name: string
   guest: boolean
+  platforms: AppPlatform[]
 }
 
 function appInfoFrom(manifest: IpaManifest): AppInfo {
@@ -2974,11 +3320,22 @@ function appInfoFrom(manifest: IpaManifest): AppInfo {
     version: manifest.version ?? "?",
     name: manifest.name ?? identifier,
     guest: manifest.guestIdentifier === SIDE_STORE_IDENTIFIER,
+    platforms: manifest.platforms,
   }
 }
 
 function sameApp(a: AppInfo, b: AppInfo): boolean {
   return a.identifier === b.identifier && a.version === b.version && a.name === b.name && a.guest === b.guest
+    && a.platforms.join(",") === b.platforms.join(",")
+}
+
+function requirePlatforms(app: AppInfo, profile: ProvisioningProfile, platform: AppPlatform): void {
+  if (app.platforms.length > 0 && !app.platforms.includes(platform)) {
+    throw new StepError("install.ipaPlatformMismatch", { platforms: app.platforms.join(", ") })
+  }
+  if (!supportsPlatform(profile, platform)) {
+    throw new StepError("install.profilePlatformMismatch", { platforms: profile.platforms.join(", ") })
+  }
 }
 
 /** The strings in a plist array, with anything else left out. */
@@ -3203,6 +3560,8 @@ interface ProvisionRequest {
   udid: string
   deviceName: string
   app: AppInfo
+  platform: AppPlatform
+  customIdentifier?: string
 }
 
 interface Provisioned {
@@ -3228,18 +3587,19 @@ function portalIdentifier(app: AppInfo, teamId: string): string {
  * archive calls itself, so it runs while the archive is still being unpacked.
  */
 async function provisionApp(ctx: EngineContext, request: ProvisionRequest): Promise<Provisioned> {
-  const { email, teamId, udid, deviceName, app } = request
+  const { email, teamId, udid, deviceName, app, platform, customIdentifier } = request
   const client = await savedPortal(ctx, email)
   if (client === null) throw new StepError("identity.noSession", { email })
+  const portalPlatform = platform === "tvOS" ? "tvos" as const : "ios" as const
 
-  const identifier = portalIdentifier(app, teamId)
+  const identifier = customIdentifier ?? portalIdentifier(app, teamId)
   const groupIdentifier = appGroupIdentifier(identifier, teamId, app.guest)
   const signing = loadOrCreateSigningKey(email).then(async ({ key, jwk }) =>
     ({ key, jwk, identity: await signingIdentityFor(ctx, client, teamId, key) }))
   signing.catch(() => {})
 
   const [registration, listing, ensuredGroup] = await Promise.all([
-    client.ensureDeviceRegistered(teamId, deviceName, udid),
+    client.ensureDeviceRegistered(teamId, deviceName, udid, portalPlatform),
     client.listAppIds(teamId),
     client.ensureAppGroup(teamId, app.name, groupIdentifier),
   ])
@@ -3266,8 +3626,9 @@ async function provisionApp(ctx: EngineContext, request: ProvisionRequest): Prom
   await client.assignAppGroup(teamId, group, appId.appIdId)
   ctx.say("install.appGroupAssigned", { appId: appId.identifier })
 
-  const reply = await client.downloadTeamProvisioningProfile(teamId, appId.appIdId)
+  const reply = await client.downloadTeamProvisioningProfile(teamId, appId.appIdId, portalPlatform)
   const profile = parseProvisioningProfile(reply.encodedProfile)
+  requirePlatforms(app, profile, platform)
   ctx.say("install.profile", { name: profile.name ?? reply.filename })
   // The profile is what the app may open, and `ALTAppGroups` has to name one it grants.
   const granted = stringList(profile.entitlements["com.apple.security.application-groups"])
@@ -3308,23 +3669,89 @@ interface InstallTracker {
 
 const INSTALL_TICK_MS = 500
 
+export type TargetKind = "iphone" | "appleTv"
+
+export interface DeviceTarget {
+  kind: TargetKind
+  platform: AppPlatform
+  udid: string
+  name: string
+  tv: TvRecord | null
+}
+
+function resolveDeviceTarget(ctx: EngineContext, directRecord: LockdownRecord | null): DeviceTarget {
+  const tvUdid = (ctx.tvUdid ?? "").trim()
+  if (tvUdid.length > 0) {
+    const tv = new TvRecordStore().get(tvUdid)
+    if (tv === null) throw new StepError("install.tvNotPaired", { udid: tvUdid })
+    return { kind: "appleTv", platform: "tvOS", udid: tv.udid, name: tv.name, tv }
+  }
+  const udid = (directRecord !== null ? directRecord.udid : (Storage.get<string>("device.udid") ?? "")).trim()
+  if (udid === "") throw new StepError("install.notPaired")
+  const name = directRecord !== null
+    ? (directRecord.deviceName.trim().length > 0 ? directRecord.deviceName.trim() : "iPhone")
+    : (Storage.get<string>("device.name") ?? "iPhone").trim()
+  return { kind: "iphone", platform: "iOS", udid, name, tv: null }
+}
+
+type InstallLink =
+  | { kind: "iphone", link: DeviceLink }
+  | { kind: "appleTv", session: Awaited<ReturnType<typeof openTvSession>> }
+
+const TV_LINK_RETRY_MS = 30_000
+
+function waitMs(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+async function openTvFor(tv: TvRecord, ctx: EngineContext): Promise<Awaited<ReturnType<typeof openTvSession>>> {
+  try {
+    return await openTvLink(tv, { onStep: message => ctx.sayRaw(message) })
+  } catch (error) {
+    if (tv.manual && tv.ip === null) throw new StepError("install.tvNotPaired", { udid: tv.udid })
+    if (error instanceof TvTunnelPortError) throw new StepError("install.tvTunnelNotFound", { ip: error.ip })
+    throw error
+  }
+}
+
+async function openTvForInstall(tv: TvRecord, ctx: EngineContext): Promise<Awaited<ReturnType<typeof openTvSession>>> {
+  try {
+    return await openTvFor(tv, ctx)
+  } catch (error) {
+    if (error instanceof StepError && error.key === "install.tvNotPaired") throw error
+    ctx.say("install.tvRetrying", undefined, "warn")
+    await waitMs(TV_LINK_RETRY_MS)
+    return openTvFor(tv, ctx)
+  }
+}
+
+function installOutcomeError(error: unknown): unknown {
+  return error instanceof InstallUnconfirmedError ? new StepError("install.unanswered") : error
+}
+
 async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<void> {
+    const customInput = ctx.customBundleId
+    const customIdentifier = customInput === undefined ? undefined : customInput.trim()
+    if (customIdentifier !== undefined && !isValidBundleIdentifier(customIdentifier)) {
+      throw new StepError("install.customIdInvalid", { id: customIdentifier })
+    }
     // What the steps before this one left behind. Each of these is a fact the person can go and fix.
     // The reflection is re-checked rather than trusted: it is the one of these that can stop being
     // true on its own, and `Connection refused` at the device link is what that looks like.
-    const plan = await deviceLinkPlan(ctx)
-    if (plan.kind === "rp") {
+    const tvRequested = (ctx.tvUdid ?? "").trim().length > 0
+    const plan = tvRequested ? null : await deviceLinkPlan(ctx)
+    if (plan !== null && plan.kind === "rp") {
       // The device's pairing listener exists only on its Wi-Fi interface. Without Wi-Fi the download
       // and the signature below would be spent before anything could reach the device.
       const link = await reflectionSnapshot()
       if (link.state === "noService" && link.wifi === false) throw new StepError("install.needsWifi")
     }
-    const directRecord = plan.kind === "lockdown" ? plan.record : null
-    const udid = (directRecord !== null ? directRecord.udid : (Storage.get<string>("device.udid") ?? "")).trim()
-    if (udid === "") throw new StepError("install.notPaired")
-    const deviceName = directRecord !== null
-      ? (directRecord.deviceName.trim().length > 0 ? directRecord.deviceName.trim() : "iPhone")
-      : (Storage.get<string>("device.name") ?? "iPhone").trim()
+    const directRecord = plan !== null && plan.kind === "lockdown" ? plan.record : null
+    const deviceTarget = resolveDeviceTarget(ctx, directRecord)
+    const udid = deviceTarget.udid
+    const deviceName = deviceTarget.name
+    const platform = deviceTarget.platform
+    const tvRecord = deviceTarget.tv
     const customCertRecord = activeCustomCert()
     const customBundle = customCertRecord !== null ? loadCustomCertificateBundle(customCertRecord.serial) : null
     const email = customBundle !== null ? customBundle.record.name : (activeAccount() ?? "")
@@ -3354,14 +3781,19 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
     // all at once: the portal needs only what the archive calls itself, the device link needs nothing
     // from either, and what signing leaves alone goes up as soon as the device link is there.
     ctx.say("install.unpacking", { path: ipaPath })
-    const preparing = prepareBundle(ipaPath, unpackDirectory(), "archive")
-    if (plan.kind === "rp") ctx.say("install.connecting", { address: plan.address })
-    else ctx.say("install.connectingDirect", { name: plan.label })
-    const linking = deviceLinkForPlan(plan, message => ctx.sayRaw(message))
-    const request = (app: AppInfo): ProvisionRequest => ({ email, teamId, udid, deviceName, app })
-    const provisionCustom = (app: AppInfo) => Promise.resolve({
+    const preparing = prepareBundle(ipaPath, unpackDirectory(), tvRecord !== null ? "tree" : "archive")
+    if (plan !== null && plan.kind === "rp") ctx.say("install.connecting", { address: plan.address })
+    else if (plan !== null) ctx.say("install.connectingDirect", { name: plan.label })
+    else ctx.say("install.connectingTv", { name: deviceName })
+    const linking: Promise<InstallLink> = tvRecord !== null
+      ? openTvForInstall(tvRecord, ctx).then(session => ({ kind: "appleTv" as const, session }))
+      : deviceLinkForPlan(plan!, message => ctx.sayRaw(message)).then(link => ({ kind: "iphone" as const, link }))
+    const request = (app: AppInfo): ProvisionRequest => ({ email, teamId, udid, deviceName, app, platform, customIdentifier })
+    const provisionCustom = async (app: AppInfo) => {
+      requirePlatforms(app, customBundle!.profile, platform)
+      return {
       client: null as PortalClient | null,
-      identifier: app.identifier,
+      identifier: customIdentifier ?? app.identifier,
       group: null as AppGroup | null,
       granted: [] as string[],
       capabilities: [] as string[],
@@ -3378,7 +3810,8 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
         },
       },
       extraChain: customBundle!.chain,
-    })
+      }
+    }
     let provisioning: Promise<{
       client: PortalClient | null
       identifier: string
@@ -3406,9 +3839,17 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
         provisioning.catch(() => {})
       }
       const provisioned = provisioning
-      const device = await linking
-      const target = { identifier: customBundle !== null ? app.identifier : portalIdentifier(app, teamId), name: app.name }
-      let replaces = await mustReplace(ctx, device, target, async () => {
+      const opened = await linking
+      if (opened.kind === "appleTv") {
+        try {
+          await preflightTvInstall(opened.session)
+        } catch (error) {
+          throw new StepError("install.tvAfcUnavailable", { message: textOf(error) })
+        }
+      }
+      const appLink: AppLink = opened.kind === "iphone" ? opened.link : { open: serviceName => opened.session.open(serviceName) }
+      const target = { identifier: customIdentifier ?? (customBundle !== null ? app.identifier : portalIdentifier(app, teamId)), name: app.name }
+      let replaces = await mustReplace(ctx, appLink, target, async () => {
         const { profile, identifier } = await provisioned
         return String(entitlementsFor(profile, identifier)["application-identifier"])
       })
@@ -3497,7 +3938,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
         }).catch((error: unknown) => { throw machOTooLarge(error, target.appPath) })
         ctx.say("install.signed", { bundles: bundleTotal, libraries: signed.libraries.length })
         if (replaces) {
-          await removeInstalled(ctx, device, { identifier, name: app.name })
+          await removeInstalled(ctx, appLink, { identifier, name: app.name })
           replaces = false
         }
         foreground = null
@@ -3507,45 +3948,58 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
 
       // 4. Hand it over, as one IPA or as a folder, whichever the device unpacks sooner.
       const deliveredAt = Date.now()
-      const delivered = await deliverApp(ipaPath, prepared, device, {
-        unpackDirectory: unpackDirectory(),
-        glue: archivePath(`glue-${Date.now()}.bin`),
-        icon: iconPath === null ? undefined : placeholderIcon(iconPath) ?? undefined,
-        handlers: {
-          sign,
-          onAttempt: (kind, shape) => {
-            sent = 0
-            planned = 0
-            lastDecile = -1
-            meter.restart()
-            ctx.say(DELIVERY_KIND[kind], { files: shape.files, megabytes: (shape.bytes / (1024 * 1024)).toFixed(1) })
-          },
-          onRetry: (next, error) => {
-            foreground = null
-            ctx.say(DELIVERY_RETRY[next], { message: textOf(error) }, "warn")
-          },
-          onUpload: trailing,
+      let delivered: { appPath: string, bundleName: string, files: number }
+      if (opened.kind === "appleTv") {
+        await sign(prepared)
+        const uploaded = await installAppOnTv(opened.session, prepared.appPath, prepared.bundleName, target.identifier, {
+          onUpload: progress => trailing(progress.bytes, progress.total),
           onInstall: reportInstall,
-          onStage: (stage: DeliveryStage) => {
-            ctx.say(DELIVERY_STAGE[stage], { seconds: ((Date.now() - deliveredAt) / 1000).toFixed(1) })
-            if (stage === "installStarted") {
+        }).catch((error: unknown) => { throw installOutcomeError(error) })
+        delivered = { appPath: prepared.appPath, bundleName: prepared.bundleName, files: uploaded.files }
+      } else {
+        delivered = await deliverApp(ipaPath, prepared, opened.link, {
+          unpackDirectory: unpackDirectory(),
+          glue: archivePath(`glue-${Date.now()}.bin`),
+          icon: iconPath === null ? undefined : placeholderIcon(iconPath) ?? undefined,
+          handlers: {
+            sign,
+            onAttempt: (kind, shape) => {
+              sent = 0
+              planned = 0
+              lastDecile = -1
+              meter.restart()
+              ctx.say(DELIVERY_KIND[kind], { files: shape.files, megabytes: (shape.bytes / (1024 * 1024)).toFixed(1) })
+            },
+            onRetry: (next, error) => {
               foreground = null
-              enterDevice()
-              reportDevice()
-              return
-            }
-            foreground = { key: "install.phase.staging" }
-            reportTransfer()
+              ctx.say(DELIVERY_RETRY[next], { message: textOf(error) }, "warn")
+            },
+            onUpload: trailing,
+            onInstall: reportInstall,
+            onStage: (stage: DeliveryStage) => {
+              ctx.say(DELIVERY_STAGE[stage], { seconds: ((Date.now() - deliveredAt) / 1000).toFixed(1) })
+              if (stage === "installStarted") {
+                foreground = null
+                enterDevice()
+                reportDevice()
+                return
+              }
+              foreground = { key: "install.phase.staging" }
+              reportTransfer()
+            },
+            onPause: paused => {
+              ctx.say(paused ? "install.paused" : "install.resumed")
+              if (tracker.timeline.phase !== "transfer") return
+              foreground = paused ? { key: "install.phase.paused" } : null
+              meter.restart()
+              reportTransfer()
+            },
           },
-          onPause: paused => {
-            ctx.say(paused ? "install.paused" : "install.resumed")
-            if (tracker.timeline.phase !== "transfer") return
-            foreground = paused ? { key: "install.phase.paused" } : null
-            meter.restart()
-            reportTransfer()
-          },
-        },
-      }).catch((error: unknown) => { throw withoutResult(error) })
+        }).catch((error: unknown) => {
+          const ready = withoutResult(error)
+          throw installOutcomeError(ready)
+        })
+      }
       const { client, identifier, group, granted, capabilities, profile, jwk, identity } = await provisioned
       const guest = app.guest
       // What the archives this step hands over are protected with: AltStore-family apps expect the
@@ -3555,7 +4009,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
 
       // What the Apps page will list: the App ID it was signed as, the profile's seven days, and the
       // group that App ID holds. Nothing reads the device for that — this is the record.
-      rememberInstalled(recordOfInstall({
+      const installFacts: InstallFacts = {
         identifier,
         name: app.name,
         version: app.version,
@@ -3569,20 +4023,23 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
         certificateExpiresAt: identity.certificate.expirationDate,
         signerKind: customBundle !== null ? "customCert" : "appleId",
         capabilities,
-      }))
+      }
+      if (opened.kind === "iphone") rememberInstalled(recordOfInstall(installFacts))
+      else new TvInstalledStore().remember(tvRecordOfInstall(udid, installFacts))
 
       // The certificate hand-off only helps a SideStore that imports it by itself; the prompting
       // kind would ask for a file password on every launch instead, so it gets nothing.
-      const importsSideconfSilently = sideStoreImportsAccountConfigSilently(delivered.appPath)
-
-      await seedPairing(device, identifier, app.name, ctx, udid, {
-        email,
-        jwk,
-        certificateDer: identity.certificateDer,
-        password: certificatePassword,
-        anisette: client?.anisette.identity ?? null,
-        importsSideconfSilently,
-      }, guest, directRecord !== null ? lockdownRecordXml() : null)
+      if (opened.kind === "iphone") {
+        const importsSideconfSilently = sideStoreImportsAccountConfigSilently(delivered.appPath)
+        await seedPairing(opened.link, identifier, app.name, ctx, udid, {
+          email,
+          jwk,
+          certificateDer: identity.certificateDer,
+          password: certificatePassword,
+          anisette: client?.anisette.identity ?? null,
+          importsSideconfSilently,
+        }, guest, directRecord !== null ? lockdownRecordXml() : null)
+      }
 
       // What the finished run's popup names, which outlives this line.
       Storage.set("install.name", app.name)
@@ -3605,13 +4062,16 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       ctx.say("install.done", { name: app.name, version: app.version }, "ok")
       // The original app's own guide ends here, and it is not decoration: iOS opens no
       // development-signed app until its certificate is trusted.
-      if (trust !== "none") {
+      if (trust !== "none" && opened.kind === "iphone") {
         ctx.say(trust === "developer" ? "install.trustDeveloper" : "install.trust", { name: app.name }, "warn")
       }
     } finally {
       const settled = await Promise.allSettled([preparing, linking, provisioning])
       const opened = settled[1]
-      if (opened.status === "fulfilled") await opened.value.close()
+      if (opened.status === "fulfilled") {
+        if (opened.value.kind === "iphone") await opened.value.link.close()
+        else await opened.value.session.close()
+      }
       removeUnpackedDirectory()
     }
 }

@@ -208,14 +208,7 @@ export class PairStore {
 
   /** The Ed25519 private key as a WebCrypto handle, for signing. */
   async signingKey(identity: HostIdentity): Promise<CryptoKey> {
-    const subtle: any = (globalThis as any).crypto.subtle
-    return subtle.importKey(
-      "jwk",
-      { kty: "OKP", crv: "Ed25519", x: toBase64Url(identity.publicKey), d: toBase64Url(identity.privateKey) },
-      { name: "Ed25519" },
-      false,
-      ["sign"],
-    )
+    return signingKeyFor(identity.publicKey, identity.privateKey)
   }
 
   /** A public key handle, for verifying a peer. */
@@ -295,6 +288,18 @@ export class PairStore {
   clear(): void {
     this.store.remove(PAIRING_FILE_KEY)
   }
+}
+
+/** An Ed25519 signing handle built from a raw key pair. */
+export async function signingKeyFor(publicKey: Bytes, privateKey: Bytes): Promise<CryptoKey> {
+  const subtle: any = (globalThis as any).crypto.subtle
+  return subtle.importKey(
+    "jwk",
+    { kty: "OKP", crv: "Ed25519", x: toBase64Url(publicKey), d: toBase64Url(privateKey) },
+    { name: "Ed25519" },
+    false,
+    ["sign"],
+  )
 }
 
 // MARK: - generation

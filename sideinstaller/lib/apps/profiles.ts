@@ -51,11 +51,13 @@ function byAge(a: ProvisioningProfile, b: ProvisioningProfile): number {
 }
 
 export function supersededProfiles(
-  profiles: readonly ProvisioningProfile[], applicationIdentifiers: readonly string[],
+  profiles: readonly ProvisioningProfile[],
+  applicationIdentifiers: readonly string[],
+  onlyLocalProfiles = true,
 ): string[] {
   return applicationIdentifiers.flatMap(applicationIdentifier => {
     const held = profiles
-      .filter(profile => profile.applicationIdentifier === applicationIdentifier && profile.plist.LocalProvision === true)
+      .filter(profile => profile.applicationIdentifier === applicationIdentifier && (!onlyLocalProfiles || profile.plist.LocalProvision === true))
       .sort(byAge)
     const newest = held.pop()
     if (newest === undefined) return []

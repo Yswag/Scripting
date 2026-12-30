@@ -41,7 +41,7 @@ async function run() {
 
   const wanted = wantedApps()
   const engine = createEngine({ t, reminders: new ExpiryReminders(systemReminders, t) })
-  const refreshable = engine.refreshableApps
+  const refreshable = [...engine.refreshableApps, ...engine.refreshableTvApps()]
   const identifiers = wanted.length === 0
     ? undefined
     : refreshable
@@ -54,7 +54,7 @@ async function run() {
     return
   }
 
-  const pending = engine.refreshApps(identifiers, { background: true })
+  const pending = engine.refreshAll(identifiers, { background: true })
   const finished = await Promise.race([
     pending,
     new Promise<null>(resolve => {

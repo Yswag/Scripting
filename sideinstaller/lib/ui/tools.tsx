@@ -13,6 +13,7 @@ import { entitlements, useEntitlements } from "./entitlement-manager"
 import { engine, useLiveTick } from "./engine"
 import { RunBar } from "./home"
 import { PairingPage } from "./pairing"
+import { useTvRecords } from "./tv-records"
 
 interface ToolEntry {
   key: string
@@ -40,6 +41,13 @@ function ToolRow({ index, entry }: { index: number, entry: ToolEntry }) {
   )
 }
 
+function pairingStatus(phone: string | null, tvs: string[]): string {
+  const tv: string = tvs.length === 0
+    ? t("tool.status.tvNotPaired")
+    : tvs.length === 1 ? tvs[0] : t("tool.status.tvCount", { count: tvs.length })
+  return `${phone ?? t("tool.status.phoneNotPaired")} · ${tv}`
+}
+
 export function ToolsPage({ onSettings, onShowInstall }: { onSettings: () => void, onShowInstall: () => void }) {
   const dismiss = Navigation.useDismiss()
   useLiveTick()
@@ -48,13 +56,14 @@ export function ToolsPage({ onSettings, onShowInstall }: { onSettings: () => voi
   useDeveloperImage()
 
   const paired = engine.pairedDevice
+  const tvs = useTvRecords()
   const image = developerImage.state
   const entries: ToolEntry[] = [
     {
       key: "pairing",
       title: t("tool.pairing"),
-      status: paired?.name ?? t("tool.status.notPaired"),
-      warn: paired === null,
+      status: pairingStatus(paired?.name ?? null, tvs.map(record => record.name)),
+      warn: paired === null && tvs.length === 0,
       destination: <PairingPage />,
     },
     {

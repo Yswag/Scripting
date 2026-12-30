@@ -4,6 +4,7 @@ import type { PairingExportFormat } from "../rpp"
 import type { Bytes } from "../util"
 import { Caption, Hairline, MARGIN, WideButton, type Palette } from "./design"
 import { engine, useLiveTick } from "./engine"
+import { AppleTvSection } from "./apple-tv"
 
 const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
 
@@ -90,8 +91,8 @@ async function exportFile(): Promise<void> {
     const data = typeof output === "string" ? Data.fromString(output) : Data.fromUint8Array(output)
     if (data === null) throw new Error("Could not encode pairing record")
     const name = lockdown
-      ? "SideInstaller-lockdown.plist"
-      : `SideInstaller-pairing.${format === "json" ? "json" : "mobiledevicepairing"}`
+      ? "Signet-lockdown.plist"
+      : `Signet-pairing.${format === "json" ? "json" : "mobiledevicepairing"}`
     await DocumentPicker.exportFiles({ files: [{ data, name }] })
   } catch (error) {
     await Dialog.alert(t("pairing.exportFailed", { message: error instanceof Error ? error.message : String(error) }))
@@ -120,6 +121,31 @@ function ActionRow({ systemImage, title, disabled, action }: { systemImage: stri
 }
 
 export function PairingPage() {
+  const segment = useObservable<"local" | "appleTv">("local")
+  const current = segment.value === "appleTv" ? "appleTv" : "local"
+  return (
+    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
+      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }}>
+        <Caption>{t("tool.pairing")}</Caption>
+        <VStack padding={{ top: 12, bottom: 24 }}>
+          <Picker
+            title={t("tool.pairing")}
+            value={current}
+            onChanged={(value: unknown) => segment.setValue(value === "appleTv" ? "appleTv" : "local")}
+            pickerStyle="segmented"
+            frame={{ maxWidth: "infinity" }}
+          >
+            <Text tag="local">{t("pairing.segment.local")}</Text>
+            <Text tag="appleTv">{t("pairing.segment.appleTv")}</Text>
+          </Picker>
+        </VStack>
+        {current === "appleTv" ? <AppleTvSection /> : <LocalPairing />}
+      </VStack>
+    </ScrollView>
+  )
+}
+
+function LocalPairing() {
   useLiveTick()
   const pressed = useObservable(false)
   const mode = engine.pairingMode
@@ -153,12 +179,10 @@ export function PairingPage() {
     ].filter(action => action.shown)
 
   return (
-    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
-      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }}>
-        <Caption>{t("tool.pairing")}</Caption>
-        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} padding={{ top: 10 }}>
-          {device?.name ?? t("tool.pairing")}
-        </Text>
+    <>
+      <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6}>
+        {device?.name ?? t("tool.pairing")}
+      </Text>
         <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={exists ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 16 }}>
           {lockdown
             ? exists ? t("pairing.lockdownReady") : t("pairing.lockdownNone")
@@ -212,7 +236,6 @@ export function PairingPage() {
           ))}
           <Hairline />
         </VStack>
-      </VStack>
-    </ScrollView>
+    </>
   )
 }

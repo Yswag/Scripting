@@ -32,14 +32,13 @@ import {
 /**
  * The directories whose children are nested code bundles.
  *
- * App extensions live under `PlugIns/`, ExtensionKit extensions under `Extensions/`, and frameworks
- * under `Frameworks/`; nothing else is a nested bundle. The reference implementation (`isideload`'s
- * `bundle.rs`) knows only the first and last, so an app shipping an ExtensionKit extension keeps that
- * extension's original identifier and the device refuses the install. A `.bundle` full of resources
- * is not one, whatever it is named: Apple seals its files with the host's envelope, and there is
- * nothing inside it to sign anyway.
+ * App extensions live under `PlugIns/`, ExtensionKit extensions under `Extensions/`, frameworks
+ * under `Frameworks/`, Watch companion apps under `Watch/` and App Clips under `AppClips/`. A
+ * candidate is only a nested bundle when its `Info.plist` names an executable that exists. A `.bundle`
+ * full of resources is not one, whatever it is named: Apple seals its files with the host's envelope,
+ * and there is nothing inside it to sign anyway.
  */
-export const CODE_BUNDLE_PARENTS = ["PlugIns", "Extensions", "Frameworks"]
+export const CODE_BUNDLE_PARENTS = ["PlugIns", "Extensions", "Frameworks", "Watch", "AppClips"]
 
 export class BundleError extends Error {
   constructor(message: string) {
@@ -97,6 +96,46 @@ export function rewriteBundleIdentifier(info: PlistDict, identifier: string): Pl
   return { ...info, CFBundleIdentifier: identifier }
 }
 
+function dictionaryOf(value: unknown): PlistDict | null {
+  if (value === null || typeof value !== "object" || Array.isArray(value) || value instanceof Date) return null
+  return value as PlistDict
+}
+
+export function rewriteNestedReferences(info: PlistDict, oldIdentifier: string, newIdentifier: string): PlistDict {
+  if (oldIdentifier === newIdentifier) return info
+  const replace = (value: string): string => value.split(oldIdentifier).join(newIdentifier)
+  let out = info
+  const writable = (): PlistDict => {
+    if (out === info) out = { ...info }
+    return out
+  }
+  const companion = info.WKCompanionAppBundleIdentifier
+  if (typeof companion === "string") {
+    const next = replace(companion)
+    if (next !== companion) writable().WKCompanionAppBundleIdentifier = next
+  }
+  const extensionInfo = dictionaryOf(info.NSExtension)
+  if (extensionInfo === null) return out
+  const attributes = dictionaryOf(extensionInfo.NSExtensionAttributes)
+  const companionApp = attributes === null ? undefined : attributes.WKAppBundleIdentifier
+  let nextExtension: PlistDict | null = null
+  if (typeof companionApp === "string") {
+    const next = replace(companionApp)
+    if (next !== companionApp) {
+      nextExtension = { ...extensionInfo, NSExtensionAttributes: { ...attributes!, WKAppBundleIdentifier: next } }
+    }
+  }
+  const documentGroup = extensionInfo.NSExtensionFileProviderDocumentGroup
+  if (typeof documentGroup === "string") {
+    const next = replace(documentGroup)
+    if (next !== documentGroup) {
+      nextExtension = { ...(nextExtension ?? extensionInfo), NSExtensionFileProviderDocumentGroup: next }
+    }
+  }
+  if (nextExtension !== null) writable().NSExtension = nextExtension
+  return out
+}
+
 /**
  * Whether a directory is a nested code bundle this signer descends into.
  *
@@ -105,7 +144,16 @@ export function rewriteBundleIdentifier(info: PlistDict, identifier: string): Pl
  * end up sealed by the host's envelope.
  */
 function isCodeBundle(parent: string, path: string): boolean {
-  return CODE_BUNDLE_PARENTS.includes(parent) && fs().existsSync(`${path}/Info.plist`)
+  if (!CODE_BUNDLE_PARENTS.includes(parent)) return false
+  const plistPath = `${path}/Info.plist`
+  if (!fs().existsSync(plistPath)) return false
+  let executable: string | undefined
+  try {
+    executable = str(readPlistFile(plistPath), "CFBundleExecutable")
+  } catch {
+    return false
+  }
+  return executable !== undefined && fs().existsSync(`${path}/${executable}`)
 }
 
 export interface BundleLayout {
@@ -391,6 +439,10 @@ const CODE_SIGNATURE_DIR = "_CodeSignature"
 interface HostContext {
   /** The identifier the host had before this run; a plugin's identifier is derived from it. */
   identifierBefore: string
+  /** The identifier the host gets in this run; nested identifiers derive from it. */
+  hostIdentifier: string
+  /** The application's original identifier, for cross-references inside nested bundles. */
+  rootIdentifierBefore: string
   /** The host's profile, copied into each extension. */
   profile: Bytes
 }
@@ -418,10 +470,12 @@ async function signOne(
 
   // An extension's identifier follows its host's; a framework keeps its own.
   const isExtension = bundlePath.endsWith(".appex")
+  const isNestedApp = host !== null && bundlePath.endsWith(".app")
+  const derivesIdentifier = isExtension || isNestedApp
   const identifier = host === null
     ? options.identifier
-    : isExtension
-      ? nestedBundleIdentifier(options.identifier, host.identifierBefore, wasIdentifier)
+    : derivesIdentifier
+      ? nestedBundleIdentifier(host.hostIdentifier, host.identifierBefore, wasIdentifier)
       : wasIdentifier
 
   // What this bundle is signed with: the profile's entitlements, cut for the identifier the *profile*
@@ -439,18 +493,19 @@ async function signOne(
   // A framework gets an empty dictionary rather than nothing, because the reference signer always
   // writes slot 5.
   const signedEntitlements: PlistDict =
-    host === null || isExtension
+    host === null || isExtension || isNestedApp
       ? entitlementsFor(options.profile, host === null ? identifier : options.identifier)
       : {}
   const profile = host === null ? options.profile.raw : host.profile
-  const carriesProfile = host === null || isExtension
+  const carriesProfile = host === null || isExtension || isNestedApp
 
   // 1. nested bundles first, so the outer envelope sees their final bytes. Each is told what its
   // host was before this run, which is what it derives its own identifier from.
+  const rootIdentifierBefore = host === null ? wasIdentifier : host.rootIdentifierBefore
   const childResults: SignedBundleResult[] = []
   for (const relative of nestedBefore) {
     childResults.push(await signOne(`${bundlePath}/${relative}`, { ...options, source }, {
-      identifierBefore: wasIdentifier, profile,
+      identifierBefore: wasIdentifier, hostIdentifier: identifier, rootIdentifierBefore, profile,
     }))
   }
   const nested: SignedBundle[] = childResults.map(result => result.signed)
@@ -463,7 +518,9 @@ async function signOne(
 
   // 3. Info.plist, because slot 1 hashes it. Written when the identifier moves, and whenever a key
   // has to go in — a framework's file keeps the bytes it shipped with either way.
-  const infoAfter = withAltAppGroups(infoBefore, options, host, isExtension)
+  const infoAfter = host === null
+    ? withAltAppGroups(infoBefore, options, host, isExtension)
+    : rewriteNestedReferences(withAltAppGroups(infoBefore, options, host, isExtension), rootIdentifierBefore, options.identifier)
   if (identifier !== wasIdentifier || infoAfter !== infoBefore) {
     writeBytes(`${bundlePath}/Info.plist`, new TextEncoder().encode(writeXml(
       identifier === wasIdentifier ? infoAfter : rewriteBundleIdentifier(infoAfter, identifier))))

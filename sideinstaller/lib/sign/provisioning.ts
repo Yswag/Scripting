@@ -6,7 +6,7 @@
 //
 // The content is read out of the CMS rather than searched for, so a profile whose signature does
 // not cover the plist it carries cannot pass as valid.
-import { Bytes, equal } from "../util"
+import { Bytes, equal, type AppPlatform } from "../util"
 import { asDict, parsePlist, str, type PlistDict, type PlistValue } from "../util"
 import { certificatePublicKey, derChildren, derContent, derRead, DerError, parseCertificateSummary } from "./asn1"
 
@@ -76,6 +76,8 @@ export interface ProvisioningProfile {
   developerCertificates: Bytes[]
   /** Device UDIDs, or null when the profile is not device-limited. */
   provisionedDevices: string[] | null
+  /** The platforms the profile lists (`Platform`), e.g. `["iOS"]` or `["tvOS"]`. */
+  platforms: string[]
 }
 
 /** Reads a profile's plist out of its signature, and pulls out the fields that matter. */
@@ -111,6 +113,11 @@ export function parseProvisioningProfile(bytes: Bytes): ProvisioningProfile {
     ? devices.filter((value): value is string => typeof value === "string")
     : null
 
+  const platformList = plist.Platform
+  const platforms = Array.isArray(platformList)
+    ? platformList.filter((value): value is string => typeof value === "string")
+    : []
+
   const expiration = plist.ExpirationDate
 
   return {
@@ -125,7 +132,14 @@ export function parseProvisioningProfile(bytes: Bytes): ProvisioningProfile {
     expirationDate: expiration instanceof Date ? expiration : null,
     developerCertificates,
     provisionedDevices,
+    platforms,
   }
+}
+
+/** Whether the profile covers a platform. An empty list is unknown and does not block. */
+export function supportsPlatform(profile: Pick<ProvisioningProfile, "platforms">, platform: AppPlatform): boolean {
+  if (profile.platforms.length === 0) return true
+  return profile.platforms.some(name => name.toLowerCase() === platform.toLowerCase())
 }
 
 /** Whether the profile has run out. A device refuses an expired profile, so this is worth checking. */

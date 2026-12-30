@@ -2,7 +2,8 @@ import { Notification } from "scripting"
 import { expiryOf, type InstalledRecord } from "./apps"
 import type { Translate } from "./engine"
 
-const KIND = "sideinstaller.expiry"
+const KIND = "signet.expiry"
+const LEGACY_KINDS: readonly string[] = ["sideinstaller.expiry"]
 const HOUR_MS = 60 * 60 * 1000
 const LEAD_MS = 48 * HOUR_MS
 const GROUP_MS = 12 * HOUR_MS
@@ -59,7 +60,7 @@ export function planReminders(records: readonly InstalledRecord[], now: Date = n
   }
   return groups.map(group => {
     const fireAt = group[0].expiresAt - LEAD_MS
-    const names = group.map(app => app.name)
+    const names = [...new Set(group.map(app => app.name))]
     return { key: `${fireAt}|${names.join("|")}`, fireAt: new Date(fireAt), expiresAt: new Date(group[0].expiresAt), names }
   })
 }
@@ -112,9 +113,13 @@ export class ExpiryReminders {
   }
 }
 
+function isOurKind(kind: unknown): boolean {
+  return kind === KIND || (typeof kind === "string" && LEGACY_KINDS.includes(kind))
+}
+
 function ours(requests: { identifier: string, content: { userInfo: Record<string, unknown> } }[]): HeldReminder[] {
   return requests
-    .filter(request => request.content.userInfo?.kind === KIND)
+    .filter(request => isOurKind(request.content.userInfo?.kind))
     .map(request => ({ identifier: request.identifier, key: String(request.content.userInfo.key ?? "") }))
 }
 

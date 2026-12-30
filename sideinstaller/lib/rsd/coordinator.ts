@@ -109,7 +109,7 @@ export function canStreamInstall(device: DeviceLink): boolean {
 }
 
 async function installedAt(device: DeviceLink, identifier: string): Promise<string | null> {
-  const proxy = await InstallationProxy.connect(await device.open(SERVICES.installationProxy), "sideinstaller-lookup")
+  const proxy = await InstallationProxy.connect(await device.open(SERVICES.installationProxy), "signet-lookup")
   try {
     const app = (await proxy.lookup([identifier]))[identifier]
     return app === undefined || app.IsPlaceholder === true || typeof app.Path !== "string" ? null : app.Path

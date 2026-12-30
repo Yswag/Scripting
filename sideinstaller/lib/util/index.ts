@@ -1,6 +1,7 @@
 // Utility functions: byte manipulation, hashing, SRP, plist encoding, key-value store, and IPA unpacking.
 
 export * from "./background"
+export * from "./bundle-id"
 export * from "./bytes"
 export * from "./crc32"
 export * from "./file"
@@ -9,6 +10,7 @@ export * from "./ipa"
 export * from "./zip-index"
 export * from "./kv"
 export * from "./plist"
+export * from "./platform"
 export * from "./python"
 export * from "./srp"
 export * from "./yield"

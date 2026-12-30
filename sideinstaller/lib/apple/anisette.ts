@@ -88,7 +88,7 @@ export async function fetchAnisetteServers(): Promise<{ servers: AnisetteServerE
     const res = await send({
       method: "GET",
       url: ANISETTE_LIST_URL,
-      headers: { "User-Agent": "SideInstaller" },
+      headers: { "User-Agent": "Signet" },
       timeoutSeconds: 15,
       label: "anisette server list",
     })

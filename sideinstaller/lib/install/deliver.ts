@@ -145,7 +145,7 @@ export async function deliverApp(
     const tail = tailOf(target, head)
     tail.catch(() => { })
 
-    const uploader = await openBundleUploader(device, "sideinstaller-staging")
+    const uploader = await openBundleUploader(device, "signet-staging")
     lent = uploader.inflates
     const kind = pick(lent)
     handlers.onAttempt?.(kind, shapeOf(target.entries, target.bundleName))

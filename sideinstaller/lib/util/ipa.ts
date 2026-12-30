@@ -9,6 +9,7 @@ import { fromBase64 } from "./bytes"
 import { crc32Files, fileSize, type FileRange } from "./file"
 import { readZipDirectory, type ZipEntry } from "./zip-index"
 import { asDict, parsePlist, str, type PlistDict } from "./plist"
+import { platformFromInfoName, type AppPlatform } from "./platform"
 import { pythonHeld, pythonHosted, runPython, type PythonRunner } from "./python"
 
 export interface IpaManifest {
@@ -16,6 +17,20 @@ export interface IpaManifest {
   version: string | null
   name: string | null
   guestIdentifier: string | null
+  platforms: AppPlatform[]
+}
+
+export function platformsOfInfoPlist(info: PlistDict): AppPlatform[] {
+  const platforms: AppPlatform[] = []
+  const add = (name: unknown): void => {
+    if (typeof name !== "string") return
+    const platform = platformFromInfoName(name)
+    if (platform !== null && !platforms.includes(platform)) platforms.push(platform)
+  }
+  const supported = info.CFBundleSupportedPlatforms
+  if (Array.isArray(supported)) supported.forEach(add)
+  if (platforms.length === 0) add(info.DTPlatformName)
+  return platforms
 }
 
 export const SIDE_STORE_GUEST_INFO = "Frameworks/SideStoreApp.framework/Info.plist"
@@ -26,6 +41,7 @@ export function manifestFromPlists(info: PlistDict, guest: PlistDict | null): Ip
     version: str(info, "CFBundleShortVersionString") ?? null,
     name: str(info, "CFBundleDisplayName") ?? str(info, "CFBundleName") ?? null,
     guestIdentifier: guest === null ? null : str(guest, "CFBundleIdentifier") ?? null,
+    platforms: platformsOfInfoPlist(info),
   }
 }
 
@@ -115,7 +131,7 @@ function fm(): any {
 
 /** Everything this app writes under `tmp` lives here, so one sweep can reclaim all of it. */
 export function temporaryRoot(): string {
-  return `${fm().temporaryDirectory}/sideinstaller`
+  return `${fm().temporaryDirectory}/signet`
 }
 
 export function unpackDirectory(): string {
@@ -147,6 +163,7 @@ export function removeUnpackedDirectory(): void {
 }
 
 const LEGACY_NAMES = [
+  "sideinstaller",
   "sideinstaller-install", "sideinstaller-describe-test", "sideinstaller-short-test",
   "sideinstaller-stager-test", "sideinstaller-uploader-test.bin",
 ]

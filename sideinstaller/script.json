@@ -13,16 +13,16 @@
   },
   "permissions" : null,
   "runInApp" : true,
-  "version" : "0.5.7",
+  "version" : "0.6.0",
   "localizedDescriptions" : {
     "de" : "",
     "fr" : "",
-    "zh" : "",
+    "zh" : "直接在 iPhone 與 Apple TV 上簽名、安裝與刷新 IPA 應用程式。",
     "pt" : "",
     "ja" : "",
     "ru" : "",
     "it" : "",
-    "en" : "",
+    "en" : "Sign, install, and refresh IPA apps directly on iPhone and Apple TV.",
     "es" : ""
   },
   "name" : "SideInstaller",
@@ -32,15 +32,15 @@
   "remoteDefinitionId" : null,
   "color" : "#0A84FF",
   "localizedNames" : {
-    "ru" : "",
-    "en" : "",
-    "de" : "",
-    "zh" : "",
-    "it" : "",
-    "pt" : "",
-    "fr" : "",
-    "ja" : "",
-    "es" : ""
+    "ru" : "Signet",
+    "en" : "Signet",
+    "de" : "Signet",
+    "zh" : "Signet",
+    "it" : "Signet",
+    "pt" : "Signet",
+    "fr" : "Signet",
+    "ja" : "Signet",
+    "es" : "Signet"
   },
-  "description" : "Sign in with an Apple ID and install SideStore directly on this iPhone. Inspired by SideInstaller by FrizzleM."
+  "description" : "Sign, install, and refresh IPA apps directly on iPhone and Apple TV."
 }

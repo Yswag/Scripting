@@ -546,7 +546,7 @@ export async function publishMdnsService(
   const hostMatch = mdnsHostMatch(service)
 
   const store = manager()
-  const directory = `${store.temporaryDirectory}/sideinstaller`
+  const directory = `${store.temporaryDirectory}/signet`
   if (store.existsSync(directory) !== true) store.createDirectorySync(directory, true)
   stopStaleResponders(store, directory)
   const stem = `${directory}/mdns-${Date.now()}-${Math.floor(Math.random() * 1_000_000)}`

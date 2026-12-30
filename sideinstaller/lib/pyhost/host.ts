@@ -1604,7 +1604,7 @@ def direct_tls(field, raw):
     return tls
 
 def direct_heartbeat(lockdown, field, ip):
-    attrs = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartService", "Service": "com.apple.mobile.heartbeat"})
+    attrs = direct_talk(lockdown, {"Label": "Signet", "Request": "StartService", "Service": "com.apple.mobile.heartbeat"})
     if not isinstance(attrs.get("Port"), int):
         raise RuntimeError("heartbeat: %s" % attrs.get("Error", "the device did not start the heartbeat"))
     raw = direct_mapped(ip, attrs["Port"])
@@ -1861,7 +1861,7 @@ def direct_tls_read_exact(tls, remote, scratch, view, count, seconds=10):
     return bytes(out)
 
 def direct_tunnel_socket(lockdown, field, ip):
-    attrs = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartService", "Service": "com.apple.internal.devicecompute.CoreDeviceProxy"})
+    attrs = direct_talk(lockdown, {"Label": "Signet", "Request": "StartService", "Service": "com.apple.internal.devicecompute.CoreDeviceProxy"})
     if not isinstance(attrs.get("Port"), int):
         raise RuntimeError("CoreDeviceProxy: %s" % attrs.get("Error", "the device did not start the service"))
     raw = direct_mapped(ip, attrs["Port"])
@@ -1897,7 +1897,7 @@ def direct_tunnel_socket(lockdown, field, ip):
 def direct_session(field, ip):
     lockdown = direct_mapped(ip, 62078)
     try:
-        session = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartSession", "HostID": field["hostId"], "SystemBUID": field["systemBuid"]})
+        session = direct_talk(lockdown, {"Label": "Signet", "Request": "StartSession", "HostID": field["hostId"], "SystemBUID": field["systemBuid"]})
         if not session.get("SessionID"):
             raise RuntimeError("lockdownd: %s" % session.get("Error", "the device did not open a session"))
         return direct_tls(field, lockdown) if session.get("EnableSessionSSL", False) else lockdown
@@ -1908,7 +1908,7 @@ def direct_session(field, ip):
 def direct_afc_socket(field, ip):
     lockdown = direct_session(field, ip)
     try:
-        attrs = direct_talk(lockdown, {"Label": "SideInstaller", "Request": "StartService", "Service": "com.apple.afc"})
+        attrs = direct_talk(lockdown, {"Label": "Signet", "Request": "StartService", "Service": "com.apple.afc"})
         if not isinstance(attrs.get("Port"), int):
             raise RuntimeError("afc: %s" % attrs.get("Error", "the device did not start the service"))
         if not attrs.get("EnableServiceSSL", False):
@@ -2016,7 +2016,7 @@ def direct_probe(field):
         sock = None
         try:
             sock = direct_mapped(ip, 62078, timeout=3)
-            answer = direct_talk(sock, {"Label": "SideInstaller", "Request": "StartSession", "HostID": field.get("hostId", ""), "SystemBUID": field.get("systemBuid", "")})
+            answer = direct_talk(sock, {"Label": "Signet", "Request": "StartSession", "HostID": field.get("hostId", ""), "SystemBUID": field.get("systemBuid", "")})
             if answer.get("SessionID"):
                 return {"ok": True, "state": "active", "interface": kind, "hasInterface": True}
             if answer.get("Error") == "InvalidHostID":

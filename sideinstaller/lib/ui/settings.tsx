@@ -212,7 +212,7 @@ export function SettingsPage() {
       const started = await startReflector()
       const data = Data.fromString(started.config)
       if (data === null) throw new Error(t("settings.connection.reflectorFailed", { message: "encode" }))
-      await DocumentPicker.exportFiles({ files: [{ data, name: "SideInstaller-wireguard.conf" }] })
+      await DocumentPicker.exportFiles({ files: [{ data, name: "Signet-wireguard.conf" }] })
     } catch (error) {
       await Dialog.alert(t("settings.connection.reflectorFailed", { message: error instanceof Error ? error.message : String(error) }))
     }
@@ -375,7 +375,7 @@ export function SettingsPage() {
         <Section
           footer={
             <VStack frame={{ maxWidth: "infinity" }} padding={{ top: 20, bottom: 24 }}>
-              <Caption>{`${Script.metadata.name || "SideInstaller"} ${Script.metadata.version || ""}`}</Caption>
+              <Caption>{`${t("app.title")} ${Script.metadata.version || ""}`}</Caption>
             </VStack>
           }
         >

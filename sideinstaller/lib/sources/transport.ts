@@ -8,7 +8,7 @@ const HEAD_TIMEOUT = 5
 
 async function request(url: string, timeout: number): Promise<any> {
   return await fetch(url, {
-    headers: { Accept: "application/json", "User-Agent": "SideInstaller" },
+    headers: { Accept: "application/json", "User-Agent": "Signet" },
     timeout,
     debugLabel: "source",
   })

@@ -88,7 +88,7 @@ export async function installStaged(
 
 export async function removeStaged(device: DeviceLink, remote: string): Promise<void> {
   try {
-    const cleanup = await openBundleUploader(device, "sideinstaller-cleanup")
+    const cleanup = await openBundleUploader(device, "signet-cleanup")
     try {
       if (await cleanup.exists(remote)) await cleanup.removeTree(remote)
     } finally {

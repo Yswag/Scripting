@@ -22,7 +22,7 @@ export async function mountedImageTypes(link: DeviceLink): Promise<string[]> {
 
   const stream = await link.open(IMAGE_MOUNTER_SERVICE)
   try {
-    await rsdCheckin(stream, "sideinstaller-ddi")
+    await rsdCheckin(stream, "signet-ddi")
     const plists = new PlistStream(stream)
     await plists.send({ Command: "CopyDevices" })
 

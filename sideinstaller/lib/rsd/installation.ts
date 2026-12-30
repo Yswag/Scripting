@@ -73,8 +73,17 @@ function failureFrom(dict: PlistDict): string | null {
 
 /** The install command, with the one option this project passes. */
 export function installCommand(packagePath: string): PlistDict {
+  return packageCommand("Install", packagePath)
+}
+
+/** Replaces an app that is already installed under the same bundle identifier. */
+export function upgradeCommand(packagePath: string): PlistDict {
+  return packageCommand("Upgrade", packagePath)
+}
+
+function packageCommand(command: string, packagePath: string): PlistDict {
   return {
-    Command: "Install",
+    Command: command,
     ClientOptions: { PackageType: "Developer" },
     PackagePath: packagePath,
   }
@@ -103,6 +112,14 @@ export function stagingPath(bundleName: string): string {
   return `/PublicStaging/${trimmed}`
 }
 
+/** The upload finished and the install was requested, but no result came back. */
+export class InstallUnconfirmedError extends Error {
+  constructor(detail: string) {
+    super(detail)
+    this.name = "InstallUnconfirmedError"
+  }
+}
+
 export class InstallationProxy {
   private readonly plists: PlistStream
 
@@ -125,19 +142,33 @@ export class InstallationProxy {
    * says it is done or reports an error.
    */
   async install(packagePath: string, options: InstallOptions = {}): Promise<void> {
-    await this.follow(installCommand(packagePath), options)
+    await this.follow(installCommand(packagePath), options, true)
+  }
+
+  /** Replaces an app already on the device, streaming progress the same way. */
+  async upgrade(packagePath: string, options: InstallOptions = {}): Promise<void> {
+    await this.follow(upgradeCommand(packagePath), options, true)
   }
 
   async uninstall(bundleId: string): Promise<void> {
     await this.follow(uninstallCommand(bundleId))
   }
 
-  private async follow(command: PlistDict, options: InstallOptions = {}): Promise<void> {
+  private async follow(command: PlistDict, options: InstallOptions = {}, installing = false): Promise<void> {
     await this.plists.send(command)
 
     for (;;) {
-      const dict = await this.plists.receive()
-      if (dict === null) throw new Error("installation_proxy: the device closed before reporting a result")
+      let dict: PlistDict | null
+      try {
+        dict = await this.plists.receive()
+      } catch (error) {
+        if (!installing) throw error
+        throw new InstallUnconfirmedError(`installation_proxy: the install result was not confirmed (${error instanceof Error ? error.message : String(error)})`)
+      }
+      if (dict === null) {
+        if (installing) throw new InstallUnconfirmedError("installation_proxy: the device closed before confirming the installation")
+        throw new Error("installation_proxy: the device closed before reporting a result")
+      }
 
       const status = readInstallStatus(dict)
       options.onProgress?.({ percent: status.percent, status: status.status })

@@ -57,7 +57,7 @@ export async function updatePlist(
   }
 
   edit(plist)
-  const staging = `${remotePath}.sideinstaller`
+  const staging = `${remotePath}.signet`
   const written = await writeVerified(afc, staging, writeBinaryPlist(plist))
   await afc.rename(staging, remotePath)
   return written

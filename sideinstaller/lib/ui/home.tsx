@@ -1,65 +1,31 @@
 import {
-  Button, HStack, Image, Menu, Navigation, NavigationStack, Picker, Rectangle, RoundedRectangle, ScrollView, Spacer, Text,
-  Toggle, Toolbar, ToolbarItem, VStack, ZStack, useColorScheme, useEffect, useObservable,
+  Button, Divider, HStack, Image, Menu, Navigation, NavigationStack, Picker, Rectangle, RoundedRectangle, ScrollView, Spacer, Text,
+  TextField, Toggle, Toolbar, ToolbarItem, VStack, ZStack, useEffect, useObservable,
   type Color,
 } from "scripting"
 import { reflectionSnapshot, type ReflectionSnapshot, type StepDefinition } from "../engine"
+import { probeTvLink, type TvLinkState, type TvRecord } from "../atv"
 import {
   INSTALL_SOURCES, RELEASE_CHANNELS, channelName, displayName as buildName, versionMenuTitle, versionTitle,
   type InstallSource, type ReleaseChannel,
 } from "../builds"
 import { t, type TranslationKey } from "../i18n"
-import { importedArchivePath } from "../util"
-import { AppIcon, Caption, Hairline, MARGIN, Readout, WideButton, paletteOf, squircle, type Palette, type ReadoutCell } from "./design"
-import { extractIpaIcon } from "../icons"
+import { isValidBundleIdentifier } from "../util"
+import { AppIcon, Caption, Hairline, MARGIN, Readout, WideButton, usePalette, type ReadoutCell } from "./design"
+import { AppIdsSheet } from "./app-ids"
 import { BUILD_LOOK } from "./app-icons"
+import { AppleTvPage } from "./apple-tv"
 import { engine, milestoneDismissed, useLiveTick, useProgressTick } from "./engine"
+import { ImportPlate } from "./import-plate"
+import { PLATE_ICON, Plate, PlateCornerLabel } from "./plate"
 import { STAGE_LABEL, currentStepOf, installIdentity as identity, runProgress, stoppedStepOf } from "./stage"
-
-type Plate = InstallSource | "import"
-
-const PLATES: Plate[] = [...INSTALL_SOURCES, "import"]
+import { useTvRecords } from "./tv-records"
 
 const SWAP = Animation.smooth({ duration: 0.45 })
 
 const STAGE_IN = Transition.opacity().combined(Transition.scale(0.96, { x: 0.5, y: 0 }))
 
 const SETTLE = Transition.opacity().combined(Transition.move("bottom"))
-
-function usePalette(tint: string | undefined): Palette {
-  const scheme = useColorScheme()
-  return paletteOf(tint, scheme === "dark" ? "dark" : "light")
-}
-
-let importing = false
-
-async function importIpa(): Promise<void> {
-  if (importing || engine.isRunning) return
-  importing = true
-  try {
-    const [path] = await DocumentPicker.pickFiles({ types: ["public.data"], allowsMultipleSelection: false })
-    if (path === undefined || engine.isRunning) return
-    const name = path.split("/").pop() ?? ""
-    if (!/\.ipa$/i.test(name)) {
-      await Dialog.alert(t("install.importWrongExtension", { name }))
-      return
-    }
-    const copy = importedArchivePath(Date.now())
-    await FileManager.copyFile(path, copy)
-    const stat = FileManager.statSync(copy)
-    if (stat.size <= 0) {
-      FileManager.removeSync(copy)
-      await Dialog.alert(t("install.importInvalid"))
-      return
-    }
-    if (engine.isRunning || engine.installSource !== "import") FileManager.removeSync(copy)
-    else engine.setImportedIpa({ path: copy, bytes: stat.size }, name, (await extractIpaIcon(copy))?.path ?? null)
-  } catch (error) {
-    await Dialog.alert(t("install.importFailed", { message: error instanceof Error ? error.message : String(error) }))
-  } finally {
-    importing = false
-  }
-}
 
 function RunStage({ onClose }: { onClose: () => void }) {
   useLiveTick()
@@ -182,12 +148,30 @@ function heroStatus(link: ReflectionSnapshot): { key: TranslationKey, color: Col
   return { key: "home.status.ready", color: "tertiaryLabel" }
 }
 
-function readoutCells(link: ReflectionSnapshot, onSettings: () => void): ReadoutCell[] {
+function tvLinkKey(state: TvLinkState | "checking"): TranslationKey {
+  if (state === "active") return "home.status.ready"
+  if (state === "off") return "home.status.offline"
+  if (state === "checking") return "home.status.checking"
+  return "home.link.unknown"
+}
+
+function tvHeroStatus(state: TvLinkState | "checking"): { key: TranslationKey, color: Color } {
+  if (stoppedStepOf(engine.steps) !== null) return { key: "home.status.attention", color: "systemOrange" }
+  if (engine.activeSigner === null) return { key: "home.status.signedOut", color: "systemOrange" }
+  if (state === "off") return { key: "home.status.offline", color: "systemRed" }
+  return { key: tvLinkKey(state), color: "tertiaryLabel" }
+}
+
+export function LinkStatus({ link, tv }: { link: ReflectionSnapshot, tv: TvLinkState | "checking" | null }) {
+  const warn = tv === null ? link.state === "off" || link.state === "noService" : tv === "off"
+  return <Caption color={warn ? "systemOrange" : "tertiaryLabel"}>{t(tv === null ? linkKey(link) : "home.link.direct")}</Caption>
+}
+
+function readoutCells(onSettings: () => void, onAppIds: () => void): ReadoutCell[] {
   const custom = engine.activeCustomCertificate
   if (custom !== null) {
     return [
-      { label: t("home.cell.link"), value: t(linkKey(link)), warn: link.state !== "active" },
-      { label: t("home.cell.signer"), value: custom.name, warn: false, action: onSettings },
+      { label: t("home.cell.signer"), value: custom.name, warn: false, fills: true, action: onSettings },
       { label: t("home.cell.appIds"), value: t("home.quota.unlimited"), warn: false },
     ]
   }
@@ -196,13 +180,12 @@ function readoutCells(link: ReflectionSnapshot, onSettings: () => void): Readout
   const used = quota?.used ?? engine.activeAccountAppsCount
   const limit = quota?.total ?? 3
   return [
-    { label: t("home.cell.link"), value: t(linkKey(link)), warn: link.state !== "active" },
-    { label: t("home.cell.account"), value: account ?? t("home.notSignedIn"), warn: account === null, action: onSettings },
+    { label: t("home.cell.account"), value: account ?? t("home.notSignedIn"), warn: account === null, fills: true, action: onSettings },
     {
       label: t("home.cell.appIds"),
       value: `${used} / ${limit}`,
       warn: used >= limit,
-      action: account === null ? undefined : () => { void engine.refreshAppIdQuota() },
+      action: account === null ? undefined : onAppIds,
     },
   ]
 }
@@ -221,10 +204,7 @@ function VersionMenu({ source, disabled }: { source: InstallSource, disabled: bo
     const loading = engine.catalogLoading === source
     return (
       <Button action={() => { void engine.loadCatalog(source, true) }} buttonStyle="plain" disabled={loading}>
-        <HStack spacing={4} contentShape="rect" padding={{ vertical: 4, leading: 8 }}>
-          <Caption>{loading ? "···" : "—"}</Caption>
-          {loading ? null : <Image systemName="arrow.clockwise" font={9} fontWeight="bold" foregroundStyle="tertiaryLabel" />}
-        </HStack>
+        <PlateCornerLabel title={loading ? "···" : "—"} systemImage={loading ? undefined : "arrow.clockwise"} />
       </Button>
     )
   }
@@ -233,12 +213,7 @@ function VersionMenu({ source, disabled }: { source: InstallSource, disabled: bo
   return (
     <Menu
       disabled={disabled}
-      label={
-        <HStack spacing={4} contentShape="rect" padding={{ vertical: 4, leading: 8 }}>
-          <Caption color={picked !== undefined ? "label" : "secondaryLabel"}>{label}</Caption>
-          <Image systemName="chevron.down" font={9} fontWeight="bold" foregroundStyle="tertiaryLabel" />
-        </HStack>
-      }
+      label={<PlateCornerLabel title={label} systemImage="chevron.down" strong={picked !== undefined} />}
     >
       <Picker
         key={`${source}|${channel}|${others.length}|${latest?.tag ?? ""}`}
@@ -259,66 +234,24 @@ function VersionMenu({ source, disabled }: { source: InstallSource, disabled: bo
   )
 }
 
-function ImportArtwork({ size }: { size: number }) {
-  return (
-    <ZStack frame={{ width: size, height: size }} clipShape={squircle(size)}>
-      <RoundedRectangle cornerRadius={size * 0.225} style="continuous" fill="secondarySystemFill" />
-      <Image systemName="doc.zipper" font={size * 0.4} fontWeight="regular" foregroundStyle="secondaryLabel" />
-    </ZStack>
-  )
-}
-
-function PlateView({ kind, disabled, onRun }: { kind: Plate, disabled: boolean, onRun: () => void }) {
+function BuildPlate({ source, disabled, onRun }: { source: InstallSource, disabled: boolean, onRun: () => void }) {
   useLiveTick()
-  const look = kind === "import" ? undefined : BUILD_LOOK[kind]
-  const palette = usePalette(look?.tint)
-  const importReady = engine.installSource === "import" && engine.importedFileName !== null
-  const ready = kind !== "import" || importReady
-  const name = kind === "import" ? t("install.import") : buildName(kind)
-  const note = kind === "import"
-    ? (importReady ? engine.importedFileName ?? "" : t("home.plate.import"))
-    : t(BUILD_LOOK[kind].note)
-
-  const act = () => {
-    if (kind === "import" && !importReady) {
-      engine.setInstallSource("import")
-      void importIpa()
-      return
-    }
-    engine.setInstallSource(kind)
+  const look = BUILD_LOOK[source]
+  const palette = usePalette(look.tint)
+  const name: string = buildName(source)
+  const install = (): void => {
+    engine.setInstallSource(source)
     onRun()
   }
-
   return (
-    <VStack
-      alignment="leading"
-      spacing={0}
-      padding={22}
-      frame={{ height: 300 }}
-      background={
-        <RoundedRectangle
-          cornerRadius={30}
-          style="continuous"
-          fill={kind === "import" ? "secondarySystemFill" : palette.fill}
-          opacity={kind === "import" ? 0.6 : 0.1}
-        />
-      }
-      containerRelativeFrame={{ axes: "horizontal", count: 10, span: 9, spacing: 14 }}
-    >
-      <HStack alignment="top">
-        {look !== undefined
-          ? <AppIcon url={look.icon} name={name} size={76} />
-          : importReady && engine.importedIcon !== null
-            ? <AppIcon file={engine.importedIcon} name={engine.importedFileName ?? name} size={76} />
-            : <ImportArtwork size={76} />}
-        <Spacer />
-        {kind === "import" ? null : <VersionMenu source={kind} disabled={disabled} />}
-      </HStack>
-      <Spacer />
-      <Text font={28} fontWeight="bold" kerning={-0.6} lineLimit={2} minScaleFactor={0.7}>{name}</Text>
-      <Text font="subheadline" foregroundStyle="secondaryLabel" lineLimit={2} truncationMode="middle" padding={{ top: 4, bottom: 18 }}>{note}</Text>
-      <WideButton title={ready ? t("detail.install") : t("home.import.choose")} palette={palette} disabled={disabled} action={act} />
-    </VStack>
+    <Plate
+      palette={palette}
+      artwork={<AppIcon url={look.icon} name={name} size={PLATE_ICON} />}
+      corner={<VersionMenu source={source} disabled={disabled} />}
+      name={name}
+      note={t(look.note)}
+      button={<WideButton title={t("detail.install")} palette={palette} disabled={disabled} action={install} />}
+    />
   )
 }
 
@@ -503,11 +436,98 @@ function useLink(): ReflectionSnapshot {
   return link.value ?? UNKNOWN_LINK
 }
 
+function useTvLink(tv: TvRecord | null): TvLinkState | "checking" {
+  const link = useObservable<TvLinkState | "checking">("checking")
+  const signature = tv === null ? "" : `${tv.udid}|${tv.ip ?? ""}|${tv.port ?? ""}|${tv.manual}`
+  useEffect(() => {
+    if (tv === null) return
+    let live = true
+    let checking = false
+    let ticks = 0
+    link.setValue("checking")
+    const check = async () => {
+      if (checking || engine.isRunning) return
+      checking = true
+      try {
+        const next = await probeTvLink(tv)
+        if (live) link.setValue(next)
+      } finally {
+        checking = false
+      }
+    }
+    void check()
+    const timer = setInterval(() => {
+      ticks += 1
+      if (ticks % 5 === 0) void check()
+    }, 1000)
+    const device: any = (globalThis as any).Device
+    const onNetworkChange = () => { void check() }
+    try { device?.addNetworkChangeListener?.(onNetworkChange) } catch { }
+    return () => {
+      live = false
+      clearInterval(timer)
+      try { device?.removeNetworkChangeListener?.(onNetworkChange) } catch { }
+    }
+  }, [signature])
+  return link.value ?? "checking"
+}
+
+function InstallOptions({ disabled }: { disabled: boolean }) {
+  useLiveTick()
+  const custom = engine.customBundleId
+  const showMoreMemory = engine.activeCustomCertificate === null
+  return (
+    <VStack spacing={0} padding={{ horizontal: MARGIN, top: 22 }}>
+      <Toggle
+        title={t("install.customBundleId")}
+        value={custom !== null}
+        onChanged={(on: boolean) => engine.setCustomBundleId(on ? "" : null)}
+        disabled={disabled}
+        font="subheadline"
+        padding={{ vertical: 8 }}
+      />
+      {custom !== null
+        ? (
+          <HStack spacing={12} padding={{ vertical: 8 }}>
+            <Text font="subheadline" foregroundStyle="secondaryLabel">{t("install.customBundleId.label")}</Text>
+            <TextField
+              title=""
+              value={custom}
+              multilineTextAlignment="trailing"
+              fontDesign="monospaced"
+              autocorrectionDisabled
+              textInputAutocapitalization="never"
+              foregroundStyle={custom.length === 0 || isValidBundleIdentifier(custom) ? "label" : "systemRed"}
+              onChanged={(value: string) => engine.setCustomBundleId(value)}
+              disabled={disabled}
+            />
+          </HStack>
+        )
+        : null}
+      {showMoreMemory
+        ? (
+          <Toggle
+            title={t("install.moreMemory")}
+            value={engine.requestMoreMemory}
+            onChanged={(on: boolean) => engine.setRequestMoreMemory(on)}
+            disabled={disabled}
+            font="subheadline"
+            padding={{ vertical: 8 }}
+          />
+        )
+        : null}
+    </VStack>
+  )
+}
+
 export function HomePage({ onSettings }: { onSettings: () => void }) {
   const dismiss = Navigation.useDismiss()
   useLiveTick()
   const link = useLink()
   const stageDismissed = useObservable(false)
+  const addingTv = useObservable(false)
+  const showingAppIds = useObservable(false)
+  const milestone = milestoneNow()
 
   useEffect(() => {
     void (async () => {
@@ -515,18 +535,30 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
     })()
   }, [])
 
+  useEffect(() => {
+    if (milestone !== null) showingAppIds.setValue(false)
+  }, [milestone])
+
   const steps = engine.steps
   const running = engine.isRunning
   const allDone = steps.length > 0 && engine.doneCount === steps.length
   const stopped = stoppedStepOf(steps)
   const showStage = running || (stageDismissed.value !== true && (engine.doneCount > 0 || stopped !== null))
-  const status = heroStatus(link)
+  const tvRecords = useTvRecords()
+  const targetUdid = engine.tvTargetUdid
+  const targetRecord = targetUdid === null ? null : tvRecords.find(record => record.udid === targetUdid) ?? null
+  const tvLink = useTvLink(targetRecord)
+  const status = targetRecord !== null ? tvHeroStatus(tvLink) : heroStatus(link)
 
   const run = () => {
     withAnimation(SWAP, () => {
       stageDismissed.setValue(false)
       void engine.runAll()
     })
+  }
+  const targetPairedTv = (record: TvRecord): void => {
+    engine.setTvTargetUdid(record.udid)
+    addingTv.setValue(false)
   }
   const closeStage = () => {
     withAnimation(SWAP, () => {
@@ -540,6 +572,16 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
       <ScrollView
         navigationTitle=""
         navigationBarTitleDisplayMode="inline"
+        sheet={{
+          isPresented: showingAppIds.value === true && milestone === null,
+          onChanged: (open: boolean) => showingAppIds.setValue(open),
+          content: <AppIdsSheet />,
+        }}
+        navigationDestination={{
+          isPresented: addingTv.value === true,
+          onChanged: (open: boolean) => addingTv.setValue(open),
+          content: <AppleTvPage onPaired={targetPairedTv} />,
+        }}
         toolbar={
           <Toolbar>
             <ToolbarItem placement="topBarLeading">
@@ -553,7 +595,11 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
       >
         <VStack alignment="leading" spacing={0} padding={{ bottom: 40 }}>
           <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN }} animation={{ animation: SWAP, value: showStage }}>
-            <Caption>{t("app.title")}</Caption>
+            <HStack spacing={12}>
+              <Caption>{t("app.title")}</Caption>
+              <Spacer />
+              <LinkStatus link={link} tv={targetRecord !== null ? tvLink : null} />
+            </HStack>
             {showStage
               ? (
                 <VStack key="stage" padding={{ top: 28, bottom: 28 }} transition={STAGE_IN}>
@@ -562,15 +608,39 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
               )
               : (
                 <VStack key="hero" alignment="leading" spacing={0} padding={{ top: 10, bottom: 22 }} transition={STAGE_IN}>
-                  <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6}>
-                    {engine.pairedDevice?.name ?? "iPhone"}
-                  </Text>
+                  <Menu
+                    disabled={running}
+                    label={
+                      <HStack alignment="firstTextBaseline" spacing={8} contentShape="rect">
+                        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle="label">
+                          {targetRecord !== null ? targetRecord.name : engine.pairedDevice?.name ?? "iPhone"}
+                        </Text>
+                        <Image systemName="chevron.down" font={20} fontWeight="bold" foregroundStyle="tertiaryLabel" />
+                      </HStack>
+                    }
+                  >
+                    <Picker
+                      key={`${targetUdid ?? ""}|${tvRecords.map(record => record.udid).join(",")}`}
+                      title={t("install.target")}
+                      pickerStyle="inline"
+                      value={targetRecord !== null ? targetUdid ?? "" : ""}
+                      onChanged={(value: unknown) => {
+                        const udid = String(value)
+                        engine.setTvTargetUdid(udid.length === 0 ? null : udid)
+                      }}
+                    >
+                      <Text tag="">{engine.pairedDevice?.name ?? t("install.target.thisDevice")}</Text>
+                      {tvRecords.map(record => <Text key={record.udid} tag={record.udid}>{record.name}</Text>)}
+                    </Picker>
+                    <Divider />
+                    <Button title={t("install.target.addAppleTv")} systemImage="plus" action={() => addingTv.setValue(true)} />
+                  </Menu>
                   <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={status.color}>
                     {t(status.key)}
                   </Text>
                 </VStack>
               )}
-            <Readout cells={readoutCells(link, onSettings)} />
+            <Readout cells={readoutCells(onSettings, () => showingAppIds.setValue(true))} />
             <HStack padding={{ top: 34, bottom: 14 }}>
               <Text font="title2" fontWeight="bold" kerning={-0.4}>{t("stage.install")}</Text>
               <Spacer />
@@ -588,25 +658,11 @@ export function HomePage({ onSettings }: { onSettings: () => void }) {
           </VStack>
           <ScrollView axes="horizontal" scrollIndicator="hidden" scrollTargetBehavior="viewAligned" contentMargins={{ edges: "horizontal", insets: MARGIN }}>
             <HStack spacing={14} scrollTargetLayout>
-              {PLATES.map(kind => <PlateView key={kind} kind={kind} disabled={running} onRun={run} />)}
+              <ImportPlate key="import" disabled={running} onRun={run} />
+              {INSTALL_SOURCES.map(source => <BuildPlate key={source} source={source} disabled={running} onRun={run} />)}
             </HStack>
           </ScrollView>
-          {engine.activeCustomCertificate === null
-            ? (
-              <VStack spacing={0} padding={{ horizontal: MARGIN, top: 28 }}>
-                <Hairline />
-                <Toggle
-                  title={t("install.moreMemory")}
-                  value={engine.requestMoreMemory}
-                  onChanged={(on: boolean) => engine.setRequestMoreMemory(on)}
-                  disabled={running}
-                  font="subheadline"
-                  padding={{ vertical: 12 }}
-                />
-                <Hairline />
-              </VStack>
-            )
-            : null}
+          <InstallOptions disabled={running} />
         </VStack>
       </ScrollView>
     </NavigationStack>

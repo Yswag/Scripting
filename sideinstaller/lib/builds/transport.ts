@@ -5,7 +5,7 @@ import type { GetJson } from "./catalog"
 
 const API_HEADERS: Record<string, string> = {
   Accept: "application/vnd.github+json",
-  "User-Agent": "SideInstaller",
+  "User-Agent": "Signet",
 }
 
 /** GET returning parsed JSON. A refusal comes back as its status, with the body as text. */
@@ -25,7 +25,7 @@ export async function repoGone(pageUrl: string): Promise<boolean> {
   try {
     const response: any = await fetch(pageUrl, {
       method: "HEAD",
-      headers: { "User-Agent": "SideInstaller" },
+      headers: { "User-Agent": "Signet" },
       timeout: 15,
       debugLabel: "github page",
     })

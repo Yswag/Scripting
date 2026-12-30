@@ -119,6 +119,24 @@ export interface RegisteredDevice {
   deviceId: string | null
   deviceNumber: string
   status: string | null
+  deviceClass: string | null
+}
+
+export type DevicePlatform = "ios" | "tvos"
+
+function platformFields(platform: DevicePlatform): PlistDict {
+  return platform === "tvos" ? { DTDK_Platform: "tvos", subPlatform: "tvOS" } : {}
+}
+
+function isTvosClass(value: string | null): boolean {
+  const text = (value ?? "").toLowerCase()
+  return text.includes("tvos") || text.includes("apple tv") || text.includes("appletv")
+}
+
+function requireDeviceClass(device: RegisteredDevice, platform: DevicePlatform): void {
+  if (platform === "tvos" && !isTvosClass(device.deviceClass)) {
+    throw new Error(`the TV is registered as ${device.deviceClass ?? "unknown"} instead of tvOS; Apple leaves it out of tvOS profiles`)
+  }
 }
 
 export interface AppId {
@@ -130,6 +148,7 @@ export interface AppId {
    * `APG3427HIY` for App Groups. Absent keys mean off.
    */
   features: PlistDict
+  expirationDate?: Date | null
 }
 
 export interface AppIdListing {
@@ -206,6 +225,7 @@ function parseAppId(dict: PlistDict, fallbackIdentifier: string, fallbackName: s
     identifier: str(dict, "identifier") ?? fallbackIdentifier,
     name: str(dict, "name") ?? fallbackName,
     features: dictField(dict, "features") ?? {},
+    expirationDate: dateField(dict, "expirationDate") ?? null,
   }
 }
 
@@ -517,6 +537,7 @@ export class PortalClient {
         deviceId: str(device, "deviceId") ?? null,
         deviceNumber: number,
         status: str(device, "status") ?? null,
+        deviceClass: str(device, "deviceClass") ?? null,
       })
     }
     return out
@@ -530,17 +551,33 @@ export class PortalClient {
    * registered" are different sentences to put in front of a person.
    */
   async ensureDeviceRegistered(
-    teamId: string, name: string, udid: string,
+    teamId: string, name: string, udid: string, platform: DevicePlatform = "ios",
   ): Promise<"added" | "already-registered"> {
     const devices = await this.listDevices(teamId)
-    if (devices.some(device => device.deviceNumber === udid)) return "already-registered"
+    const existing = devices.find(device => device.deviceNumber === udid)
+    if (existing !== undefined) {
+      requireDeviceClass(existing, platform)
+      return "already-registered"
+    }
+    let added: PlistDict | null = null
     try {
-      await this.action("addDevice", { teamId, name, deviceNumber: udid }, "device")
+      added = await this.action("addDevice", { teamId, name, deviceNumber: udid, ...platformFields(platform) }, "device")
     } catch (error) {
       if (error instanceof PortalError && error.code === 35) return "already-registered"
       throw error
     }
+    requireDeviceClass({
+      name,
+      deviceId: null,
+      deviceNumber: udid,
+      status: null,
+      deviceClass: str(added as PlistDict, "deviceClass") ?? null,
+    }, platform)
     return "added"
+  }
+
+  async deleteDevice(teamId: string, deviceId: string): Promise<void> {
+    await this.call("deleteDevice", { teamId, deviceId }, "ios/")
   }
 
   // MARK: - App IDs and the profile built from them
@@ -700,10 +737,10 @@ export class PortalClient {
    * the device will see.
    */
   async downloadTeamProvisioningProfile(
-    teamId: string, appIdId: string,
+    teamId: string, appIdId: string, platform: DevicePlatform = "ios",
   ): Promise<ProvisioningProfileReply> {
     const profile: PlistDict = await this.action(
-      "downloadTeamProvisioningProfile", { teamId, appIdId }, "provisioningProfile")
+      "downloadTeamProvisioningProfile", { teamId, appIdId, ...platformFields(platform) }, "provisioningProfile")
     const bytes = bytesField(profile, "encodedProfile")
     if (bytes === undefined) throw new Error("the profile reply had no encodedProfile")
     return {
