@@ -2538,7 +2538,8 @@ export async function reflectionForDevice(ctx: EngineContext, intervalMs = 1500)
 
 export type InstallTrust = "none" | "appleId" | "developer"
 
-export function installTrustOf(profile: ProvisioningProfile, custom: boolean): InstallTrust {
+export function installTrustOf(profile: ProvisioningProfile, custom: boolean, platform: AppPlatform): InstallTrust {
+  if (platform === "tvOS") return "none"
   if (!custom) return "appleId"
   return profile.provisionedDevices === null || isPersonalTeamProfile(profile) ? "developer" : "none"
 }
@@ -3329,10 +3330,13 @@ function sameApp(a: AppInfo, b: AppInfo): boolean {
     && a.platforms.join(",") === b.platforms.join(",")
 }
 
-function requirePlatforms(app: AppInfo, profile: ProvisioningProfile, platform: AppPlatform): void {
+function requireIpaPlatform(app: AppInfo, platform: AppPlatform): void {
   if (app.platforms.length > 0 && !app.platforms.includes(platform)) {
     throw new StepError("install.ipaPlatformMismatch", { platforms: app.platforms.join(", ") })
   }
+}
+
+function requireProfilePlatform(profile: ProvisioningProfile, platform: AppPlatform): void {
   if (!supportsPlatform(profile, platform)) {
     throw new StepError("install.profilePlatformMismatch", { platforms: profile.platforms.join(", ") })
   }
@@ -3628,7 +3632,7 @@ async function provisionApp(ctx: EngineContext, request: ProvisionRequest): Prom
 
   const reply = await client.downloadTeamProvisioningProfile(teamId, appId.appIdId, portalPlatform)
   const profile = parseProvisioningProfile(reply.encodedProfile)
-  requirePlatforms(app, profile, platform)
+  requireProfilePlatform(profile, platform)
   ctx.say("install.profile", { name: profile.name ?? reply.filename })
   // The profile is what the app may open, and `ALTAppGroups` has to name one it grants.
   const granted = stringList(profile.entitlements["com.apple.security.application-groups"])
@@ -3776,6 +3780,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
     const iconPath = (await extractIpaIcon(ipaPath))?.path ?? null
     const manifest = await readIpaManifest(ipaPath)
     const early = manifest === null ? null : appInfoFrom(manifest)
+    if (early !== null) requireIpaPlatform(early, platform)
 
     // 2. read what needs signing out of the archive, open the device link, and start on the portal,
     // all at once: the portal needs only what the archive calls itself, the device link needs nothing
@@ -3790,7 +3795,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       : deviceLinkForPlan(plan!, message => ctx.sayRaw(message)).then(link => ({ kind: "iphone" as const, link }))
     const request = (app: AppInfo): ProvisionRequest => ({ email, teamId, udid, deviceName, app, platform, customIdentifier })
     const provisionCustom = async (app: AppInfo) => {
-      requirePlatforms(app, customBundle!.profile, platform)
+      requireProfilePlatform(customBundle!.profile, platform)
       return {
       client: null as PortalClient | null,
       identifier: customIdentifier ?? app.identifier,
@@ -3835,6 +3840,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
         throw new Error(`the archive's Info.plist read as ${early.identifier} ${early.version}, the unpacked one as ${app.identifier} ${app.version}`)
       }
       if (provisioning === null) {
+        requireIpaPlatform(app, platform)
         provisioning = customBundle !== null ? provisionCustom(app) : provisionApp(ctx, request(app))
         provisioning.catch(() => {})
       }
@@ -4044,7 +4050,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       // What the finished run's popup names, which outlives this line.
       Storage.set("install.name", app.name)
       Storage.set("install.version", app.version)
-      const trust = installTrustOf(profile, customBundle !== null)
+      const trust = installTrustOf(profile, customBundle !== null, platform)
       Storage.set("install.trust", trust)
       // LiveContainer keeps its certificate where nothing but itself can write, so it is handed over
       // afterwards instead: the popup that ends the run carries the URL its scheme takes.
@@ -4062,7 +4068,7 @@ async function runInstall(ctx: EngineContext, tracker: InstallTracker): Promise<
       ctx.say("install.done", { name: app.name, version: app.version }, "ok")
       // The original app's own guide ends here, and it is not decoration: iOS opens no
       // development-signed app until its certificate is trusted.
-      if (trust !== "none" && opened.kind === "iphone") {
+      if (trust !== "none") {
         ctx.say(trust === "developer" ? "install.trustDeveloper" : "install.trust", { name: app.name }, "warn")
       }
     } finally {

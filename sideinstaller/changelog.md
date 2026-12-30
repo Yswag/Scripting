@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-30
+
+- 配對頁會列出 Apple TV 進入配對模式的步驟；手動輸入 IP 時若不在配對模式，也會提示設定路徑。
+- 修正 IPA 不支援目標裝置時，安裝失敗仍可能佔用一個 App ID 名額的問題：現在會先檢查，不符就立刻停止。
+- 安裝目標為 Apple TV 時，首頁只顯示匯入 IPA，不再列出無法安裝的 SideStore 與 LiveContainer。
+- 修正安裝到 Apple TV 後，完成畫面仍提示到 iPhone 設定信任 Apple ID 的問題。
+
 ## 0.6.0 — 2026-12-30
 
 - SideInstaller 改名為 Signet，原有的帳號、配對與已安裝紀錄都會保留。

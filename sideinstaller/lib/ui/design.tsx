@@ -49,6 +49,19 @@ export function Hairline() {
   return <Rectangle fill="separator" frame={{ height: 0.5 }} />
 }
 
+export function NumberedSteps({ text }: { text: string }) {
+  return (
+    <VStack alignment="leading" spacing={14}>
+      {text.split("\n").map((line, index) => (
+        <HStack key={`${index}`} alignment="firstTextBaseline" spacing={14}>
+          <Text font={15} fontDesign="monospaced" fontWeight="medium" foregroundStyle="tertiaryLabel">{`0${index + 1}`}</Text>
+          <Text font="body" multilineTextAlignment="leading">{line}</Text>
+        </HStack>
+      ))}
+    </VStack>
+  )
+}
+
 function IconBadge({ label, size }: { label: string, size: number }) {
   const font = Math.max(8, Math.round(size * 0.1))
   return (

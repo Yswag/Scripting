@@ -4,13 +4,13 @@ import {
   type ManualDiscoveryProgress, type TvRecord, type TvServiceInfo,
 } from "../atv"
 import { t } from "../i18n"
-import { Caption, Hairline, MARGIN, WideButton, type Palette } from "./design"
+import { Caption, Hairline, MARGIN, NumberedSteps, WideButton, type Palette } from "./design"
 import { engine } from "./engine"
 import { removeTvRecord, saveTvRecord, useTvRecords } from "./tv-records"
 
 const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
 
-interface TvCandidate {
+export interface TvCandidate {
   ip: string
   name: string
   model: string
@@ -32,6 +32,11 @@ function candidatesOf(services: TvServiceInfo[]): TvCandidate[] {
     byIp.set(service.ip, current)
   }
   return [...byIp.values()].map(candidate => ({ ...candidate, name: candidate.name || candidate.ip }))
+}
+
+export function needsPairingSteps(pairedCount: number, found: TvCandidate[] | null): boolean {
+  if (pairedCount === 0) return true
+  return found !== null && !found.some(candidate => candidate.port !== null)
 }
 
 function PinSheet({ name, code, busy, onCode, onSubmit, onCancel }: {
@@ -74,7 +79,7 @@ function PinSheet({ name, code, busy, onCode, onSubmit, onCancel }: {
 
 type ManualStage = "input" | "searching" | "connecting" | "failed"
 
-function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCancel }: {
+export function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCancel }: {
   ip: string
   stage: ManualStage
   failure: string
@@ -389,6 +394,13 @@ export function AppleTvSection({ onPaired }: { onPaired?: (record: TvRecord) => 
               </VStack>
             ))}
             <Hairline />
+          </VStack>
+        )
+        : null}
+      {needsPairingSteps(records.length, found)
+        ? (
+          <VStack alignment="leading" padding={{ top: records.length > 0 ? 26 : 6, bottom: records.length > 0 ? 0 : 26 }}>
+            <NumberedSteps text={t("pairing.appleTv.steps")} />
           </VStack>
         )
         : null}

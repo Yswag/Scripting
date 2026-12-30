@@ -452,7 +452,10 @@ export const zhHant: Catalog = {
   "pairing.appleTv.searching.scan": "掃描埠 {percent}%",
   "pairing.appleTv.searching.probing": "確認埠…",
   "pairing.appleTv.unreachable": "無法連線到 Apple TV。",
-  "pairing.appleTv.portNotFound": "Apple TV 不在配對模式。",
+  "pairing.appleTv.steps":
+    "在 Apple TV 打開「設定」›「遙控器和裝置」›「遙控器 App 和裝置」\n" +
+    "停在該畫面，回到這裡掃描",
+  "pairing.appleTv.portNotFound": "Apple TV 不在配對模式。請在 Apple TV 打開「設定」›「遙控器和裝置」›「遙控器 App 和裝置」，並停在該畫面。",
   "pairing.appleTv.retry": "重試",
 
   "channel.stable": "穩定版",
@@ -575,7 +578,7 @@ export const zhHant: Catalog = {
   "apps.profileLacksEntitlements": "「{name}」的新描述檔缺少 {names}，未安裝。",
   "apps.profileLacksCertificate": "「{name}」的新描述檔不含簽名憑證，請重新安裝。",
   "apps.signedElsewhere": "「{name}」已改用其他簽名安裝。",
-  "apps.forgotten": "「{name}」已不在手機上，已移出清單。",
+  "apps.forgotten": "「{name}」已不在裝置上，已移出清單。",
   "apps.deviceListEmpty": "裝置沒有回傳 App 清單，請再試一次。",
   "apps.profilesTidied": "已清除 {count} 份舊描述檔。",
   "apps.profilesTidyFailed": "舊描述檔未清除：{message}",

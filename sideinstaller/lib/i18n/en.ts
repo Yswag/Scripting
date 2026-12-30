@@ -453,7 +453,10 @@ export const en = {
   "pairing.appleTv.searching.scan": "Scanning Ports {percent}%",
   "pairing.appleTv.searching.probing": "Checking Port…",
   "pairing.appleTv.unreachable": "Apple TV is unreachable.",
-  "pairing.appleTv.portNotFound": "Apple TV is not in pairing mode.",
+  "pairing.appleTv.steps":
+    "On Apple TV, open Settings › Remotes and Devices › Remote App and Devices\n" +
+    "Stay on that screen, then scan here",
+  "pairing.appleTv.portNotFound": "Apple TV is not in pairing mode. On Apple TV, open Settings › Remotes and Devices › Remote App and Devices and stay on that screen.",
   "pairing.appleTv.retry": "Retry",
 
   "channel.stable": "Stable",
@@ -576,7 +579,7 @@ export const en = {
   "apps.profileLacksEntitlements": "The new profile for “{name}” lacks {names}, so it was not installed.",
   "apps.profileLacksCertificate": "The new profile for “{name}” lacks its signing certificate. Reinstall the app.",
   "apps.signedElsewhere": "“{name}” was installed with another signature.",
-  "apps.forgotten": "“{name}” is no longer on this device and left the list.",
+  "apps.forgotten": "“{name}” is no longer on the device and left the list.",
   "apps.deviceListEmpty": "The device returned no app list. Try again.",
   "apps.profilesTidied": "Removed {count} old profile(s).",
   "apps.profilesTidyFailed": "Old profiles were not removed: {message}",

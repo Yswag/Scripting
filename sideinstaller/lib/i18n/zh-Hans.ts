@@ -452,7 +452,10 @@ export const zhHans: Catalog = {
   "pairing.appleTv.searching.scan": "扫描端口 {percent}%",
   "pairing.appleTv.searching.probing": "确认端口…",
   "pairing.appleTv.unreachable": "无法连接到 Apple TV。",
-  "pairing.appleTv.portNotFound": "Apple TV 不在配对模式。",
+  "pairing.appleTv.steps":
+    "在 Apple TV 打开「设置」›「遥控器与设备」›「遥控器 App 与设备」\n" +
+    "停留在该画面，回到这里扫描",
+  "pairing.appleTv.portNotFound": "Apple TV 不在配对模式。请在 Apple TV 打开「设置」›「遥控器与设备」›「遥控器 App 与设备」，并停留在该画面。",
   "pairing.appleTv.retry": "重试",
 
   "channel.stable": "稳定版",
@@ -575,7 +578,7 @@ export const zhHans: Catalog = {
   "apps.profileLacksEntitlements": "“{name}”的新描述文件缺少 {names}，未安装。",
   "apps.profileLacksCertificate": "“{name}”的新描述文件不含签名证书，请重新安装。",
   "apps.signedElsewhere": "“{name}”已改用其他签名安装。",
-  "apps.forgotten": "“{name}”已不在手机上，已移出列表。",
+  "apps.forgotten": "“{name}”已不在设备上，已移出列表。",
   "apps.deviceListEmpty": "设备没有返回 App 列表，请重试。",
   "apps.profilesTidied": "已清除 {count} 份旧描述文件。",
   "apps.profilesTidyFailed": "旧描述文件未清除：{message}",
