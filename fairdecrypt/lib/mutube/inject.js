@@ -2,12 +2,18 @@
 if (document.mutube) return;
 document.mutube = true;
 
+var originalIsTypeSupported = window.MediaSource.isTypeSupported.bind(window.MediaSource);
+var vp9Hw = false;
+try {
+  vp9Hw = !!originalIsTypeSupported('video/webm; codecs="vp09.00.41.08"');
+} catch (e) {}
+
 var BLOCK_4K_HDR = false;
 var ua = navigator.userAgent || '';
-var fastBox = /AppleTV(11|14)[-,]1/.test(ua);
+var fastBox = /AppleTV(11|14|18)[-,]1/.test(ua);
 var hdBox = /AppleTV5[-,]3/.test(ua);
-var capOn = !fastBox;
-var SHOW_BANNER = !/AppleTV(5[-,]3|6[-,]2|11[-,]1|14[-,]1)/.test(ua);
+var capOn = !fastBox && !vp9Hw;
+var SHOW_BANNER = !/AppleTV(5[-,]3|6[-,]2|11[-,]1|14[-,]1|18[-,]1)/.test(ua);
 
 var dclFired = false;
 document.addEventListener('DOMContentLoaded', function () { dclFired = true; });
@@ -19,7 +25,7 @@ window.addEventListener('load', function () {
   if (SHOW_BANNER && document.body) {
     var d = document.createElement('div');
     d.style.cssText = 'position:fixed;left:40px;bottom:40px;right:40px;z-index:2147483647;background:#000;color:#fff;font:26px monospace;padding:14px;word-break:break-all;opacity:0.9';
-    d.textContent = 'MuTube: ' + (hdBox ? 'CAP ON (Apple TV HD rules)' : (capOn ? 'CAP ON (4K60 blocked)' : 'CAP OFF')) + ' | ' + ua;
+    d.textContent = 'MuTube: ' + (hdBox ? 'CAP ON (Apple TV HD rules)' : (capOn ? 'CAP ON (4K60 blocked)' : 'CAP OFF')) + ' | VP9 ' + (vp9Hw ? 'HW' : 'SW') + ' | ' + ua;
     document.body.appendChild(d);
     setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 15000);
   }
@@ -60,8 +66,6 @@ var dimOverlayTimer = setInterval(function () {
 
   clearInterval(dimOverlayTimer);
 }, 250);
-
-var originalIsTypeSupported = window.MediaSource.isTypeSupported.bind(window.MediaSource);
 
 window.MediaSource.isTypeSupported = function (mimeType) {
   var parts = mimeType

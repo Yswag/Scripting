@@ -11,8 +11,12 @@ LOG_HTML_ENTRY = b"MUTUBE_HTMLSCRIPT ra=%p\n"
 LOG_HTML_INJECT = b"MUTUBE_HTMLSCRIPT injected\n"
 LOG_CSP_ENTRY = b"MUTUBE_CSP ra=%p\n"
 LOG_CSP_INJECT = b"MUTUBE_CSP injected\n"
+LOG_VP9_HW_REQUESTED = b"MUTUBE_VP9_HW requested supplemental vp09 decoder registration\n"
+LOG_VP9_HW_UNAVAILABLE = b"MUTUBE_VP9_HW symbol unavailable (tvOS < 26.2)\n"
 SAVE_SIZE = 0xB0
 REG_PAIRS = [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13), (14, 15), (16, 17), (18, 19), (29, 30)]
+PATCH_CAVES = ("header", "text_tail", "text_gaps")
+MIN_TEXT_GAP_BYTES = 64
 
 PATCHES = [
     {
@@ -35,6 +39,13 @@ COBALT_HOOKS = [
         "kind": "media_support",
         "entry_va": 0x101180894,
         "expect": ("mov", "x20, x1"),
+    },
+    {
+        "name": "cobalt_vp9_hw_decode",
+        "kind": "vp9_hw_decode",
+        "entry_va": 0x101150958,
+        "patch_va": 0x101150998,
+        "expect": ("mov", "w0, #0x3039"),
     },
 ]
 
@@ -367,6 +378,39 @@ def load_payload():
     return cleaned.encode("ascii")
 
 
+def find_text_caves(data, segment, text_off, header_end):
+    seg_start = segment["fileoff"]
+    seg_end = seg_start + min(segment["filesize"], segment["vmsize"])
+    sections = sorted(
+        (section for section in segment["sections"] if section["size"] > 0 and section["offset"] >= seg_start),
+        key=lambda section: section["offset"],
+    )
+    by_kind = {"header": [], "text_tail": [], "text_gaps": []}
+    if header_end < text_off:
+        by_kind["header"].append(("header", header_end, text_off))
+    if sections:
+        tail_start = (max(section["offset"] + section["size"] for section in sections) + 15) & ~15
+        if tail_start < seg_end and not any(data[tail_start:seg_end]):
+            by_kind["text_tail"].append(("text_tail", tail_start, seg_end))
+        prev_end = sections[0]["offset"] + sections[0]["size"]
+        for section in sections[1:]:
+            gap_start = (prev_end + 15) & ~15
+            gap_end = section["offset"]
+            if gap_end - gap_start >= MIN_TEXT_GAP_BYTES and not any(data[gap_start:gap_end]):
+                by_kind["text_gaps"].append(("gap:" + section["name"], gap_start, gap_end))
+            prev_end = max(prev_end, section["offset"] + section["size"])
+    caves = []
+    for entry in PATCH_CAVES:
+        if isinstance(entry, str):
+            caves.extend(by_kind.get(entry, []))
+        else:
+            start, end = entry
+            if not (seg_start <= start < end <= seg_end) or any(data[start:end]):
+                raise ValueError("invalid custom __TEXT cave: %s..%s" % (hex(start), hex(end)))
+            caves.append(("custom:" + hex(start), start, end))
+    return caves
+
+
 def parse_macho_info(data):
     if len(data) < 32:
         raise ValueError("Mach-O header truncated")
@@ -391,10 +435,10 @@ def parse_macho_info(data):
             raise ValueError("load commands malformed")
         if cmd == LC_SEGMENT_64:
             segname = data[cursor + 8:cursor + 24].split(b"\0")[0].decode("ascii", "replace")
-            vmaddr, _vmsize, fileoff, _filesize = struct.unpack_from("<4Q", data, cursor + 24)
+            vmaddr, vmsize, fileoff, filesize = struct.unpack_from("<4Q", data, cursor + 24)
             nsects = read_u32(data, cursor + 64)
             if segname == "__TEXT":
-                text_seg = {"vmaddr": vmaddr, "fileoff": fileoff}
+                text_seg = {"vmaddr": vmaddr, "vmsize": vmsize, "fileoff": fileoff, "filesize": filesize, "sections": []}
             for index in range(nsects):
                 base = cursor + 72 + index * 80
                 if base + 80 > cursor + cmdsize:
@@ -402,6 +446,8 @@ def parse_macho_info(data):
                 sectname = data[base:base + 16].split(b"\0")[0].decode("ascii", "replace")
                 addr, size = struct.unpack_from("<QQ", data, base + 32)
                 offset, _align, _reloff, _nreloc, _flags, r1, r2, _r3 = struct.unpack_from("<8I", data, base + 48)
+                if segname == "__TEXT":
+                    text_seg["sections"].append({"name": sectname, "offset": offset, "size": size})
                 if sectname == "__text":
                     text = {"va": addr, "off": offset, "size": size}
                 elif sectname == "__stubs":
@@ -415,6 +461,7 @@ def parse_macho_info(data):
         cursor += cmdsize
     if not text or not stubs or not text_seg or not symtab or not indirect:
         raise ValueError("required Mach-O structures missing (__TEXT/__text/__stubs/dysymtab)")
+    header_end = text_seg["fileoff"] + 32 + sizeofcmds
     return {
         "data": data,
         "text_va": text["va"],
@@ -422,7 +469,8 @@ def parse_macho_info(data):
         "text_size": text["size"],
         "text_seg_va": text_seg["vmaddr"],
         "text_seg_off": text_seg["fileoff"],
-        "header_end": end,
+        "header_end": header_end,
+        "caves": find_text_caves(data, text_seg, text["off"], header_end),
         "stubs": stubs,
         "symtab": symtab,
         "indirect": indirect,
@@ -487,17 +535,28 @@ def resolve_stub_va(info, symbol):
 
 
 class Allocator:
-    def __init__(self, start, end):
-        self.cursor = start
-        self.end = end
+    def __init__(self, caves):
+        if not caves:
+            raise ValueError("no __TEXT padding caves available")
+        self.caves = [
+            {"name": name, "start": start, "end": end, "cursor": start}
+            for name, start, end in caves
+        ]
 
     def alloc(self, size, align=1):
-        self.cursor = (self.cursor + align - 1) & ~(align - 1)
-        offset = self.cursor
-        self.cursor += size
-        if self.cursor > self.end:
-            raise ValueError("patch region out of space")
-        return offset
+        for cave in self.caves:
+            offset = (cave["cursor"] + align - 1) & ~(align - 1)
+            if offset + size <= cave["end"]:
+                cave["cursor"] = offset + size
+                return offset
+        available = ", ".join("%s:%dB" % (cave["name"], cave["end"] - cave["cursor"]) for cave in self.caves)
+        raise ValueError("patch region out of space for %dB (%s)" % (size, available))
+
+    def usage(self):
+        return [
+            (cave["name"], cave["cursor"] - cave["start"], cave["end"] - cave["start"], cave["start"], cave["end"])
+            for cave in self.caves
+        ]
 
 
 def emit_log(addrs, key, include_ra, enabled):
@@ -607,6 +666,23 @@ def build_stub(kind, stub_va, addrs, orig_ins, enable_printf_logs):
             "ret",
             "media_profile2_continue:",
         ]
+    elif kind == "vp9_hw_decode":
+        lines += [
+            "movn x0, #1",
+            *load_addr("x1", addrs["vt_register_supplemental_symbol"]),
+            *load_addr("x16", addrs["dlsym"]),
+            "blr x16",
+            "cbz x0, vp9_hw_unavailable",
+            "mov x16, x0",
+            "movz w0, #0x3039",
+            "movk w0, #0x7670, lsl #16",
+            "blr x16",
+            *emit_log(addrs, "log_vp9_hw_requested", False, enable_printf_logs),
+            "b vp9_hw_done",
+            "vp9_hw_unavailable:",
+            *emit_log(addrs, "log_vp9_hw_unavailable", False, enable_printf_logs),
+            "vp9_hw_done:",
+        ]
     else:
         raise ValueError("unknown stub kind: %s" % kind)
     lines += [*restore_regs(), ".word 0x%08x" % orig_ins, "ret"]
@@ -615,10 +691,7 @@ def build_stub(kind, stub_va, addrs, orig_ins, enable_printf_logs):
 
 def patch_binary(data, enable_printf_logs=False):
     info = parse_macho_info(data)
-    start, end = info["header_end"], info["text_off"]
-    if start >= end:
-        raise ValueError("no __TEXT padding available for stubs")
-    alloc = Allocator(start, end)
+    alloc = Allocator(info["caves"])
 
     def put(blob, align=4):
         offset = alloc.alloc(len(blob), align)
@@ -636,6 +709,7 @@ def patch_binary(data, enable_printf_logs=False):
         "sel_register_name_symbol": put(b"sel_registerName\0"),
         "class_get_method_symbol": put(b"class_getClassMethod\0"),
         "hdr_eligible_selector": put(b"eligibleForHDRPlayback\0"),
+        "vt_register_supplemental_symbol": put(b"VTRegisterSupplementalVideoDecoderIfAvailable\0"),
     }
     if enable_printf_logs:
         offsets |= {
@@ -643,8 +717,9 @@ def patch_binary(data, enable_printf_logs=False):
             "log_html_inject": put(LOG_HTML_INJECT + b"\0"),
             "log_csp_entry": put(LOG_CSP_ENTRY + b"\0"),
             "log_csp_inject": put(LOG_CSP_INJECT + b"\0"),
+            "log_vp9_hw_requested": put(LOG_VP9_HW_REQUESTED + b"\0"),
+            "log_vp9_hw_unavailable": put(LOG_VP9_HW_UNAVAILABLE + b"\0"),
         }
-    alloc.alloc(0, 16)
 
     f2v = lambda offset: info["text_seg_va"] + (offset - info["text_seg_off"])
     addrs = {key: f2v(value) for key, value in offsets.items()}
@@ -664,7 +739,13 @@ def patch_binary(data, enable_printf_logs=False):
 
     resolved = []
     for patch in PATCHES + COBALT_HOOKS:
-        site_va, site_off, orig_ins, word = resolve_patch_site(data, info, patch["entry_va"])
+        if "patch_va" in patch:
+            site_va = patch["patch_va"]
+            site_off = va_to_off(info, site_va)
+            orig_ins = read_u32(data, site_off)
+            word = orig_ins
+        else:
+            site_va, site_off, orig_ins, word = resolve_patch_site(data, info, patch["entry_va"])
         if not instruction_matches(word, site_va, patch["expect"]):
             raise ValueError(
                 "%s: at %s expected %s %s, got %08x"
@@ -676,7 +757,7 @@ def patch_binary(data, enable_printf_logs=False):
     for patch in resolved:
         stubs[patch["name"]] = {"len": len(build_stub(patch["kind"], 0, addrs, patch["orig"], enable_printf_logs))}
     for patch in resolved:
-        offset = alloc.alloc(stubs[patch["name"]]["len"], 4)
+        offset = alloc.alloc(stubs[patch["name"]]["len"], 16)
         stubs[patch["name"]] |= {"off": offset, "va": f2v(offset)}
     for patch in resolved:
         stubs[patch["name"]]["blob"] = build_stub(
