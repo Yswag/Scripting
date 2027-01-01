@@ -1,7 +1,7 @@
 import { startPythonHost, type DirectFields } from "../pyhost"
 import { connectSocket, PlainPipe, relayLender, SocketReader, TunnelTcp, type AfcSession, type ConnectionLender, type TcpConnection, type TcpStats, type TunnelInfo } from "../tunnel"
 import { toBase64 } from "../util"
-import type { LockdownRecord } from "./record"
+import type { LockdownRecord } from "../lockdown-state"
 
 export interface DirectTunnel {
   readonly info: TunnelInfo

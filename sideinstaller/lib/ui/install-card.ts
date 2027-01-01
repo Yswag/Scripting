@@ -78,7 +78,7 @@ export function watchInstallCard(): () => void {
   }
 
   const sync = () => {
-    if (!engine.inRun) {
+    if (!engine.inRunAll) {
       if (active) finish()
       return
     }

@@ -1,10 +1,11 @@
 // Entry point. Everything before the first render is here: the permission prompts, the saved
 // language, and presenting the shell (`lib/ui/`).
 import { Script, Navigation } from "scripting"
-import { migrateAccountStateToKeychain, migrateSessionsToKeychain } from "./lib/apple"
-import { migrateCustomCertStateToKeychain } from "./lib/custom-certs"
+import { migrateAccountStateToKeychain, migrateSessionsToKeychain } from "./lib/account-state"
+import { migrateCustomCertStateToKeychain } from "./lib/cert-state"
 import { initI18n } from "./lib/i18n"
-import { RootView, announceKeychainMigration } from "./lib/ui"
+import { RootView, adoptSharedIpa, announceKeychainMigration } from "./lib/ui"
+import { closeMainSession, serveMainSession } from "./lib/main-session"
 
 async function run() {
   // Ask for everything the script can need up front, here in the entry point where a person
@@ -17,7 +18,12 @@ async function run() {
   announceKeychainMigration(moved)
   // Over full screen rather than a sheet: the pages draw their own backdrop from edge to edge, and
   // a sheet would push them into its own rounded card.
-  await Navigation.present({ element: <RootView />, modalPresentationStyle: "overFullScreen" })
+  const session = serveMainSession(paths => adoptSharedIpa(paths))
+  try {
+    await Navigation.present({ element: <RootView />, modalPresentationStyle: "overFullScreen" })
+  } finally {
+    closeMainSession(session)
+  }
   Script.exit()
 }
 

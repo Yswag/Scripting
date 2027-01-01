@@ -32,7 +32,7 @@ export type { ParsedPkcs12 } from "./p12-parse"
 
 // --- profile --------------------------------------------------------------------------------
 
-export { parseProvisioningProfile, certificateSerialsOf, entitlementsFor, isPersonalTeamProfile, isWildcardProfile, profileMatchesCertificate, supportsPlatform, ProvisioningError } from "./provisioning"
+export { parseProvisioningProfile, certificateSerialsOf, entitlementsFor, isExpired, isPersonalTeamProfile, isWildcardProfile, profileMatchesCertificate, supportsPlatform, ProvisioningError } from "./provisioning"
 export type { ProvisioningProfile } from "./provisioning"
 
 // --- signing --------------------------------------------------------------------------------

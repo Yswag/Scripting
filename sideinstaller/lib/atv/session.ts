@@ -4,7 +4,8 @@ import { openTunnel, type ConnectionLender, type TcpStats, type Tunnel, type Tun
 import { fromBase64, randomBytes } from "../util"
 import type { TvRecord } from "./records"
 
-export const TV_TUNNEL_PORT = 49152
+import { TV_TUNNEL_PORT } from "../tv-probe"
+export { TV_TUNNEL_PORT }
 
 export interface OpenTvSessionOptions {
   timeoutMs?: number

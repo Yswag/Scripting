@@ -1,10 +1,10 @@
-import { Button, HStack, ProgressView, ScrollView, Text, VStack, useEffect } from "scripting"
+import { Button, HStack, List, ProgressView, Section, Text, Toolbar, ToolbarItem, VStack, useEffect } from "scripting"
 import { getLocale, t } from "../i18n"
 import { certificateKey, certificateName, type CertRow } from "../certs"
 import { certificates, useCertificates } from "./cert-manager"
-import { Caption, EmptyState, FADE, Hairline, MARGIN, RISE, SETTLE, SkeletonRows, WideButton, type Palette } from "./design"
-
-const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
+import { Caption } from "./design"
+import { FailureSection, WorkingRow } from "./list-rows"
+import { RunBar } from "./run-screen"
 
 async function confirmRevoke(name: string): Promise<boolean> {
   return await Dialog.confirm({
@@ -15,10 +15,10 @@ async function confirmRevoke(name: string): Promise<boolean> {
   }) === true
 }
 
-function CertRowView({ row, revoking, disabled, exportable, onRevoke, onExport }: {
+function CertRowView({ row, revoking, locked, exportable, onRevoke, onExport }: {
   row: CertRow
   revoking: boolean
-  disabled: boolean
+  locked: boolean
   exportable: boolean
   onRevoke: () => void
   onExport: () => void
@@ -29,41 +29,33 @@ function CertRowView({ row, revoking, disabled, exportable, onRevoke, onExport }
   const details = [
     certificate.machineName ?? "",
     expiry === null ? "" : t("certs.expires", { date: expiry.toLocaleDateString(getLocale(), { dateStyle: "medium" }) }),
-  ].filter(part => part.length > 0).join("  ·  ")
+  ].filter(part => part.length > 0).join(" · ")
 
   return (
-    <VStack
-      alignment="leading"
-      spacing={0}
+    <HStack
+      spacing={12}
+      padding={{ vertical: 2 }}
       contentShape="rect"
       contextMenu={exportable
-        ? {
-          menuItems: (
-            <VStack>
-              <Button title={t("certs.export")} systemImage="square.and.arrow.up" action={onExport} />
-            </VStack>
-          ),
-        }
+        ? { menuItems: <Button title={t("certs.export")} systemImage="square.and.arrow.up" action={onExport} /> }
         : undefined}
     >
-      <HStack spacing={14} padding={{ vertical: 16 }} alignment="center">
-        <VStack alignment="leading" spacing={5} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-          <Text font="body" fontWeight="semibold" lineLimit={2} multilineTextAlignment="leading">
-            {named === "" ? t("certs.unnamed") : named}
-          </Text>
-          {details.length > 0 ? <Text font="footnote" foregroundStyle="secondaryLabel" lineLimit={1}>{details}</Text> : null}
-          {certificate.serialNumber !== null && certificate.serialNumber !== ""
-            ? <Caption verbatim>{certificate.serialNumber}</Caption>
-            : null}
-          {row.expired ? <Caption color="systemOrange">{t("certs.expired")}</Caption> : null}
-        </VStack>
-        <Button action={onRevoke} buttonStyle="plain" disabled={revoking || disabled}>
-          {revoking
-            ? <ProgressView controlSize="small" />
-            : <Text font="subheadline" fontWeight="semibold" foregroundStyle="systemRed" opacity={disabled ? 0.35 : 1}>{t("certs.revoke")}</Text>}
-        </Button>
-      </HStack>
-    </VStack>
+      <VStack alignment="leading" spacing={3} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+        <Text font="body" lineLimit={2} multilineTextAlignment="leading">{named === "" ? t("certs.unnamed") : named}</Text>
+        {details.length > 0 ? <Text font="caption" foregroundStyle="secondaryLabel" lineLimit={1}>{details}</Text> : null}
+        {certificate.serialNumber !== null && certificate.serialNumber !== ""
+          ? <Caption verbatim>{certificate.serialNumber}</Caption>
+          : null}
+        {row.expired ? <Text font="caption" fontWeight="semibold" foregroundStyle="systemOrange">{t("certs.expired")}</Text> : null}
+      </VStack>
+      {revoking
+        ? <ProgressView controlSize="small" />
+        : (
+          <Button action={onRevoke} buttonStyle="borderless" disabled={locked}>
+            <Text font="subheadline" fontWeight="semibold" foregroundStyle="systemRed" opacity={locked ? 0.35 : 1}>{t("certs.revoke")}</Text>
+          </Button>
+        )}
+    </HStack>
   )
 }
 
@@ -73,7 +65,6 @@ export function CertsPage() {
   const busy = manager.busy
   const rows = manager.certs
   const team = manager.team
-  const phase = `${manager.loaded}|${manager.working}|${rows.length}|${manager.failure !== null}`
 
   useEffect(() => {
     manager.autoLoad()
@@ -132,59 +123,43 @@ export function CertsPage() {
   }
 
   return (
-    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
-      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }} animation={{ animation: SETTLE, value: phase }}>
-        <Caption>{t("tool.certificates")}</Caption>
-        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} contentTransition="numericText" padding={{ top: 10 }}>
-          {manager.loaded ? t("tool.status.certs", { count: rows.length }) : t("tool.certificates")}
-        </Text>
-        <Text font="subheadline" foregroundStyle="secondaryLabel" lineLimit={1} padding={{ top: 4, bottom: 22 }}>
-          {team !== null ? t("certs.team", { name: team.name, teamId: team.teamId }) : manager.working ? " " : t("tool.status.notLoaded")}
-        </Text>
-        <WideButton
-          title={manager.working
-            ? manager.signedIn ? t("certs.refreshing") : t("certs.signingIn")
-            : manager.loaded ? t("certs.refresh") : t("certs.load")}
-          palette={NEUTRAL}
-          busy={manager.working}
-          disabled={busy}
-          action={() => { void manager.load() }}
-        />
-        {manager.failure !== null
-          ? (
-            <Button action={() => manager.closeFailure()} buttonStyle="plain" transition={FADE}>
-              <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-                {t(manager.failure.key, manager.failure.params)}
-              </Text>
-            </Button>
-          )
-          : null}
-        {rows.length === 0 && manager.working
-          ? <VStack key="loading" padding={{ top: 28 }} transition={FADE}><SkeletonRows /></VStack>
-          : rows.length > 0
-          ? (
-            <VStack key="list" spacing={0} padding={{ top: 28 }} transition={RISE}>
-              <Hairline />
-              {rows.map((row, index) => (
-                <VStack key={certificateKey(row.certificate)} spacing={0}>
-                  {index > 0 ? <Hairline /> : null}
-                  <CertRowView
-                    row={row}
-                    revoking={manager.revoking === certificateKey(row.certificate)}
-                    disabled={busy}
-                    exportable={manager.canExport(row)}
-                    onRevoke={() => { void revoke(row) }}
-                    onExport={() => { void exportCert(row) }}
-                  />
-                </VStack>
-              ))}
-              <Hairline />
-            </VStack>
-          )
-          : manager.loaded && !manager.working
-            ? <VStack key="empty" transition={RISE}><EmptyState systemImage="checkmark.seal" title={t("certs.empty.title")} /></VStack>
-            : null}
-      </VStack>
-    </ScrollView>
+    <List
+      navigationTitle={t("tool.certificates")}
+      navigationBarTitleDisplayMode="inline"
+      listStyle="insetGroup"
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
+      toolbar={
+        <Toolbar>
+          <ToolbarItem placement="topBarTrailing">
+            {manager.working
+              ? <ProgressView />
+              : <Button title={t("certs.refresh")} systemImage="arrow.clockwise" action={() => { void manager.load() }} disabled={busy} />}
+          </ToolbarItem>
+        </Toolbar>
+      }
+    >
+      {manager.failure !== null
+        ? <FailureSection message={t(manager.failure.key, manager.failure.params)} onClose={() => manager.closeFailure()} />
+        : null}
+      <Section header={team !== null ? <Text textCase={null}>{t("certs.team", { name: team.name, teamId: team.teamId })}</Text> : undefined}>
+        {rows.length > 0
+          ? rows.map(row => (
+            <CertRowView
+              key={certificateKey(row.certificate)}
+              row={row}
+              revoking={manager.revoking === certificateKey(row.certificate)}
+              locked={busy}
+              exportable={manager.canExport(row)}
+              onRevoke={() => { void revoke(row) }}
+              onExport={() => { void exportCert(row) }}
+            />
+          ))
+          : manager.working
+            ? <WorkingRow title={t(manager.signedIn ? "certs.refreshing" : "certs.signingIn")} />
+            : manager.loaded
+              ? <Text foregroundStyle="secondaryLabel">{t("certs.empty.title")}</Text>
+              : <Button title={t("certs.load")} action={() => { void manager.load() }} disabled={busy} />}
+      </Section>
+    </List>
   )
 }

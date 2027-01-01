@@ -153,10 +153,6 @@ export interface PythonHost {
   lendOperation(relay: number, session: string, operation: LendOperation | StreamOperation): Promise<LendOperationResult>
   lendEnd(relay: number, session: string): Promise<LendState>
   lendProgress(relay: number, session: string): Promise<number>
-  reflector(fields: { port: number, privateKey: string, peerPublicKey: string }): Promise<number>
-  stopReflector(port: number): Promise<boolean>
-  keypair(): Promise<{ privateKey: string, publicKey: string }>
-  stats(): Promise<{ handshakes: number, received: number, sent: number, problem: string | null } | null>
   ping(): Promise<void>
   close(): void
 }
@@ -345,35 +341,6 @@ class HostConnection implements PythonHost {
   async lendProgress(relay: number, session: string): Promise<number> {
     const reply = await this.call({ cmd: "lendProgress", relay, session }, 5000)
     return reply?.ok === true ? Number(reply.bytes) : 0
-  }
-
-  async reflector(fields: { port: number, privateKey: string, peerPublicKey: string }): Promise<number> {
-    const reply = await this.call({ cmd: "reflector", fields }, 8000)
-    if (reply?.ok !== true) throw new Error(String(reply?.error ?? "the host refused the reflector"))
-    return Number(reply.port)
-  }
-
-  async stopReflector(port: number): Promise<boolean> {
-    const reply = await this.call({ cmd: "stopReflector", port }, 5000)
-    if (reply?.ok !== true) throw new Error(String(reply?.error ?? "the host refused to stop the reflector"))
-    return reply.stopped === true
-  }
-
-  async keypair(): Promise<{ privateKey: string, publicKey: string }> {
-    const reply = await this.call({ cmd: "keypair" }, 5000)
-    if (reply?.ok !== true) throw new Error(String(reply?.error ?? "the host refused a keypair"))
-    return { privateKey: String(reply.privateKey), publicKey: String(reply.publicKey) }
-  }
-
-  async stats(): Promise<{ handshakes: number, received: number, sent: number, problem: string | null } | null> {
-    const reply = await this.call({ cmd: "stats" }, 5000)
-    if (reply?.ok !== true || reply?.peer == null) return null
-    return {
-      handshakes: Number(reply.peer.handshakes),
-      received: Number(reply.peer.received),
-      sent: Number(reply.peer.sent),
-      problem: typeof reply.peer.problem === "string" ? reply.peer.problem : null,
-    }
   }
 
   close(): void {

@@ -7,6 +7,9 @@ import { DEFAULT_MACHINE, type MachinePlatform, type MachineProfile } from "./ma
 import { PlistDict, asDict, parsePlist } from "../util"
 import { hashWith } from "../util"
 import { AppleHttpError, HeaderMap, HeaderSource, requireStr, send, xmlBytes } from "./http"
+import { AnisetteNotProvisionedError } from "../apple-errors"
+
+export { AnisetteNotProvisionedError } from "../apple-errors"
 
 const sha256 = hashWith("SHA-256")
 
@@ -262,9 +265,6 @@ export const GSA_MAC_USER_AGENT = "AuthKit/1 (Macintosh; OS X 27.0) (com.apple.a
 
 /** The device-and-OS line of the stock client infos anisette-v3-server and omnisette hand out. */
 const STOCK_CLIENTS = ["<MacBookPro13,2> <macOS;13.1;22C65>", "<MacBookPro15,1> <Mac OS X;10.15.2;19C57>"]
-
-/** The server is not provisioned with this identity (ADI error -45061). */
-export class AnisetteNotProvisionedError extends Error {}
 
 export interface AnisetteIdentity {
   /** 16 raw bytes: the "identifier" handed to the ADI library. */

@@ -4,16 +4,18 @@
   ],
   "entry" : "index.tsx",
   "intentInputTypes" : [
-    "texts"
+    "FileURLs"
   ],
   "author" : {
     "homepage" : null,
     "email" : null,
     "name" : ""
   },
-  "permissions" : null,
+  "permissions" : [
+    "fileSystem"
+  ],
   "runInApp" : true,
-  "version" : "0.6.2",
+  "version" : "0.7.0",
   "localizedDescriptions" : {
     "de" : "",
     "fr" : "",

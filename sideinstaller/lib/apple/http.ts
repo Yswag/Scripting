@@ -3,38 +3,11 @@
 import { fetch } from "scripting"
 import { Bytes, fromUtf8, utf8 } from "../util"
 import { PlistDict, PlistReal, PlistUid, PlistValue, asDict, parsePlist, plistNumber, str, writeXml } from "../util"
+import { GrandSlamError, PortalError } from "../apple-errors"
+
+export { AppleHttpError, GrandSlamError, PortalError, SESSION_EXPIRED_CODE } from "../apple-errors"
 
 export type HeaderMap = Record<string, string>
-
-// MARK: - errors
-
-export class AppleHttpError extends Error {
-  constructor(readonly status: number, readonly url: string, readonly detail = "") {
-    super(`HTTP ${status} for ${url}${detail ? ": " + detail : ""}`)
-  }
-}
-
-/**
- * GrandSlam's `Status.ec` / `Status.em`, plus which half of the exchange refused it.
- *
- * The stage matters: `init` is answered from the account and `complete` is where the password
- * proof is checked, so the same code means "check the address" or "check the password" depending
- * on where it came from.
- */
-export class GrandSlamError extends Error {
-  constructor(readonly code: number, readonly detail: string, readonly stage = "") {
-    super(`Apple rejected the request (${code})${stage === "" ? "" : ` (${stage})`}: ${detail}`)
-  }
-}
-
-export const SESSION_EXPIRED_CODE = 1100
-
-/** The developer portal's top-level `resultCode` / `resultString` / `userString`. */
-export class PortalError extends Error {
-  constructor(readonly code: number, readonly userString: string) {
-    super(`Apple developer portal error ${code}: ${userString}`)
-  }
-}
 
 // MARK: - pieces of a reply Apple hands back
 

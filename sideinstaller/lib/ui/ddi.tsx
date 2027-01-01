@@ -1,9 +1,8 @@
-import { Button, ProgressView, ScrollView, Text, VStack } from "scripting"
+import { Button, List, ProgressView, Section, Text, VStack } from "scripting"
 import { t } from "../i18n"
-import { Caption, MARGIN, Readout, WideButton, type Palette } from "./design"
 import { developerImage, megabytes, useDeveloperImage } from "./ddi-manager"
-
-const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
+import { ValueRow } from "./list-rows"
+import { RunBar } from "./run-screen"
 
 async function deleteFiles(): Promise<void> {
   if (!await Dialog.confirm(t("settings.ddi.deleteConfirm"))) return
@@ -13,52 +12,37 @@ async function deleteFiles(): Promise<void> {
 export function DeveloperImagePage() {
   useDeveloperImage()
   const image = developerImage.state
-  const status = image.busy
-    ? t("tool.status.ddiDownloading", { percent: Math.round((image.progress ?? 0) * 100) })
-    : image.ready ? t("tool.status.ddiReady", { size: megabytes(image.bytes) }) : t("tool.status.ddiMissing")
-
   return (
-    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
-      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }}>
-        <Caption>{t("settings.ddi")}</Caption>
-        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} padding={{ top: 10 }}>
-          {t("settings.ddi")}
-        </Text>
-        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={image.ready ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 22 }}>
-          {status}
-        </Text>
-        <Readout cells={[
-          { label: t("ddi.cell.files"), value: `${image.present} / ${image.total}`, warn: !image.ready },
-          { label: t("ddi.cell.size"), value: image.present > 0 ? megabytes(image.bytes) : "—" },
-        ]} />
-        {image.progress !== null
-          ? <ProgressView value={image.progress} total={1} progressViewStyle="linear" padding={{ top: 20 }} />
-          : null}
-        {image.failure.length > 0
-          ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 16 }}>{t("settings.ddi.failed", { message: image.failure })}</Text>
-          : null}
-        <VStack padding={{ top: 24 }} frame={{ maxWidth: "infinity" }}>
-          <WideButton
-            title={image.busy ? t("settings.ddi.downloading") : t("settings.ddi.download")}
-            palette={NEUTRAL}
-            busy={image.busy}
-            disabled={image.ready}
-            action={() => { void developerImage.download() }}
-          />
-        </VStack>
-        {image.present > 0
+    <List
+      navigationTitle={t("settings.ddi")}
+      navigationBarTitleDisplayMode="inline"
+      listStyle="insetGroup"
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
+    >
+      <Section>
+        <ValueRow title={t("ddi.cell.files")} value={`${image.present} / ${image.total}`} warn={!image.ready && !image.busy} />
+        <ValueRow title={t("ddi.cell.size")} value={image.present > 0 ? megabytes(image.bytes) : "—"} />
+      </Section>
+      <Section footer={<Text>{t("settings.ddi.note")}</Text>}>
+        {image.busy
           ? (
-            <Button action={() => { void deleteFiles() }} buttonStyle="plain" disabled={image.busy}>
-              <Text font="body" fontWeight="semibold" foregroundStyle="systemRed" frame={{ maxWidth: "infinity" }} padding={{ vertical: 14 }}>
-                {t("settings.ddi.delete")}
+            <VStack alignment="leading" spacing={10} padding={{ vertical: 4 }}>
+              <Text monospacedDigit foregroundStyle="secondaryLabel">
+                {t("tool.status.ddiDownloading", { percent: Math.round((image.progress ?? 0) * 100) })}
               </Text>
-            </Button>
+              <ProgressView value={image.progress ?? 0} total={1} progressViewStyle="linear" tint="systemBlue" />
+            </VStack>
           )
+          : image.ready
+            ? null
+            : <Button title={t("settings.ddi.download")} action={() => { void developerImage.download() }} />}
+        {image.failure.length > 0
+          ? <Text font="subheadline" foregroundStyle="systemRed" multilineTextAlignment="leading">{t("settings.ddi.failed", { message: image.failure })}</Text>
           : null}
-        <Text font="footnote" foregroundStyle="secondaryLabel" multilineTextAlignment="leading" padding={{ top: 16 }}>
-          {t("settings.ddi.note")}
-        </Text>
-      </VStack>
-    </ScrollView>
+        {image.present > 0
+          ? <Button title={t("settings.ddi.delete")} role="destructive" action={() => { void deleteFiles() }} disabled={image.busy} />
+          : null}
+      </Section>
+    </List>
   )
 }

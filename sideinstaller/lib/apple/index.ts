@@ -15,6 +15,7 @@
 
 // --- why the calls can fail --------------------------------------------------------------------
 
+export type { AdiMachine } from "./adi"
 export { AppleHttpError, GrandSlamError, PortalError } from "./http"
 
 // --- anisette: the device-attestation identity, and the headers built from it -------------------
@@ -24,7 +25,7 @@ export {
   GSA_CLIENT_INFO, GSA_MAC_CLIENT_INFO, GSA_MAC_USER_AGENT, GSA_USER_AGENT, rememberedClaim, saveAnisettePick,
   saveClaim, savedAnisettePick, selectIdentity,
 } from "./anisette"
-export type { AnisetteClaim, AnisetteIdentity, AnisetteServerEntry, ProvisioningUrls } from "./anisette"
+export type { AnisetteClaim, AnisetteIdentity, AnisetteIdentityRef, AnisetteServerEntry, ProvisioningUrls } from "./anisette"
 
 // --- the server that runs on this device ------------------------------------------------------------------------------------------------
 

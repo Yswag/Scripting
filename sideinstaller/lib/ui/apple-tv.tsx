@@ -1,14 +1,16 @@
-import { Button, HStack, Image, ProgressView, ScrollView, Spacer, Text, TextField, VStack, useObservable, useEffect } from "scripting"
+import { Button, HStack, Image, List, ProgressView, Section, Spacer, Text, TextField, VStack, useObservable, useEffect, type VirtualNode } from "scripting"
 import {
   discoverManualPairingPort, discoverTvs, isTvIpv4, TvPairing,
   type ManualDiscoveryProgress, type TvRecord, type TvServiceInfo,
 } from "../atv"
 import { t } from "../i18n"
-import { Caption, Hairline, MARGIN, NumberedSteps, WideButton, type Palette } from "./design"
+import { Hairline, NumberedSteps, WideButton, type Palette } from "./design"
 import { engine } from "./engine"
+import { WorkingRow } from "./list-rows"
+import { RunBar } from "./run-screen"
 import { removeTvRecord, saveTvRecord, useTvRecords } from "./tv-records"
 
-const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
+const ACTION: Palette = { fill: "systemBlue", onFill: "white", text: "systemBlue" }
 
 export interface TvCandidate {
   ip: string
@@ -49,8 +51,8 @@ function PinSheet({ name, code, busy, onCode, onSubmit, onCancel }: {
 }) {
   return (
     <VStack alignment="leading" spacing={0} padding={{ horizontal: 24, top: 32, bottom: 24 }} presentationDetents={["medium", "large"]} presentationDragIndicator="visible" frame={{ maxWidth: "infinity" }}>
-      <Caption>{t("pairing.appleTv.pin")}</Caption>
-      <Text font={34} fontWeight="bold" kerning={-0.8} lineLimit={1} minScaleFactor={0.6} padding={{ top: 8 }}>{name}</Text>
+      <Text font="subheadline" foregroundStyle="secondaryLabel">{t("pairing.appleTv.pin")}</Text>
+      <Text font="title2" fontWeight="bold" lineLimit={1} minScaleFactor={0.7} padding={{ top: 4 }}>{name}</Text>
       <TextField
         title=""
         value={code}
@@ -66,7 +68,7 @@ function PinSheet({ name, code, busy, onCode, onSubmit, onCancel }: {
       />
       <Hairline />
       <VStack padding={{ top: 22 }} frame={{ maxWidth: "infinity" }}>
-        <WideButton title={busy ? t("pairing.appleTv.pairing") : t("pairing.appleTv.pair")} palette={NEUTRAL} busy={busy} disabled={code.length !== 6} action={onSubmit} />
+        <WideButton title={busy ? t("pairing.appleTv.pairing") : t("pairing.appleTv.pair")} palette={ACTION} busy={busy} disabled={code.length !== 6} action={onSubmit} />
       </VStack>
       <Button action={onCancel} buttonStyle="plain" disabled={busy}>
         <Text font="body" fontWeight="semibold" foregroundStyle="systemRed" frame={{ maxWidth: "infinity" }} padding={{ vertical: 14 }}>
@@ -98,8 +100,8 @@ export function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCa
   const scanning = stage === "searching" && progress.stage === "scanning"
   return (
     <VStack alignment="leading" spacing={0} padding={{ horizontal: 24, top: 32, bottom: 24 }} presentationDetents={["medium", "large"]} presentationDragIndicator="visible" frame={{ maxWidth: "infinity" }}>
-      <Caption>{t("pairing.appleTv.manual")}</Caption>
-      <Text font={34} fontWeight="bold" kerning={-0.8} lineLimit={1} minScaleFactor={0.6} padding={{ top: 8 }}>
+      <Text font="subheadline" foregroundStyle="secondaryLabel">{t("pairing.appleTv.manual")}</Text>
+      <Text font="title2" fontWeight="bold" lineLimit={1} minScaleFactor={0.7} padding={{ top: 4 }}>
         {stage === "input" ? t("pairing.appleTv.ip") : ip}
       </Text>
       {stage === "input"
@@ -117,7 +119,7 @@ export function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCa
             />
             <Hairline />
             <VStack padding={{ top: 22 }} frame={{ maxWidth: "infinity" }}>
-              <WideButton title={t("pairing.appleTv.pair")} palette={NEUTRAL} disabled={!isTvIpv4(ip)} action={onSubmit} />
+              <WideButton title={t("pairing.appleTv.pair")} palette={ACTION} disabled={!isTvIpv4(ip)} action={onSubmit} />
             </VStack>
           </>
         )
@@ -126,7 +128,7 @@ export function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCa
             <>
               <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{failure}</Text>
               <VStack padding={{ top: 22 }} frame={{ maxWidth: "infinity" }}>
-                <WideButton title={t("pairing.appleTv.retry")} palette={NEUTRAL} action={onSubmit} />
+                <WideButton title={t("pairing.appleTv.retry")} palette={ACTION} action={onSubmit} />
               </VStack>
             </>
           )
@@ -135,7 +137,7 @@ export function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCa
               {scanning
                 ? <ProgressView value={progress.percent / 100} total={1} progressViewStyle="linear" />
                 : <ProgressView />}
-              <Caption>{status}</Caption>
+              <Text font="subheadline" monospacedDigit foregroundStyle="secondaryLabel">{status}</Text>
             </VStack>
           )}
       <Button action={onCancel} buttonStyle="plain">
@@ -149,30 +151,52 @@ export function ManualSheet({ ip, stage, failure, progress, onIp, onSubmit, onCa
 
 function TvRow({ record, onRemove }: { record: TvRecord, onRemove: () => void }) {
   return (
-    <HStack alignment="center" spacing={12} padding={{ vertical: 16 }}>
-      <VStack alignment="leading" spacing={5}>
-        <Text font={24} fontWeight="semibold" kerning={-0.5} foregroundStyle="label" lineLimit={1}>{record.name}</Text>
-        <Caption verbatim>{`${record.model} · ${record.ip ?? "—"} · ${record.udid.slice(-6)}`}</Caption>
+    <HStack spacing={12}>
+      <VStack alignment="leading" spacing={3} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+        <Text font="body" foregroundStyle="label" lineLimit={1}>{record.name}</Text>
+        <Text font="caption" monospacedDigit foregroundStyle="secondaryLabel" lineLimit={1}>{`${record.model} · ${record.ip ?? "—"}`}</Text>
       </VStack>
-      <Spacer />
-      <Button action={onRemove} buttonStyle="plain">
-        <Image systemName="trash" font="body" foregroundStyle="tertiaryLabel" frame={{ width: 36, height: 36 }} contentShape="rect" />
+      <Button action={onRemove} buttonStyle="borderless" accessibilityLabel={t("pairing.appleTv.removeConfirm")}>
+        <Image systemName="trash" font="body" foregroundStyle="systemRed" />
       </Button>
     </HStack>
   )
 }
 
-export function AppleTvPage({ onPaired }: { onPaired: (record: TvRecord) => void }) {
+function CandidateRow({ candidate, connecting, locked, onPair }: {
+  candidate: TvCandidate
+  connecting: boolean
+  locked: boolean
+  onPair: () => void
+}) {
+  const ready = candidate.port !== null
   return (
-    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
-      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }}>
-        <AppleTvSection onPaired={onPaired} />
-      </VStack>
-    </ScrollView>
+    <Button action={onPair} disabled={!ready || locked}>
+      <HStack spacing={12} contentShape="rect">
+        <VStack alignment="leading" spacing={3} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+          <Text font="body" foregroundStyle={ready ? "label" : "secondaryLabel"} lineLimit={1}>{candidate.name}</Text>
+          <Text font="caption" monospacedDigit foregroundStyle="secondaryLabel" lineLimit={1}>{`${candidate.model || "Apple TV"} · ${candidate.ip}`}</Text>
+          {ready ? null : <Text font="caption" foregroundStyle="systemOrange">{t("pairing.appleTv.notPairing")}</Text>}
+        </VStack>
+        <Spacer minLength={0} />
+        {connecting
+          ? <ProgressView controlSize="small" />
+          : ready ? <Text foregroundStyle="systemBlue">{t("pairing.appleTv.pair")}</Text> : null}
+      </HStack>
+    </Button>
   )
 }
 
-export function AppleTvSection({ onPaired }: { onPaired?: (record: TvRecord) => void }) {
+export function AppleTvPage({ onPaired }: { onPaired: (record: TvRecord) => void }) {
+  return <AppleTvList title={t("pairing.segment.appleTv")} onPaired={onPaired} />
+}
+
+export interface TvSections {
+  sections: VirtualNode
+  sheet: { isPresented: boolean, onChanged: (open: boolean) => void, content: VirtualNode }
+}
+
+export function useTvSections(onPaired?: (record: TvRecord) => void): TvSections {
   const records = useTvRecords()
   const discovered = useObservable<TvCandidate[] | null>(null)
   const scanning = useObservable(false)
@@ -346,126 +370,101 @@ export function AppleTvSection({ onPaired }: { onPaired?: (record: TvRecord) => 
     if (engine.tvTargetUdid === record.udid) engine.setTvTargetUdid(null)
   }
 
-  return (
-    <VStack
-      alignment="leading"
-      spacing={0}
-      frame={{ maxWidth: "infinity" }}
-      sheet={{
-        isPresented: target !== null || manualShown,
-        onChanged: (open: boolean) => {
-          if (open) return
-          if (target !== null) cancelPin()
-          if (manualShown) closeManual()
-        },
-        content: target !== null
+  return {
+    sheet: {
+      isPresented: target !== null || manualShown,
+      onChanged: (open: boolean) => {
+        if (open) return
+        if (target !== null) cancelPin()
+        if (manualShown) closeManual()
+      },
+      content: target !== null
+        ? (
+          <PinSheet
+            name={target.name}
+            code={pinCode.value ?? ""}
+            busy={submitting.value === true}
+            onCode={value => pinCode.setValue(value)}
+            onSubmit={() => { void submitPin() }}
+            onCancel={cancelPin}
+          />
+        )
+        : (
+          <ManualSheet
+            ip={manualIp.value ?? ""}
+            stage={manualStage.value ?? "input"}
+            failure={manualFailure.value ?? ""}
+            progress={manualProgress.value ?? { stage: "mdns", percent: 0 }}
+            onIp={value => manualIp.setValue(value)}
+            onSubmit={() => { void searchManual() }}
+            onCancel={closeManual}
+          />
+        ),
+    },
+    sections: (
+      <>
+        {records.length > 0
           ? (
-            <PinSheet
-              name={target.name}
-              code={pinCode.value ?? ""}
-              busy={submitting.value === true}
-              onCode={value => pinCode.setValue(value)}
-              onSubmit={() => { void submitPin() }}
-              onCancel={cancelPin}
-            />
+            <Section header={<Text>{t("pairing.appleTv.paired")}</Text>}>
+              {records.map(record => <TvRow key={record.udid} record={record} onRemove={() => { void remove(record) }} />)}
+            </Section>
           )
-          : (
-            <ManualSheet
-              ip={manualIp.value ?? ""}
-              stage={manualStage.value ?? "input"}
-              failure={manualFailure.value ?? ""}
-              progress={manualProgress.value ?? { stage: "mdns", percent: 0 }}
-              onIp={value => manualIp.setValue(value)}
-              onSubmit={() => { void searchManual() }}
-              onCancel={closeManual}
-            />
-          ),
-      }}
-    >
-      <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1}>
-        {"Apple TV"}
-      </Text>
-      <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={records.length > 0 ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 16 }}>
-        {t(records.length > 0 ? "pairing.appleTv.paired" : "pairing.appleTv.none")}
-      </Text>
-      {records.length > 0
-        ? (
-          <VStack spacing={0} frame={{ maxWidth: "infinity" }}>
-            <Hairline />
-            {records.map((record, index) => (
-              <VStack key={record.udid} spacing={0}>
-                {index > 0 ? <Hairline /> : null}
-                <TvRow record={record} onRemove={() => { void remove(record) }} />
+          : null}
+        {needsPairingSteps(records.length, found)
+          ? (
+            <Section>
+              <VStack alignment="leading" padding={{ vertical: 6 }}>
+                <NumberedSteps text={t("pairing.appleTv.steps")} />
               </VStack>
-            ))}
-            <Hairline />
-          </VStack>
-        )
-        : null}
-      {needsPairingSteps(records.length, found)
-        ? (
-          <VStack alignment="leading" padding={{ top: records.length > 0 ? 26 : 6, bottom: records.length > 0 ? 0 : 26 }}>
-            <NumberedSteps text={t("pairing.appleTv.steps")} />
-          </VStack>
-        )
-        : null}
-      <VStack padding={{ top: records.length > 0 ? 26 : 0 }} frame={{ maxWidth: "infinity" }}>
-        <WideButton
-          title={scanning.value === true ? t("pairing.appleTv.scanning") : t("pairing.appleTv.scan")}
-          palette={NEUTRAL}
-          busy={scanning.value === true}
-          disabled={busy !== null}
-          action={() => { void scan() }}
-        />
-      </VStack>
-      <VStack padding={{ top: 6 }} frame={{ maxWidth: "infinity" }}>
-        <Button action={openManual} buttonStyle="plain" disabled={busy !== null || scanning.value === true}>
-          <HStack spacing={14} padding={{ vertical: 14 }} contentShape="rect" opacity={busy !== null ? 0.35 : 1}>
-            <Image systemName="keyboard" font="body" fontWeight="medium" foregroundStyle="secondaryLabel" frame={{ width: 24 }} />
-            <Text font="body" foregroundStyle="label">{t("pairing.appleTv.manual")}</Text>
-            <Spacer />
-          </HStack>
-        </Button>
-      </VStack>
-      {failure.value !== undefined && failure.value.length > 0
-        ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{failure.value}</Text>
-        : null}
-      {found === null
-        ? null
-        : found.length === 0
-          ? <Text font="footnote" foregroundStyle="secondaryLabel" padding={{ top: 14 }}>{t("pairing.appleTv.noneFound")}</Text>
-          : (
-            <VStack spacing={0} padding={{ top: 22 }} frame={{ maxWidth: "infinity" }}>
-              <Hairline />
-              {found.map((candidate, index) => (
-                <VStack key={candidate.ip} spacing={0}>
-                  {index > 0 ? <Hairline /> : null}
-                  <Button
-                    action={() => { void startPairing(candidate) }}
-                    buttonStyle="plain"
-                    disabled={candidate.port === null || busy !== null}
-                  >
-                    <HStack alignment="center" spacing={12} padding={{ vertical: 16 }} contentShape="rect" opacity={candidate.port === null ? 0.45 : 1}>
-                      <VStack alignment="leading" spacing={5}>
-                        <Text font={24} fontWeight="semibold" kerning={-0.5} foregroundStyle="label" lineLimit={1}>{candidate.name}</Text>
-                        <Caption verbatim>{`${candidate.model || "Apple TV"} · ${candidate.ip}`}</Caption>
-                        {candidate.port === null
-                          ? <Caption color="systemOrange">{t("pairing.appleTv.notPairing")}</Caption>
-                          : null}
-                      </VStack>
-                      <Spacer />
-                      {busy === candidate.ip
-                        ? <ProgressView controlSize="small" />
-                        : candidate.port === null
-                          ? null
-                          : <Image systemName="arrow.up.right" font="body" fontWeight="medium" foregroundStyle="tertiaryLabel" />}
-                    </HStack>
-                  </Button>
-                </VStack>
+            </Section>
+          )
+          : null}
+        <Section>
+          {scanning.value === true
+            ? <WorkingRow title={t("pairing.appleTv.scanning")} />
+            : <Button title={t("pairing.appleTv.scan")} systemImage="magnifyingglass" action={() => { void scan() }} disabled={busy !== null} />}
+          <Button title={t("pairing.appleTv.manual")} systemImage="keyboard" action={openManual} disabled={busy !== null || scanning.value === true} />
+          {failure.value !== undefined && failure.value.length > 0
+            ? <Text font="subheadline" foregroundStyle="systemRed" multilineTextAlignment="leading">{failure.value}</Text>
+            : null}
+          {found !== null && found.length === 0
+            ? <Text foregroundStyle="secondaryLabel">{t("pairing.appleTv.noneFound")}</Text>
+            : null}
+        </Section>
+        {found !== null && found.length > 0
+          ? (
+            <Section>
+              {found.map(candidate => (
+                <CandidateRow
+                  key={candidate.ip}
+                  candidate={candidate}
+                  connecting={busy === candidate.ip}
+                  locked={busy !== null}
+                  onPair={() => { void startPairing(candidate) }}
+                />
               ))}
-              <Hairline />
-            </VStack>
-          )}
-    </VStack>
+            </Section>
+          )
+          : null}
+      </>
+    ),
+  }
+}
+
+export function AppleTvList({ title, onPaired }: {
+  title: string
+  onPaired?: (record: TvRecord) => void
+}) {
+  const tv = useTvSections(onPaired)
+  return (
+    <List
+      navigationTitle={title}
+      navigationBarTitleDisplayMode="inline"
+      listStyle="insetGroup"
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
+      sheet={tv.sheet}
+    >
+      {tv.sections}
+    </List>
   )
 }

@@ -4,13 +4,8 @@
 // background refresh needs: the records and the saved session are already here. What it does not do
 // is bring the VPN up — a shortcut that starts one behind the person is a surprise — so a run with
 // nothing live answers with a message instead.
-import { Intent, Script } from "scripting"
-import { migrateAccountStateToKeychain, migrateSessionsToKeychain } from "./lib/apple"
-import { migrateCustomCertStateToKeychain } from "./lib/custom-certs"
-import { createEngine } from "./lib/engine"
-import { initI18n, t } from "./lib/i18n"
-import { refreshReport } from "./lib/refresh"
-import { ExpiryReminders, systemReminders } from "./lib/reminders"
+import { Intent, Navigation, Script } from "scripting"
+import { handToMainSession } from "./lib/main-session"
 
 /** Past this a run is not going to answer; the system's own limit is close behind it. */
 const RUN_LIMIT_MS = 25_000
@@ -33,7 +28,34 @@ function wantedApps(): string[] {
   return text.split(/[\s,]+/).map(value => value.trim()).filter(value => value.length > 0)
 }
 
-async function run() {
+async function openShared(paths: string[]): Promise<void> {
+  await Script.requestAccess(["fileSystem", "vpn", "localDevVPN"] as any)
+  if (await handToMainSession(paths) !== null) {
+    Script.exit()
+    return
+  }
+  const { initI18n } = await import("./lib/i18n")
+  const { migrateAccountStateToKeychain, migrateSessionsToKeychain } = await import("./lib/account-state")
+  const { migrateCustomCertStateToKeychain } = await import("./lib/cert-state")
+  await initI18n()
+  migrateSessionsToKeychain()
+  migrateAccountStateToKeychain()
+  migrateCustomCertStateToKeychain()
+  const { RootView, adoptSharedIpa } = await import("./lib/ui")
+  if (await adoptSharedIpa(paths)) {
+    await Navigation.present({ element: <RootView />, modalPresentationStyle: "overFullScreen" })
+  }
+  Script.exit()
+}
+
+async function refreshRun(): Promise<void> {
+  const { initI18n, t } = await import("./lib/i18n")
+  const { migrateAccountStateToKeychain, migrateSessionsToKeychain } = await import("./lib/account-state")
+  const { migrateCustomCertStateToKeychain } = await import("./lib/cert-state")
+  const { createEngine } = await import("./lib/engine")
+  const { refreshReport } = await import("./lib/refresh-summary")
+  const { ExpiryReminders, systemReminders } = await import("./lib/reminders")
+
   await initI18n()
   migrateSessionsToKeychain()
   migrateAccountStateToKeychain()
@@ -64,6 +86,15 @@ async function run() {
   const summary = finished ?? engine.refreshSummary
   if (finished === null) await engine.syncReminders()
   Script.exit(Intent.text(refreshReport(summary, t)))
+}
+
+async function run() {
+  const sharedFiles = Intent.fileURLsParameter
+  if (Array.isArray(sharedFiles) && sharedFiles.length > 0) {
+    await openShared(sharedFiles)
+    return
+  }
+  await refreshRun()
 }
 
 run().catch(error => {

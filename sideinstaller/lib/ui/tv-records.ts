@@ -1,5 +1,5 @@
 import { useEffect, useObservable } from "scripting"
-import { TvInstalledStore, TvRecordStore, type TvRecord } from "../atv"
+import { TvInstalledStore, TvRecordStore, type TvRecord } from "../tv-state"
 
 const listeners = new Set<() => void>()
 

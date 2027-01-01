@@ -17,8 +17,7 @@ import { modPow } from "../util"
  * verifier rejects the signature without saying why.
  */
 export const OID_SHA256_DIGEST = "2.16.840.1.101.3.4.2.1"
-/** The OID of `rsaEncryption`, which is what a SignerInfo's signatureAlgorithm names. */
-export const OID_RSA_ENCRYPTION = "1.2.840.113549.1.1.1"
+export { OID_RSA_ENCRYPTION } from "../profiles"
 
 /**
  * The `DigestInfo` prefix for SHA-256, from RFC 8017 section 9.2.

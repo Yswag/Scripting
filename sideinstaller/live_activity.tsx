@@ -70,8 +70,10 @@ const builder: LiveActivityUIBuilder<PairingCodeState> = state => (
   </LiveActivityUI>
 )
 
+const PAIRING_ACTIVITY = "SideInstallerPairing"
+
 /** Registering is what lets the app start it and the extension draw it. */
-export const PairingActivity = LiveActivity.register("SideInstallerPairing", builder)
+export const PairingActivity = LiveActivity.register(PAIRING_ACTIVITY, builder)
 
 // MARK: - the install card
 
@@ -189,12 +191,64 @@ export interface InstallCard {
   close(state: InstallCardState): Promise<void>
 }
 
-async function endLeftover(): Promise<void> {
-  const id = Storage.get<string>(INSTALL_CARD_KEY)
-  if (id === null || id === undefined) return
+interface StartedActivity {
+  id: string
+  name: string
+}
+
+const STARTED_KEY = "liveActivity.started"
+const IDLE_INSTALL_STATE: InstallCardState = { name: "", stage: "", line: "", percent: 0, tone: "done" }
+const IDLE_PAIRING_STATE: PairingCodeState = { pin: "", title: "", hint: "", tone: "ok" }
+
+function startedActivities(): StartedActivity[] {
+  const saved = Storage.get<StartedActivity[]>(STARTED_KEY)
+  return Array.isArray(saved) ? saved : []
+}
+
+function rememberActivity(id: string | undefined, name: string): void {
+  if (id === undefined) return
+  const list = startedActivities()
+  if (list.some(entry => entry.id === id)) return
+  Storage.set(STARTED_KEY, [...list, { id, name }])
+}
+
+function forgetActivity(id: string | undefined): void {
+  if (id === undefined) return
+  const list = startedActivities().filter(entry => entry.id !== id)
+  if (list.length === 0) Storage.remove(STARTED_KEY)
+  else Storage.set(STARTED_KEY, list)
+}
+
+async function endStarted(entry: StartedActivity): Promise<boolean> {
+  try {
+    const activity = await LiveActivity.from<InstallCardState | PairingCodeState>(entry.id, entry.name)
+    if (activity === null) return true
+    const state = entry.name === INSTALL_ACTIVITY ? IDLE_INSTALL_STATE : IDLE_PAIRING_STATE
+    await activity.end(state, { dismissTimeInterval: 0 })
+    return true
+  } catch {
+    return false
+  }
+}
+
+async function endLeftoverActivities(): Promise<void> {
+  const list = startedActivities()
+  if (list.length === 0) return
+  const kept: StartedActivity[] = []
+  for (const entry of list) {
+    if (!await endStarted(entry)) kept.push(entry)
+  }
+  if (kept.length === 0) Storage.remove(STARTED_KEY)
+  else Storage.set(STARTED_KEY, kept)
+}
+
+async function endAllOurs(): Promise<void> {
+  try {
+    await LiveActivity.endAllActivities({ scope: "currentScript", dismissTimeInterval: 0 })
+  } catch {
+  }
+  Storage.remove(STARTED_KEY)
   Storage.remove(INSTALL_CARD_KEY)
-  const leftover = await LiveActivity.from<InstallCardState>(id, INSTALL_ACTIVITY)
-  await leftover?.end(undefined, { dismissTimeInterval: 0 })
 }
 
 export function createInstallCard(): InstallCard {
@@ -210,7 +264,7 @@ export function createInstallCard(): InstallCard {
   const wait = (ms: number) => new Promise<void>(resolve => { setTimeout(() => resolve(), ms) })
 
   const open = async (state: InstallCardState) => {
-    await endLeftover()
+    await endLeftoverActivities()
     if (!await LiveActivity.areActivitiesEnabled()) {
       refused = true
       return
@@ -221,12 +275,15 @@ export function createInstallCard(): InstallCard {
       return
     }
     activity = instance
-    if (instance.activityId !== undefined) Storage.set(INSTALL_CARD_KEY, instance.activityId)
+    rememberActivity(instance.activityId, INSTALL_ACTIVITY)
   }
 
   return {
     sweep() {
-      enqueue(endLeftover)
+      enqueue(async () => {
+        await endLeftoverActivities()
+        await endAllOurs()
+      })
     },
 
     show(state) {
@@ -249,6 +306,7 @@ export function createInstallCard(): InstallCard {
         refused = false
         if (activity === null) return
         const instance = activity
+        const id = instance.activityId
         activity = null
         if (state.tone !== "running") {
           try {
@@ -258,7 +316,10 @@ export function createInstallCard(): InstallCard {
           }
         }
         const dismissTimeInterval = state.tone === "failed" ? DISMISS_AFTER_S.failed : DISMISS_AFTER_S.done
-        if (await instance.end(state, { dismissTimeInterval })) Storage.remove(INSTALL_CARD_KEY)
+        try {
+          if (await instance.end(state, { dismissTimeInterval })) forgetActivity(id)
+        } catch {
+        }
       })
     },
   }
@@ -330,10 +391,12 @@ export function createPairingSurface(): PairingCodeSurface {
       pin = code
       const title: TranslationKey = pin.length > 0 ? "activity.pair.title" : "activity.pair.pinless.title"
       try {
+        await endLeftoverActivities()
         if (!await LiveActivity.areActivitiesEnabled()) return { key: "activity.pair.disabled" }
         const instance = PairingActivity()
         if (await instance.start(card(title, "activity.pair.where", "waiting"))) {
           activity = instance
+          rememberActivity(instance.activityId, PAIRING_ACTIVITY)
           return null
         }
         return { key: "activity.pair.refused" }
@@ -367,25 +430,21 @@ export function createPairingSurface(): PairingCodeSurface {
 
     async finish(paired, device) {
       if (activity === null) return
+      const instance = activity
+      const id = instance.activityId
       const state = paired
         ? card("activity.pair.paired", "activity.pair.return", "ok")
         : card("activity.pair.failed", "activity.pair.retry", "failed")
       await draw(state, { title: state.title, body: state.hint })
       try {
         if (paired && !inFront) {
-          // The person is still in Settings, so the tap is how they get back: the card stays up until
-          // they take it, and is gone the moment they are here. Awaited rather than scheduled: the
-          // pairing's keep-alive is released right after this returns, and an end that never ran would
-          // leave the card up for good.
           await backInFront(PAIRED_HOLD_MS)
-          await activity.end(state, { dismissTimeInterval: 0 })
+          await instance.end(state, { dismissTimeInterval: 0 })
         } else {
-          // Already back in the app, which is what explains the run: a minute on the Lock Screen is
-          // long enough to read and gone before it is clutter.
-          await activity.end(state, { dismissTimeInterval: 60 })
+          await instance.end(state, { dismissTimeInterval: 60 })
         }
+        forgetActivity(id)
       } catch {
-        // Nothing left to clean up.
       }
       activity = null
     },

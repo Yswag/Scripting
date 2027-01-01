@@ -1,6 +1,6 @@
 import { Notification } from "scripting"
 import { expiryOf, type InstalledRecord } from "./apps"
-import type { Translate } from "./engine"
+import type { Translate } from "./engine-contracts"
 
 const KIND = "signet.expiry"
 const LEGACY_KINDS: readonly string[] = ["sideinstaller.expiry"]

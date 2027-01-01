@@ -1,11 +1,10 @@
-import { displayName as buildName, type InstallSource } from "../builds"
+import { BUILD_PROFILES, displayName as buildName } from "../builds"
 import type { StepDefinition } from "../engine"
 import { t, type TranslationKey } from "../i18n"
 import { runFraction } from "../progress"
-import { BUILD_LOOK } from "./app-icons"
 import { engine } from "./engine"
 
-export const STAGE_LABEL: Record<string, TranslationKey> = {
+const STAGE_LABEL: Record<string, TranslationKey> = {
   reflection: "stage.reflection",
   signin: "stage.signin",
   identity: "stage.identity",
@@ -57,7 +56,6 @@ export interface InstallIdentity {
 export function installIdentity(): InstallIdentity {
   const target = engine.sourceTarget
   if (target !== null) return { name: target.name, iconURL: target.iconURL, tint: target.tint }
-  const source = engine.installSource
-  if (source === "import") return { name: engine.importedFileName ?? t("install.import"), iconFile: engine.importedIcon }
-  return { name: buildName(source as InstallSource), iconURL: BUILD_LOOK[source].icon, tint: BUILD_LOOK[source].tint }
+  if (engine.isImportChosen) return { name: engine.importedFileName ?? t("install.import"), iconFile: engine.importedIcon }
+  return { name: buildName("sideStore"), iconURL: BUILD_PROFILES.sideStore.icon, tint: BUILD_PROFILES.sideStore.tint }
 }

@@ -1,12 +1,13 @@
-import { Button, HStack, Image, Picker, ScrollView, Spacer, Text, VStack, useObservable } from "scripting"
+import { Button, HStack, List, Picker, Rectangle, Section, Spacer, Text, TextField, useObservable, useEffect, type VirtualNode } from "scripting"
+import { DEFAULT_DEVICE_HOST, isValidHost, loadConnectionSettings, normalizeHost, setDeviceHost } from "../connection"
 import { t } from "../i18n"
 import type { PairingExportFormat } from "../rpp"
 import type { Bytes } from "../util"
-import { Caption, Hairline, MARGIN, WideButton, type Palette } from "./design"
+import { SETTLE } from "./design"
 import { engine, useLiveTick } from "./engine"
-import { AppleTvSection } from "./apple-tv"
-
-const NEUTRAL: Palette = { fill: "label", onFill: "systemBackground", text: "label" }
+import { useTvSections } from "./apple-tv"
+import { ValueRow, WorkingRow } from "./list-rows"
+import { RunBar } from "./run-screen"
 
 function readPickedBytes(path: string): Bytes {
   const raw: any = FileManager.readAsBytesSync(path)
@@ -108,46 +109,123 @@ async function exportClipboard(): Promise<void> {
   }
 }
 
-function ActionRow({ systemImage, title, disabled, action }: { systemImage: string, title: string, disabled: boolean, action: () => void }) {
-  return (
-    <Button action={action} buttonStyle="plain" disabled={disabled}>
-      <HStack spacing={14} padding={{ vertical: 16 }} contentShape="rect" opacity={disabled ? 0.35 : 1}>
-        <Image systemName={systemImage} font="body" fontWeight="medium" foregroundStyle="secondaryLabel" frame={{ width: 24 }} />
-        <Text font="body" foregroundStyle="label">{title}</Text>
-        <Spacer />
-      </HStack>
-    </Button>
-  )
-}
-
 export function PairingPage() {
   const segment = useObservable<"local" | "appleTv">("local")
   const current = segment.value === "appleTv" ? "appleTv" : "local"
+  const tv = useTvSections()
+  const local = useLocalPairingSections()
   return (
-    <ScrollView navigationTitle="" navigationBarTitleDisplayMode="inline">
-      <VStack alignment="leading" spacing={0} padding={{ horizontal: MARGIN, bottom: 40 }}>
-        <Caption>{t("tool.pairing")}</Caption>
-        <VStack padding={{ top: 12, bottom: 24 }}>
-          <Picker
-            title={t("tool.pairing")}
-            value={current}
-            onChanged={(value: unknown) => segment.setValue(value === "appleTv" ? "appleTv" : "local")}
-            pickerStyle="segmented"
-            frame={{ maxWidth: "infinity" }}
-          >
-            <Text tag="local">{t("pairing.segment.local")}</Text>
-            <Text tag="appleTv">{t("pairing.segment.appleTv")}</Text>
-          </Picker>
-        </VStack>
-        {current === "appleTv" ? <AppleTvSection /> : <LocalPairing />}
-      </VStack>
-    </ScrollView>
+    <List
+      navigationTitle={t("tool.pairing")}
+      navigationBarTitleDisplayMode="inline"
+      listStyle="insetGroup"
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
+      sheet={current === "appleTv" ? tv.sheet : undefined}
+    >
+      <Section>
+        <Picker
+          title={t("tool.pairing")}
+          value={current}
+          onChanged={(value: unknown) => segment.setValue(value === "appleTv" ? "appleTv" : "local")}
+          pickerStyle="segmented"
+          listRowBackground={<Rectangle fill="clear" />}
+          listRowInsets={0}
+        >
+          <Text tag="local">{t("pairing.segment.local")}</Text>
+          <Text tag="appleTv">{t("pairing.segment.appleTv")}</Text>
+        </Picker>
+      </Section>
+      {current === "appleTv" ? tv.sections : local}
+    </List>
   )
 }
 
-function LocalPairing() {
+interface PairingAction {
+  key: string
+  systemImage: string
+  title: string
+  run: () => void
+  destructive?: boolean
+}
+
+function pairingActions(lockdown: boolean, exists: boolean): PairingAction[] {
+  const exports: PairingAction[] = exists
+    ? [
+      { key: "export", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() } },
+      { key: "exportClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() } },
+    ]
+    : []
+  if (!lockdown) {
+    return [
+      { key: "importFile", systemImage: "square.and.arrow.down", title: t("pairing.importFile"), run: () => { void importRecord(false) } },
+      { key: "importClipboard", systemImage: "doc.on.clipboard", title: t("pairing.importClipboard"), run: () => { void importRecord(true) } },
+      ...exports,
+    ]
+  }
+  return [
+    { key: "importLockdown", systemImage: "square.and.arrow.down", title: t("pairing.importLockdown"), run: () => { void importLockdownFile() } },
+    ...exports,
+    ...(exists
+      ? [{ key: "removeLockdown", systemImage: "trash", title: t("pairing.removeLockdown"), run: () => { void removeLockdownFile() }, destructive: true }]
+      : []),
+  ]
+}
+
+export function ReflectionHostRows({ host, draft, editing, busy, onBeginEdit, onDraftChange, onCommit, onRestore }: {
+  host: string
+  draft: string
+  editing: boolean
+  busy: boolean
+  onBeginEdit: () => void
+  onDraftChange: (value: string) => void
+  onCommit: () => void
+  onRestore: () => void
+}) {
+  return (
+    <>
+      {editing
+        ? (
+          <HStack spacing={12}>
+            <Text foregroundStyle="label" lineLimit={1}>{t("pairing.reflection.host")}</Text>
+            <TextField
+              title=""
+              value={draft}
+              keyboardType="numbersAndPunctuation"
+              multilineTextAlignment="trailing"
+              fontDesign="monospaced"
+              autocorrectionDisabled
+              textInputAutocapitalization="never"
+              foregroundStyle={isValidHost(draft) ? "label" : "systemRed"}
+              autofocus
+              disabled={busy}
+              onChanged={(value: string) => onDraftChange(value.replace(/[^0-9.]/g, ""))}
+              onBlur={onCommit}
+              onSubmit={onCommit}
+            />
+          </HStack>
+        )
+        : (
+          <Button action={onBeginEdit} disabled={busy}>
+            <HStack spacing={12} contentShape="rect">
+              <Text foregroundStyle="label" lineLimit={1}>{t("pairing.reflection.host")}</Text>
+              <Spacer />
+              <Text monospacedDigit foregroundStyle="secondaryLabel" lineLimit={1}>{host}</Text>
+            </HStack>
+          </Button>
+        )}
+      {host !== DEFAULT_DEVICE_HOST
+        ? <Button title={t("pairing.reflection.restore", { address: DEFAULT_DEVICE_HOST })} action={onRestore} disabled={busy} />
+        : null}
+    </>
+  )
+}
+
+function useLocalPairingSections(): VirtualNode {
   useLiveTick()
   const pressed = useObservable(false)
+  const host = useObservable<string>(() => loadConnectionSettings().host)
+  const draft = useObservable<string>(() => loadConnectionSettings().host)
+  const editing = useObservable(false)
   const mode = engine.pairingMode
   const lockdown = mode === "lockdown"
   const device = engine.pairedDevice
@@ -157,85 +235,112 @@ function LocalPairing() {
   const failed = engine.stateOf("pair") === "failed" && !cancelled
   const finishedHere = pressed.value === true && !generating
   const busy = engine.isRunning
+  const status = lockdown
+    ? t(exists ? "pairing.lockdownReady" : "pairing.lockdownNone")
+    : t(exists ? "pairing.fileReady" : "pairing.fileNone")
+  const currentHost = host.value ?? DEFAULT_DEVICE_HOST
+  const draftHost = draft.value ?? currentHost
 
-  const generate = () => {
+  useEffect(() => {
+    if (!busy || editing.value !== true) return
+    editing.setValue(false)
+    draft.setValue(currentHost)
+  }, [busy])
+
+  const beginEdit = (): void => {
+    if (busy) return
+    draft.setValue(currentHost)
+    withAnimation(SETTLE, () => editing.setValue(true))
+  }
+  const commitDraft = (): void => {
+    if (editing.value !== true) return
+    editing.setValue(false)
+    const text = draft.value ?? currentHost
+    if (busy) {
+      draft.setValue(currentHost)
+      return
+    }
+    if (setDeviceHost(text)) {
+      const next = normalizeHost(text)
+      withAnimation(SETTLE, () => {
+        host.setValue(next)
+        draft.setValue(next)
+      })
+    } else {
+      draft.setValue(currentHost)
+    }
+  }
+  const restoreHost = (): void => {
+    if (busy) return
+    editing.setValue(false)
+    setDeviceHost(DEFAULT_DEVICE_HOST)
+    withAnimation(SETTLE, () => {
+      host.setValue(DEFAULT_DEVICE_HOST)
+      draft.setValue(DEFAULT_DEVICE_HOST)
+    })
+  }
+
+  const generate = (): void => {
     if (busy) return
     pressed.setValue(true)
     void engine.runStep("pair", true)
   }
 
-  const actions = lockdown
-    ? [
-      { key: "importLockdown", systemImage: "square.and.arrow.down", title: t("pairing.importLockdown"), run: () => { void importLockdownFile() }, shown: true },
-      { key: "exportLockdown", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() }, shown: exists },
-      { key: "exportLockdownClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() }, shown: exists },
-      { key: "removeLockdown", systemImage: "trash", title: t("pairing.removeLockdown"), run: () => { void removeLockdownFile() }, shown: exists },
-    ].filter(action => action.shown)
-    : [
-      { key: "importFile", systemImage: "square.and.arrow.down", title: t("pairing.importFile"), run: () => { void importRecord(false) }, shown: true },
-      { key: "importClipboard", systemImage: "doc.on.clipboard", title: t("pairing.importClipboard"), run: () => { void importRecord(true) }, shown: true },
-      { key: "export", systemImage: "square.and.arrow.up", title: t("pairing.export"), run: () => { void exportFile() }, shown: exists },
-      { key: "exportClipboard", systemImage: "doc.on.doc", title: t("pairing.exportClipboard"), run: () => { void exportClipboard() }, shown: exists },
-    ].filter(action => action.shown)
-
   return (
     <>
-      <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6}>
-        {device?.name ?? t("tool.pairing")}
-      </Text>
-        <Text font={42} fontWeight="bold" kerning={-1.2} lineLimit={1} minScaleFactor={0.6} foregroundStyle={exists ? "tertiaryLabel" : "systemOrange"} padding={{ bottom: 16 }}>
-          {lockdown
-            ? exists ? t("pairing.lockdownReady") : t("pairing.lockdownNone")
-            : generating ? t("pairing.generating") : exists ? t("pairing.fileReady") : t("pairing.fileNone")}
-        </Text>
-        <VStack alignment="leading" spacing={0} padding={{ bottom: 24 }}>
-          <Picker
-            title=""
-            value={mode}
-            onChanged={(value: unknown) => engine.setPairingMode(value === "lockdown" ? "lockdown" : "rp")}
-            pickerStyle="segmented"
-            disabled={busy}
-            frame={{ maxWidth: "infinity" }}
-          >
-            <Text tag="rp">{t("pairing.mode.rp")}</Text>
-            <Text tag="lockdown">{t("pairing.mode.lockdown")}</Text>
-          </Picker>
-        </VStack>
+      <Section>
+        <ValueRow title={device?.name ?? t("pairing.segment.local")} value={status} warn={!exists} />
+        <Picker
+          title={t("pairing.file")}
+          value={mode}
+          onChanged={(value: unknown) => engine.setPairingMode(value === "lockdown" ? "lockdown" : "rp")}
+          disabled={busy}
+        >
+          <Text tag="rp">{t("pairing.mode.rp")}</Text>
+          <Text tag="lockdown">{t("pairing.mode.lockdown")}</Text>
+        </Picker>
         {lockdown
           ? null
           : (
-            <>
-              <WideButton
-                title={generating ? t("pairing.generating") : exists ? t("pairing.regenerate") : t("pairing.generate")}
-                palette={NEUTRAL}
-                busy={generating}
-                disabled={busy}
-                action={generate}
-              />
-              {generating
-                ? (
-                  <Button action={() => engine.cancelPairing()} buttonStyle="plain">
-                    <Text font="body" fontWeight="semibold" foregroundStyle="systemRed" frame={{ maxWidth: "infinity" }} padding={{ vertical: 14 }}>
-                      {t("button.cancel")}
-                    </Text>
-                  </Button>
-                )
-                : null}
-              {finishedHere && failed
-                ? <Text font="footnote" foregroundStyle="systemRed" multilineTextAlignment="leading" padding={{ top: 14 }}>{engine.detailOf("pair")}</Text>
-                : null}
-            </>
+            <ReflectionHostRows
+              host={currentHost}
+              draft={draftHost}
+              editing={editing.value === true}
+              busy={busy}
+              onBeginEdit={beginEdit}
+              onDraftChange={value => draft.setValue(value)}
+              onCommit={commitDraft}
+              onRestore={restoreHost}
+            />
           )}
-        <VStack spacing={0} padding={{ top: lockdown ? 0 : 28 }}>
-          <Hairline />
-          {actions.map((action, index) => (
-            <VStack key={action.key} spacing={0}>
-              {index > 0 ? <Hairline /> : null}
-              <ActionRow systemImage={action.systemImage} title={action.title} disabled={busy} action={action.run} />
-            </VStack>
-          ))}
-          <Hairline />
-        </VStack>
+      </Section>
+      {lockdown
+        ? null
+        : (
+          <Section>
+            {generating
+              ? <WorkingRow title={t("pairing.generating")} />
+              : <Button title={t(exists ? "pairing.regenerate" : "pairing.generate")} action={generate} disabled={busy} />}
+            {generating
+              ? <Button title={t("button.cancel")} role="destructive" action={() => engine.cancelPairing()} />
+              : null}
+            {finishedHere && failed
+              ? <Text font="subheadline" foregroundStyle="systemRed" multilineTextAlignment="leading">{engine.detailOf("pair")}</Text>
+              : null}
+          </Section>
+        )}
+      <Section>
+        {pairingActions(lockdown, exists).map(action => (
+          <Button
+            key={action.key}
+            title={action.title}
+            systemImage={action.systemImage}
+            role={action.destructive === true ? "destructive" : undefined}
+            action={action.run}
+            disabled={busy}
+          />
+        ))}
+      </Section>
     </>
   )
 }

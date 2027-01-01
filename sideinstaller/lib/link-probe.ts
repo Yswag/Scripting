@@ -1,3 +1,6 @@
+/** remoted's remote-pairing port, which the reflection carries. */
+export const REMOTED_PORT: 49152 = 49152
+
 // Whether anything answers at an address:port on the far side of the reflection, and why not when
 // nothing does.
 //

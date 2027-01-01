@@ -14,6 +14,7 @@ export interface GHRelease {
   /** The release's title, which can carry a warning: "0.6.4 (DO NOT USE)". */
   name?: string
   draft?: boolean
+  published_at?: string
 }
 
 /** One release of a build, as the version picker offers it. */
@@ -23,7 +24,19 @@ export interface ReleaseVersion {
   name: string
   assetName: string
   assetURL: string
+  date?: string
+  size?: number
 }
+
+/** The build the picker settled on. */
+export interface BuildChoice {
+  source: InstallSource
+  channel: ReleaseChannel
+  /** The release picked under Advanced, when one was. */
+  version?: ReleaseVersion
+}
+
+export const DEFAULT_BUILD: BuildChoice = { source: "sideStore", channel: "stable" }
 
 function sameText(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase()
@@ -47,6 +60,29 @@ export function versionHasRemark(version: ReleaseVersion): boolean {
   return versionMenuTitle(version) !== versionTitle(version)
 }
 
+function isNumbered(tag: string): boolean {
+  return /^v?\d/.test(tag)
+}
+
+function dateOf(release: GHRelease, asset: GHAsset): string | undefined {
+  return isNumbered(release.tag_name)
+    ? release.published_at ?? asset.updated_at
+    : asset.updated_at ?? release.published_at
+}
+
+function versionOf(release: GHRelease, asset: GHAsset): ReleaseVersion {
+  const version: ReleaseVersion = {
+    tag: release.tag_name,
+    name: (release.name ?? "").trim(),
+    assetName: asset.name,
+    assetURL: asset.browser_download_url,
+  }
+  const date = dateOf(release, asset)
+  if (date !== undefined) version.date = date
+  if (asset.size !== undefined) version.size = asset.size
+  return version
+}
+
 export interface ReleaseCatalog {
   /** The release "Latest" installs on each channel, when the list has it. */
   latest: Partial<Record<ReleaseChannel, ReleaseVersion>>
@@ -62,7 +98,7 @@ export interface ReleaseCatalog {
  */
 export function channelOf(release: GHRelease): ReleaseChannel | null {
   const tag = release.tag_name
-  const numbered = /^v?\d/.test(tag)
+  const numbered = isNumbered(tag)
   // Semantic versioning puts a pre-release label after the first hyphen.
   const labelled = tag.split("-").slice(1).join("-").match(/[A-Za-z]/) !== null
   if (release.prerelease === true || (numbered && labelled)) return "nightly"
@@ -76,15 +112,7 @@ export function buildCatalog(source: InstallSource, releases: GHRelease[], fetch
     if (release.draft === true) continue
     const asset = selectAsset(source, release.assets)
     if (asset === null) continue
-    offered.push({
-      release,
-      version: {
-        tag: release.tag_name,
-        name: (release.name ?? "").trim(),
-        assetName: asset.name,
-        assetURL: asset.browser_download_url,
-      },
-    })
+    offered.push({ release, version: versionOf(release, asset) })
   }
 
   // Resolved as the download resolves "Latest": GitHub's newest full release, and the fixed nightly

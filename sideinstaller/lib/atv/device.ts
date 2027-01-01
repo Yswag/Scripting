@@ -1,5 +1,5 @@
 import { deviceAppFrom, splitApplicationIdentifier, type DeviceApp, type DeviceProfile } from "../apps"
-import { InstallationProxy, MisagentClient, SERVICES } from "../rsd"
+import { InstallationProxy, MisagentClient, SERVICES, uninstallBundle } from "../rsd"
 import { parseProvisioningProfile } from "../sign"
 import type { Bytes } from "../util"
 import type { TvSession } from "./session"
@@ -16,14 +16,18 @@ export interface TvProfileStore {
   close(): Promise<void>
 }
 
-export async function uninstallFromTv(session: TvSession, bundleId: string): Promise<void> {
+async function withTvInstaller<T>(session: TvSession, body: (proxy: InstallationProxy) => Promise<T>): Promise<T> {
   const stream = await session.open(SERVICES.installationProxy)
   const proxy = await InstallationProxy.connect(stream, "Signet")
   try {
-    await proxy.uninstall(bundleId)
+    return await body(proxy)
   } finally {
     await proxy.disconnect()
   }
+}
+
+export async function uninstallFromTv(session: TvSession, bundleId: string): Promise<boolean> {
+  return uninstallBundle(body => withTvInstaller(session, body), bundleId)
 }
 
 export async function readTvApps(session: TvSession, bundleIds: string[] = []): Promise<DeviceApp[]> {

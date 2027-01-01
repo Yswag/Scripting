@@ -1,392 +1,266 @@
 import {
-  Button, HStack, Image, List, Navigation, NavigationLink, NavigationStack, Picker, ProgressView, Rectangle, Script,
-  Section, Spacer, Text, TextField, Toggle, Toolbar, ToolbarItem, VStack, ZStack, useObservable,
+  Button, Circle, HStack, Image, List, NavigationLink, Picker, RoundedRectangle, Script, Section, Spacer, Text, VStack, ZStack,
+  useObservable, type Color, type VirtualNode,
 } from "scripting"
-import {
-  t, getPreference, getLocale, setPreference, availableLocales, localeName,
-  type LocalePreference, type LocaleId,
-} from "../i18n"
-import {
-  DEFAULT_DEVICE_HOST, REFLECTOR_SERVER_ADDRESS, builtInReflectionAvailable, loadConnectionSettings,
-  saveConnectionSettings, type TunnelSource,
-} from "../connection"
-import { CustomCertError, type CustomCertificateRecord } from "../custom-certs"
-import { parsePkcs12, Pkcs12PasswordError, type ParsedPkcs12 } from "../sign"
-import { startReflector, stopReflector } from "../reflector"
-import { startPythonHost } from "../pyhost"
 import type { RefreshScope } from "../apps"
-import type { Bytes } from "../util"
-import { signInWithAccount, signInWithNewAccount } from "./account-sign-in"
+import {
+  availableLocales, getLocale, getPreference, localeName, setPreference, t,
+  type LocaleId, type LocalePreference,
+} from "../i18n"
+import { loadPresignedChoice, savePresignedChoice, type PresignedChoice } from "../presigned"
+import { AccountSettingsPage } from "./account-settings"
+import { certificates, useCertificates } from "./cert-manager"
+import { CertsPage } from "./certs"
+import { DeveloperImagePage } from "./ddi"
+import { developerImage, megabytes, useDeveloperImage } from "./ddi-manager"
 import { Caption } from "./design"
 import { engine, useLiveTick } from "./engine"
+import { entitlements, useEntitlements } from "./entitlement-manager"
+import { EntitlementsPage } from "./entitlements"
 import { LogPage } from "./log"
-import { MachineSection } from "./machine-section"
+import { PairingPage } from "./pairing"
+import { RunBar } from "./run-screen"
+import { availableSources, useSources } from "./source-manager"
+import { SourcesPage } from "./sources"
+import { useTvRecords } from "./tv-records"
 
-function Initial({ email }: { email: string }) {
-  return (
-    <ZStack frame={{ width: 34, height: 34 }}>
-      <Rectangle fill="tertiarySystemFill" clipShape="capsule" />
-      <Text font="subheadline" fontWeight="semibold" fontDesign="rounded" foregroundStyle="secondaryLabel">
-        {email.slice(0, 1).toUpperCase()}
-      </Text>
-    </ZStack>
-  )
-}
-
-function AccountRow({ email, active, needsSignIn, disabled, onUse }: {
-  email: string
-  active: boolean
-  needsSignIn: boolean
-  disabled: boolean
-  onUse: () => void
+function SettingRow({ symbol, tone, title, value, warn = false, destination }: {
+  symbol: string
+  tone: Color
+  title: string
+  value: string
+  warn?: boolean
+  destination: VirtualNode
 }) {
-  const row = (
-    <HStack spacing={12} frame={{ maxWidth: "infinity", alignment: "leading" }} contentShape="rect">
-      <Initial email={email} />
-      <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-        <Text font="body" foregroundStyle="label" lineLimit={1} truncationMode="middle">{email}</Text>
-        {needsSignIn
-          ? <Caption color="systemOrange">{t("settings.account.needsSignIn")}</Caption>
-          : active ? <Caption color="systemGreen">{t("settings.account.inUse")}</Caption> : null}
-      </VStack>
-      {active ? <Image systemName="checkmark" font="subheadline" fontWeight="semibold" foregroundStyle="label" /> : null}
-    </HStack>
-  )
-  return <Button action={onUse} disabled={disabled}>{row}</Button>
-}
-
-function LogRow() {
-  useLiveTick()
   return (
-    <NavigationLink destination={<LogPage />}>
-      <HStack>
-        <Text foregroundStyle="label">{t("settings.log")}</Text>
+    <NavigationLink destination={destination}>
+      <HStack spacing={14}>
+        <ZStack frame={{ width: 30, height: 30 }} background={<RoundedRectangle cornerRadius={7.5} style="continuous" fill={tone} />}>
+          <Image systemName={symbol} font="footnote" fontWeight="semibold" foregroundStyle="white" />
+        </ZStack>
+        <Text foregroundStyle="label" lineLimit={1} fixedSize>{title}</Text>
         <Spacer />
-        <Text font="subheadline" foregroundStyle="secondaryLabel" monospacedDigit>{`${engine.log.length}`}</Text>
+        {value.length > 0
+          ? (
+            <Text font="subheadline" monospacedDigit foregroundStyle={warn ? "systemOrange" : "secondaryLabel"} lineLimit={1}>
+              {value}
+            </Text>
+          )
+          : null}
       </HStack>
     </NavigationLink>
   )
 }
 
-let reflectorEnsured = false
-
-function readPickedBytes(path: string): Bytes {
-  const raw: any = FileManager.readAsBytesSync(path)
-  return raw instanceof Uint8Array ? raw : new Uint8Array(raw as ArrayBuffer)
-}
-
-async function importCustomCertFlow(): Promise<void> {
-  try {
-    const p12Files = await DocumentPicker.pickFiles({ types: ["public.data", "public.item"], allowsMultipleSelection: false })
-    if (p12Files.length === 0) return
-    const p12Bytes = readPickedBytes(p12Files[0])
-
-    let parsed: ParsedPkcs12
-    try {
-      parsed = await parsePkcs12(p12Bytes, "")
-    } catch (error) {
-      if (!(error instanceof Pkcs12PasswordError)) throw error
-      const password = await Dialog.prompt({
-        title: t("settings.customCert.passwordTitle"),
-        placeholder: t("settings.customCert.passwordPlaceholder"),
-      })
-      if (password === null) return
-      try {
-        parsed = await parsePkcs12(p12Bytes, password)
-      } catch (retryError) {
-        if (retryError instanceof Pkcs12PasswordError) {
-          await Dialog.alert(t("settings.customCert.wrongPassword"))
-          return
-        }
-        throw retryError
-      }
-    }
-
-    await Dialog.alert(t("settings.customCert.pickProfile"))
-    const profileFiles = await DocumentPicker.pickFiles({ types: ["public.data", "public.item"], allowsMultipleSelection: false })
-    if (profileFiles.length === 0) return
-    const profileBytes = readPickedBytes(profileFiles[0])
-
-    const { warnings } = engine.saveCustomCertificate(parsed, profileBytes)
-    if (warnings.includes("expired")) {
-      await Dialog.alert(t("settings.customCert.warnExpired"))
-    } else if (warnings.includes("udidMissing")) {
-      await Dialog.alert(t("settings.customCert.warnUdid"))
-    }
-  } catch (error) {
-    if (error instanceof CustomCertError && error.code === "mismatch") {
-      await Dialog.alert(t("settings.customCert.mismatch"))
-      return
-    }
-    await Dialog.alert(t("settings.customCert.failed", { message: error instanceof Error ? error.message : String(error) }))
-  }
-}
-
-async function confirmRemoveCert(cert: CustomCertificateRecord): Promise<void> {
-  if (!await Dialog.confirm({
-    title: t("settings.customCert.removeTitle"),
-    message: t("settings.customCert.removeMessage", { name: cert.name }),
-    confirmLabel: t("settings.customCert.removeAction"),
-    cancelLabel: t("button.cancel"),
-  })) return
-  engine.deleteCustomCertificate(cert.serial)
-}
-
-function CustomCertRow({ cert, active, disabled, onUse, onRemove }: {
-  cert: CustomCertificateRecord
-  active: boolean
-  disabled: boolean
-  onUse: () => void
-  onRemove: () => void
-}) {
-  const expiryText = cert.expiresAt !== null
-    ? t("certs.expires", { date: new Date(cert.expiresAt).toLocaleDateString(getLocale(), { dateStyle: "medium" }) })
-    : ""
-  const meta = [cert.provisionedDevices === null ? t("settings.customCert.enterprise") : cert.appIdPattern, expiryText]
-    .filter(part => part.length > 0).join(" · ")
-  const row = (
-    <HStack
-      spacing={12}
-      frame={{ maxWidth: "infinity", alignment: "leading" }}
-      contentShape="rect"
-      contextMenu={{
-        menuItems: (
-          <Button title={t("settings.customCert.removeAction")} systemImage="trash" role="destructive" action={onRemove} />
-        ),
-      }}
+function LanguagePage() {
+  useLiveTick()
+  const current = getPreference()
+  const options: { id: LocalePreference, label: string }[] = [
+    { id: "system", label: t("language.system", { name: localeName(getLocale()) }) },
+    ...availableLocales.map((id: LocaleId) => ({ id, label: localeName(id) })),
+  ]
+  return (
+    <List
+      navigationTitle={t("section.language")}
+      navigationBarTitleDisplayMode="inline"
+      listStyle="insetGroup"
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
     >
-      <ZStack frame={{ width: 34, height: 34 }}>
-        <Rectangle fill="tertiarySystemFill" clipShape="capsule" />
-        <Image systemName="checkmark.seal" font="subheadline" foregroundStyle="secondaryLabel" />
-      </ZStack>
-      <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
-        <Text font="body" foregroundStyle="label" lineLimit={1} truncationMode="middle">{cert.name}</Text>
-        <Caption color={active ? "systemGreen" : "secondaryLabel"} verbatim>
-          {active ? `${t("settings.account.inUse")}${meta ? ` · ${meta}` : ""}` : meta}
-        </Caption>
-      </VStack>
-      {active ? <Image systemName="checkmark" font="subheadline" fontWeight="semibold" foregroundStyle="label" /> : null}
-    </HStack>
+      <Section>
+        {options.map(option => (
+          <Button key={option.id} action={() => setPreference(option.id)}>
+            <HStack>
+              <Text foregroundStyle="label">{option.label}</Text>
+              <Spacer />
+              {current === option.id ? <Image systemName="checkmark" font="subheadline" fontWeight="semibold" foregroundStyle="label" /> : null}
+            </HStack>
+          </Button>
+        ))}
+      </Section>
+    </List>
   )
-  return active ? row : <Button action={onUse} disabled={disabled}>{row}</Button>
+}
+
+function AccountCard({ account, customCert, needsSignIn, used, limit }: {
+  account: string | null
+  customCert: string | null
+  needsSignIn: boolean
+  used: number
+  limit: number
+}) {
+  const title = customCert ?? account ?? t("home.notSignedIn")
+
+  const subtitle = customCert !== null
+    ? t("apps.customCertBadge")
+    : account === null
+      ? t("settings.account.empty")
+      : needsSignIn
+        ? t("settings.account.needsSignIn")
+        : `${t("home.cell.appIds")} ${used} / ${limit}`
+
+  const warnSubtitle = needsSignIn || (customCert === null && account !== null && used >= limit)
+
+  return (
+    <NavigationLink destination={<AccountSettingsPage />}>
+      <HStack spacing={14} padding={{ vertical: 4 }}>
+        <ZStack frame={{ width: 52, height: 52 }} background={<Circle fill={needsSignIn ? "systemOrange" : "systemBlue"} />}>
+          {customCert !== null
+            ? <Image systemName="checkmark.seal.fill" font="title3" foregroundStyle="white" />
+            : account !== null
+              ? <Text font="title2" fontWeight="semibold" foregroundStyle="white">{account.slice(0, 1).toUpperCase()}</Text>
+              : <Image systemName="person.fill" font="title3" foregroundStyle="white" />}
+        </ZStack>
+        <VStack alignment="leading" spacing={2} frame={{ maxWidth: "infinity", alignment: "leading" }}>
+          <Text font="headline" foregroundStyle="label" lineLimit={1} truncationMode="middle">{title}</Text>
+          <Text font="subheadline" monospacedDigit foregroundStyle={warnSubtitle ? "systemOrange" : "secondaryLabel"} lineLimit={1}>
+            {subtitle}
+          </Text>
+        </VStack>
+      </HStack>
+    </NavigationLink>
+  )
+}
+
+function imageStatus(): string {
+  const image = developerImage.state
+  if (image.busy) return t("tool.status.ddiDownloading", { percent: Math.round((image.progress ?? 0) * 100) })
+  return image.ready ? megabytes(image.bytes) : t("tool.status.ddiMissing")
 }
 
 export function SettingsPage() {
-  const dismiss = Navigation.useDismiss()
   useLiveTick()
+  useSources()
+  useCertificates()
+  useEntitlements()
+  useDeveloperImage()
+
+  const phone = engine.pairedDevice?.name
+  const paired = [...(phone === undefined ? [] : [phone]), ...useTvRecords().map(record => record.name)]
+  const separator = t("reminder.separator")
 
   const account = engine.savedAccount
-  const accounts = engine.savedAccounts
-  const customCerts = engine.customCertificates
-  const activeSigner = engine.activeSigner
-  const activeCustom = engine.activeCustomCertificate
-  const locked = engine.isRunning || engine.accountBusy
+  const customCert = engine.activeCustomCertificate?.name ?? null
+  const accountNeedsSignIn = customCert === null && account !== null && engine.accountNeedsSignIn(account)
+  const quota = engine.appIdQuota
 
-  const pairingMode = loadConnectionSettings().pairing ?? "rp"
-  const source = useObservable<TunnelSource>(() => loadConnectionSettings().source)
-  const host = useObservable<string>(() => loadConnectionSettings().host)
-  const reflector = useObservable<boolean>(() => loadConnectionSettings().reflector === true)
-  const builtIn = builtInReflectionAvailable()
-  if (reflector.value && !reflectorEnsured) {
-    reflectorEnsured = true
-    void startReflector().catch(() => {})
-  }
   const refreshScope = useObservable<RefreshScope>(() => engine.refreshScope)
+  const presignedChoice = useObservable<PresignedChoice>(() => loadPresignedChoice())
 
-  const setRefreshScope = (next: RefreshScope) => {
+  const setPresignedChoice = (next: PresignedChoice): void => {
+    presignedChoice.setValue(next)
+    savePresignedChoice(next)
+  }
+  const setRefreshScope = (next: RefreshScope): void => {
     refreshScope.setValue(next)
     engine.setRefreshScope(next)
   }
-  const setSource = (next: TunnelSource) => {
-    source.setValue(next)
-    saveConnectionSettings({ pairing: pairingMode, source: next, host: host.value, reflector: reflector.value })
-  }
-  const setHost = (next: string) => {
-    host.setValue(next)
-    saveConnectionSettings({ pairing: pairingMode, source: source.value, host: next, reflector: reflector.value })
-  }
-  const setReflector = (on: boolean) => {
-    reflector.setValue(on)
-    saveConnectionSettings({ pairing: pairingMode, source: source.value, host: host.value, reflector: on })
-    if (on) void startReflector().catch(() => {})
-    else void stopReflector().catch(() => {})
-  }
-  const exportReflectorConfig = async () => {
-    try {
-      const started = await startReflector()
-      const data = Data.fromString(started.config)
-      if (data === null) throw new Error(t("settings.connection.reflectorFailed", { message: "encode" }))
-      await DocumentPicker.exportFiles({ files: [{ data, name: "Signet-wireguard.conf" }] })
-    } catch (error) {
-      await Dialog.alert(t("settings.connection.reflectorFailed", { message: error instanceof Error ? error.message : String(error) }))
-    }
-  }
-  const checkReflector = async () => {
-    try {
-      const host = await startPythonHost()
-      const stats = await host.stats()
-      if (stats === null) {
-        await Dialog.alert(t("settings.connection.reflectorIdle"))
-        return
-      }
-      await Dialog.alert(t("settings.connection.reflectorStats", {
-        handshakes: String(stats.handshakes), received: String(stats.received),
-        sent: String(stats.sent), problem: stats.problem ?? "—",
-      }))
-    } catch (error) {
-      await Dialog.alert(t("settings.connection.reflectorFailed", { message: error instanceof Error ? error.message : String(error) }))
-    }
-  }
 
   return (
-    <NavigationStack>
-      <List
-        navigationTitle={t("button.settings")}
-        navigationBarTitleDisplayMode="inline"
-        listStyle="insetGroup"
-        toolbar={
-          <Toolbar>
-            <ToolbarItem placement="confirmationAction">
-              <Button title={t("button.done")} action={dismiss} />
-            </ToolbarItem>
-          </Toolbar>
+    <List
+      navigationTitle={t("button.settings")}
+      navigationBarTitleDisplayMode="inline"
+      listStyle="insetGroup"
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
+    >
+      <Section>
+        <AccountCard
+          account={account}
+          customCert={customCert}
+          needsSignIn={accountNeedsSignIn}
+          used={quota?.used ?? engine.activeAccountAppsCount}
+          limit={quota?.total ?? 3}
+        />
+      </Section>
+
+      <Section>
+        <SettingRow
+          symbol="square.stack.fill"
+          tone="systemBlue"
+          title={t("sources.title")}
+          value={`${availableSources().length}`}
+          destination={<SourcesPage />}
+        />
+        <SettingRow
+          symbol="iphone"
+          tone="systemGreen"
+          title={t("tool.pairing")}
+          value={paired.length > 0 ? paired.join(separator) : t("tool.status.notPaired")}
+          warn={paired.length === 0}
+          destination={<PairingPage />}
+        />
+      </Section>
+
+      <Section>
+        <SettingRow
+          symbol="checkmark.seal.fill"
+          tone="systemOrange"
+          title={t("tool.certificates")}
+          value={certificates.loaded ? `${certificates.certs.length}` : ""}
+          warn={certificates.certs.some(row => row.expired)}
+          destination={<CertsPage />}
+        />
+        <SettingRow
+          symbol="key.fill"
+          tone="systemGray"
+          title={t("tool.entitlements")}
+          value={entitlements.loaded ? `${entitlements.apps.length}` : ""}
+          destination={<EntitlementsPage />}
+        />
+        <SettingRow
+          symbol="externaldrive.fill"
+          tone="systemGray"
+          title={t("settings.ddi")}
+          value={imageStatus()}
+          warn={!developerImage.state.ready}
+          destination={<DeveloperImagePage />}
+        />
+      </Section>
+
+      <Section header={<Text>{t("settings.presigned")}</Text>}>
+        <Picker
+          title={t("settings.presigned.choice")}
+          value={presignedChoice.value}
+          onChanged={(value: unknown) => setPresignedChoice(value === "install" || value === "resign" ? value : "ask")}
+        >
+          <Text tag="ask">{t("settings.presigned.ask")}</Text>
+          <Text tag="install">{t("install.presigned.install")}</Text>
+          <Text tag="resign">{t("install.presigned.resign")}</Text>
+        </Picker>
+      </Section>
+
+      <Section header={<Text>{t("settings.refresh")}</Text>}>
+        <Picker
+          title={t("settings.refresh.scope")}
+          value={refreshScope.value}
+          onChanged={(value: unknown) => setRefreshScope(value === "allAccounts" ? "allAccounts" : "currentAccount")}
+        >
+          <Text tag="currentAccount">{t("settings.refresh.currentAccount")}</Text>
+          <Text tag="allAccounts">{t("settings.refresh.allAccounts")}</Text>
+        </Picker>
+      </Section>
+
+      <Section
+        footer={
+          <VStack frame={{ maxWidth: "infinity" }} padding={{ top: 20, bottom: 24 }}>
+            <Caption>{`${t("app.title")} ${Script.metadata.version || ""}`}</Caption>
+          </VStack>
         }
       >
-        <Section header={<Text>{t("settings.account")}</Text>}>
-          {accounts.length === 0
-            ? <Text font="subheadline" foregroundStyle="secondaryLabel" multilineTextAlignment="leading">{t("settings.account.empty")}</Text>
-            : accounts.map(email => (
-              <AccountRow
-                key={email}
-                email={email}
-                active={activeSigner?.kind === "appleId" && email === account}
-                needsSignIn={engine.accountNeedsSignIn(email)}
-                disabled={locked}
-                onUse={() => { void signInWithAccount(email) }}
-              />
-            ))}
-          {engine.accountBusy
-            ? (
-              <HStack spacing={10}>
-                <ProgressView />
-                <Text font="subheadline" foregroundStyle="secondaryLabel">{t("settings.account.signingIn")}</Text>
-              </HStack>
-            )
-            : <Button title={t("settings.account.add")} action={() => { void signInWithNewAccount() }} disabled={locked} />}
-          {account === null
-            ? null
-            : <Button title={t("settings.account.forget")} role="destructive" action={() => engine.forgetAccount()} disabled={locked} />}
-        </Section>
-
-        <MachineSection disabled={locked} />
-
-        <Section header={<Text>{t("settings.customCert")}</Text>}>
-          {customCerts.map(cert => (
-            <CustomCertRow
-              key={cert.serial}
-              cert={cert}
-              active={activeCustom?.serial === cert.serial}
-              disabled={locked}
-              onUse={() => { engine.useCustomCertificate(cert.serial) }}
-              onRemove={() => { void confirmRemoveCert(cert) }}
-            />
-          ))}
-          <Button title={t("settings.customCert.import")} action={() => { void importCustomCertFlow() }} disabled={locked} />
-          {activeCustom === null
-            ? null
-            : <Button title={t("settings.customCert.removeAction")} role="destructive" action={() => { void confirmRemoveCert(activeCustom) }} disabled={locked} />}
-        </Section>
-
-        <Section header={<Text>{t("settings.refresh")}</Text>}>
-          <Picker
-            title={t("settings.refresh.scope")}
-            value={refreshScope.value}
-            onChanged={(value: unknown) => setRefreshScope(value === "allAccounts" ? "allAccounts" : "currentAccount")}
-          >
-            <Text tag="currentAccount">{t("settings.refresh.currentAccount")}</Text>
-            <Text tag="allAccounts">{t("settings.refresh.allAccounts")}</Text>
-          </Picker>
-        </Section>
-
-        {pairingMode === "lockdown"
-          ? null
-          : (
-            <Section header={<Text>{t("settings.connection")}</Text>} footer={<Text>{reflector.value ? t("settings.connection.reflectorNote", { address: REFLECTOR_SERVER_ADDRESS }) : builtIn ? t("settings.connection.note") : t("settings.connection.hostNote", { default: DEFAULT_DEVICE_HOST })}</Text>}>
-              <Toggle
-                title={t("settings.connection.reflector")}
-                value={reflector.value}
-                onChanged={setReflector}
-                disabled={locked}
-              />
-              {reflector.value
-                ? (
-                  <>
-                    <Button title={t("settings.connection.reflectorExport")} action={() => { void exportReflectorConfig() }} disabled={locked} />
-                    <Button title={t("settings.connection.reflectorStatus")} action={() => { void checkReflector() }} disabled={locked} />
-                  </>
-                )
-                : null}
-              {!reflector.value && builtIn
-                ? (
-                  <Picker
-                    title={t("settings.connection.source")}
-                    value={source.value}
-                    onChanged={(value: unknown) => setSource(value === "proxyApp" ? "proxyApp" : "builtIn")}
-                  >
-                    <Text tag="builtIn">{t("settings.connection.builtIn")}</Text>
-                    <Text tag="proxyApp">{t("settings.connection.proxyApp")}</Text>
-                  </Picker>
-                )
-                : null}
-              {!reflector.value && (!builtIn || source.value === "proxyApp")
-                ? (
-                  <HStack>
-                    <Text foregroundStyle="label">{t("settings.connection.host")}</Text>
-                    <TextField
-                      title=""
-                      value={host.value}
-                      prompt={DEFAULT_DEVICE_HOST}
-                      keyboardType="numbersAndPunctuation"
-                      multilineTextAlignment="trailing"
-                      fontDesign="monospaced"
-                      onChanged={value => setHost(value)}
-                    />
-                  </HStack>
-                )
-                : null}
-              {reflector.value
-                ? (
-                  <HStack>
-                    <Text foregroundStyle="secondaryLabel">{t("settings.connection.host")}</Text>
-                    <Spacer />
-                    <Text fontDesign="monospaced">{REFLECTOR_SERVER_ADDRESS}</Text>
-                  </HStack>
-                )
-                : null}
-            </Section>
-          )}
-
-        <Section header={<Text>{t("section.language")}</Text>}>
-          <Picker
-            title={t("section.language")}
-            value={getPreference()}
-            onChanged={(value: unknown) => setPreference(value as LocalePreference)}
-          >
-            <Text tag="system">{t("language.system", { name: localeName(getLocale()) })}</Text>
-            {availableLocales.map((id: LocaleId) => <Text key={id} tag={id}>{localeName(id)}</Text>)}
-          </Picker>
-        </Section>
-
-        <Section
-          footer={
-            <VStack frame={{ maxWidth: "infinity" }} padding={{ top: 20, bottom: 24 }}>
-              <Caption>{`${t("app.title")} ${Script.metadata.version || ""}`}</Caption>
-            </VStack>
-          }
-        >
-          <LogRow />
-        </Section>
-      </List>
-    </NavigationStack>
+        <SettingRow
+          symbol="globe"
+          tone="systemBlue"
+          title={t("section.language")}
+          value={localeName(getLocale())}
+          destination={<LanguagePage />}
+        />
+        <SettingRow
+          symbol="doc.text.fill"
+          tone="systemGray"
+          title={t("settings.log")}
+          value={engine.log.length > 0 ? `${engine.log.length}` : ""}
+          destination={<LogPage />}
+        />
+      </Section>
+    </List>
   )
 }

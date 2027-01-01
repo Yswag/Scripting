@@ -1,7 +1,7 @@
 import { STREAM_WORK } from "./stream-work"
 
 const TEMPLATE = String.raw`
-import base64, collections, contextlib, ctypes, errno, hashlib, hmac, io, itertools, json, os, plistlib, select, socket, ssl, struct, sys, tempfile, threading, time, traceback, zlib
+import base64, collections, contextlib, ctypes, io, itertools, json, os, plistlib, select, socket, ssl, struct, sys, tempfile, threading, time, traceback, zlib
 
 CONTROL_PORT = __CONTROL_PORT__
 THREAD_STACK = 1 << 20
@@ -9,8 +9,6 @@ threading.stack_size(THREAD_STACK)
 stop = threading.Event()
 send_lock = threading.Lock()
 threads = []
-reflector_state = {"peer": None}
-REFLECTORS = sys.__dict__.setdefault("sideinstaller_reflectors", {})
 
 def reply(conn, payload):
     line = (json.dumps(payload) + "\n").encode()
@@ -20,482 +18,7 @@ def reply(conn, payload):
         except OSError:
             stop.set()
 
-crypto = ctypes.PyDLL(None)
-crypto.EVP_chacha20_poly1305.restype = ctypes.c_void_p
-crypto.EVP_CIPHER_CTX_new.restype = ctypes.c_void_p
-crypto.EVP_CIPHER_CTX_free.argtypes = [ctypes.c_void_p]
-crypto.EVP_CipherInit_ex.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
-crypto.EVP_CipherUpdate.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_int), ctypes.c_void_p, ctypes.c_int]
-crypto.EVP_CipherFinal_ex.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.POINTER(ctypes.c_int)]
-crypto.EVP_CIPHER_CTX_ctrl.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_void_p]
-crypto.EVP_PKEY_new_raw_private_key.restype = ctypes.c_void_p
-crypto.EVP_PKEY_new_raw_private_key.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t]
-crypto.EVP_PKEY_new_raw_public_key.restype = ctypes.c_void_p
-crypto.EVP_PKEY_new_raw_public_key.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t]
-crypto.EVP_PKEY_get_raw_public_key.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.POINTER(ctypes.c_size_t)]
-crypto.EVP_PKEY_CTX_new.restype = ctypes.c_void_p
-crypto.EVP_PKEY_CTX_new.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-crypto.EVP_PKEY_derive_init.argtypes = [ctypes.c_void_p]
-crypto.EVP_PKEY_derive_set_peer.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-crypto.EVP_PKEY_derive.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.POINTER(ctypes.c_size_t)]
-crypto.EVP_PKEY_free.argtypes = [ctypes.c_void_p]
-crypto.EVP_PKEY_CTX_free.argtypes = [ctypes.c_void_p]
-
 libc = ctypes.CDLL(None, use_errno=True)
-libc.recvmsg_x.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_uint, ctypes.c_int]
-libc.recvmsg_x.restype = ctypes.c_ssize_t
-libc.sendmsg_x.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_uint, ctypes.c_int]
-libc.sendmsg_x.restype = ctypes.c_ssize_t
-
-class IoVec(ctypes.Structure):
-    _fields_ = [("base", ctypes.c_void_p), ("length", ctypes.c_size_t)]
-
-class MessageX(ctypes.Structure):
-    _fields_ = [("name", ctypes.c_void_p), ("name_length", ctypes.c_uint32), ("iov", ctypes.POINTER(IoVec)), ("iov_count", ctypes.c_int),
-                ("control", ctypes.c_void_p), ("control_length", ctypes.c_uint32), ("flags", ctypes.c_int), ("data_length", ctypes.c_size_t)]
-
-BATCH = 64
-MESSAGE_SIZE = ctypes.sizeof(MessageX)
-SOCKADDR_SIZE = 16
-RECEIVE_TIMEOUT = struct.pack("qi4x", 0, 300000)
-RETRYABLE = (errno.EAGAIN, errno.EINTR)
-
-class Batch:
-    def __init__(self, size):
-        self.inputs = [ctypes.create_string_buffer(65536) for _ in range(size)]
-        self.in_views = [memoryview(buffer).cast("B") for buffer in self.inputs]
-        self.in_bases = [ctypes.addressof(buffer) for buffer in self.inputs]
-        self.outputs = [ctypes.create_string_buffer(65600) for _ in range(size)]
-        self.out_views = [memoryview(buffer).cast("B") for buffer in self.outputs]
-        self.out_bases = [ctypes.addressof(buffer) for buffer in self.outputs]
-        self.names = ctypes.create_string_buffer(SOCKADDR_SIZE * size)
-        self.name_addresses = [ctypes.addressof(self.names) + SOCKADDR_SIZE * i for i in range(size)]
-        self.received_iov = (IoVec * size)()
-        self.outgoing_iov = (IoVec * size)()
-        self.received = (MessageX * size)()
-        self.outgoing = (MessageX * size)()
-        for i in range(size):
-            self.received_iov[i].base = self.in_bases[i]
-            self.received_iov[i].length = 65536
-            self.received[i].iov = ctypes.pointer(self.received_iov[i])
-            self.received[i].iov_count = 1
-            self.received[i].name = self.name_addresses[i]
-            self.received[i].name_length = SOCKADDR_SIZE
-            self.outgoing_iov[i].base = self.out_bases[i]
-            self.outgoing[i].iov = ctypes.pointer(self.outgoing_iov[i])
-            self.outgoing[i].iov_count = 1
-            self.outgoing[i].name_length = SOCKADDR_SIZE
-        self.received_address = ctypes.addressof(self.received)
-        self.outgoing_address = ctypes.addressof(self.outgoing)
-
-    def endpoint(self, index):
-        raw = ctypes.string_at(self.name_addresses[index], 8)
-        return socket.inet_ntoa(raw[4:8]), struct.unpack(">H", raw[2:4])[0]
-
-NID_X25519 = 1034
-GET_TAG = 0x10
-SET_TAG = 0x11
-CHACHA_POLY = crypto.EVP_chacha20_poly1305()
-
-class Aead:
-    def __init__(self):
-        self.ctx = ctypes.c_void_p(crypto.EVP_CIPHER_CTX_new())
-        self.out = ctypes.create_string_buffer(70000)
-        self.tag = ctypes.create_string_buffer(16)
-        self.size = ctypes.c_int(0)
-
-    def seal(self, key, nonce, plain, aad=b""):
-        ctx = self.ctx
-        crypto.EVP_CipherInit_ex(ctx, CHACHA_POLY, None, key, nonce, 1)
-        if aad:
-            crypto.EVP_CipherUpdate(ctx, None, ctypes.byref(self.size), aad, len(aad))
-        crypto.EVP_CipherUpdate(ctx, self.out, ctypes.byref(self.size), plain, len(plain))
-        written = self.size.value
-        crypto.EVP_CipherFinal_ex(ctx, self.out, ctypes.byref(self.size))
-        crypto.EVP_CIPHER_CTX_ctrl(ctx, GET_TAG, 16, self.tag)
-        return ctypes.string_at(self.out, written) + self.tag.raw
-
-    def open(self, key, nonce, sealed, aad=b""):
-        ctx = self.ctx
-        body = sealed[:-16]
-        crypto.EVP_CipherInit_ex(ctx, CHACHA_POLY, None, key, nonce, 0)
-        if aad:
-            crypto.EVP_CipherUpdate(ctx, None, ctypes.byref(self.size), aad, len(aad))
-        crypto.EVP_CipherUpdate(ctx, self.out, ctypes.byref(self.size), body, len(body))
-        written = self.size.value
-        crypto.EVP_CIPHER_CTX_ctrl(ctx, SET_TAG, 16, ctypes.c_char_p(sealed[-16:]))
-        if crypto.EVP_CipherFinal_ex(ctx, self.out, ctypes.byref(self.size)) != 1:
-            return None
-        return ctypes.string_at(self.out, written)
-
-def x25519_public(private):
-    key = crypto.EVP_PKEY_new_raw_private_key(NID_X25519, None, private, 32)
-    out = ctypes.create_string_buffer(32)
-    size = ctypes.c_size_t(32)
-    crypto.EVP_PKEY_get_raw_public_key(key, out, ctypes.byref(size))
-    crypto.EVP_PKEY_free(key)
-    return out.raw
-
-def x25519(private, public):
-    mine = crypto.EVP_PKEY_new_raw_private_key(NID_X25519, None, private, 32)
-    peer = crypto.EVP_PKEY_new_raw_public_key(NID_X25519, None, public, 32)
-    ctx = crypto.EVP_PKEY_CTX_new(mine, None)
-    crypto.EVP_PKEY_derive_init(ctx)
-    crypto.EVP_PKEY_derive_set_peer(ctx, peer)
-    out = ctypes.create_string_buffer(32)
-    size = ctypes.c_size_t(32)
-    ok = crypto.EVP_PKEY_derive(ctx, out, ctypes.byref(size))
-    crypto.EVP_PKEY_CTX_free(ctx)
-    crypto.EVP_PKEY_free(peer)
-    crypto.EVP_PKEY_free(mine)
-    return out.raw if ok == 1 else None
-
-IDENTIFIER = b"WireGuard v1 zx2c4 Jason@zx2c4.com"
-LABEL_MAC1 = b"mac1----"
-INITIAL_CHAIN_KEY = hashlib.blake2s(b"Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s").digest()
-
-def b2s(part):
-    return hashlib.blake2s(part).digest()
-
-def b2s2(first, second):
-    return hashlib.blake2s(first + second).digest()
-
-def mac_b2s(key, data):
-    return hmac.new(key, data, hashlib.blake2s).digest()
-
-def mac_b2s2(key, first, second):
-    return hmac.new(key, first + second, hashlib.blake2s).digest()
-
-def mac16(key, data):
-    return hashlib.blake2s(data, key=key, digest_size=16).digest()
-
-KEPT_SESSIONS = 3
-INITIATION_INTERVAL = 2.0
-TAI64_BASE = 0x400000000000000A
-ZERO4 = b"\0\0\0\0"
-UNPACK_INDEX = struct.Struct("<I").unpack_from
-UNPACK_COUNTER = struct.Struct("<Q").unpack_from
-PACK_COUNTER = struct.Struct("<Q").pack
-PACK_DATA_HEADER = struct.Struct("<IIQ").pack_into
-
-def zero_nonce(counter):
-    return ZERO4 + PACK_COUNTER(counter)
-
-class Session:
-    def __init__(self, local_index, peer_index, sending, receiving):
-        self.local_index = local_index
-        self.peer_index = peer_index
-        self.sending = sending
-        self.receiving = receiving
-        self.send_counter = 0
-        self.recv_counter = 0
-        self.rx = ctypes.c_void_p(crypto.EVP_CIPHER_CTX_new())
-        self.tx = ctypes.c_void_p(crypto.EVP_CIPHER_CTX_new())
-        crypto.EVP_CipherInit_ex(self.rx, CHACHA_POLY, None, receiving, None, 0)
-        crypto.EVP_CipherInit_ex(self.tx, CHACHA_POLY, None, sending, None, 1)
-
-    def __del__(self):
-        crypto.EVP_CIPHER_CTX_free(self.rx)
-        crypto.EVP_CIPHER_CTX_free(self.tx)
-
-class Peer:
-    def __init__(self, static_private, peer_public):
-        self.static_private = static_private
-        self.static_public = x25519_public(static_private)
-        self.peer_public = peer_public
-        self.static_shared = x25519(static_private, peer_public)
-        self.mac1_key = b2s2(LABEL_MAC1, self.static_public)
-        self.reply_mac1_key = b2s2(LABEL_MAC1, peer_public)
-        self.last_timestamp = b"\0" * 12
-        self.next_index = 1
-        self.sessions = {}
-        self.aead = Aead()
-        self.plain = ctypes.create_string_buffer(65600)
-        self.plain_view = memoryview(self.plain).cast("B")
-        self.plain_base = ctypes.addressof(self.plain)
-        self.size = ctypes.c_int(0)
-        self.size_ref = ctypes.pointer(self.size)
-        self.pending = None
-        self.last_initiation = 0.0
-        self.lost_index = False
-        self.handshakes = 0
-        self.received = 0
-        self.sent = 0
-        self.problem = None
-
-    def refuse(self, reason):
-        self.problem = reason
-        return None
-
-    def add_session(self, local_index, peer_index, sending, receiving):
-        session = Session(local_index, peer_index, sending, receiving)
-        self.sessions[local_index] = session
-        while len(self.sessions) > KEPT_SESSIONS:
-            del self.sessions[min(self.sessions)]
-        self.handshakes += 1
-        return session
-
-    def initiate(self):
-        now = time.time()
-        if now - self.last_initiation < INITIATION_INTERVAL:
-            return None
-        self.last_initiation = now
-        ephemeral_private = os.urandom(32)
-        ephemeral_public = x25519_public(ephemeral_private)
-        local_index = self.next_index
-        self.next_index += 1
-        chaining = mac_b2s(mac_b2s(INITIAL_CHAIN_KEY, ephemeral_public), b"\x01")
-        hashed = b2s2(b2s2(b2s2(INITIAL_CHAIN_KEY, IDENTIFIER), self.peer_public), ephemeral_public)
-        temp = mac_b2s(chaining, x25519(ephemeral_private, self.peer_public))
-        chaining = mac_b2s(temp, b"\x01")
-        sealed_static = self.aead.seal(mac_b2s2(temp, chaining, b"\x02"), zero_nonce(0), self.static_public, hashed)
-        hashed = b2s2(hashed, sealed_static)
-        temp = mac_b2s(chaining, self.static_shared)
-        chaining = mac_b2s(temp, b"\x01")
-        seconds = int(now)
-        stamp = struct.pack(">QI", TAI64_BASE + seconds, int((now - seconds) * 1e9))
-        sealed_stamp = self.aead.seal(mac_b2s2(temp, chaining, b"\x02"), zero_nonce(0), stamp, hashed)
-        hashed = b2s2(hashed, sealed_stamp)
-        self.pending = (local_index, ephemeral_private, chaining, hashed)
-        body = struct.pack("<II", 1, local_index) + ephemeral_public + sealed_static + sealed_stamp
-        return body + mac16(self.reply_mac1_key, body) + bytes(16)
-
-    def complete(self, packet):
-        pending = self.pending
-        if pending is None or len(packet) != 92:
-            return None
-        if mac16(self.mac1_key, packet[:60]) != packet[60:76]:
-            return self.refuse("a handshake response whose mac1 did not verify")
-        local_index, ephemeral_private, chaining, hashed = pending
-        if UNPACK_INDEX(packet, 8)[0] != local_index:
-            return None
-        peer_index = UNPACK_INDEX(packet, 4)[0]
-        their_ephemeral = packet[12:44]
-        hashed = b2s2(hashed, their_ephemeral)
-        temp = mac_b2s(chaining, their_ephemeral)
-        chaining = mac_b2s(temp, b"\x01")
-        temp = mac_b2s(chaining, x25519(ephemeral_private, their_ephemeral))
-        chaining = mac_b2s(temp, b"\x01")
-        temp = mac_b2s(chaining, x25519(self.static_private, their_ephemeral))
-        chaining = mac_b2s(temp, b"\x01")
-        temp = mac_b2s(chaining, bytes(32))
-        chaining = mac_b2s(temp, b"\x01")
-        temp2 = mac_b2s2(temp, chaining, b"\x02")
-        key = mac_b2s2(temp, temp2, b"\x03")
-        if self.aead.open(key, zero_nonce(0), packet[44:60], b2s2(hashed, temp2)) != b"":
-            return self.refuse("a handshake response that did not confirm")
-        self.pending = None
-        temp1 = mac_b2s(chaining, b"")
-        sending = mac_b2s(temp1, b"\x01")
-        receiving = mac_b2s2(temp1, sending, b"\x02")
-        session = self.add_session(local_index, peer_index, sending, receiving)
-        session.send_counter = 1
-        return struct.pack("<IIQ", 4, peer_index, 0) + self.aead.seal(sending, zero_nonce(0), b"")
-
-    def respond(self, packet):
-        if len(packet) != 148:
-            return self.refuse("a handshake initiation of %d bytes" % len(packet))
-        if mac16(self.mac1_key, packet[:116]) != packet[116:132]:
-            return self.refuse("mac1 did not verify")
-        peer_index = struct.unpack_from("<I", packet, 4)[0]
-        peer_ephemeral = packet[8:40]
-        chaining = mac_b2s(INITIAL_CHAIN_KEY, peer_ephemeral)
-        chaining = mac_b2s(chaining, b"\x01")
-        hashed = b2s2(b2s2(INITIAL_CHAIN_KEY, IDENTIFIER), self.static_public)
-        hashed = b2s2(hashed, peer_ephemeral)
-        shared = x25519(self.static_private, peer_ephemeral)
-        temp = mac_b2s(chaining, shared)
-        chaining = mac_b2s(temp, b"\x01")
-        key = mac_b2s2(temp, chaining, b"\x02")
-        encrypted_static = packet[40:88]
-        static_plain = self.aead.open(key, zero_nonce(0), encrypted_static, hashed)
-        if static_plain is None or static_plain != self.peer_public:
-            return self.refuse("the initiator's static key did not decrypt to the peer key")
-        hashed = b2s2(hashed, encrypted_static)
-        temp = mac_b2s(chaining, self.static_shared)
-        chaining = mac_b2s(temp, b"\x01")
-        key = mac_b2s2(temp, chaining, b"\x02")
-        encrypted_timestamp = packet[88:116]
-        stamp = self.aead.open(key, zero_nonce(0), encrypted_timestamp, hashed)
-        if stamp is None or len(stamp) != 12 or stamp <= self.last_timestamp:
-            return self.refuse("the timestamp was refused")
-        self.last_timestamp = stamp
-        hashed = b2s2(hashed, encrypted_timestamp)
-
-        ephemeral_private = os.urandom(32)
-        ephemeral_public = x25519_public(ephemeral_private)
-        local_index = self.next_index
-        self.next_index += 1
-        hashed2 = b2s2(hashed, ephemeral_public)
-        temp = mac_b2s(chaining, ephemeral_public)
-        chaining = mac_b2s(temp, b"\x01")
-        temp = mac_b2s(chaining, x25519(ephemeral_private, peer_ephemeral))
-        chaining = mac_b2s(temp, b"\x01")
-        temp = mac_b2s(chaining, x25519(ephemeral_private, self.peer_public))
-        chaining = mac_b2s(temp, b"\x01")
-        temp = mac_b2s(chaining, bytes(32))
-        chaining = mac_b2s(temp, b"\x01")
-        temp2 = mac_b2s2(temp, chaining, b"\x02")
-        key = mac_b2s2(temp, temp2, b"\x03")
-        hashed3 = b2s2(hashed2, temp2)
-        encrypted_nothing = self.aead.seal(key, zero_nonce(0), b"", hashed3)
-
-        body = struct.pack("<III", 2, local_index, peer_index) + ephemeral_public + encrypted_nothing
-        mac1 = mac16(self.reply_mac1_key, body)
-        response = body + mac1 + bytes(16)
-
-        temp1 = mac_b2s(chaining, b"")
-        receiving = mac_b2s(temp1, b"\x01")
-        sending = mac_b2s2(temp1, receiving, b"\x02")
-        self.add_session(local_index, peer_index, sending, receiving)
-        return response
-
-    def reflect(self, view, length, base, out_view, out_base):
-        if length < 32:
-            return 0
-        session = self.sessions.get(UNPACK_INDEX(view, 4)[0])
-        if session is None:
-            self.lost_index = True
-            return 0
-        counter = UNPACK_COUNTER(view, 8)[0]
-        if counter < session.recv_counter:
-            return 0
-        body = length - 32
-        rx = session.rx
-        crypto.EVP_CipherInit_ex(rx, None, None, None, ZERO4 + view[8:16].tobytes(), 0)
-        crypto.EVP_CipherUpdate(rx, self.plain_base, self.size_ref, base + 16, body)
-        crypto.EVP_CIPHER_CTX_ctrl(rx, SET_TAG, 16, base + 16 + body)
-        if crypto.EVP_CipherFinal_ex(rx, self.plain_base, self.size_ref) != 1 or body < 20:
-            return 0
-        plain = self.plain_view
-        version = plain[0] >> 4
-        if version == 4:
-            source = plain[12:16].tobytes()
-            plain[12:16] = plain[16:20]
-            plain[16:20] = source
-        elif version != 6:
-            return 0
-        session.recv_counter = counter + 1
-        send = session.send_counter
-        session.send_counter = send + 1
-        PACK_DATA_HEADER(out_view, 0, 4, session.peer_index, send)
-        tx = session.tx
-        crypto.EVP_CipherInit_ex(tx, None, None, None, ZERO4 + PACK_COUNTER(send), 1)
-        crypto.EVP_CipherUpdate(tx, out_base + 16, self.size_ref, self.plain_base, body)
-        crypto.EVP_CipherFinal_ex(tx, out_base + 16 + body, self.size_ref)
-        crypto.EVP_CIPHER_CTX_ctrl(tx, GET_TAG, 16, out_base + 16 + body)
-        self.received += 1
-        self.sent += 1
-        return body + 32
-
-def retire(entry):
-    entry["retired"].set()
-    thread = entry.get("thread")
-    if thread is not None and thread is not threading.current_thread():
-        thread.join(1)
-        if not thread.is_alive():
-            return
-    try:
-        entry["socket"].close()
-    except OSError:
-        pass
-
-def serve_reflector(conn, message, announce, halt, ports):
-    field = message["fields"]
-    private = bytes.fromhex(field["privateKey"])
-    peer_public = bytes.fromhex(field["peerPublicKey"])
-    earlier = REFLECTORS.get(field["port"]) if field["port"] else None
-    reusable = earlier is not None and "thread" in earlier and earlier["thread"].is_alive()
-    if reusable and earlier["peer"].static_private == private and earlier["peer"].peer_public == peer_public:
-        reflector_state["peer"] = earlier["peer"]
-        announce(field["port"], earlier["peer"].static_public.hex())
-        return
-    if earlier is not None:
-        REFLECTORS.pop(field["port"], None)
-        retire(earlier)
-    server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        server.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 << 20)
-        server.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 4 << 20)
-        server.setsockopt(socket.SOL_SOCKET, socket.SO_RCVTIMEO, RECEIVE_TIMEOUT)
-        server.bind(("127.0.0.1", field["port"]))
-    except OSError as error:
-        server.close()
-        reply(conn, {"id": message["id"], "ok": False, "error": "bind failed: %s" % error})
-        return
-    peer = Peer(private, peer_public)
-    reflector_state["peer"] = peer
-    ports.append(server.getsockname()[1])
-    retired = threading.Event()
-    outlives_host = field["port"] != 0
-    REFLECTORS[server.getsockname()[1]] = {"retired": retired, "socket": server, "peer": peer, "thread": threading.current_thread()}
-    announce(server.getsockname()[1], peer.static_public.hex())
-    batch = Batch(BATCH)
-    fd = server.fileno()
-    received = batch.received
-    outgoing = batch.outgoing
-    outgoing_iov = batch.outgoing_iov
-    in_views = batch.in_views
-    in_bases = batch.in_bases
-    out_views = batch.out_views
-    out_bases = batch.out_bases
-    name_addresses = batch.name_addresses
-    received_address = batch.received_address
-    outgoing_address = batch.outgoing_address
-    receive = libc.recvmsg_x
-    send = libc.sendmsg_x
-    reflect = peer.reflect
-    filled = 0
-    while not retired.is_set() and (outlives_host or not halt.is_set()):
-        for i in range(filled):
-            received[i].name_length = SOCKADDR_SIZE
-        count = receive(fd, received_address, BATCH, 0)
-        if count <= 0:
-            filled = 0
-            if count < 0 and ctypes.get_errno() not in RETRYABLE:
-                break
-            continue
-        filled = count
-        ready = 0
-        for i in range(count):
-            length = received[i].data_length
-            if length == 0:
-                continue
-            view = in_views[i]
-            kind = view[0]
-            if kind == 4:
-                written = reflect(view, length, in_bases[i], out_views[ready], out_bases[ready])
-                if written:
-                    outgoing_iov[ready].length = written
-                    outgoing[ready].name = name_addresses[i]
-                    ready += 1
-                    continue
-                if not peer.lost_index:
-                    continue
-                peer.lost_index = False
-                answer = peer.initiate()
-            elif kind == 1 and length == 148:
-                answer = peer.respond(view[:148].tobytes())
-            elif kind == 2 and length == 92:
-                answer = peer.complete(view[:92].tobytes())
-            else:
-                continue
-            if answer is not None:
-                try:
-                    server.sendto(answer, batch.endpoint(i))
-                except OSError:
-                    pass
-        sent = 0
-        while sent < ready:
-            result = send(fd, outgoing_address + sent * MESSAGE_SIZE, ready - sent, 0)
-            if result <= 0:
-                break
-            sent += result
-    for key, entry in list(REFLECTORS.items()):
-        if entry["socket"] is server:
-            del REFLECTORS[key]
-    server.close()
 
 def run_script(conn, message):
     buffer = io.StringIO()
@@ -2155,7 +1678,6 @@ def answer_start(conn, message, mixed, opened, seconds):
 
 def main():
     halt = stop
-    reflector_ports = []
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     try:
@@ -2175,12 +1697,6 @@ def main():
         command = message.get("cmd")
         if command == "ping":
             reply(connection, {"id": message.get("id"), "ok": True, "pong": True})
-        elif command == "stats":
-            peer = reflector_state["peer"]
-            reply(connection, {"id": message.get("id"), "ok": True, "peer": None if peer is None else {
-                "handshakes": peer.handshakes, "received": peer.received, "sent": peer.sent,
-                "problem": peer.problem, "last": peer.last_timestamp.hex(),
-            }})
         elif command in ("lendStart", "lendOp", "lendEnd"):
             lending = RELAYS.get(message.get("fields", {}).get("relay"))
             if lending is None:
@@ -2191,19 +1707,11 @@ def main():
             lending = RELAYS.get(message.get("relay"))
             progress = 0 if lending is None else lending.progress.get(message.get("session"), 0)
             reply(connection, {"id": message.get("id"), "ok": True, "bytes": progress})
-        elif command == "stopReflector":
-            entry = REFLECTORS.pop(message.get("port"), None)
-            if entry is not None:
-                retire(entry)
-            reply(connection, {"id": message.get("id"), "ok": True, "stopped": entry is not None})
-        elif command == "keypair":
-            private = os.urandom(32)
-            reply(connection, {"id": message.get("id"), "ok": True, "privateKey": private.hex(), "publicKey": x25519_public(private).hex()})
         elif command == "directProbe":
             launch(connection, message, serve_direct_probe, (connection, message))
         elif command == "exec":
             launch(connection, message, run_script, (connection, message))
-        elif command in ("relay", "reflector", "direct", "directAfc"):
+        elif command in ("relay", "direct", "directAfc"):
             mixed = {}
             opened = threading.Event()
             def announce(port, public="", extra=None, mixed=mixed, opened=opened):
@@ -2217,8 +1725,6 @@ def main():
                 started = launch(connection, message, serve_direct, (connection, message, announce))
             elif command == "directAfc":
                 started = launch(connection, message, serve_direct_afc, (connection, message, announce))
-            else:
-                started = launch(connection, message, serve_reflector, (connection, message, announce, halt, reflector_ports))
             if not started:
                 continue
             if command in ("direct", "directAfc"):
@@ -2229,13 +1735,6 @@ def main():
             reply(connection, {"id": message.get("id"), "ok": False, "error": "unknown command %r" % command})
     halt.set()
     connection.close()
-    waker = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    for port in reflector_ports:
-        try:
-            waker.sendto(b"", ("127.0.0.1", port))
-        except OSError:
-            pass
-    waker.close()
 
 main()
 `

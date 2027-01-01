@@ -155,6 +155,7 @@ export interface GHAsset {
   name: string
   browser_download_url: string
   size?: number
+  updated_at?: string
 }
 
 /** Pick the right `.ipa` asset out of a release's assets. */

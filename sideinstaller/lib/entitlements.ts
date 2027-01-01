@@ -7,7 +7,8 @@
 // holds — the picker starts from those remote flags and offers no way to turn a capability off.
 import type { TranslationKey } from "./i18n"
 import { APP_GROUP_FEATURE, type AppId, type CapabilityResult, type PortalClient, type Team } from "./apple"
-import { StepError, type LogLevel } from "./engine"
+import { StepError } from "./step-error"
+import type { LogLevel } from "./engine-contracts"
 import type { PlistDict } from "./util"
 
 // MARK: - the catalogue

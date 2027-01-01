@@ -1,231 +1,111 @@
 import {
-  Button, HStack, Image, LazyHStack, Menu, Navigation, NavigationLink, NavigationStack, Rectangle, ScrollView, Spacer, Text,
-  Toolbar, ToolbarItem, VStack, ZStack, useEffect, useState,
+  Button, HStack, Image, List, Menu, NavigationLink, Rectangle, Script, Section, Spacer, Text, Toggle, Toolbar, ToolbarItem, VStack,
+  ZStack, useObservable, type Color,
 } from "scripting"
 import { t } from "../i18n"
-import type { SourceApp, SourceEntry } from "../sources"
-import { AppDetail } from "./app-detail"
-import { AppIcon, Caption, EDGE, EmptyState, squircle } from "./design"
-import { engine } from "./engine"
-import { RunBar } from "./home"
-import { AppList, SourceAppsPage } from "./source-apps"
+import type { SourceEntry } from "../sources"
+import { AddSourceItems } from "./add-source"
+import { AppIcon, squircle } from "./design"
+import { RunBar } from "./run-screen"
+import { refreshSources } from "./shelf"
+import { SourceAppsPage } from "./source-apps"
 import { SourceDirectoryPage } from "./source-directory"
-import { DIRECTORY_NAME, sourceErrorText, sourceLibrary, useSources } from "./source-manager"
+import { signetSource, sourceLibrary, useSources } from "./source-manager"
 
-type Install = () => void
+const ICON = 32
 
-const SHELF_COUNT = 10
-const TILE = 76
-
-interface ShelfSource {
-  url: string
-  name: string
-  iconURL?: string
-  count: number | null
-  loading: boolean
-}
-
-async function addSource(): Promise<void> {
-  const input = await Dialog.prompt({
-    title: t("sources.add"),
-    placeholder: t("sources.addPrompt"),
-    keyboardType: "URL",
-  })
-  if (typeof input !== "string" || input.trim().length === 0) return
-  try {
-    await sourceLibrary().add(input)
-  } catch (error) {
-    await Dialog.alert({ title: t("sources.add"), message: sourceErrorText(error) })
-  }
-}
-
-async function removeSource(source: ShelfSource): Promise<void> {
-  const confirmed = await Dialog.confirm({
-    title: t("sources.remove"),
-    message: source.name,
-    confirmLabel: t("sources.remove"),
-  })
-  if (confirmed) sourceLibrary().remove(source.url)
+function SignetIcon() {
+  const { icon, color } = Script.metadata
+  return (
+    <ZStack frame={{ width: ICON, height: ICON }} background={<Rectangle fill={color as Color} />} clipShape={squircle(ICON)}>
+      <Image systemName={icon} font={ICON * 0.5} foregroundStyle="white" />
+    </ZStack>
+  )
 }
 
 function host(url: string): string {
   return url.replace(/^https?:\/\//, "").split("/")[0]
 }
 
-function shelfSourceOf({ url, source, loading }: SourceEntry): ShelfSource {
-  return {
-    url,
-    name: source?.name ?? host(url),
-    iconURL: source?.iconURL ?? source?.apps.find(app => app.iconURL !== undefined)?.iconURL,
-    count: source?.apps.length ?? null,
-    loading,
-  }
+async function removeSource(url: string, name: string): Promise<void> {
+  const confirmed = await Dialog.confirm({
+    title: t("sources.remove"),
+    message: name,
+    confirmLabel: t("sources.remove"),
+  })
+  if (confirmed) sourceLibrary().remove(url)
 }
 
-function grouped(count: number): string {
-  return String(count).replace(/\B(?=(\d{3})+$)/g, ",")
-}
-
-function HeaderLabel({ source, opens }: { source: ShelfSource, opens: boolean }) {
-  return (
-    <HStack spacing={10} padding={{ horizontal: EDGE }} contentShape="rect">
-      <AppIcon url={source.iconURL} name={source.name} size={28} />
-      <Text font="headline" fontWeight="bold" foregroundStyle="label" lineLimit={1}>{source.name}</Text>
-      <Spacer minLength={8} />
-      {source.loading
-        ? <Caption>···</Caption>
-        : source.count === null
-          ? <Caption color="systemOrange">{t("sources.unavailable")}</Caption>
-          : (
-            <Text font="subheadline" monospacedDigit foregroundStyle="secondaryLabel" fixedSize accessibilityLabel={t("sources.appCount", { count: source.count })}>
-              {grouped(source.count)}
-            </Text>
-          )}
-      {opens ? <Image systemName="chevron.right" font="footnote" fontWeight="semibold" foregroundStyle="tertiaryLabel" /> : null}
+function SourceRow({ entry }: { entry: SourceEntry }) {
+  const { url, source, loading } = entry
+  const name = source?.name ?? host(url)
+  const icon = source?.iconURL ?? source?.apps.find(app => app.iconURL !== undefined)?.iconURL
+  const label = (
+    <HStack spacing={12}>
+      <AppIcon url={icon} name={name} size={ICON} />
+      <Text foregroundStyle="label" lineLimit={1}>{name}</Text>
+      <Spacer />
+      <Text font="subheadline" monospacedDigit foregroundStyle={source === null && !loading ? "systemOrange" : "secondaryLabel"}>
+        {loading ? "···" : source === null ? t("sources.unavailable") : `${source.apps.length}`}
+      </Text>
     </HStack>
   )
-}
-
-function SourceHeader({ source, onInstall }: { source: ShelfSource, onInstall: Install }) {
-  const opens = source.count !== null && source.count > 0
   return (
     <VStack
+      trailingSwipeActions={{
+        allowsFullSwipe: false,
+        actions: [<Button title={t("sources.remove")} systemImage="trash" tint="systemRed" action={() => { void removeSource(url, name) }} />],
+      }}
       contextMenu={{
         menuItems: (
           <VStack>
-            <Button title={t("sources.refresh")} systemImage="arrow.clockwise" action={() => { void sourceLibrary().refresh(source.url) }} />
-            <Button title={t("sources.remove")} systemImage="trash" role="destructive" action={() => { void removeSource(source) }} />
+            <Button title={t("sources.refresh")} systemImage="arrow.clockwise" action={() => { void sourceLibrary().refresh(url) }} />
+            <Button title={t("sources.remove")} systemImage="trash" role="destructive" action={() => { void removeSource(url, name) }} />
           </VStack>
         ),
       }}
     >
-      {opens
-        ? (
-          <NavigationLink destination={<SourceAppsPage url={source.url} name={source.name} onInstall={onInstall} />}>
-            <HeaderLabel source={source} opens />
-          </NavigationLink>
-        )
-        : <HeaderLabel source={source} opens={false} />}
+      {source === null ? label : <NavigationLink destination={<SourceAppsPage url={url} name={name} />}>{label}</NavigationLink>}
     </VStack>
   )
 }
 
-function TileName({ name }: { name: string }) {
-  return (
-    <Text
-      font="caption"
-      fontWeight="medium"
-      foregroundStyle="label"
-      lineLimit={{ max: 2, reservesSpace: true }}
-      multilineTextAlignment="leading"
-      frame={{ width: TILE, alignment: "leading" }}
-    >
-      {name}
-    </Text>
-  )
-}
-
-function Tile({ app, sourceName, onInstall }: { app: SourceApp, sourceName: string, onInstall: Install }) {
-  return (
-    <NavigationLink destination={<AppDetail app={app} sourceName={sourceName} onInstall={onInstall} />}>
-      <VStack alignment="leading" spacing={10} frame={{ width: TILE }}>
-        <AppIcon url={app.iconURL} name={app.name} size={TILE} badge={app.beta ? "Beta" : undefined} />
-        <TileName name={app.name} />
-      </VStack>
-    </NavigationLink>
-  )
-}
-
-function MoreTile({ source, count, onInstall }: { source: ShelfSource, count: number, onInstall: Install }) {
-  return (
-    <NavigationLink destination={<SourceAppsPage url={source.url} name={source.name} onInstall={onInstall} />}>
-      <VStack alignment="leading" spacing={10} frame={{ width: TILE }}>
-        <ZStack frame={{ width: TILE, height: TILE }} clipShape={squircle(TILE)}>
-          <Rectangle fill="tertiarySystemFill" />
-          <Text font="subheadline" fontWeight="semibold" monospacedDigit foregroundStyle="secondaryLabel" lineLimit={1} minScaleFactor={0.7} padding={{ horizontal: 6 }}>
-            {`+${grouped(count)}`}
-          </Text>
-        </ZStack>
-        <TileName name={t("sources.all")} />
-      </VStack>
-    </NavigationLink>
-  )
-}
-
-function Shelf({ source, apps, onInstall }: { source: ShelfSource, apps: SourceApp[], onInstall: Install }) {
-  const rest = (source.count ?? 0) - apps.length
-  return (
-    <VStack alignment="leading" spacing={12}>
-      <SourceHeader source={source} onInstall={onInstall} />
-      {apps.length > 0
-        ? (
-          <ScrollView axes="horizontal" scrollIndicator="hidden" scrollTargetBehavior="viewAligned" contentMargins={{ edges: "horizontal", insets: EDGE }}>
-            <LazyHStack alignment="top" spacing={14} scrollTargetLayout>
-              {apps.map(app => <Tile key={app.id} app={app} sourceName={source.name} onInstall={onInstall} />)}
-              {rest > 0 ? <MoreTile key="more" source={source} count={rest} onInstall={onInstall} /> : null}
-            </LazyHStack>
-          </ScrollView>
-        )
-        : null}
-    </VStack>
-  )
-}
-
-export function SourcesPage({ onSettings, onInstall }: { onSettings: () => void, onInstall: Install }) {
-  const dismiss = Navigation.useDismiss()
+export function SourcesPage() {
   useSources()
-  const [query, setQuery] = useState("")
-  const [browsing, setBrowsing] = useState(false)
-  const library = sourceLibrary()
-  const entries = library.list
-
-  useEffect(() => {
-    if (!engine.isRunning) void library.refreshStale()
-  }, [])
-
+  const browsing = useObservable(false)
+  const signet = signetSource()
+  const entries = sourceLibrary().list
   return (
-    <NavigationStack>
-      <ScrollView
-        navigationTitle={t("tab.sources")}
-        navigationBarTitleDisplayMode="large"
-        searchable={entries.length > 0 ? { value: query, onChanged: setQuery, prompt: t("sources.search") } : undefined}
-        refreshable={async () => { await library.refresh() }}
-        safeAreaInset={{ bottom: { content: <RunBar onOpen={onInstall} /> } }}
-        navigationDestination={{ isPresented: browsing, onChanged: setBrowsing, content: <SourceDirectoryPage /> }}
-        toolbar={
-          <Toolbar>
-            <ToolbarItem placement="topBarLeading">
-              <Button title={t("button.close")} systemImage="xmark" action={dismiss} />
-            </ToolbarItem>
-            <ToolbarItem placement="topBarTrailing">
-              <Menu title={t("sources.add")} systemImage="plus">
-                <Button title={DIRECTORY_NAME} systemImage="books.vertical" action={() => setBrowsing(true)} />
-                <Button title={t("sources.enterURL")} systemImage="link" action={() => { void addSource() }} />
-              </Menu>
-            </ToolbarItem>
-            <ToolbarItem placement="topBarTrailing">
-              <Button title={t("button.settings")} systemImage="gearshape" action={onSettings} />
-            </ToolbarItem>
-          </Toolbar>
-        }
-      >
-        {entries.length === 0
-          ? <EmptyState systemImage="square.stack" title={t("sources.empty")} action={{ title: DIRECTORY_NAME, run: () => setBrowsing(true) }} />
-          : query.trim().length > 0
-            ? <AppList key={query} query={query} onInstall={onInstall} />
-            : (
-              <VStack alignment="leading" spacing={26} padding={{ top: 12, bottom: 40 }}>
-                {entries.map(entry => (
-                  <Shelf
-                    key={entry.url}
-                    source={shelfSourceOf(entry)}
-                    apps={entry.source?.apps.slice(0, SHELF_COUNT) ?? []}
-                    onInstall={onInstall}
-                  />
-                ))}
-              </VStack>
-            )}
-      </ScrollView>
-    </NavigationStack>
+    <List
+      listStyle="insetGroup"
+      navigationTitle={t("sources.title")}
+      navigationBarTitleDisplayMode="inline"
+      refreshable={refreshSources}
+      safeAreaInset={{ bottom: { content: <RunBar /> } }}
+      navigationDestination={{
+        isPresented: browsing.value === true,
+        onChanged: (open: boolean) => browsing.setValue(open),
+        content: <SourceDirectoryPage />,
+      }}
+      toolbar={
+        <Toolbar>
+          <ToolbarItem placement="topBarTrailing">
+            <Menu title={t("sources.add")} systemImage="plus">
+              <AddSourceItems onBrowse={() => browsing.setValue(true)} />
+            </Menu>
+          </ToolbarItem>
+        </Toolbar>
+      }
+    >
+      <Section>
+        <Toggle value={!signet.hidden} onChanged={(shown: boolean) => signet.setHidden(!shown)}>
+          <HStack spacing={12}>
+            <SignetIcon />
+            <Text foregroundStyle="label">{signet.source.name}</Text>
+          </HStack>
+        </Toggle>
+      </Section>
+      {entries.length === 0 ? null : <Section>{entries.map(entry => <SourceRow key={entry.url} entry={entry} />)}</Section>}
+    </List>
   )
 }

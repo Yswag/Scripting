@@ -8,10 +8,12 @@ export {
 } from "./sources"
 
 export {
-  buildCatalog, channelOf, channelRelease, fetchReleases, releaseCatalog, versionHasRemark,
+  DEFAULT_BUILD, buildCatalog, channelOf, channelRelease, fetchReleases, releaseCatalog, versionHasRemark,
   versionMenuTitle, versionTitle,
-  type GHRelease, type GetJson, type JsonResult, type ReleaseCatalog, type ReleaseVersion,
+  type BuildChoice, type GHRelease, type GetJson, type JsonResult, type ReleaseCatalog, type ReleaseVersion,
 } from "./catalog"
+
+export { BUILD_PROFILES, type BuildProfile } from "./profiles"
 
 export { searchFor, type BuildSearch, type BuildSearchDeps, type Candidate } from "./search"
 

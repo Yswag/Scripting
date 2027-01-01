@@ -9,7 +9,8 @@
 import type { TranslationKey } from "./i18n"
 import { isOurCertificate, type AppId, type DeveloperCertificate, type PortalClient, type Team } from "./apple"
 import { buildPkcs12, keyFromJwk, type RsaJwk } from "./sign"
-import { StepError, type LogLevel } from "./engine"
+import { StepError } from "./step-error"
+import type { LogLevel } from "./engine-contracts"
 import type { Bytes } from "./util"
 
 /** What the tool needs from the app it runs in. Injected, so a test can answer without a portal. */

@@ -1,3 +1,5 @@
+import type { BuildChoice } from "../builds"
+
 export interface Screenshot {
   url: string
   width?: number
@@ -14,6 +16,7 @@ export interface SourceVersion {
   minOSVersion?: string
   maxOSVersion?: string
   notes?: string
+  build?: BuildChoice
 }
 
 export interface SourceApp {

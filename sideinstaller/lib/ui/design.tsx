@@ -1,5 +1,5 @@
-import { Button, Capsule, HStack, Image, ProgressView, Rectangle, RoundedRectangle, Text, VStack, ZStack, useColorScheme, useEffect, useObservable } from "scripting"
-import type { Color } from "scripting"
+import { Button, Capsule, HStack, Image, ProgressView, Rectangle, RoundedRectangle, Text, VStack, ZStack, gradient, useColorScheme, useEffect, useObservable } from "scripting"
+import type { Color, LinearGradient } from "scripting"
 
 export const MARGIN = 24
 
@@ -26,6 +26,41 @@ export function paletteOf(tint: string | undefined, scheme: "light" | "dark"): P
   const light = luminance(tint)
   if (scheme === "dark" ? light < 0.03 : light > 0.75) return NEUTRAL
   return { fill: tint as Color, onFill: light > 0.5 ? "black" : "white", text: tint as Color }
+}
+
+function parseHexRgb(hex: string): [number, number, number] {
+  return [
+    parseInt(hex.slice(1, 3), 16),
+    parseInt(hex.slice(3, 5), 16),
+    parseInt(hex.slice(5, 7), 16),
+  ]
+}
+
+export function tintRgba(tint: string | undefined, alpha: number, scheme: "light" | "dark"): Color | null {
+  if (tint === undefined || paletteOf(tint, scheme).fill === "label") return null
+  const [r, g, b] = parseHexRgb(tint)
+  return `rgba(${r},${g},${b},${alpha})` as Color
+}
+
+export function tintWash(
+  tint: string | undefined,
+  scheme: "light" | "dark",
+  options?: { peak?: number, mid?: number, diagonal?: boolean },
+): LinearGradient | null {
+  if (tint === undefined || paletteOf(tint, scheme).fill === "label") return null
+  const [r, g, b] = parseHexRgb(tint)
+  const peak: number = options?.peak ?? (scheme === "dark" ? 0.24 : 0.16)
+  const mid: number = options?.mid ?? Number((peak * 0.32).toFixed(3))
+  const diagonal: boolean = options?.diagonal === true
+  return gradient("linear", {
+    colors: [
+      `rgba(${r},${g},${b},${peak})` as Color,
+      `rgba(${r},${g},${b},${mid})` as Color,
+      `rgba(${r},${g},${b},0)` as Color,
+    ],
+    startPoint: diagonal ? "topLeading" : "top",
+    endPoint: diagonal ? "bottomTrailing" : "bottom",
+  })
 }
 
 export function usePalette(tint: string | undefined): Palette {
@@ -91,29 +126,56 @@ function loadImage(path: string): UIImage | null {
   return images.get(path) ?? null
 }
 
-export function AppIcon({ url, file, name, size, saturation = 1, badge }: {
+export function AppIcon({ url, file, name, size, saturation = 1, ribbon }: {
   url?: string
   file?: string | null
   name: string
   size: number
   saturation?: number
-  badge?: string
+  ribbon?: string
 }) {
   const icon = <IconArtwork url={url} file={file ?? undefined} name={name} size={size} saturation={saturation} />
-  if (badge === undefined) return icon
+  if (ribbon === undefined) return icon
   return (
-    <ZStack frame={{ width: size, height: size }} overlay={{ alignment: "bottom", content: <IconBadge label={badge} size={size} /> }}>
+    <ZStack frame={{ width: size, height: size }} overlay={{ alignment: "bottom", content: <IconBadge label={ribbon} size={size} /> }}>
       {icon}
     </ZStack>
   )
 }
 
+const MONOGRAM_TONES: readonly [Color, Color][] = [
+  ["rgb(10,132,255)", "rgb(0,98,214)"],
+  ["rgb(94,92,230)", "rgb(66,64,196)"],
+  ["rgb(48,176,199)", "rgb(26,140,168)"],
+  ["rgb(48,209,88)", "rgb(30,168,66)"],
+  ["rgb(255,149,0)", "rgb(220,114,0)"],
+  ["rgb(255,69,58)", "rgb(214,44,36)"],
+  ["rgb(50,173,230)", "rgb(24,136,198)"],
+  ["rgb(175,82,222)", "rgb(138,56,188)"],
+]
+
+function monogramTone(name: string): [Color, Color] {
+  let hash = 2166136261
+  for (let index = 0; index < name.length; index++) {
+    hash ^= name.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+  return MONOGRAM_TONES[(hash >>> 0) % MONOGRAM_TONES.length]
+}
+
 function IconArtwork({ url, file, name, size, saturation }: { url?: string, file?: string, name: string, size: number, saturation: number }) {
   const image = file !== undefined ? loadImage(file) : null
-  const fallback = (
+  const [topColor, bottomColor] = monogramTone(name)
+  const monogram = (
     <ZStack frame={{ width: size, height: size }}>
-      <Rectangle fill="tertiarySystemFill" />
-      <Text font={size * 0.42} fontWeight="semibold" fontDesign="rounded" foregroundStyle="secondaryLabel">
+      <Rectangle
+        fill={gradient("linear", {
+          colors: [topColor, bottomColor],
+          startPoint: "topLeading",
+          endPoint: "bottomTrailing",
+        })}
+      />
+      <Text font={size * 0.44} fontWeight="bold" fontDesign="rounded" foregroundStyle="white">
         {name.slice(0, 1).toUpperCase()}
       </Text>
     </ZStack>
@@ -123,13 +185,13 @@ function IconArtwork({ url, file, name, size, saturation }: { url?: string, file
       frame={{ width: size, height: size }}
       clipShape={squircle(size)}
       saturation={saturation}
-      overlay={<RoundedRectangle cornerRadius={size * 0.225} style="continuous" stroke={{ shapeStyle: "separator", strokeStyle: { lineWidth: 0.5 } }} />}
+      overlay={<RoundedRectangle cornerRadius={size * 0.225} style="continuous" stroke={{ shapeStyle: "separator", strokeStyle: { lineWidth: 0.5 } }} opacity={0.65} />}
     >
       {image !== null
         ? <Image image={image} resizable scaleToFill frame={{ width: size, height: size }} />
         : url !== undefined
-          ? <Image imageUrl={url} placeholder={fallback} resizable scaleToFill frame={{ width: size, height: size }} />
-          : fallback}
+          ? <Image imageUrl={url} placeholder={monogram} resizable scaleToFill frame={{ width: size, height: size }} />
+          : monogram}
     </ZStack>
   )
 }
@@ -157,56 +219,6 @@ export function WideButton({ title, palette, action, disabled = false, busy = fa
         </Text>
       </HStack>
     </Button>
-  )
-}
-
-export interface ReadoutCell {
-  label: string
-  value: string
-  warn?: boolean
-  fills?: boolean
-  action?: () => void
-}
-
-function ReadoutValue({ cell, leading, trailing, compact }: { cell: ReadoutCell, leading: number, trailing: number, compact: boolean }) {
-  const body = (
-    <VStack
-      alignment="leading"
-      spacing={5}
-      padding={{ leading, trailing }}
-      frame={compact ? undefined : { maxWidth: "infinity", alignment: "leading" }}
-      fixedSize={compact}
-      contentShape="rect"
-    >
-      <Caption>{cell.label}</Caption>
-      <Text font="subheadline" fontWeight="semibold" monospacedDigit lineLimit={1} minScaleFactor={0.85} truncationMode="middle" foregroundStyle={cell.warn === true ? "systemOrange" : "label"}>
-        {cell.value}
-      </Text>
-    </VStack>
-  )
-  if (cell.action === undefined) return body
-  return <Button action={cell.action} buttonStyle="plain">{body}</Button>
-}
-
-export function Readout({ cells }: { cells: ReadoutCell[] }) {
-  const weighted = cells.some(cell => cell.fills === true)
-  return (
-    <HStack alignment="top" spacing={0}>
-      {cells.map((cell, index) => {
-        const compact = weighted && cell.fills !== true
-        return (
-          <HStack key={cell.label} spacing={0} frame={compact ? undefined : { maxWidth: "infinity" }}>
-            {index > 0 ? <Rectangle fill="separator" frame={{ width: 0.5, height: 34 }} /> : null}
-            <ReadoutValue
-              cell={cell}
-              leading={index > 0 ? 14 : 0}
-              trailing={weighted && index < cells.length - 1 ? 14 : 0}
-              compact={compact}
-            />
-          </HStack>
-        )
-      })}
-    </HStack>
   )
 }
 
@@ -263,21 +275,6 @@ export function SkeletonRows({ count = 3 }: { count?: number }) {
 
 export function lifeColor(days: number): Color {
   return days <= 1 ? "systemRed" : days <= 3 ? "systemOrange" : "systemGreen"
-}
-
-export function DayGauge({ days, color, total = 7 }: { days: number, color: Color, total?: number }) {
-  return (
-    <HStack spacing={3} alignment="bottom">
-      {Array.from({ length: total }, (_, index) => (
-        <Rectangle
-          key={index}
-          fill={index < days ? color : "quaternaryLabel"}
-          frame={{ width: 4, height: 18 }}
-          clipShape="capsule"
-        />
-      ))}
-    </HStack>
-  )
 }
 
 export function megabytes(bytes: number | undefined): string {

@@ -2,19 +2,17 @@ import type { Bytes } from "../util"
 import { fromBase64, fromUtf8, sha256, toBase64, toHex, utf8 } from "../util"
 import { openAdiMachine, type AdiMachine, type AdiPlatform } from "./adi"
 import { DEFAULT_MACHINE } from "./machine-profile"
+import {
+  localAnisetteIsRunning, localAnisetteUrl, pendingProvisioning as pending, registerLocalAnisette,
+} from "../anisette-lifecycle"
+
+export { isLocalAnisette, localAnisetteIsRunning, localAnisetteUrl, stopLocalAnisette } from "../anisette-lifecycle"
 
 const API_PORT = 8798
 const RINFO_KEY = "local_anisette_rinfo.json"
 const SERIAL_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 export const LOCAL_ROUTING_INFO = "17106176"
-
-interface Running {
-  url: string
-  api: HttpServer
-}
-
-let running: Running | null = null
 
 function localDeviceId(identifier: Bytes): string {
   const hex = toHex(identifier)
@@ -34,19 +32,6 @@ export function localMachineSerial(identifier: Bytes): string {
   let serial = ""
   for (let index = 0; index < 10; index += 1) serial += SERIAL_ALPHABET[digest[index] & 31]
   return serial
-}
-
-export function isLocalAnisette(address: string): boolean {
-  return address.trim().replace(/\/+$/, "").startsWith("http://127.0.0.1:")
-}
-
-export function localAnisetteIsRunning(): boolean {
-  return running !== null
-}
-
-export function localAnisetteUrl(): string {
-  if (running === null) throw new Error("the local anisette server is not running")
-  return running.url
 }
 
 function json(payload: unknown): HttpResponse {
@@ -91,15 +76,8 @@ export function localMachineHeaders(identifier: Bytes, platform: AdiPlatform): R
   }
 }
 
-interface PendingProvisioning {
-  identifierHex: string
-  machine: AdiMachine
-}
-
-const pending = new Map<unknown, PendingProvisioning>()
-
 export async function startLocalAnisette(): Promise<string> {
-  if (running !== null) return running.url
+  if (localAnisetteIsRunning()) return localAnisetteUrl()
   const api = new HttpServer()
   try {
     api.listenAddressIPv4 = "127.0.0.1"
@@ -171,18 +149,9 @@ export async function startLocalAnisette(): Promise<string> {
     if (apiError !== null) throw new Error(apiError)
     const apiPort = api.port
     if (apiPort === null) throw new Error("the anisette server did not report a port")
-    running = { url: `http://127.0.0.1:${apiPort}`, api }
-    return running.url
+    return registerLocalAnisette(api, `http://127.0.0.1:${apiPort}`)
   } catch (error) {
     try { api.stop() } catch { /* not started */ }
     throw error instanceof Error ? error : new Error(String(error))
   }
-}
-
-export function stopLocalAnisette(): void {
-  const current = running
-  if (current === null) return
-  running = null
-  pending.clear()
-  try { current.api.stop() } catch { /* already down */ }
 }

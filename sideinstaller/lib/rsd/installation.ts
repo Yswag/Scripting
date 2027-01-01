@@ -16,6 +16,8 @@ export interface InstallProgress {
 export interface InstallOptions {
   /** Called for every progress plist the device streams. */
   onProgress?: (progress: InstallProgress) => void
+  /** Replaces the developer install's options, for a package that is not one. */
+  clientOptions?: PlistDict
 }
 
 /** What installd streams back while it works. */
@@ -71,20 +73,22 @@ function failureFrom(dict: PlistDict): string | null {
   return typeof description === "string" && description.length > 0 ? `${message} (${description})` : message
 }
 
-/** The install command, with the one option this project passes. */
-export function installCommand(packagePath: string): PlistDict {
-  return packageCommand("Install", packagePath)
+const DEVELOPER_OPTIONS: PlistDict = { PackageType: "Developer" }
+
+/** The install command, as a developer install unless told otherwise. */
+export function installCommand(packagePath: string, clientOptions: PlistDict = DEVELOPER_OPTIONS): PlistDict {
+  return packageCommand("Install", packagePath, clientOptions)
 }
 
 /** Replaces an app that is already installed under the same bundle identifier. */
 export function upgradeCommand(packagePath: string): PlistDict {
-  return packageCommand("Upgrade", packagePath)
+  return packageCommand("Upgrade", packagePath, DEVELOPER_OPTIONS)
 }
 
-function packageCommand(command: string, packagePath: string): PlistDict {
+function packageCommand(command: string, packagePath: string, clientOptions: PlistDict): PlistDict {
   return {
     Command: command,
-    ClientOptions: { PackageType: "Developer" },
+    ClientOptions: clientOptions,
     PackagePath: packagePath,
   }
 }
@@ -120,6 +124,21 @@ export class InstallUnconfirmedError extends Error {
   }
 }
 
+export type InstallerSession = <T>(body: (proxy: InstallationProxy) => Promise<T>) => Promise<T>
+
+/**
+ * Uninstalls the bundle and confirms the device no longer lists it. False when it was not there.
+ * Each step opens its own connection through `withProxy`.
+ */
+export async function uninstallBundle(withProxy: InstallerSession, bundleId: string): Promise<boolean> {
+  if (!await withProxy(proxy => proxy.isInstalled(bundleId))) return false
+  await withProxy(proxy => proxy.uninstall(bundleId))
+  if (await withProxy(proxy => proxy.isInstalled(bundleId))) {
+    throw new Error("the app is still installed")
+  }
+  return true
+}
+
 export class InstallationProxy {
   private readonly plists: PlistStream
 
@@ -142,7 +161,7 @@ export class InstallationProxy {
    * says it is done or reports an error.
    */
   async install(packagePath: string, options: InstallOptions = {}): Promise<void> {
-    await this.follow(installCommand(packagePath), options, true)
+    await this.follow(installCommand(packagePath, options.clientOptions), options, true)
   }
 
   /** Replaces an app already on the device, streaming progress the same way. */

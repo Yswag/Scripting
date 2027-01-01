@@ -1,4 +1,4 @@
-import { InstallationProxy, SERVICES, openServiceUploader, type InstallProgress, type UploadTree } from "../rsd"
+import { InstallationProxy, SERVICES, openServiceUploader, type BundleUploader, type InstallProgress, type UploadTree } from "../rsd"
 import { fileSize } from "../util"
 import type { TvSession } from "./session"
 
@@ -53,7 +53,7 @@ function collectTree(appPath: string, remoteApp: string): UploadTree {
   return { directories: [remoteApp, ...directories], files }
 }
 
-function openUploader(session: TvSession) {
+export function openTvUploader(session: TvSession): Promise<BundleUploader> {
   return openServiceUploader({
     open: serviceName => session.open(serviceName),
     ...(session.lender === null ? {} : { lender: session.lender }),
@@ -61,7 +61,7 @@ function openUploader(session: TvSession) {
 }
 
 export async function preflightTvInstall(session: TvSession): Promise<void> {
-  const uploader = await openUploader(session)
+  const uploader = await openTvUploader(session)
   try {
     if (!(await uploader.exists(STAGING_DIR))) await uploader.makeDirectory(STAGING_DIR)
   } finally {
@@ -75,7 +75,7 @@ export async function uploadAppToTv(
   bundleName: string,
   onProgress?: (progress: UploadProgress) => void,
 ): Promise<UploadResult> {
-  const uploader = await openUploader(session)
+  const uploader = await openTvUploader(session)
 
   try {
     const remoteApp = tvStagingPath(bundleName)

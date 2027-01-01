@@ -12,10 +12,10 @@ const FIELDS: { field: MachineField, title: TranslationKey }[] = [
   { field: "build", title: "settings.machine.build" },
 ]
 
-function HeaderField({ value, valid, disabled, onChanged }: {
+function HeaderField({ value, valid, locked, onChanged }: {
   value: string
   valid: boolean
-  disabled: boolean
+  locked: boolean
   onChanged: (value: string) => void
 }) {
   return (
@@ -29,14 +29,14 @@ function HeaderField({ value, valid, disabled, onChanged }: {
       textInputAutocapitalization="never"
       foregroundStyle={valid ? "label" : "systemRed"}
       onChanged={onChanged}
-      disabled={disabled}
+      disabled={locked}
     />
   )
 }
 
-export function MachineEditorPage({ initial, disabled, onSave }: {
+export function MachineEditorPage({ initial, locked, onSave }: {
   initial: MachineProfile
-  disabled: boolean
+  locked: boolean
   onSave: (profile: MachineProfile) => void
 }) {
   const draft = useObservable<MachineDraft>(() => draftOf(initial))
@@ -58,7 +58,7 @@ export function MachineEditorPage({ initial, disabled, onSave }: {
           title={t("settings.machine.platform")}
           value={profile.platform}
           onChanged={(value: unknown) => choosePlatform(value === "windows" ? "windows" : "mac")}
-          disabled={disabled}
+          disabled={locked}
         >
           <Text tag="mac">Mac</Text>
           <Text tag="windows">Windows</Text>
@@ -75,7 +75,7 @@ export function MachineEditorPage({ initial, disabled, onSave }: {
               textInputAutocapitalization="never"
               foregroundStyle={machineFieldValid(profile.platform, field, fields[field]) ? "label" : "systemRed"}
               onChanged={(value: string) => update(editField(draft.value, field, value))}
-              disabled={disabled}
+              disabled={locked}
             />
           </HStack>
         ))}
@@ -84,7 +84,7 @@ export function MachineEditorPage({ initial, disabled, onSave }: {
         <HeaderField
           value={profile.clientInfo}
           valid={clientInfoValid(profile.platform, profile.clientInfo)}
-          disabled={disabled}
+          locked={locked}
           onChanged={(value: string) => update(editClientInfo(draft.value, value))}
         />
       </Section>
@@ -92,7 +92,7 @@ export function MachineEditorPage({ initial, disabled, onSave }: {
         <HeaderField
           value={profile.userAgent}
           valid={userAgentValid(profile.userAgent)}
-          disabled={disabled}
+          locked={locked}
           onChanged={(value: string) => update(editUserAgent(draft.value, value))}
         />
       </Section>

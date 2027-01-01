@@ -1,5 +1,5 @@
 import { startPythonHost } from "../pyhost"
-import type { LockdownRecord } from "./record"
+import type { LockdownRecord } from "../lockdown-state"
 
 export type DirectState = "active" | "noService" | "off" | "unknown"
 

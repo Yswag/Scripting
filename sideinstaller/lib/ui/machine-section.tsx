@@ -6,7 +6,7 @@ import {
 } from "../apple"
 import { MachineEditorPage } from "./machine-editor"
 
-export function MachineSection({ disabled }: { disabled: boolean }) {
+export function MachineSection({ locked }: { locked: boolean }) {
   const settings = useObservable<MachineSettings>(() => loadMachineSettings())
   const { choice, custom } = settings.value
 
@@ -24,7 +24,7 @@ export function MachineSection({ disabled }: { disabled: boolean }) {
         title={t("settings.machine.device")}
         value={choice}
         onChanged={(value: unknown) => choose(value === "custom" || value === "windows" ? value : "mac")}
-        disabled={disabled}
+        disabled={locked}
       >
         <Text tag="mac">Mac</Text>
         <Text tag="windows">Windows</Text>
@@ -36,7 +36,7 @@ export function MachineSection({ disabled }: { disabled: boolean }) {
             destination={
               <MachineEditorPage
                 initial={custom}
-                disabled={disabled}
+                locked={locked}
                 onSave={(profile: MachineProfile) => save({ choice: "custom", custom: profile })}
               />
             }

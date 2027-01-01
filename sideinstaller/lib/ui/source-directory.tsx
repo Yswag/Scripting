@@ -3,6 +3,7 @@ import { t } from "../i18n"
 import type { DirectoryEntry, DirectoryProgress } from "../sources"
 import { AppIcon, EDGE, EmptyState, FADE, Hairline, RISE, SETTLE, SkeletonRows } from "./design"
 import { engine } from "./engine"
+import { glassSurface } from "./glass"
 import { DIRECTORY_NAME, sourceDirectory, sourceErrorText, sourceLibrary, useSources } from "./source-manager"
 
 const PROGRESS_LINGER_MS = 500
@@ -66,7 +67,7 @@ function ProgressPill({ progress }: { progress: DirectoryProgress | null }) {
       {progress !== null
         ? (
           <HStack key="progress" padding={{ horizontal: 16, bottom: 8 }} transition={RISE}>
-            <HStack spacing={14} padding={{ horizontal: 18, vertical: 14 }} frame={{ maxWidth: "infinity" }} glassEffect="capsule">
+            <HStack spacing={14} padding={{ horizontal: 18, vertical: 14 }} frame={{ maxWidth: "infinity" }} {...glassSurface("capsule")}>
               <ProgressView
                 value={progress.done}
                 total={progress.total}

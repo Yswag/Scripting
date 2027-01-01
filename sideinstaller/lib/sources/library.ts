@@ -1,8 +1,9 @@
 import type { KeyValueStore } from "../util"
 import {
   SourceError, normalizeSourceURL, parseSource,
-  type Source, type SourceApp, type SourceErrorCode,
+  type Source, type SourceErrorCode,
 } from "./parse"
+import { searchApps, type AppMatch } from "./query"
 
 export type GetText = (url: string) => Promise<{ status: number, body: string }>
 
@@ -24,11 +25,6 @@ export interface SourceEntry {
   source: Source | null
   error: SourceErrorCode | null
   loading: boolean
-}
-
-export interface AppMatch {
-  source: Source
-  app: SourceApp
 }
 
 const LIST_KEY = "sources.v1"
@@ -119,16 +115,10 @@ export class SourceLibrary {
   }
 
   search(query: string, url?: string): AppMatch[] {
-    const needle = query.trim().toLowerCase()
-    const matches: AppMatch[] = []
-    for (const entry of this.entries) {
-      const source = entry.source
-      if (source === null || (url !== undefined && entry.url !== url)) continue
-      for (const app of source.apps) {
-        if (needle.length === 0 || haystack(app).includes(needle)) matches.push({ source, app })
-      }
-    }
-    return matches
+    const sources = this.entries
+      .filter(entry => url === undefined || entry.url === url)
+      .flatMap(entry => entry.source ?? [])
+    return searchApps(sources, query)
   }
 
   private fromCache(url: string): SourceEntry {
@@ -161,8 +151,4 @@ export async function download(getText: GetText, url: string): Promise<string> {
   }
   if (response.status < 200 || response.status >= 300) throw new SourceError("http", String(response.status))
   return response.body
-}
-
-function haystack(app: SourceApp): string {
-  return [app.name, app.developer, app.subtitle ?? "", app.bundleIdentifier ?? ""].join("\n").toLowerCase()
 }

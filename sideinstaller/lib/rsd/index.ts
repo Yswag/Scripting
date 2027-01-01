@@ -6,9 +6,9 @@ export { PlistStream, rsdCheckin, SERVICES, TunnelStream, type ByteStream, type 
 
 // Reaching the device: the tunnel and the service table on it
 export {
-  nativeTunnelAvailable, openDeviceLink, REMOTED_PORT, type DeviceLink, type DeviceTransport, type RsdTunnel,
+  nativeTunnelAvailable, openDeviceLink, type DeviceLink, type DeviceTransport, type RsdTunnel,
 } from "./device"
-export { probeTcp, type TcpProbe } from "./probe"
+export { REMOTED_PORT, probeTcp, type TcpProbe } from "../link-probe"
 export { RsdClient, requireService, toPlain, type RsdHandshake, type RsdService } from "./rsd"
 
 // RemoteXPC on a service port (CoreDevice services)
@@ -43,7 +43,7 @@ export {
 
 // Deploy & install
 export { afcUploader, openBundleUploader, openNativeAfcUploader, openServiceUploader, treeBytes, type BundleUploader, type ServiceLink, type TreeFile, type UploadTree, type UploadedTree } from "./uploader"
-export { InstallationProxy, InstallUnconfirmedError, installCommand, upgradeCommand, readInstallStatus, stagingPath, type InstallProgress } from "./installation"
+export { InstallationProxy, InstallUnconfirmedError, installCommand, upgradeCommand, readInstallStatus, stagingPath, uninstallBundle, type InstallerSession, type InstallProgress } from "./installation"
 export {
   canStreamInstall, installStreamed, StreamInstallError,
   type StreamedApp, type StreamFailure, type StreamInstallHandlers, type StreamPackage,

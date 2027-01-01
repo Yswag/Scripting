@@ -1,9 +1,11 @@
 import { useEffect, useObservable } from "scripting"
+import { getJson } from "../builds"
 import type { SourceTarget } from "../engine"
 import { t, subscribeToLocale } from "../i18n"
+import { SignetSource } from "../signet"
 import {
   SourceDirectory, SourceError, SourceLibrary, fileCache, getHead, getText,
-  type SourceApp, type SourceVersion,
+  type Source, type SourceApp, type SourceVersion,
 } from "../sources"
 import { globalStore } from "../util"
 
@@ -13,6 +15,7 @@ const DIRECTORY_URL = "https://shrublibrary.pages.dev/repos.txt"
 
 let library: SourceLibrary | null = null
 let directory: SourceDirectory | null = null
+let signet: SignetSource | null = null
 
 export function sourceLibrary(): SourceLibrary {
   if (library === null) library = new SourceLibrary({ store: globalStore(), cache: fileCache(), getText })
@@ -21,6 +24,27 @@ export function sourceLibrary(): SourceLibrary {
 
 export function provideSourceLibrary(provided: SourceLibrary): void {
   library = provided
+}
+
+export function signetSource(): SignetSource {
+  if (signet === null) {
+    signet = new SignetSource({
+      store: globalStore(), cache: fileCache(), getJson, latestLabel: () => t("install.version.latest"),
+    })
+  }
+  return signet
+}
+
+export function provideSignetSource(provided: SignetSource): void {
+  signet = provided
+}
+
+export function availableSources(): Source[] {
+  const builtIn = signetSource()
+  return [
+    ...(builtIn.hidden ? [] : [builtIn.source]),
+    ...sourceLibrary().list.flatMap(entry => entry.source ?? []),
+  ]
 }
 
 export function sourceDirectory(): SourceDirectory {
@@ -37,9 +61,11 @@ export function useSources(): number {
   useEffect(() => {
     const bump = () => tick.setValue((tick.value ?? 0) + 1)
     const stop = sourceLibrary().subscribe(bump)
+    const stopSignet = signetSource().subscribe(bump)
     const stopLocale = subscribeToLocale(bump)
     return () => {
       stop()
+      stopSignet()
       stopLocale()
     }
   }, [])
@@ -60,6 +86,7 @@ export function sourceErrorText(error: unknown): string {
 export function targetOf(app: SourceApp, version: SourceVersion): SourceTarget {
   const target: SourceTarget = { name: app.name, version: version.version, url: version.downloadURL }
   if (version.sha256 !== undefined) target.sha256 = version.sha256
+  if (version.build !== undefined) target.build = version.build
   if (app.iconURL !== undefined) target.iconURL = app.iconURL
   if (app.tint !== undefined) target.tint = app.tint
   return target

@@ -59,3 +59,7 @@ export function milestoneDismissed(id: string): boolean {
 export function dismissMilestone(id: string): void {
   dismissed.add(id)
 }
+
+export function restoreMilestone(id: string): void {
+  dismissed.delete(id)
+}

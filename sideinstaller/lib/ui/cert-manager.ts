@@ -3,7 +3,9 @@
 import { useEffect, useObservable } from "scripting"
 import { savedSigningKey, type PortalClient } from "../apple"
 import { Certificates } from "../certs"
-import { StepError, openSavedSession, type LogLevel } from "../engine"
+import { StepError } from "../step-error"
+import { openSavedSession } from "../engine"
+import type { LogLevel } from "../engine-contracts"
 import { subscribeToLocale, t, type TranslationKey } from "../i18n"
 import { engine } from "./engine"
 
