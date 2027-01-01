@@ -6,6 +6,7 @@
 // nothing live answers with a message instead.
 import { Intent, Navigation, Script } from "scripting"
 import { handToMainSession } from "./lib/main-session"
+import { requestAppAccess } from "./lib/permissions"
 
 /** Past this a run is not going to answer; the system's own limit is close behind it. */
 const RUN_LIMIT_MS = 25_000
@@ -29,7 +30,7 @@ function wantedApps(): string[] {
 }
 
 async function openShared(paths: string[]): Promise<void> {
-  await Script.requestAccess(["fileSystem", "vpn", "localDevVPN"] as any)
+  await requestAppAccess()
   if (await handToMainSession(paths) !== null) {
     Script.exit()
     return

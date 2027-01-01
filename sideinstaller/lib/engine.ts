@@ -45,6 +45,7 @@ import {
   type HostIdentity, type PairingFile, type PairingExportFormat,
 } from "./pair-state"
 import { builtInReflectionAvailable, effectiveConnection, loadConnectionSettings, saveConnectionSettings, type PairingMode } from "./connection"
+import { requestReflectionAccess } from "./permissions"
 import {
   clearLockdownRecord, exportLockdownRecord, loadLockdownRecord, saveLockdownRecord,
   type LockdownExportFormat, type LockdownRecord,
@@ -2123,7 +2124,7 @@ export const reflectionStep: StepDefinition = {
     const builtIn = builtInReflectionAvailable()
 
     if (builtIn) {
-      const granted = await Script.requestAccess(["vpn", "localDevVPN"] as any)
+      const granted = await requestReflectionAccess()
       const missing = ["vpn", "localDevVPN"].filter(id => !granted.includes(id as any))
       if (missing.length > 0) throw new StepError("reflection.permission", { list: missing.join(", ") })
     }

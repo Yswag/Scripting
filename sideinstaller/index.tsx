@@ -6,12 +6,13 @@ import { migrateCustomCertStateToKeychain } from "./lib/cert-state"
 import { initI18n } from "./lib/i18n"
 import { RootView, adoptSharedIpa, announceKeychainMigration } from "./lib/ui"
 import { closeMainSession, serveMainSession } from "./lib/main-session"
+import { requestAppAccess } from "./lib/permissions"
 
 async function run() {
   // Ask for everything the script can need up front, here in the entry point where a person
   // is present to answer. `requestAccess` is per-script, so a module doing this itself would
   // raise a prompt nobody can dismiss when the module runs unattended.
-  await Script.requestAccess(["fileSystem", "vpn", "localDevVPN"] as any)
+  await requestAppAccess()
   // Only now is `Storage` readable; before the grant settles it hands out an empty store.
   await initI18n()
   const moved = migrateSessionsToKeychain() + migrateAccountStateToKeychain() + migrateCustomCertStateToKeychain()
