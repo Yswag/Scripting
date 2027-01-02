@@ -5,6 +5,7 @@ import { ask, confirm } from "./engine-prompts"
 import { StepError, textOf } from "./step-error"
 import { RunCache } from "./run-cache"
 import { certificateLabel } from "./certificate-label"
+import { signingKeyFor } from "./signing-key"
 import { AnisetteNotProvisionedError, AppleHttpError, GrandSlamError, PortalError, isStaleAnisette } from "./apple-errors"
 import { isLocalAnisette } from "./anisette-lifecycle"
 import {
@@ -15,7 +16,7 @@ import {
   AccountLockedError, AnisetteServer, AppleRefusals, CodeAttemptsExhaustedError, GSA_CLIENT_INFO, GSA_USER_AGENT,
   GrandSlam, NoCodeError, PortalClient, SessionAnisetteError, SignInExpiredError, SmsNotSentError,
   anisetteCandidates, claimFits, ensureSigningIdentity, fetchAnisetteServers, fetchUrlBag, isCredentialRejection,
-  loadOrCreateSigningKey, openSessionAnisette, outcomeOf, recordSignIn, rememberedClaim, saveAnisettePick, saveClaim,
+  openSessionAnisette, outcomeOf, recordSignIn, rememberedClaim, saveAnisettePick, saveClaim,
   savedAnisettePick, selectIdentity, selectedMachine, sessionAnisetteHost, signInForDeveloperToken, startLocalAnisette,
   type AnisetteClaim, type AnisetteServerEntry, type AppId, type AppToken, type CodePrompt, type DeveloperCertificate,
   type MachineProfile, type ProvisioningUrls, type Team,
@@ -181,7 +182,7 @@ function adoptPortal(ctx: EngineContext, email: string, client: PortalClient, te
   cacheOf(ctx).put(`teams:${client.token}`, teams)
 }
 
-type SigningKey = Awaited<ReturnType<typeof loadOrCreateSigningKey>>["key"]
+type SigningKey = Awaited<ReturnType<typeof signingKeyFor>>["key"]
 type SigningIdentity = Awaited<ReturnType<typeof ensureSigningIdentity>>
 
 export function signingIdentityFor(
@@ -189,10 +190,11 @@ export function signingIdentityFor(
 ): Promise<SigningIdentity> {
   return cacheOf(ctx).once(`identity:${client.token}:${teamId}`, () => ensureSigningIdentity(client, teamId, key, {
     onCertificateLimit: certificates => askWhichCertificateToRevoke(ctx.t, certificates),
+    onCertificatesWithoutKey: certificates => confirmAnotherCertificate(ctx.t, certificates),
   }))
 }
 
-// MARK: - the identity's two questions
+// MARK: - the identity's questions
 
 /**
  * Which team signs the app.
@@ -240,6 +242,15 @@ export async function askWhichCertificateToRevoke(
     t("identity.revoke.button"),
   )
   return sure ? chosen.serialNumber : null
+}
+
+export async function confirmAnotherCertificate(t: Translate, certificates: DeveloperCertificate[]): Promise<void> {
+  const sure: boolean = await confirm(
+    t("identity.another.title"),
+    t("identity.another.message", { names: certificates.map(certificateLabel).join("\n") }),
+    t("identity.another.button"),
+  )
+  if (!sure) throw new StepError("identity.another.cancelled")
 }
 
 export interface RefreshAccount {
@@ -529,7 +540,7 @@ export async function runIdentity(ctx: EngineContext): Promise<void> {
 
   // One key per Apple ID, made once. A key generated where one already existed orphans every
   // certificate the account holds, so which of the two happened is said out loud.
-  const { key, created } = await loadOrCreateSigningKey(email)
+  const { key, created } = await signingKeyFor(email)
   ctx.say(created ? "identity.keyCreated" : "identity.keyReused", { email })
 
   const identity = await signingIdentityFor(ctx, client, team.teamId, key)

@@ -18,7 +18,7 @@
     "fileSystem" : "讀寫 IPA、暫存檔與 App 資料，用於簽名與安裝 App。"
   },
   "runInApp" : true,
-  "version" : "0.7.1",
+  "version" : "0.7.2",
   "localizedDescriptions" : {
     "de" : "",
     "fr" : "",

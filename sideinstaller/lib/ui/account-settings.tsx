@@ -83,6 +83,8 @@ async function importCustomCertFlow(): Promise<void> {
       const password = await Dialog.prompt({
         title: t("settings.customCert.passwordTitle"),
         placeholder: t("settings.customCert.passwordPlaceholder"),
+        obscureText: true,
+        keyboardType: "asciiCapable",
       })
       if (typeof password !== "string") return
       try {

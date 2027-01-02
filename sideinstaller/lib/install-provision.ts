@@ -1,5 +1,5 @@
 import {
-  loadIneligibleCapabilities, loadOrCreateSigningKey, saveAppIdQuota, saveIneligibleCapabilities,
+  loadIneligibleCapabilities, saveAppIdQuota, saveIneligibleCapabilities,
   type AppGroup, type AppId, type PortalClient, type RsaJwk,
 } from "./apple"
 import {
@@ -10,6 +10,7 @@ import { showEntitlement, entitlementDifferences } from "./entitlement-diff"
 import { certificateLabel } from "./certificate-label"
 import { SIDE_STORE_IDENTIFIER, type AppInfo, type SigningIdentity, type SigningKey } from "./install-shared"
 import { parseProvisioningProfile, entitlementsFor, supportsPlatform, type ProvisioningProfile } from "./sign"
+import { signingKeyFor } from "./signing-key"
 import { StepError } from "./step-error"
 import type { AppPlatform } from "./util"
 
@@ -136,7 +137,7 @@ export async function provisionApp(
 
   const identifier = customIdentifier ?? portalIdentifier(app, teamId)
   const groupIdentifier = appGroupIdentifier(identifier, teamId, app.guest)
-  const signing = loadOrCreateSigningKey(email).then(async ({ key, jwk }) =>
+  const signing = signingKeyFor(email).then(async ({ key, jwk }) =>
     ({ key, jwk, identity: await services.signingIdentityFor(ctx, client, teamId, key) }))
   signing.catch(() => {})
 

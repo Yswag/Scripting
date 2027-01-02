@@ -7,6 +7,7 @@ export interface KeyValueStore {
   get<T>(key: string): T | null
   set<T>(key: string, value: T): void
   remove(key: string): void
+  unreadable?(key: string): boolean
 }
 
 /** The real one: the app's per-script `Storage`, which outlives the script that wrote it. */
@@ -48,6 +49,18 @@ function readSecret(key: string): string | null {
     return typeof value === "string" && value.length > 0 ? value : null
   } catch {
     return null
+  }
+}
+
+function secretIsUnreadable(key: string): boolean {
+  const store: any = keychain()
+  if (store === null) return false
+  try {
+    const value: unknown = store.get(key)
+    if (typeof value === "string") return false
+    return typeof store.contains === "function" && store.contains(key) === true
+  } catch {
+    return true
   }
 }
 
@@ -99,6 +112,7 @@ export function keychainStore(): KeyValueStore {
       removeSecret(key)
       Storage.remove(key)
     },
+    unreadable: (key: string) => secretIsUnreadable(key),
   }
 }
 

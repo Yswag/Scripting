@@ -28,6 +28,13 @@ const LEGACY_MACHINE_NAMES: readonly string[] = ["SideInstaller"]
 
 const KEY_PREFIX = "apple.signing_key"
 
+export class SigningKeyUnreadableError extends Error {
+  constructor() {
+    super("The signing key is in the Keychain but could not be read")
+    this.name = "SigningKeyUnreadableError"
+  }
+}
+
 /** One key per Apple ID, keyed on a hash of the address so the address is not in the clear. */
 export function signingKeyStorageKey(email: string): string {
   return `${KEY_PREFIX}.${accountHash(email)}`
@@ -47,6 +54,7 @@ export async function loadOrCreateSigningKey(
   if (saved !== null) {
     return { key: keyFromJwk(saved), jwk: saved, created: false }
   }
+  if (store.unreadable?.(signingKeyStorageKey(email)) === true) throw new SigningKeyUnreadableError()
   const jwk = await generateRsaKeyJwk()
   store.set(signingKeyStorageKey(email), jwk)
   return { key: keyFromJwk(jwk), jwk, created: true }
@@ -90,6 +98,15 @@ export function isOurCertificate(
   }
 }
 
+export function certificatesWithoutKey(
+  certificates: DeveloperCertificate[], key: RsaKey, machineName: string = MACHINE_NAME, now: Date = new Date(),
+): DeveloperCertificate[] {
+  return certificates.filter((certificate: DeveloperCertificate) =>
+    matchesMachineName(certificate.machineName, machineName)
+    && (certificate.expirationDate === null || certificate.expirationDate.getTime() > now.getTime())
+    && !isOurCertificate(certificate, key, machineName))
+}
+
 export interface SigningIdentity {
   certificate: DeveloperCertificate
   /** The certificate's DER, which is what the signing side takes. */
@@ -109,6 +126,7 @@ export interface EnsureIdentityOptions {
    * never touched, so the answer has to come from a person.
    */
   onCertificateLimit?: (certificates: DeveloperCertificate[]) => Promise<string | null>
+  onCertificatesWithoutKey?: (certificates: DeveloperCertificate[]) => Promise<void>
   /** How many submissions to allow in total. */
   maxAttempts?: number
 }
@@ -126,11 +144,19 @@ export async function ensureSigningIdentity(
   const machineName = options.machineName ?? MACHINE_NAME
   const maxAttempts = options.maxAttempts ?? 3
 
+  let asked = false
+
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    const ours = (await client.listCertificates(teamId))
-      .find(certificate => isOurCertificate(certificate, key, machineName))
+    const listed = await client.listCertificates(teamId)
+    const ours = listed.find(certificate => isOurCertificate(certificate, key, machineName))
     if (ours !== undefined && ours.content !== null) {
       return { certificate: ours, certificateDer: ours.content, reused: true }
+    }
+
+    const withoutKey = certificatesWithoutKey(listed, key, machineName)
+    if (!asked && withoutKey.length > 0) {
+      asked = true
+      await options.onCertificatesWithoutKey?.(withoutKey)
     }
 
     let requestId: string

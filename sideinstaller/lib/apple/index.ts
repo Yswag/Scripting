@@ -60,6 +60,7 @@ export type { AppGroup, AppId, AppIdListing, CapabilityResult, DeveloperCertific
 
 export {
   ensureSigningIdentity, isOurCertificate, loadOrCreateSigningKey, MACHINE_NAME, savedSigningKey,
+  SigningKeyUnreadableError,
 } from "./identity"
 
 // --- what the sign-in got from Apple, in a file that holds no personal data ---------------------

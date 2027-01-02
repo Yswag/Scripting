@@ -1,27 +1,28 @@
 // PKCS#12: a certificate and its private key in one password-protected archive.
 //
 // What SideStore's `Account.sideconf` carries, and what its importer hands to `SecPKCS12Import`. The
-// layout is OpenSSL's: the certificates sit in a plain `SafeContents`, the key in one encrypted with
+// certificate and a shrouded key bag share a `localKeyId`; the key is encrypted with
 // PBES2 (PBKDF2-HMAC-SHA256 → AES-256-CBC), and the archive carries an HMAC-SHA256 under the
 // PKCS#12 key derivation. `openssl pkcs12` reads the result — the external check this module has.
 import type { Bytes } from "../util"
 import { concat, fromBase64Url, randomBytes, sha256, utf8 } from "../util"
 import {
-  derBigInteger, derContext, derEncode, derInteger, derNull, derOctetString, derOid, derSequence,
+  derBigInteger, derContext, derInteger, derNull, derOctetString, derOid, derSequence, derSet,
 } from "./der"
 import type { RsaJwk } from "./rsa"
 
 // MARK: - OIDs
 
 const OID_DATA = "1.2.840.113549.1.7.1"
-const OID_ENCRYPTED_DATA = "1.2.840.113549.1.7.6"
 const OID_SHA256 = "2.16.840.1.101.3.4.2.1"
 
 /** The bag identifiers, RFC 7292 appendix A. */
-const KEY_BAG_ID = "1.2.840.113549.1.12.10.1.1"
+const SHROUDED_KEY_BAG_ID = "1.2.840.113549.1.12.10.1.2"
 const CERT_BAG_ID = "1.2.840.113549.1.12.10.1.3"
 /** `x509Certificate`, the only certificate a CertBag here holds. */
 const CERT_TYPE_X509 = "1.2.840.113549.1.9.22.1"
+const OID_LOCAL_KEY_ID = "1.2.840.113549.1.9.21"
+const LOCAL_KEY_ID_LENGTH = 20
 
 /** PBES2, PBKDF2, HMAC-SHA256 and AES-256-CBC. */
 const OID_PBES2 = "1.2.840.113549.1.5.13"
@@ -62,8 +63,8 @@ export interface Pkcs12Options {
 /**
  * Builds a PKCS#12 archive holding the certificate, its chain and the private key.
  *
- * This is the shape `certType: "encrypted"` names: the key sits in an encrypted `SafeContents`, the
- * certificates do not.
+ * This is the shape `certType: "encrypted"` names: the key is encrypted in its own bag, the
+ * certificates are not.
  */
 export function buildPkcs12(options: Pkcs12Options): Bytes {
   const random = options.random ?? randomBytes
@@ -71,26 +72,26 @@ export function buildPkcs12(options: Pkcs12Options): Bytes {
 
   // 1. the certificates, in a plain SafeContents.
   const certificates = [options.certificateDer, ...(options.chain ?? [])]
-  const certificateBags = certificates.map(certificate => derSequence(
+  const keyIdAttribute = localKeyIdAttribute(options.certificateDer)
+  const certificateBags = certificates.map((certificate, index) => derSequence(
     derOid(CERT_BAG_ID),
     derContext(0, derSequence(
       derOid(CERT_TYPE_X509),
       derContext(0, derOctetString(certificate)),
     )),
+    ...(index === 0 ? [keyIdAttribute] : []),
   ))
   const certificateContentInfo = contentInfo(OID_DATA, derOctetString(derSequence(...certificateBags)))
 
-  // 2. the private key, in a SafeContents that is encrypted.
-  const keyBag = derSequence(
-    derOid(KEY_BAG_ID),
-    derContext(0, privateKeyInfo(completeRsaNumbers(options.jwk))),
-  )
+  // 2. the private key, encrypted in a shrouded bag.
   const encrypted = pbes2Encrypt(
-    derSequence(keyBag), password, random(16), PBKDF2_ITERATIONS, random(16))
-  const keyContentInfo = contentInfo(OID_ENCRYPTED_DATA, derSequence(
-    derInteger(0), // EncryptedData's version
-    derSequence(derOid(OID_DATA), encrypted.algorithm, implicitOctetString(0, encrypted.ciphertext)),
-  ))
+    privateKeyInfo(completeRsaNumbers(options.jwk)), password, random(16), PBKDF2_ITERATIONS, random(16))
+  const keyBag = derSequence(
+    derOid(SHROUDED_KEY_BAG_ID),
+    derContext(0, derSequence(encrypted.algorithm, derOctetString(encrypted.ciphertext))),
+    keyIdAttribute,
+  )
+  const keyContentInfo = contentInfo(OID_DATA, derOctetString(derSequence(keyBag)))
 
   // 3. both of them, and the MAC over that DER.
   const authenticatedSafe = derSequence(certificateContentInfo, keyContentInfo)
@@ -112,12 +113,9 @@ export function buildPkcs12(options: Pkcs12Options): Bytes {
   )
 }
 
-/**
- * `[n] IMPLICIT OCTET STRING`: a primitive context tag, as `EncryptedContentInfo`'s
- * `encryptedContent` is. A constructed tag there is what OpenSSL reports as "wrong tag".
- */
-function implicitOctetString(number: number, content: Bytes): Bytes {
-  return derEncode(0x80 | number, content)
+function localKeyIdAttribute(certificateDer: Bytes): Bytes {
+  const keyId: Bytes = sha256(certificateDer).subarray(0, LOCAL_KEY_ID_LENGTH)
+  return derSet(derSequence(derOid(OID_LOCAL_KEY_ID), derSet(derOctetString(keyId))))
 }
 
 /** `ContentInfo ::= SEQUENCE { contentType OID, content [0] EXPLICIT ANY }`. */
