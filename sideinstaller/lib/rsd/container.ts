@@ -12,6 +12,10 @@ export function writeDocument(afc: AfcClient, relativePath: string, data: Bytes)
   return writeVerified(afc, `/Documents/${relativePath}`, data)
 }
 
+export function replaceDocument(afc: AfcClient, relativePath: string, data: Bytes): Promise<number> {
+  return writeBeside(afc, `/Documents/${relativePath}`, data)
+}
+
 /** The file at `relativePath` in the app's Documents, or null when there is none. */
 export async function readFromDocuments(
   link: ServiceOpener,
@@ -57,8 +61,12 @@ export async function updatePlist(
   }
 
   edit(plist)
+  return writeBeside(afc, remotePath, writeBinaryPlist(plist))
+}
+
+async function writeBeside(afc: AfcClient, remotePath: string, data: Bytes): Promise<number> {
   const staging = `${remotePath}.signet`
-  const written = await writeVerified(afc, staging, writeBinaryPlist(plist))
+  const written = await writeVerified(afc, staging, data)
   await afc.rename(staging, remotePath)
   return written
 }

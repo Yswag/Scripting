@@ -38,6 +38,7 @@ export {
   http2DataFrame,
   http2HeadersFrame,
   http2PingReplyFrame,
+  http2SettingsAckFrame,
   http2WindowUpdateFrame,
   parseHttp2Frame,
   rsdHandshakeFrames,

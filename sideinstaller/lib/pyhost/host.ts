@@ -1686,7 +1686,9 @@ def main():
     except OSError as error:
         print("host: bind failed:", error)
         sys.exit(2)
+    server.settimeout(10)
     connection, _ = server.accept()
+    connection.settimeout(None)
     server.close()
     reader = connection.makefile("r")
     for line in reader:

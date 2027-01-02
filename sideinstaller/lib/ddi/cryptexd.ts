@@ -26,6 +26,8 @@ const CLIENT_VERSION = 3
 const DDI_IMAGE_TYPE_INDEX = 10
 const DDI_PERSISTENCE = 2
 const DDI_NONCE_PERSISTENCE = 1
+const QUERY_TIMEOUT_MS = 5_000
+const INSTALL_TIMEOUT_MS = 20_000
 
 export interface CryptexPayloads {
   image: Bytes
@@ -99,7 +101,7 @@ export async function installCryptex(link: DeviceLink, payloads: CryptexPayloads
     argv.push([key, xpcFileTransfer(BigInt(index + 1), size)])
   })
 
-  await withDaemon(link, async session => {
+  await withDaemon(link, "install", INSTALL_TIMEOUT_MS, async session => {
     await session.send(xpcDictionary([["routine", xpcString("install")], ["argv", xpcDictionary(argv)]]))
     for (const [index, [, payload]] of transfers.entries()) {
       await session.sendFileTransfer(index, BigInt(index + 1), payload)
@@ -127,20 +129,32 @@ function propertiesValue(properties: CryptexProperties): XpcValue {
 
 /** One routine, on a connection of its own. */
 async function invoke(link: DeviceLink, routine: string, argv: XpcValue): Promise<Record<string, unknown> | null> {
-  return withDaemon(link, async session => {
+  return withDaemon(link, routine, QUERY_TIMEOUT_MS, async session => {
     await session.send(xpcDictionary([["routine", xpcString(routine)], ["argv", argv]]))
     return unwrapReply(routine, await session.receive())
   })
 }
 
-async function withDaemon<T>(link: DeviceLink, body: (session: RemoteXpcSession) => Promise<T>): Promise<T> {
+async function withDaemon<T>(
+  link: DeviceLink, routine: string, timeoutMs: number, body: (session: RemoteXpcSession) => Promise<T>,
+): Promise<T> {
   requireService(link.handshake, CRYPTEXD_SERVICE)
   const session = await RemoteXpcSession.open(await link.open(CRYPTEXD_SERVICE))
   try {
-    return await body(session)
+    return await within(timeoutMs, routine, body(session))
   } finally {
     await session.close()
   }
+}
+
+function within<T>(ms: number, routine: string, work: Promise<T>): Promise<T> {
+  let handle: number | null = null
+  const timeout = new Promise<never>((_, reject) => {
+    handle = setTimeout(() => reject(new CryptexdError(routine, `${routine} timed out after ${ms / 1000}s`)), ms)
+  })
+  return Promise.race([work, timeout]).finally(() => {
+    if (handle !== null) clearTimeout(handle)
+  })
 }
 
 /**

@@ -52,6 +52,7 @@ import {
 } from "./lockdown-state"
 import type { DirectInterface, DirectReachability } from "./direct"
 import { CERTIFICATE_KEY } from "./livecontainer"
+import type { JitRunOptions } from "./jit-work"
 import { RunCache } from "./run-cache"
 import type { PresignedDevice } from "./presigned"
 import { holdBackground, type AppPlatform, type BackgroundHold, type Bytes } from "./util"
@@ -668,7 +669,7 @@ export class Engine {
   canUninstall(device: string | null, identifier: string): boolean {
     return !this.uninstalls.has(device) && !this.checkingDevice
       && !(this.inRun && this.tvTargetUdid === device)
-      && !(device === null && this.jitTarget === identifier)
+      && !(device === null && (this.jitTarget === identifier || this.addOnTarget === identifier))
       && !(this.refreshing && this.jobs.some((job: RefreshJob) => job.device === device && job.bundleId === identifier))
   }
 
@@ -754,7 +755,47 @@ export class Engine {
   }
 
   canEnableJIT(identifier: string): boolean {
-    return this.jitTarget === null && !this.isUninstalling(null, identifier)
+    return this.jitTarget === null && this.addOnTarget === null && !this.isUninstalling(null, identifier)
+  }
+
+  private addOnTarget: string | null = null
+
+  get installingJitAddOn(): string | null {
+    return this.addOnTarget
+  }
+
+  canInstallJitAddOn(identifier: string): boolean {
+    return this.canEnableJIT(identifier) && !this.isRunning && !this.refreshing && !this.checkingDevice
+  }
+
+  async installJitAddOn(identifier: string): Promise<void> {
+    const record: InstalledRecord | undefined = this.installedApps.find(candidate => candidate.identifier === identifier)
+    if (record === undefined) return
+    if (!this.canInstallJitAddOn(identifier)) {
+      this.say("log.busy", undefined, "warn")
+      throw new Error(this.t("log.busy"))
+    }
+    this.addOnTarget = identifier
+    this.say("jitAddOn.installing")
+    this.notify()
+    try {
+      const addOn = await import("./jit-addon")
+      const plan = await deviceLinkPlan(this.context())
+      const device = await deviceLinkForPlan(plan, message => this.sayRaw(message))
+      try {
+        await addOn.installJitAddOn(device, record, `${this.directory}/${addOn.JIT_ADD_ON_SOURCE}`)
+      } finally {
+        await device.close().catch(() => {})
+      }
+      this.say("jitAddOn.installed", { name: record.name }, "ok")
+    } catch (error) {
+      const message: string = this.describe(error)
+      this.sayRaw(`${record.name}: ${message}`, "error")
+      throw new Error(message)
+    } finally {
+      this.addOnTarget = null
+      this.notify()
+    }
   }
 
   /**
@@ -763,7 +804,7 @@ export class Engine {
    * The app is launched stopped, so an app the device refuses to start is the first thing that can
    * fail — before anything is attached or prepared.
    */
-  async enableJIT(identifier: string): Promise<void> {
+  async enableJIT(identifier: string, options: JitRunOptions = {}): Promise<void> {
     const record = this.installedApps.find(candidate => candidate.identifier === identifier)
     if (record === undefined || !this.canEnableJIT(identifier)) return
 
@@ -779,6 +820,7 @@ export class Engine {
     const link: { current: DeviceLink | null } = { current: null }
     try {
       hold = await holdBackground()
+      this.sayRaw(`background: ${hold.detail ?? "unavailable"}`, hold.held ? "info" : "warn")
       const plan = await deviceLinkPlan(this.context())
       const openLink = () => deviceLinkForPlan(plan, message => this.sayRaw(message))
       link.current = await openLink()
@@ -789,7 +831,7 @@ export class Engine {
         t: this.t,
         describe: error => this.describe(error),
         fail: message => this.jitFailures.set(identifier, message),
-      })
+      }, options)
     } catch (error) {
       const message = this.describe(error)
       this.jitFailures.set(identifier, message)

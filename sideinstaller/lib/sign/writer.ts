@@ -248,7 +248,7 @@ export interface PlannedSignatureLengthInput {
   /** Where the signature would start, as it stands before the region is reserved. */
   codeLimit: number
   isExecutable: boolean
-  entitlements: PlistDict
+  entitlements: PlistDict | null
   requirementsLength: number
   hasCms: boolean
   cmsReservation: number
@@ -273,8 +273,8 @@ export function plannedSignatureLength(input: PlannedSignatureLengthInput): numb
   const directory = (hashSize: number) => CODE_DIRECTORY_HEADER_SIZE
     + identifierBytes + 1 + teamBytes + (specialSlots + codeSlots) * hashSize
 
-  const entitlements = entitlementsBlob(writeXml(input.entitlements)).length
-  const der = input.isExecutable
+  const entitlements = input.entitlements === null ? 0 : entitlementsBlob(writeXml(input.entitlements)).length
+  const der = input.isExecutable && input.entitlements !== null
     ? derEntitlementsBlob(input.entitlements as Record<string, never>).length
     : 0
   const blobs = 4 + (der === 0 ? 0 : 1) + (input.hasCms ? 1 : 0)
@@ -290,10 +290,10 @@ export function plannedSignatureLength(input: PlannedSignatureLengthInput): numb
 export interface SignatureBlobsInput {
   identifier: string
   /**
-   * The XML entitlements dictionary. Always written, even when empty: the reference signer writes
-   * slot 5 for every binary, an empty dictionary included.
+   * The XML entitlements dictionary. Written even when empty, as the reference signer does for every
+   * binary in a bundle; null leaves slot 5 out.
    */
-  entitlements: PlistDict
+  entitlements: PlistDict | null
   /**
    * Whether the DER entitlements go in slot 7 too. The reference signer writes them for executables
    * only, so a framework's binary or a dylib has slot 5 but no slot 7.
@@ -351,8 +351,8 @@ export interface SignatureBlobsOutput {
  * `nSpecialSlots` is the highest populated slot number: 7 for an executable, 5 for anything else.
  */
 export function buildSignatureBlobs(input: SignatureBlobsInput): SignatureBlobsOutput {
-  const xmlBlob = entitlementsBlob(writeXml(input.entitlements))
-  const derBlob = input.derEntitlements
+  const xmlBlob = input.entitlements === null ? null : entitlementsBlob(writeXml(input.entitlements))
+  const derBlob = input.derEntitlements && input.entitlements !== null
     ? derEntitlementsBlob(input.entitlements as Record<string, never>)
     : null
 
@@ -360,9 +360,9 @@ export function buildSignatureBlobs(input: SignatureBlobsInput): SignatureBlobsO
   if (input.infoPlist != null) slotNumbers.push(1)
   if (input.requirements !== null) slotNumbers.push(2)
   if (input.codeResources != null) slotNumbers.push(3)
-  slotNumbers.push(5)
+  if (xmlBlob !== null) slotNumbers.push(5)
   if (derBlob !== null) slotNumbers.push(7)
-  const slotCount = Math.max(...slotNumbers)
+  const slotCount = Math.max(0, ...slotNumbers)
 
   const cdhashSHA1 = buildOne(HASH_TYPE_SHA1)
   const cdhashSHA256 = buildOne(HASH_TYPE_SHA256)
@@ -372,7 +372,7 @@ export function buildSignatureBlobs(input: SignatureBlobsInput): SignatureBlobsO
     if (input.infoPlist != null) map.set(1, specialSlotHash(algorithm, input.infoPlist))
     if (input.requirements !== null) map.set(2, specialSlotHash(algorithm, input.requirements))
     if (input.codeResources != null) map.set(3, specialSlotHash(algorithm, input.codeResources))
-    map.set(5, specialSlotHash(algorithm, xmlBlob))
+    if (xmlBlob !== null) map.set(5, specialSlotHash(algorithm, xmlBlob))
     if (derBlob !== null) map.set(7, specialSlotHash(algorithm, derBlob))
     return map
   }
@@ -401,8 +401,8 @@ export function buildSignatureBlobs(input: SignatureBlobsInput): SignatureBlobsO
   const blobs: Array<[number, Bytes]> = [
     [0, primary],
     [2, input.requirements ?? wrapBlob(CS_MAGIC.requirements, new Uint8Array(0))],
-    [5, xmlBlob],
   ]
+  if (xmlBlob !== null) blobs.push([5, xmlBlob])
   // Only an executable has DER entitlements, which is what the reference signer does and what makes
   // an Apple-signed framework report three special slots while an app reports seven.
   if (derBlob !== null) blobs.push([7, derBlob])

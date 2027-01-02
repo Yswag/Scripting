@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1 — 2027-01-02
+
+- LiveContainer 啟用 JIT 時可直接跳到 Signet，不用先打開 Signet；一般與多工模式都支援。到「設定 › LiveContainer JIT」安裝補丁，再把 LiveContainer 的 JIT 啟動器選為 Signet；需要以 Signet 安裝的 LiveContainer 3.8.17 以上（目前為 nightly 版）。
+- 修正啟用 JIT 時，掛載開發者映像可能一直轉圈的問題；連線失敗時會停止並顯示原因。
+- App 的簽名不允許除錯時，啟用 JIT 會直接說明原因，不再啟動 App 後才失敗。
+- 修正剛開啟 Signet 就啟用 JIT 時可能卡住的問題。
+- 修正部分 Scripting 版本無法正常請求權限的問題。
+
 ## 0.7.0 — 2027-01-01
 
 - 匯入已簽名的 IPA 時，簽名涵蓋這台裝置可直接原樣安裝，不必登入 Apple ID 或重新簽名；加密的 App Store IPA 也能直接安裝，設定可選擇每次詢問、直接安裝或一律重新簽名。

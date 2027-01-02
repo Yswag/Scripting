@@ -17,6 +17,7 @@ import { Caption } from "./design"
 import { engine, useLiveTick } from "./engine"
 import { entitlements, useEntitlements } from "./entitlement-manager"
 import { EntitlementsPage } from "./entitlements"
+import { JitAddOnPage } from "./jit-addon"
 import { LogPage } from "./log"
 import { PairingPage } from "./pairing"
 import { RunBar } from "./run-screen"
@@ -213,6 +214,13 @@ export function SettingsPage() {
           value={imageStatus()}
           warn={!developerImage.state.ready}
           destination={<DeveloperImagePage />}
+        />
+        <SettingRow
+          symbol="bolt.fill"
+          tone="systemPurple"
+          title={t("settings.jitAddOn")}
+          value=""
+          destination={<JitAddOnPage />}
         />
       </Section>
 

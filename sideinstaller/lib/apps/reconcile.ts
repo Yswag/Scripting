@@ -57,6 +57,11 @@ function entitlementsOf(info: PlistDict): PlistDict | null {
   }
 }
 
+export function refusesDebugger(info: PlistDict): boolean {
+  const entitlements = entitlementsOf(info)
+  return entitlements !== null && entitlements["get-task-allow"] !== true
+}
+
 export function conflictingSignature(info: PlistDict, claimed: string): string | null {
   if (info.ApplicationType !== "User" || info.IsPlaceholder === true) return null
   const entitlements = entitlementsOf(info)

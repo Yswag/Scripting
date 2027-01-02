@@ -15,6 +15,10 @@ export function isLiveContainer(identifier: string): boolean {
     || identifier.startsWith(`${LIVE_CONTAINER_IDENTIFIER}.`)
 }
 
+export function takesJitAddOn(app: { identifier: string, name: string }): boolean {
+  return isLiveContainer(app.identifier) || app.name === "LiveContainer"
+}
+
 /** The key the prepared URL is kept under, for the popup that offers to send it. */
 export const CERTIFICATE_KEY = "install.certificate"
 

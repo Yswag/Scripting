@@ -371,7 +371,7 @@ export type Http2Frame =
   | { type: "windowUpdate"; streamId: number; increment: number }
   | { type: "rstStream"; streamId: number }
   | { type: "ping"; streamId: number; ack: boolean; payload: Bytes }
-  | { type: "goAway"; lastStreamId: number; debug: string }
+  | { type: "goAway"; lastStreamId: number; errorCode: number; debug: string }
 
 function frameHeader(length: number, type: number, flags: number, streamId: number): Bytes {
   return new Uint8Array([
@@ -400,6 +400,10 @@ export function http2SettingsFrame(settings: Array<[number, number]>, streamId =
     body[at + 5] = entry[1] & 0xff
   })
   return concat(frameHeader(body.length, 0x04, flags, streamId), body)
+}
+
+export function http2SettingsAckFrame(): Bytes {
+  return http2SettingsFrame([], 0, 0x01)
 }
 
 export function http2PingReplyFrame(payload: Bytes): Bytes {
@@ -451,8 +455,9 @@ export function parseHttp2Frame(bytes: Bytes): { frame: Http2Frame; consumed: nu
   if (type === 0x06) return { frame: { type: "ping", streamId, ack: (flags & 0x01) !== 0, payload: body }, consumed }
   if (type === 0x07) {
     const lastStreamId = length >= 4 ? ((body[0] << 24) | (body[1] << 16) | (body[2] << 8) | body[3]) >>> 0 : 0
+    const errorCode = length >= 8 ? ((body[4] << 24) | (body[5] << 16) | (body[6] << 8) | body[7]) >>> 0 : 0
     const debug = length > 8 ? new TextDecoder().decode(body.subarray(8)) : ""
-    return { frame: { type: "goAway", lastStreamId, debug }, consumed }
+    return { frame: { type: "goAway", lastStreamId, errorCode, debug }, consumed }
   }
   if (type === 0x08) {
     if (body.length !== 4) throw new Error("http2: WINDOW_UPDATE body must be 4 bytes")

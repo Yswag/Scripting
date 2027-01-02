@@ -11,7 +11,7 @@ export {
   type CertificateReading, type ListedCertificate,
 } from "./certificates"
 export {
-  conflictingSignature, deviceAppFrom, deviceStateOf, isSignedElsewhere, missingRecords, refreshableOnDevice,
+  conflictingSignature, deviceAppFrom, deviceStateOf, isSignedElsewhere, missingRecords, refreshableOnDevice, refusesDebugger,
   splitApplicationIdentifier,
   type DeviceApp, type DeviceFacts, type DeviceProfile,
 } from "./reconcile"

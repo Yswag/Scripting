@@ -161,6 +161,7 @@ const START_ATTEMPTS = 3
 const START_TIMEOUT_MS = 8000
 
 let current: PythonHost | null = null
+let starting: Promise<PythonHost> | null = null
 let release: (() => void) | null = null
 
 function pythonPresent(): boolean {
@@ -366,6 +367,13 @@ function sleep(ms: number): Promise<void> {
 
 export async function startPythonHost(): Promise<PythonHost> {
   if (current !== null) return current
+  if (starting === null) {
+    starting = launchHost().finally(() => { starting = null })
+  }
+  return starting
+}
+
+async function launchHost(): Promise<PythonHost> {
   if (!pythonPresent()) throw new Error("host: this run has no Python")
   const python: any = (globalThis as any).Python
   let reason = "host: never listened"

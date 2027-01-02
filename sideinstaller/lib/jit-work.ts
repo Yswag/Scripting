@@ -1,8 +1,9 @@
+import { refusesDebugger } from "./apps"
 import { DdiError, ensureDeveloperImage, type DdiStage } from "./ddi"
 import type { Translate, LogLevel } from "./engine-contracts"
 import type { TranslationKey } from "./i18n"
 import { EnableJITError, enableJIT, scriptForAppName, type EnableStep } from "./jit"
-import type { DeviceLink } from "./rsd"
+import { InstallationProxy, SERVICES, type DeviceLink } from "./rsd"
 
 const JIT_STAGE: Record<EnableStep, TranslationKey> = {
   launch: "apps.jitStage.launch",
@@ -29,8 +30,23 @@ export interface JitRunHost {
   fail(message: string): void
 }
 
+export interface JitRunOptions {
+  terminateExisting?: boolean
+  pid?: number
+}
+
 export interface JitLinkSlot {
   current: DeviceLink | null
+}
+
+async function signatureRefusesDebugger(device: DeviceLink, identifier: string): Promise<boolean> {
+  const proxy = await InstallationProxy.connect(await device.open(SERVICES.installationProxy), "signet-jit")
+  try {
+    const info = (await proxy.lookup([identifier]))[identifier]
+    return info !== undefined && refusesDebugger(info)
+  } finally {
+    await proxy.disconnect()
+  }
 }
 
 export async function runEnableJIT(
@@ -39,11 +55,22 @@ export async function runEnableJIT(
   identifier: string,
   name: string,
   host: JitRunHost,
+  options: JitRunOptions = {},
 ): Promise<void> {
   const { say, sayRaw, t, describe, fail } = host
   let device = link.current
   if (device === null) throw new Error("device link is not open")
   try {
+    const refused = await signatureRefusesDebugger(device, identifier).catch(error => {
+      sayRaw(`get-task-allow: ${describe(error)}`, "warn")
+      return false
+    })
+    if (refused) {
+      fail(t("apps.jitNotDebuggable", { name }))
+      say("apps.jitNotDebuggable", { name }, "error")
+      return
+    }
+
     const image = await ensureDeveloperImage(device, {
       onProgress: (stage, detail) => {
         if (stage === "download" && detail !== undefined) say("apps.ddiDownload", { detail })
@@ -63,6 +90,8 @@ export async function runEnableJIT(
 
     const result = await enableJIT(device, {
       bundleIdentifier: identifier,
+      terminateExisting: options.terminateExisting,
+      pid: options.pid,
       // Which dialect this app speaks; the table is StikDebug's AutoScriptAssignments.
       script: scriptForAppName(name),
       // StikDebug waits forever (its own socket, no read deadline). Our tunnel refuses a read that

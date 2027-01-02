@@ -2,3 +2,4 @@
 export { RootView } from "./root"
 export { announceKeychainMigration } from "./engine"
 export { adoptSharedIpa } from "./ipa-importer"
+export { adoptJitRequest } from "./jit-request"

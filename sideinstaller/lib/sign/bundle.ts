@@ -631,8 +631,11 @@ async function signLibrary(path: string, relative: string, options: SignBundleOp
 }
 
 export interface SignExecutableOptions {
-  /** What the binary is allowed to do: the profile's entitlements, or an empty dictionary. */
-  entitlements: PlistDict
+  /**
+   * What the binary is allowed to do: the profile's entitlements, or an empty dictionary. Null for a
+   * library loaded from outside a bundle, which the device refuses when it carries any.
+   */
+  entitlements: PlistDict | null
   /** `Info.plist`, for slot 1. Null for a file that is not a bundle, such as a dylib. */
   infoPlist: Bytes | null
   /** `_CodeSignature/CodeResources`, for slot 3. Null for a file that is not a bundle. */
@@ -798,7 +801,7 @@ async function signImage(
       // The reference signer records the END of `__TEXT` (`fileoff + filesize`), which is the same
       // number as `filesize` alone only while the segment starts at offset zero.
       limit: text.fileOffset + text.fileSize,
-      flags: execSegFlagsForFile(options.entitlements, macho.header.fileType),
+      flags: execSegFlagsForFile(options.entitlements ?? {}, macho.header.fileType),
     },
     cms,
     flags: 0,

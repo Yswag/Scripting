@@ -19,6 +19,7 @@ import {
   http2DataFrame,
   http2HeadersFrame,
   http2PingReplyFrame,
+  http2SettingsAckFrame,
   parseHttp2Frame,
   rsdHandshakeFrames,
   type XpcValue,
@@ -44,14 +45,19 @@ export class RemoteXpcSession {
   private connectionWindow = INITIAL_WINDOW
   private defaultStreamWindow = INITIAL_WINDOW
   private nextStream = FIRST_OUTBOUND_STREAM
-  private unansweredPings: Bytes[] = []
+  private readonly owedReplies: Bytes[] = []
+  private goodbye: Error | null = null
 
   private constructor(private readonly stream: ByteStream) {}
 
   /** Sends the handshake every RemoteXPC peer expects; no device handshake on a service port. */
   static async open(stream: ByteStream): Promise<RemoteXpcSession> {
     const session = new RemoteXpcSession(stream)
-    for (const frame of rsdHandshakeFrames()) await stream.write(frame)
+    for (const bytes of rsdHandshakeFrames()) {
+      const frame = parseHttp2Frame(bytes)?.frame
+      if (frame?.type === "data") session.spendWindow(frame.streamId, frame.payload.length)
+      await stream.write(bytes)
+    }
     return session
   }
 
@@ -180,15 +186,18 @@ export class RemoteXpcSession {
   /** How much may go out now; reads frames until the answer is not zero. */
   private async reserveWindow(streamId: number): Promise<number> {
     for (;;) {
-      const streamRoom = this.windowOf(streamId)
-      const room = Math.min(streamRoom, this.connectionWindow, MAX_FRAME)
+      const room = Math.min(this.windowOf(streamId), this.connectionWindow, MAX_FRAME)
       if (room > 0) {
-        this.streamWindows.set(streamId, streamRoom - room)
-        this.connectionWindow -= room
+        this.spendWindow(streamId, room)
         return room
       }
       await this.readMore()
     }
+  }
+
+  private spendWindow(streamId: number, length: number): void {
+    this.streamWindows.set(streamId, this.windowOf(streamId) - length)
+    this.connectionWindow -= length
   }
 
   private windowOf(streamId: number): number {
@@ -196,10 +205,11 @@ export class RemoteXpcSession {
   }
 
   private async readMore(): Promise<void> {
+    if (this.goodbye !== null) throw this.goodbye
     const chunk = await this.stream.read()
     if (chunk === null) throw new Error("remote xpc: the device closed while a message was expected")
     this.push(chunk)
-    for (const payload of this.unansweredPings.splice(0)) await this.stream.write(http2PingReplyFrame(payload))
+    for (const reply of this.owedReplies.splice(0)) await this.stream.write(reply)
   }
 
   /** Appends a chunk and drains every complete HTTP/2 frame it completes. */
@@ -212,6 +222,7 @@ export class RemoteXpcSession {
 
       const frame = parsed.frame
       if (frame.type === "settings") {
+        if ((frame.flags & 0x01) !== 0) continue
         for (const [id, value] of frame.settings) {
           if (id !== 0x04) continue
           // Streams already open move by the same difference, as HTTP/2 requires.
@@ -221,6 +232,7 @@ export class RemoteXpcSession {
             this.streamWindows.set(stream, window + delta)
           }
         }
+        this.owedReplies.push(http2SettingsAckFrame())
         continue
       }
       if (frame.type === "windowUpdate") {
@@ -229,7 +241,11 @@ export class RemoteXpcSession {
         continue
       }
       if (frame.type === "ping") {
-        if (!frame.ack) this.unansweredPings.push(frame.payload)
+        if (!frame.ack) this.owedReplies.push(http2PingReplyFrame(frame.payload))
+        continue
+      }
+      if (frame.type === "goAway" && frame.errorCode !== 0) {
+        this.goodbye = new Error(`remote xpc: the device ended the connection with HTTP/2 error ${frame.errorCode}${frame.debug.length > 0 ? ` (${frame.debug})` : ""}`)
         continue
       }
       if (frame.type !== "data") continue

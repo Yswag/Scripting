@@ -8,7 +8,7 @@
 // The app asks for the second by executing a `brk` with its arguments in x0/x1 and a command in
 // x16; this answers those stops and resumes it. An app that asks for nothing is simply resumed.
 import type { DeviceLink } from "../rsd"
-import { AppService } from "./appservice"
+import { AppService, type LaunchOptions } from "./appservice"
 import { Clock } from "./clock"
 import { type JitScript, regionTargetOf } from "./scripts"
 import {
@@ -59,6 +59,9 @@ export type EnableStep = "launch" | "attach" | "regions" | "detach"
 
 export interface EnableJITOptions {
   bundleIdentifier: string
+  terminateExisting?: boolean
+  /** A process already running for this app: attach to it, then bring the app back to the front. */
+  pid?: number
   /** Progress, in the caller's words. */
   onStep?: (step: EnableStep, detail?: string) => void
   /** Each packet the debugger stops on, for a log that can be read after the fact. */
@@ -97,21 +100,29 @@ export async function enableJIT(link: DeviceLink, options: EnableJITOptions): Pr
 
   let stage: EnableStep = "launch"
   let session: DebugSession | null = null
+  let returning: Promise<void> | null = null
   try {
-    const app = await AppService.connect(link)
     let pid: number
-    try {
-      pid = await app.launch(options.bundleIdentifier, { startStopped: true })
-    } finally {
-      await app.close()
+    if (options.pid === undefined) {
+      pid = await launchApp(link, options.bundleIdentifier, {
+        startStopped: true,
+        terminateExisting: options.terminateExisting ?? false,
+      })
+      say("launch", String(pid))
+    } else {
+      pid = options.pid
     }
-    say("launch", String(pid))
 
     stage = "attach"
     say("attach")
     const open = () => openDebugProxy(link, pid, { timeoutMs, clock, trace })
     session = { proxy: await open(), open }
     trace(`script: ${script}`)
+
+    if (options.pid !== undefined) {
+      returning = launchApp(link, options.bundleIdentifier, { startStopped: false, terminateExisting: false })
+        .then(() => {}, error => trace(`returning to the app: ${messageOf(error)}`))
+    }
 
     stage = "regions"
     const regions = await answerRegionRequests(session, clock, windowMs, say, trace, script)
@@ -131,7 +142,17 @@ export async function enableJIT(link: DeviceLink, options: EnableJITOptions): Pr
       }
       await session.proxy.close()
     }
+    await returning
     clock.stop()
+  }
+}
+
+async function launchApp(link: DeviceLink, bundleIdentifier: string, options: LaunchOptions): Promise<number> {
+  const app = await AppService.connect(link)
+  try {
+    return await app.launch(bundleIdentifier, options)
+  } finally {
+    await app.close()
   }
 }
 
